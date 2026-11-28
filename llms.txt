@@ -2,12 +2,36 @@
 
 > Stadsgids en uitgaanssite van Nijmegen en omgeving, al ruim 22 jaar. Met een dagelijks bijgewerkte agenda, lokaal nieuws, gidsen per onderwerp en een bedrijvengids met adressen en openingstijden van duizenden bedrijven in Nijmegen.
 
-Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wijchen, Groesbeek, Berg en Dal, Beuningen, Lent, Mook en net over de grens Kleef). Voor bezoekers uit het buitenland is er een gids in het Engels en een in het Duits. De gidsen worden door de redactie geschreven en bijgehouden.
+Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wijchen, Groesbeek, Berg en Dal, Beuningen, Lent, Mook en net over de grens Kleef). Voor bezoekers uit het buitenland zijn er aparte delen in het Engels (/en/) en het Duits (/de/). De gidsen worden door de redactie geschreven en bijgehouden.
 
 ## In English / Auf Deutsch
 
-- [Things to do in Nijmegen](https://www.nijmegenonline.nl/things-to-do-in-nijmegen/): English visitor guide to Nijmegen, the oldest city in the Netherlands: the Valkhof, the Stevenskerk, the Waalbrug and the Second World War, museums, markets, nature in the hills and practical tips
-- [Nimwegen: Sehenswürdigkeiten und Tipps](https://www.nijmegenonline.nl/nimwegen-tipps-fuer-deutsche-besucher/): deutscher Reiseführer für Nimwegen, die älteste Stadt der Niederlande: Sehenswürdigkeiten, Shopping am Sonntag, Markttage, Museen, Parken und Anreise aus Deutschland
+- [Visitor guide in English](https://www.nijmegenonline.nl/en/): Visiting Nijmegen in the Netherlands? Things to do, the Four Days Marches, the WW2 bridge, museums, where to eat and stay, shopping on Sunday and how to get here.
+  - [Things to do in Nijmegen](https://www.nijmegenonline.nl/en/things-to-do-in-nijmegen/): Things to do in Nijmegen, the oldest city in the Netherlands: the Valkhof, the Stevenskerk tower, the Waalbrug, museums, markets, the hills and practical tips.
+  - [The Four Days Marches](https://www.nijmegenonline.nl/en/four-days-marches-nijmegen/): The International Four Days Marches (Vierdaagse) in Nijmegen run from 20 to 23 July 2027. Dates, distances, the daily routes, entry, the medal and where to watch.
+  - [The bridge and WW2](https://www.nijmegenonline.nl/en/nijmegen-bridge-ww2/): How the Waalbrug in Nijmegen was captured in September 1944 during Operation Market Garden, the Waal crossing, the bombing of 1944, the Sunset March and what to see now.
+  - [War cemeteries near Nijmegen](https://www.nijmegenonline.nl/en/war-cemeteries-near-nijmegen/): Visiting the Groesbeek Canadian War Cemetery, Jonkerbos War Cemetery in Nijmegen and the Reichswald Forest War Cemetery, with the Vrijheidsmuseum and practical tips.
+  - [Museums in Nijmegen](https://www.nijmegenonline.nl/en/museums-in-nijmegen/): The best museums in and around Nijmegen: the Valkhof Museum, De Bastei, Museumpark Orientalis, the Vrijheidsmuseum in Groesbeek and Velorama, with opening hours and prices.
+  - [The oldest city in the Netherlands](https://www.nijmegenonline.nl/en/oldest-city-in-the-netherlands/): Why Nijmegen is called the oldest city in the Netherlands: a Roman army camp, Ulpia Noviomagus, Charlemagne and Barbarossa, and where you can still see that history.
+  - [Getting to Nijmegen](https://www.nijmegenonline.nl/en/getting-to-nijmegen/): How to get to Nijmegen: direct trains from Amsterdam and Schiphol, the nearest airports, driving and parking, and getting around by bike and bus.
+  - [Where to stay](https://www.nijmegenonline.nl/en/hotels-in-nijmegen/): Where to stay in Nijmegen: hotels in the old town and on the river, near the station, with free parking on the edge of town, a thermal spa hotel, a hostel and campsites.
+  - [Eat and drink](https://www.nijmegenonline.nl/en/restaurants-in-nijmegen/): Where to eat in Nijmegen: the best areas for restaurants and terraces, Dutch food to try, a two-star plant-based restaurant, historic pubs and practical tips on booking and tipping.
+  - [Shopping](https://www.nijmegenonline.nl/en/shopping-in-nijmegen/): Shopping in Nijmegen: shops open every Sunday, late shopping on Thursday, the best shopping streets, the Monday and Saturday markets and opening hours on public holidays.
+  - [Christmas markets](https://www.nijmegenonline.nl/en/christmas-market-nijmegen/): Christmas markets in and around Nijmegen in 2026: Winterburg in the Kronenburgerpark with an ice rink, the Route of Light, the Feest van Licht and the markets in Kleve and Goch.
+  - [Day trips from Nijmegen](https://www.nijmegenonline.nl/en/day-trips-from-nijmegen/): The best day trips from Nijmegen: the Ooijpolder by bike, the hills of Berg en Dal and the Duivelsberg, Groesbeek, the Mookerheide, Arnhem and Kleve in Germany.
+- [Reiseführer auf Deutsch](https://www.nijmegenonline.nl/de/): Nijmegen besuchen: Sehenswürdigkeiten, Altstadt, Shopping am Sonntag, Markt, Parken, Restaurants, Hotels, Strand und Weihnachtsmarkt. Der Reiseführer auf Deutsch.
+  - [Sehenswürdigkeiten](https://www.nijmegenonline.nl/de/nijmegen-sehenswuerdigkeiten/): Die schönsten Sehenswürdigkeiten in Nijmegen (Nimwegen): Valkhof, Stevenskirche, Grote Markt, Waalbrücke, Museen, Altstadt und Ausflüge, mit praktischen Tipps.
+  - [Die Altstadt](https://www.nijmegenonline.nl/de/nijmegen-altstadt/): Ein Rundgang durch die Altstadt von Nijmegen: Grote Markt, Stevenskirche, Lange Hezelstraat, Valkhof, Waalkade und Kronenburgerpark, mit Karte der schönsten Straßen.
+  - [Shopping](https://www.nijmegenonline.nl/de/nijmegen-shopping/): Shopping in Nijmegen: Geschäfte jeden Sonntag geöffnet, Öffnungszeiten, Einkaufen an deutschen Feiertagen 2027, die besten Einkaufsstraßen, Primark und Parken.
+  - [Der Markt](https://www.nijmegenonline.nl/de/nijmegen-markt/): Der Markt in Nijmegen: Wochenmarkt montags und samstags in der Altstadt, Biobauernmarkt am Kelfkensbos, Flohmarkt, Büchermarkt, Öffnungszeiten und Parken.
+  - [Parken](https://www.nijmegenonline.nl/de/nijmegen-parken/): Parken in Nijmegen: die Parkhäuser in der Innenstadt mit Preisen und Einfahrtshöhen, Straßenparken, kostenloses Park and Ride, Parken am Sonntag und Tipps zur Anreise.
+  - [Weihnachtsmarkt](https://www.nijmegenonline.nl/de/nijmegen-weihnachtsmarkt/): Weihnachtsmarkt in Nijmegen 2026: Winterburg im Kronenburgerpark mit Eisbahn, die Route van het Licht, Paraden, Shopping im Advent und die Weihnachtsmärkte in Kleve und Goch.
+  - [Essen und trinken](https://www.nijmegenonline.nl/de/nijmegen-restaurants/): Essen gehen in Nijmegen: die besten Straßen für Restaurants und Terrassen, ein Zwei-Sterne-Restaurant, historische Kneipen, niederländische Spezialitäten und Tipps zu Reservierung und Trinkgeld.
+  - [Übernachten](https://www.nijmegenonline.nl/de/nijmegen-hotels/): Übernachten in Nijmegen: Hotels in der Altstadt und an der Waal, am Bahnhof, mit kostenlosem Parkplatz, Wellnesshotel, Hostel, Campingplätze und Stellplätze für Wohnmobile.
+  - [Strand und Baden](https://www.nijmegenonline.nl/de/nijmegen-strand/): Baden in Nijmegen: der Stadtstrand an der Spiegelwaal, die Lentse Plas, die Mookerplas, De Groene Heuvels, De Berendonck und warum man nie in der Waal schwimmen sollte.
+  - [Museen](https://www.nijmegenonline.nl/de/nijmegen-museen/): Die besten Museen in und um Nijmegen: Valkhof Museum, De Bastei, Museumpark Orientalis, Vrijheidsmuseum in Groesbeek und Velorama, mit Öffnungszeiten und Preisen.
+  - [Vierdaagse (Nimwegenmarsch)](https://www.nijmegenonline.nl/de/vierdaagse-nijmegen/): Der Internationale Vierdaagse, auch Nimwegenmarsch genannt, findet vom 20. bis 23. Juli 2027 statt. Termine, Strecken, Anmeldung, Zuschauen und die Vierdaagsefeesten.
+  - [Ausflüge](https://www.nijmegenonline.nl/de/ausfluege-rund-um-nijmegen/): Die schönsten Ausflüge rund um Nijmegen: Ooijpolder, Berg en Dal und Duivelsberg, Groesbeek mit Weinbergen und Freiheitsmuseum, Mookerheide und Sint-Jansberg.
 
 ## Belangrijkste pagina's
 

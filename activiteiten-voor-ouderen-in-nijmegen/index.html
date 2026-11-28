@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,29 +157,19 @@
         <p><strong>Even de deur uit, samen eten, bewegen of iets nieuws leren: in Nijmegen is genoeg te doen voor ouderen. Maar waar begin je? De belangrijkste plek is het ouderenwerk van Sterker. Hier lees je wat er is en hoe je meedoet.</strong></p>
         <h2>Sterker Ouderenwerk</h2>
         <p>In Nijmegen is het ouderenwerk onderdeel van <strong>Sterker sociaal werk</strong>. Wie vroeger naar Swon ging, komt nu bij Sterker uit: de oude site van Swon verwijst door naar Sterker.</p>
-        <ul>
-        <li><strong>Telefoon ouderenwerk:</strong> 088 00 17 121 (werkdagen 9.00-15.00 uur)</li><li><strong>Algemeen nummer Sterker:</strong> 088 001 1333</li><li><strong>Adres:</strong> Dominee Creutzbergweg 3, Nijmegen</li><li><strong>Site:</strong> sterkerouderenwerk.nl</li>
-        </ul>
+        <ul><li><strong>Telefoon ouderenwerk:</strong> 088 00 17 121 (werkdagen 9.00-15.00 uur)</li><li><strong>Algemeen nummer Sterker:</strong> 088 001 1333</li><li><strong>Adres:</strong> Dominee Creutzbergweg 3, Nijmegen</li><li><strong>Site:</strong> sterkerouderenwerk.nl</li></ul>
         <figure><img alt="Een appartementencomplex voor ouderen in Meijhorst" height="717" loading="lazy" src="../assets/uploads/2026/11/de-meiberg-meijhorst.webp" width="960"/><figcaption>De Meiberg, een appartementencomplex voor ouderen in Meijhorst. Foto: A.Vermolen, <a href="https://commons.wikimedia.org/wiki/File:De_Meiberg%2C_appartementencomplex_voor_ouderen_%28Meijhorst%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Wat kun je er doen?</h2>
         <h3>Samen</h3>
-        <ul>
-        <li>Samen eten in de wijk</li><li>Huiskamers en ontmoetingsplekken, zoals de Huiskamer in Neerbosch-Oost</li><li>Ouderen samen actief, met wekelijkse activiteiten</li><li>Kunst en cultuur, en een zomerschool voor senioren</li>
-        </ul>
+        <ul><li>Samen eten in de wijk</li><li>Huiskamers en ontmoetingsplekken, zoals de Huiskamer in Neerbosch-Oost</li><li>Ouderen samen actief, met wekelijkse activiteiten</li><li>Kunst en cultuur, en een zomerschool voor senioren</li></ul>
         <h3>Bewegen</h3>
-        <ul>
-        <li>Sport en beweegactiviteiten voor ouderen</li><li>Valpreventie: trainen om minder snel te vallen</li>
-        </ul>
+        <ul><li>Sport en beweegactiviteiten voor ouderen</li><li>Valpreventie: trainen om minder snel te vallen</li></ul>
         <h3>Hulp</h3>
-        <ul>
-        <li><strong>ANWB AutoMaatje</strong>: vrijwilligers die je met de auto brengen naar bijvoorbeeld de dokter of familie</li><li>Hulp met de computer en telefoon</li><li>Een klussendienst voor kleine klusjes in huis</li><li>Hulp bij belastingen en administratie</li><li>Een maaltijdservice en een boodschappenbus</li><li>Huisbezoeken</li>
-        </ul>
+        <ul><li><strong>ANWB AutoMaatje</strong>: vrijwilligers die je met de auto brengen naar bijvoorbeeld de dokter of familie</li><li>Hulp met de computer en telefoon</li><li>Een klussendienst voor kleine klusjes in huis</li><li>Hulp bij belastingen en administratie</li><li>Een maaltijdservice en een boodschappenbus</li><li>Huisbezoeken</li></ul>
         <p>Het aanbod verandert per seizoen en per wijk. Bel of kijk op de site voor het actuele programma.</p>
         <figure><img alt="De Waal en de uiterwaarden in de Ooijpolder" height="720" loading="lazy" src="../assets/uploads/2026/11/ooijpolder.webp" width="960"/><figcaption>Wandelen in de Ooijpolder. Foto: Lendskaip, <a href="https://commons.wikimedia.org/wiki/File:Typical_Dutch_winter_riverscape_of_the_Waal.jpg" rel="noopener" target="_blank">CC0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Meer om te doen</h2>
-        <ul>
-        <li><strong>Hobby's en cursussen</strong>: inspiratie in <a href="../7-populaire-hobbys-voor-senioren-in-nijmegen/">7 populaire hobby's voor senioren</a>.</li><li><strong>Bibliotheek</strong>: lezingen, leesclubs en digitale hulp. Zie <a href="../bibliotheken-in-nijmegen/">bibliotheken in Nijmegen</a>.</li><li><strong>Wandelen</strong>: korte en lange routes in <a href="../wandelen-nijmegen/">wandelen in en rond Nijmegen</a>.</li><li><strong>Zwemmen</strong>: veel zwembaden hebben uren voor ouderen. Zie <a href="../zwembaden-nijmegen/">zwembaden in Nijmegen</a>.</li><li><strong>Vrijwilligerswerk</strong>: zelf iets doen voor een ander. Lees <a href="../vrijwilligerswerk-in-nijmegen/">vrijwilligerswerk in Nijmegen</a>.</li>
-        </ul>
+        <ul><li><strong>Hobby's en cursussen</strong>: inspiratie in <a href="../7-populaire-hobbys-voor-senioren-in-nijmegen/">7 populaire hobby's voor senioren</a>.</li><li><strong>Bibliotheek</strong>: lezingen, leesclubs en digitale hulp. Zie <a href="../bibliotheken-in-nijmegen/">bibliotheken in Nijmegen</a>.</li><li><strong>Wandelen</strong>: korte en lange routes in <a href="../wandelen-nijmegen/">wandelen in en rond Nijmegen</a>.</li><li><strong>Zwemmen</strong>: veel zwembaden hebben uren voor ouderen. Zie <a href="../zwembaden-nijmegen/">zwembaden in Nijmegen</a>.</li><li><strong>Vrijwilligerswerk</strong>: zelf iets doen voor een ander. Lees <a href="../vrijwilligerswerk-in-nijmegen/">vrijwilligerswerk in Nijmegen</a>.</li></ul>
         <p>Over prettig ouder worden in de stad lees je ook <a href="../duurzaam-oud-worden-in-de-oudste-stad-van-nederland/">duurzaam oud worden in de oudste stad van Nederland</a>.</p>
         <h2>Veelgestelde vragen</h2>
         <h3>Bestaat Swon nog?</h3>
@@ -315,7 +313,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -1,0 +1,196 @@
+{
+ "/": {
+  "de": "/de/",
+  "en": "/en/",
+  "nl": "/",
+  "x-default": "/"
+ },
+ "/de-10-beste-restaurants-in-nijmegen-centrum/": {
+  "de": "/de/nijmegen-restaurants/",
+  "en": "/en/restaurants-in-nijmegen/",
+  "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/",
+  "x-default": "/de-10-beste-restaurants-in-nijmegen-centrum/"
+ },
+ "/de/": {
+  "de": "/de/",
+  "en": "/en/",
+  "nl": "/",
+  "x-default": "/"
+ },
+ "/de/ausfluege-rund-um-nijmegen/": {
+  "de": "/de/ausfluege-rund-um-nijmegen/",
+  "en": "/en/day-trips-from-nijmegen/",
+  "x-default": "/en/day-trips-from-nijmegen/"
+ },
+ "/de/nijmegen-hotels/": {
+  "de": "/de/nijmegen-hotels/",
+  "en": "/en/hotels-in-nijmegen/",
+  "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/",
+  "x-default": "/hotel-in-nijmegen-waar-slaap-je-het-best/"
+ },
+ "/de/nijmegen-markt/": {
+  "de": "/de/nijmegen-markt/",
+  "nl": "/markten-nijmegen/",
+  "x-default": "/markten-nijmegen/"
+ },
+ "/de/nijmegen-museen/": {
+  "de": "/de/nijmegen-museen/",
+  "en": "/en/museums-in-nijmegen/",
+  "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/",
+  "x-default": "/musea-in-nijmegen-welk-museum-past-bij-jou/"
+ },
+ "/de/nijmegen-parken/": {
+  "de": "/de/nijmegen-parken/",
+  "nl": "/parkeren-in-nijmegen/",
+  "x-default": "/parkeren-in-nijmegen/"
+ },
+ "/de/nijmegen-restaurants/": {
+  "de": "/de/nijmegen-restaurants/",
+  "en": "/en/restaurants-in-nijmegen/",
+  "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/",
+  "x-default": "/de-10-beste-restaurants-in-nijmegen-centrum/"
+ },
+ "/de/nijmegen-sehenswuerdigkeiten/": {
+  "de": "/de/nijmegen-sehenswuerdigkeiten/",
+  "en": "/en/things-to-do-in-nijmegen/",
+  "nl": "/wat-te-doen-in-nijmegen/",
+  "x-default": "/wat-te-doen-in-nijmegen/"
+ },
+ "/de/nijmegen-shopping/": {
+  "de": "/de/nijmegen-shopping/",
+  "en": "/en/shopping-in-nijmegen/",
+  "nl": "/openingstijden-centrum-nijmegen/",
+  "x-default": "/openingstijden-centrum-nijmegen/"
+ },
+ "/de/nijmegen-weihnachtsmarkt/": {
+  "de": "/de/nijmegen-weihnachtsmarkt/",
+  "en": "/en/christmas-market-nijmegen/",
+  "nl": "/kerstmarkten-in-nijmegen/",
+  "x-default": "/kerstmarkten-in-nijmegen/"
+ },
+ "/de/vierdaagse-nijmegen/": {
+  "de": "/de/vierdaagse-nijmegen/",
+  "en": "/en/four-days-marches-nijmegen/",
+  "nl": "/vierdaagse-2027/",
+  "x-default": "/vierdaagse-2027/"
+ },
+ "/en/": {
+  "de": "/de/",
+  "en": "/en/",
+  "nl": "/",
+  "x-default": "/"
+ },
+ "/en/christmas-market-nijmegen/": {
+  "de": "/de/nijmegen-weihnachtsmarkt/",
+  "en": "/en/christmas-market-nijmegen/",
+  "nl": "/kerstmarkten-in-nijmegen/",
+  "x-default": "/kerstmarkten-in-nijmegen/"
+ },
+ "/en/day-trips-from-nijmegen/": {
+  "de": "/de/ausfluege-rund-um-nijmegen/",
+  "en": "/en/day-trips-from-nijmegen/",
+  "x-default": "/en/day-trips-from-nijmegen/"
+ },
+ "/en/four-days-marches-nijmegen/": {
+  "de": "/de/vierdaagse-nijmegen/",
+  "en": "/en/four-days-marches-nijmegen/",
+  "nl": "/vierdaagse-2027/",
+  "x-default": "/vierdaagse-2027/"
+ },
+ "/en/hotels-in-nijmegen/": {
+  "de": "/de/nijmegen-hotels/",
+  "en": "/en/hotels-in-nijmegen/",
+  "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/",
+  "x-default": "/hotel-in-nijmegen-waar-slaap-je-het-best/"
+ },
+ "/en/museums-in-nijmegen/": {
+  "de": "/de/nijmegen-museen/",
+  "en": "/en/museums-in-nijmegen/",
+  "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/",
+  "x-default": "/musea-in-nijmegen-welk-museum-past-bij-jou/"
+ },
+ "/en/nijmegen-bridge-ww2/": {
+  "en": "/en/nijmegen-bridge-ww2/",
+  "nl": "/waalbrug-nijmegen/",
+  "x-default": "/waalbrug-nijmegen/"
+ },
+ "/en/oldest-city-in-the-netherlands/": {
+  "en": "/en/oldest-city-in-the-netherlands/",
+  "nl": "/nijmegen-de-oudste-stad-van-nederland/",
+  "x-default": "/nijmegen-de-oudste-stad-van-nederland/"
+ },
+ "/en/restaurants-in-nijmegen/": {
+  "de": "/de/nijmegen-restaurants/",
+  "en": "/en/restaurants-in-nijmegen/",
+  "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/",
+  "x-default": "/de-10-beste-restaurants-in-nijmegen-centrum/"
+ },
+ "/en/shopping-in-nijmegen/": {
+  "de": "/de/nijmegen-shopping/",
+  "en": "/en/shopping-in-nijmegen/",
+  "nl": "/openingstijden-centrum-nijmegen/",
+  "x-default": "/openingstijden-centrum-nijmegen/"
+ },
+ "/en/things-to-do-in-nijmegen/": {
+  "de": "/de/nijmegen-sehenswuerdigkeiten/",
+  "en": "/en/things-to-do-in-nijmegen/",
+  "nl": "/wat-te-doen-in-nijmegen/",
+  "x-default": "/wat-te-doen-in-nijmegen/"
+ },
+ "/hotel-in-nijmegen-waar-slaap-je-het-best/": {
+  "de": "/de/nijmegen-hotels/",
+  "en": "/en/hotels-in-nijmegen/",
+  "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/",
+  "x-default": "/hotel-in-nijmegen-waar-slaap-je-het-best/"
+ },
+ "/kerstmarkten-in-nijmegen/": {
+  "de": "/de/nijmegen-weihnachtsmarkt/",
+  "en": "/en/christmas-market-nijmegen/",
+  "nl": "/kerstmarkten-in-nijmegen/",
+  "x-default": "/kerstmarkten-in-nijmegen/"
+ },
+ "/markten-nijmegen/": {
+  "de": "/de/nijmegen-markt/",
+  "nl": "/markten-nijmegen/",
+  "x-default": "/markten-nijmegen/"
+ },
+ "/musea-in-nijmegen-welk-museum-past-bij-jou/": {
+  "de": "/de/nijmegen-museen/",
+  "en": "/en/museums-in-nijmegen/",
+  "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/",
+  "x-default": "/musea-in-nijmegen-welk-museum-past-bij-jou/"
+ },
+ "/nijmegen-de-oudste-stad-van-nederland/": {
+  "en": "/en/oldest-city-in-the-netherlands/",
+  "nl": "/nijmegen-de-oudste-stad-van-nederland/",
+  "x-default": "/nijmegen-de-oudste-stad-van-nederland/"
+ },
+ "/openingstijden-centrum-nijmegen/": {
+  "de": "/de/nijmegen-shopping/",
+  "en": "/en/shopping-in-nijmegen/",
+  "nl": "/openingstijden-centrum-nijmegen/",
+  "x-default": "/openingstijden-centrum-nijmegen/"
+ },
+ "/parkeren-in-nijmegen/": {
+  "de": "/de/nijmegen-parken/",
+  "nl": "/parkeren-in-nijmegen/",
+  "x-default": "/parkeren-in-nijmegen/"
+ },
+ "/vierdaagse-2027/": {
+  "de": "/de/vierdaagse-nijmegen/",
+  "en": "/en/four-days-marches-nijmegen/",
+  "nl": "/vierdaagse-2027/",
+  "x-default": "/vierdaagse-2027/"
+ },
+ "/waalbrug-nijmegen/": {
+  "en": "/en/nijmegen-bridge-ww2/",
+  "nl": "/waalbrug-nijmegen/",
+  "x-default": "/waalbrug-nijmegen/"
+ },
+ "/wat-te-doen-in-nijmegen/": {
+  "de": "/de/nijmegen-sehenswuerdigkeiten/",
+  "en": "/en/things-to-do-in-nijmegen/",
+  "nl": "/wat-te-doen-in-nijmegen/",
+  "x-default": "/wat-te-doen-in-nijmegen/"
+ }
+}

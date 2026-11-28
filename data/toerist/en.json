@@ -1,0 +1,290 @@
+{
+ "_uitleg": "Engelse toeristensite op /en/, gebouwd door tools/toerist.py. Tekst per pagina in data/toerist/en/<slug>.html. Zoekwoorden: advies/seo/zoekwoorden-toeristen-en-de.md (DataForSEO, VK en VS, november 2026).",
+ "home": {
+  "kruimel": "In English",
+  "seo_titel": "Nijmegen, Netherlands: visitor guide to the oldest Dutch city",
+  "omschrijving": "Visiting Nijmegen in the Netherlands? Things to do, the Four Days Marches, the WW2 bridge, museums, where to eat and stay, shopping on Sunday and how to get here.",
+  "kop": "Visiting Nijmegen",
+  "intro": "Nijmegen is the oldest city in the Netherlands: a Roman frontier town on the river Waal, home of the famous 1944 bridge and every July of the world's biggest walking event. It is a lively student city with a compact centre, and it sits right on the German border with green hills on the doorstep. These pages, written in English, cover what you need for a day, a weekend or a week.",
+  "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen at sunset, seen from the Waalbrug bridge", "tekst": "Nijmegen at sunset, seen from the Waalbrug."},
+  "groepen": [
+   {"id": "see-and-do", "naam": "See and do", "intro": "The sights, the stories and the museums.", "paginas": ["things-to-do-in-nijmegen", "oldest-city-in-the-netherlands", "museums-in-nijmegen", "day-trips-from-nijmegen"]},
+   {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen"]},
+   {"id": "events", "naam": "Events", "intro": "The two moments in the year when Nijmegen is at its busiest.", "paginas": ["four-days-marches-nijmegen", "christmas-market-nijmegen"]},
+   {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen"]}
+  ],
+  "praktisch": {
+   "id": "practical",
+   "naam": "Nijmegen in a nutshell",
+   "html": "<ul>\n<li><strong>Where:</strong> in the east of the Netherlands, in the province of Gelderland, on the river Waal and about 10 km from the German border. Arnhem is 15 minutes away by train.</li>\n<li><strong>Size:</strong> around 185,000 inhabitants, including tens of thousands of students at Radboud University and HAN University of Applied Sciences.</li>\n<li><strong>Getting here:</strong> direct trains from Amsterdam and Schiphol Airport take about an hour and a half. See <a href=\"/en/getting-to-nijmegen/\">getting to Nijmegen</a>.</li>\n<li><strong>Shops:</strong> open every Sunday from 12:00 to 17:00, and until 21:00 on Thursday.</li>\n<li><strong>Tourist information:</strong> at the Citystore on the Grote Markt (number 17).</li>\n<li><strong>Pronunciation:</strong> roughly <em>NAY-may-khun</em>, with a throaty Dutch g. In German the city is called Nimwegen.</li>\n</ul>"
+  },
+  "faq": [
+   ["Is Nijmegen worth visiting?", "Yes. Nijmegen is the oldest city in the Netherlands, with Roman and medieval sights, a lively centre on the river Waal, the famous Waalbrug from the Second World War and wooded hills just outside town. It is much quieter than Amsterdam."],
+   ["How do you pronounce Nijmegen?", "Roughly NAY-may-khun, with the stress on the first syllable and a throaty g, like the ch in the Scottish loch."],
+   ["What is Nijmegen famous for?", "For being the oldest city in the Netherlands, for the bridge that was captured during Operation Market Garden in 1944, and for the Four Days Marches, the world's biggest multi-day walking event, every July."],
+   ["How far is Nijmegen from Amsterdam?", "About 120 km. The direct intercity train takes around an hour and a half; by car it is a little less, outside rush hour."]
+  ]
+ },
+ "paginas": [
+  {
+   "slug": "things-to-do-in-nijmegen",
+   "titel": "Things to do in Nijmegen: a guide to the oldest city in the Netherlands",
+   "seo_titel": "Things to do in Nijmegen: sights, museums and tips",
+   "omschrijving": "Things to do in Nijmegen, the oldest city in the Netherlands: the Valkhof, the Stevenskerk tower, the Waalbrug, museums, markets, the hills and practical tips.",
+   "kaarttitel": "Things to do in Nijmegen",
+   "kort": "The Valkhof, the Stevenskerk tower, the river, museums and the hills: the best of the city in one guide.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "waag", "alt": "The Waag weigh house on the Grote Markt in Nijmegen", "tekst": "The Waag (1612) on the Grote Markt."},
+   "fotos": [
+    {"id": "valkhof-museum", "alt": "The Valkhof Museum in Nijmegen", "tekst": "The Valkhof Museum."},
+    {"id": "waalbrug", "alt": "The Waalbrug bridge in Nijmegen", "tekst": "The Waalbrug over the river Waal."}
+   ],
+   "vertalingen": {"de": "nijmegen-sehenswuerdigkeiten", "nl": "/wat-te-doen-in-nijmegen/"},
+   "verder": ["day-trips-from-nijmegen", "museums-in-nijmegen", "restaurants-in-nijmegen", "nijmegen-bridge-ww2"],
+   "faq": [
+    ["Is Nijmegen worth visiting?", "Yes. It is the oldest city in the Netherlands, with Roman and medieval history, a lively centre and green hills nearby, and it is less crowded than Amsterdam."],
+    ["How many days do you need in Nijmegen?", "One day is enough for the centre and the river. Stay a weekend if you want to add museums, a walk in the hills or a day trip to Groesbeek or Arnhem."],
+    ["What are the top things to do in Nijmegen?", "Climb the Stevenskerk tower, walk up to the Valkhof and its chapel, have a drink on the Grote Markt or the Waalkade, join the Sunset March at De Oversteek bridge and spend an afternoon in the hills around the Duivelsberg."],
+    ["Is Nijmegen good for a rainy day?", "Yes. The Valkhof Museum, De Bastei, the Stevenskerk and the cafés of the old town are all indoors, and the Vrijheidsmuseum in Groesbeek is a fifteen-minute drive."]
+   ]
+  },
+  {
+   "slug": "four-days-marches-nijmegen",
+   "titel": "The Four Days Marches in Nijmegen: dates for 2027, routes and how to watch",
+   "seo_titel": "Four Days Marches Nijmegen 2027: dates, routes and tips",
+   "omschrijving": "The International Four Days Marches (Vierdaagse) in Nijmegen run from 20 to 23 July 2027. Dates, distances, the daily routes, entry, the medal and where to watch.",
+   "kaarttitel": "The Four Days Marches",
+   "kort": "Every July more than 45,000 walkers from all over the world march through Nijmegen for four days. Dates, routes and tips.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "vierdaagse", "alt": "Walkers in the Four Days Marches, cheered on by crowds", "tekst": "Walkers on the Four Days Marches."},
+   "fotos": [
+    {"id": "vierdaagse-finish", "alt": "Walkers and military marchers near the finish of the Four Days Marches", "tekst": "Civilian and military walkers on their way to the finish."},
+    {"id": "vierdaagsefeesten", "alt": "Crowds at Stadseiland Stek during the Vierdaagsefeesten", "tekst": "The city island Stek during the Vierdaagsefeesten in 2023."}
+   ],
+   "vertalingen": {"de": "vierdaagse-nijmegen", "nl": "/vierdaagse-2027/"},
+   "verder": ["hotels-in-nijmegen", "getting-to-nijmegen", "things-to-do-in-nijmegen", "war-cemeteries-near-nijmegen"],
+   "faq": [
+    ["When are the Four Days Marches in 2027?", "The 109th Four Days Marches run from Tuesday 20 to Friday 23 July 2027. The festive finish on the Via Gladiola is on Friday 23 July."],
+    ["How far do you walk in the Four Days Marches?", "30, 40 or 50 km a day, four days in a row. Which distance you walk depends on your age and category. Most adults walk 40 or 50 km."],
+    ["How do you enter the Four Days Marches?", "Online at 4daagse.nl. For 2026, registration opened in late January for previous walkers and young people, and in early February for everyone, until the maximum of 47,000 was reached. Expect a similar schedule for 2027."],
+    ["How much does it cost to walk the Four Days Marches?", "The entry fee was 120 euros in 2025 and 2026. The fee for 2027 is announced when registration opens."],
+    ["Can you watch the Four Days Marches for free?", "Yes. Watching is free. The best place is the Via Gladiola (Sint Annastraat) on Friday afternoon, when the walkers return to the city."]
+   ]
+  },
+  {
+   "slug": "nijmegen-bridge-ww2",
+   "titel": "The Nijmegen bridge and the Second World War",
+   "seo_titel": "Nijmegen bridge in WW2: Market Garden and the Waal crossing",
+   "omschrijving": "How the Waalbrug in Nijmegen was captured in September 1944 during Operation Market Garden, the Waal crossing, the bombing of 1944, the Sunset March and what to see now.",
+   "kaarttitel": "The bridge and WW2",
+   "kort": "Operation Market Garden, the Waal crossing of 20 September 1944 and where to see that history today.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "waalbrug", "alt": "The Waalbrug arch bridge over the river Waal in Nijmegen", "tekst": "The Waalbrug, opened in 1936."},
+   "fotos": [
+    {"id": "snelbinder-oversteek", "alt": "The cycle stairs to the Snelbinder bridge, with De Oversteek bridge behind", "tekst": "The stairs to the Snelbinder cycle bridge in Lent, with De Oversteek, the bridge of the Sunset March, behind."},
+    {"id": "plein-1944", "alt": "Shops on Plein 1944 in Nijmegen", "tekst": "Plein 1944, built where the bombing of 22 February 1944 destroyed the city centre."}
+   ],
+   "vertalingen": {"nl": "/waalbrug-nijmegen/"},
+   "verder": ["war-cemeteries-near-nijmegen", "museums-in-nijmegen", "day-trips-from-nijmegen", "things-to-do-in-nijmegen"],
+   "faq": [
+    ["What happened at the Nijmegen bridge in 1944?", "During Operation Market Garden, American paratroopers of the 82nd Airborne Division crossed the Waal in canvas boats on 20 September 1944 to attack the bridge from the north, while British tanks and American troops attacked from the city. The Waalbrug was captured almost undamaged that evening."],
+    ["Is the Nijmegen bridge the bridge from A Bridge Too Far?", "The film tells the story of the whole of Market Garden. The bridge too far itself is the Rhine bridge in Arnhem, 15 km to the north. The Waal crossing and the capture of the Nijmegen bridge are an important part of the book and the film."],
+    ["What is the Sunset March?", "A short walk across De Oversteek bridge in Nijmegen every evening at sunset, led by a veteran or volunteer, in honour of the soldiers who crossed the Waal in 1944. It is free and you do not need to register."],
+    ["Can you walk across the Waalbrug?", "Yes. There are footpaths and cycle paths on both sides. From the Valkhof you walk up through the Hunnerpark onto the bridge."]
+   ]
+  },
+  {
+   "slug": "war-cemeteries-near-nijmegen",
+   "titel": "War cemeteries near Nijmegen: Groesbeek, Jonkerbos and the Reichswald",
+   "seo_titel": "Groesbeek Canadian War Cemetery and war graves near Nijmegen",
+   "omschrijving": "Visiting the Groesbeek Canadian War Cemetery, Jonkerbos War Cemetery in Nijmegen and the Reichswald Forest War Cemetery, with the Vrijheidsmuseum and practical tips.",
+   "kaarttitel": "War cemeteries near Nijmegen",
+   "kort": "The Commonwealth war cemeteries at Groesbeek, Jonkerbos and the Reichswald, and the museum that tells their story.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "canadese-begraafplaats", "alt": "Rows of headstones at the Groesbeek Canadian War Cemetery", "tekst": "The Groesbeek Canadian War Cemetery."},
+   "fotos": [
+    {"id": "vrijheidsmuseum", "alt": "The Vrijheidsmuseum (Freedom Museum) in Groesbeek", "tekst": "The Vrijheidsmuseum in Groesbeek."},
+    {"id": "reichswald-begraafplaats", "alt": "The entrance to the Reichswald Forest War Cemetery", "tekst": "The entrance to the Reichswald Forest War Cemetery, just across the German border."}
+   ],
+   "verder": ["nijmegen-bridge-ww2", "museums-in-nijmegen", "day-trips-from-nijmegen", "getting-to-nijmegen"],
+   "faq": [
+    ["How many soldiers are buried at the Groesbeek Canadian War Cemetery?", "About 2,600 Commonwealth soldiers, most of them Canadians who died in the fighting in the Rhineland in February and March 1945."],
+    ["Where is the Groesbeek Canadian War Cemetery?", "On the Zevenheuvelenweg between Berg en Dal and Groesbeek, about 10 km south-east of the centre of Nijmegen."],
+    ["Can I find a grave before I visit?", "Yes. The Commonwealth War Graves Commission (cwgc.org) has a free online search with the plot, row and grave number."],
+    ["Are the war cemeteries open every day?", "Yes, the Commonwealth war cemeteries are open to visitors all year round, free of charge."]
+   ]
+  },
+  {
+   "slug": "museums-in-nijmegen",
+   "titel": "Museums in Nijmegen: Romans, the river and the Second World War",
+   "seo_titel": "Museums in Nijmegen: Valkhof, De Bastei, Orientalis and more",
+   "omschrijving": "The best museums in and around Nijmegen: the Valkhof Museum, De Bastei, Museumpark Orientalis, the Vrijheidsmuseum in Groesbeek and Velorama, with opening hours and prices.",
+   "kaarttitel": "Museums in Nijmegen",
+   "kort": "From Roman treasures in the Valkhof Museum to the Freedom Museum in Groesbeek: opening hours and prices.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "valkhof-museum", "alt": "The Valkhof Museum in Nijmegen", "tekst": "The Valkhof Museum, reopened in June 2026."},
+   "fotos": [
+    {"id": "orientalis", "alt": "Museumpark Orientalis near Nijmegen", "tekst": "Museumpark Orientalis in Heilig Landstichting."},
+    {"id": "vrijheidsmuseum", "alt": "The Vrijheidsmuseum in Groesbeek", "tekst": "The Vrijheidsmuseum in Groesbeek."}
+   ],
+   "vertalingen": {"de": "nijmegen-museen", "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/"},
+   "verder": ["oldest-city-in-the-netherlands", "war-cemeteries-near-nijmegen", "things-to-do-in-nijmegen", "day-trips-from-nijmegen"],
+   "faq": [
+    ["What is the best museum in Nijmegen?", "The Valkhof Museum, for the Roman history of the oldest city in the Netherlands. For the Second World War, go to the Vrijheidsmuseum in Groesbeek."],
+    ["Is the Valkhof Museum open again?", "Yes. After a long renovation the Valkhof Museum reopened on 6 June 2026. It is open Tuesday to Sunday; entry is free for anyone under 18."],
+    ["Which museums in Nijmegen are free?", "The Huis van de Nijmeegse Geschiedenis and the Binnenvaartmuseum (inland shipping museum) are free. With a Dutch Museumkaart, most other museums are free too, but not Velorama."],
+    ["Is Museumpark Orientalis open in winter?", "The park is open from March to early November. Around Christmas it opens in the evening for the Feest van Licht, in 2026 from 15 December to 3 January."]
+   ]
+  },
+  {
+   "slug": "oldest-city-in-the-netherlands",
+   "titel": "Nijmegen, the oldest city in the Netherlands",
+   "seo_titel": "Oldest city in the Netherlands: why Nijmegen claims the title",
+   "omschrijving": "Why Nijmegen is called the oldest city in the Netherlands: a Roman army camp, Ulpia Noviomagus, Charlemagne and Barbarossa, and where you can still see that history.",
+   "kaarttitel": "The oldest city in the Netherlands",
+   "kort": "Romans, emperors and a Hanseatic town: why Nijmegen claims the title and where you still see its 2,000-year history.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "noviomagus", "alt": "The Noviomagus monument in front of the Valkhof Museum", "tekst": "The Noviomagus monument by Rutger Fuchs and Ram Katzir, in front of the Valkhof Museum."},
+   "fotos": [
+    {"id": "stevenskerk", "alt": "The Stevenskerk in Nijmegen", "tekst": "The Stevenskerk, consecrated in 1272."},
+    {"id": "stadhuis", "alt": "Nijmegen city hall on the Burchtstraat", "tekst": "Nijmegen city hall, where the Peace of Nijmegen was signed in 1678."}
+   ],
+   "vertalingen": {"nl": "/nijmegen-de-oudste-stad-van-nederland/"},
+   "verder": ["museums-in-nijmegen", "things-to-do-in-nijmegen", "nijmegen-bridge-ww2", "shopping-in-nijmegen"],
+   "faq": [
+    ["What is the oldest city in the Netherlands?", "Nijmegen. Around the year 100 the Roman town here received market rights from Emperor Trajan, making it the first place in the Netherlands with a Roman town title. Maastricht, Heerlen and Voorburg also claim the title."],
+    ["How old is Nijmegen?", "More than 2,000 years. The Romans built an army camp here around 15 BC, and Nijmegen officially celebrated its 2,000th anniversary in 2005."],
+    ["What was Nijmegen called in Roman times?", "Ulpia Noviomagus Batavorum. Noviomagus means new market, and the name Nijmegen grew out of it."],
+    ["What is the oldest street in Nijmegen?", "The Lange Hezelstraat is said to be the oldest shopping street in the Netherlands."]
+   ]
+  },
+  {
+   "slug": "getting-to-nijmegen",
+   "titel": "Getting to Nijmegen: by train, plane and car",
+   "seo_titel": "Getting to Nijmegen: train from Amsterdam, airports, parking",
+   "omschrijving": "How to get to Nijmegen: direct trains from Amsterdam and Schiphol, the nearest airports, driving and parking, and getting around by bike and bus.",
+   "kaarttitel": "Getting to Nijmegen",
+   "kort": "Direct trains from Amsterdam and Schiphol, the nearest airports, parking and getting around.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "station", "alt": "Nijmegen railway station", "tekst": "Nijmegen station, a short walk from the old town."},
+   "fotos": [
+    {"id": "ov-fiets", "alt": "Blue and yellow OV-fiets rental bikes", "tekst": "OV-fiets rental bikes from Dutch Railways."},
+    {"id": "parkeergarage", "alt": "A car park in Nijmegen", "tekst": "Coming by car? Use a car park or a park and ride."}
+   ],
+   "verder": ["hotels-in-nijmegen", "things-to-do-in-nijmegen", "four-days-marches-nijmegen", "day-trips-from-nijmegen"],
+   "faq": [
+    ["How do you get from Amsterdam to Nijmegen?", "By train. Direct intercity trains run from Amsterdam Centraal via Utrecht and Arnhem and take about an hour and a half."],
+    ["What is the closest airport to Nijmegen?", "Weeze Airport in Germany is the closest, about 45 km away, with an express bus to Nijmegen station. Schiphol (Amsterdam) has the most flights and a direct train to Nijmegen of about an hour and a half. Eindhoven and Düsseldorf are other options."],
+    ["Is there a train from Germany to Nijmegen?", "There is no direct train. Take the ICE or a regional train to Arnhem and change there for Nijmegen (about 15 minutes), or take the train to Kleve and the bus from there."],
+    ["Where do you park in Nijmegen?", "In one of the four municipal car parks in the centre (Keizer Karel, Kelfkensbos, Mariënburg and Eiermarkt) or for free at P+R Nijmegen West."]
+   ]
+  },
+  {
+   "slug": "hotels-in-nijmegen",
+   "titel": "Where to stay in Nijmegen: hotels by area",
+   "seo_titel": "Hotels in Nijmegen: where to stay in the oldest Dutch city",
+   "omschrijving": "Where to stay in Nijmegen: hotels in the old town and on the river, near the station, with free parking on the edge of town, a thermal spa hotel, a hostel and campsites.",
+   "kaarttitel": "Where to stay",
+   "kort": "Hotels in the old town, by the station and on the edge of town, a spa hotel, a hostel and campsites.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "hotelkamer", "alt": "A hotel room in Nijmegen with a view of the Waalbrug", "tekst": "A room with a view of the river (illustration)."},
+   "fotos": [
+    {"id": "skyline", "alt": "The skyline of Nijmegen with the Stevenskerk", "tekst": "The old town of Nijmegen on the river Waal."}
+   ],
+   "vertalingen": {"de": "nijmegen-hotels", "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/"},
+   "verder": ["restaurants-in-nijmegen", "getting-to-nijmegen", "four-days-marches-nijmegen", "things-to-do-in-nijmegen"],
+   "faq": [
+    ["What is the best area to stay in Nijmegen?", "The old town, between the Grote Markt and the Waalkade, if you want to walk everywhere. Near the station if you come by train. On the edge of town, such as Lent, if you come by car and want free parking."],
+    ["When are hotels in Nijmegen fully booked?", "During the Four Days Marches in July (in 2027 from 20 to 23 July) almost everything is booked months ahead. Book as early as you can, or stay in Arnhem or the villages around Nijmegen."],
+    ["Is there a hostel in Nijmegen?", "Yes. Barbarossa Hostel has dormitory beds and private rooms in an old warehouse close to the centre."],
+    ["Are there hotels with free parking in Nijmegen?", "Yes, mainly on the edge of town. Guests of the Van der Valk hotel in Lent park free in its own garage, next to Nijmegen Lent station."]
+   ]
+  },
+  {
+   "slug": "restaurants-in-nijmegen",
+   "titel": "Restaurants in Nijmegen: where to eat and drink",
+   "seo_titel": "Restaurants in Nijmegen: where to eat, drink and what to try",
+   "omschrijving": "Where to eat in Nijmegen: the best areas for restaurants and terraces, Dutch food to try, a two-star plant-based restaurant, historic pubs and practical tips on booking and tipping.",
+   "kaarttitel": "Eat and drink",
+   "kort": "The best streets for dinner and drinks, Dutch dishes to try, historic pubs and tips on booking and tipping.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "restaurant", "alt": "Dinner in a restaurant in the centre of Nijmegen", "tekst": "Dinner in the old town (illustration)."},
+   "fotos": [
+    {"id": "grote-markt", "alt": "Cafés and terraces on the Grote Markt in Nijmegen", "tekst": "Terraces on the Grote Markt."}
+   ],
+   "vertalingen": {"de": "nijmegen-restaurants", "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/"},
+   "verder": ["hotels-in-nijmegen", "shopping-in-nijmegen", "things-to-do-in-nijmegen", "day-trips-from-nijmegen"],
+   "faq": [
+    ["Where are the best restaurants in Nijmegen?", "Most are in the old town: around the Grote Markt, in the Lange Hezelstraat, on the Waalkade and in the Hertogstraat and Van Welderenstraat. Nijmegen-Oost, east of the centre, has many neighbourhood restaurants."],
+    ["Does Nijmegen have a Michelin-star restaurant?", "Yes. De Nieuwe Winkel, a plant-based restaurant, has two Michelin stars and a green star in the 2025 Michelin Guide."],
+    ["Do you tip in restaurants in Nijmegen?", "Service is included in Dutch prices. Rounding up or leaving about 5 to 10 percent for good service is common, but not expected."],
+    ["What is the oldest pub in Nijmegen?", "Café In De Blaauwe Hand, next to the Grote Markt. The building dates from the fourteenth century and has been a tavern since 1542."]
+   ]
+  },
+  {
+   "slug": "shopping-in-nijmegen",
+   "titel": "Shopping in Nijmegen: opening hours, Sunday shopping and the best streets",
+   "seo_titel": "Shopping in Nijmegen: Sunday opening, best streets, markets",
+   "omschrijving": "Shopping in Nijmegen: shops open every Sunday, late shopping on Thursday, the best shopping streets, the Monday and Saturday markets and opening hours on public holidays.",
+   "kaarttitel": "Shopping",
+   "kort": "Open every Sunday: the best shopping streets, independent boutiques, the markets and opening hours.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "ziekerstraat", "alt": "The Ziekerstraat, a shopping street in Nijmegen", "tekst": "The Ziekerstraat in the old town."},
+   "fotos": [
+    {"id": "lange-hezelstraat", "alt": "Historic shop fronts in the Lange Hezelstraat", "tekst": "The Lange Hezelstraat, said to be the oldest shopping street in the Netherlands."}
+   ],
+   "vertalingen": {"de": "nijmegen-shopping", "nl": "/openingstijden-centrum-nijmegen/"},
+   "verder": ["restaurants-in-nijmegen", "christmas-market-nijmegen", "things-to-do-in-nijmegen", "getting-to-nijmegen"],
+   "faq": [
+    ["Are shops in Nijmegen open on Sunday?", "Yes. Shops in the city centre are open every Sunday, usually from 12:00 to 17:00."],
+    ["What are the shop opening hours in Nijmegen?", "Monday 12:00 to 18:00, Tuesday to Friday 10:00 to 18:00, Thursday until 21:00, Saturday 10:00 to 17:00 or 18:00 and Sunday 12:00 to 17:00. Each shop sets its own hours."],
+    ["When is the market in Nijmegen?", "On Monday and Saturday, from the Grote Markt to the Augustijnenstraat, from 9:00 to 17:00 (until 16:00 from October to March)."],
+    ["Is there a Primark in Nijmegen?", "Yes, on Plein 1944 in the city centre."]
+   ]
+  },
+  {
+   "slug": "christmas-market-nijmegen",
+   "titel": "Christmas markets in Nijmegen 2026",
+   "seo_titel": "Christmas market Nijmegen 2026: Winterburg, lights and Kleve",
+   "omschrijving": "Christmas markets in and around Nijmegen in 2026: Winterburg in the Kronenburgerpark with an ice rink, the Route of Light, the Feest van Licht and the markets in Kleve and Goch.",
+   "kaarttitel": "Christmas markets",
+   "kort": "Winterburg in the Kronenburgerpark, a trail of light through the old town and the German markets just across the border.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "kerstmarkt", "alt": "Gingerbread hearts at a Christmas market stall", "tekst": "At the Christmas market."},
+   "fotos": [
+    {"id": "winterweken", "alt": "Street performers in white costumes at the opening of the Nijmeegse Winterweken", "tekst": "Street theatre at the opening of the Nijmeegse Winterweken."},
+    {"id": "kronenburgerpark", "alt": "The Kronenburgerpark in Nijmegen", "tekst": "The Kronenburgerpark, home of Winterburg in December."}
+   ],
+   "vertalingen": {"de": "nijmegen-weihnachtsmarkt", "nl": "/kerstmarkten-in-nijmegen/"},
+   "verder": ["shopping-in-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "day-trips-from-nijmegen"],
+   "faq": [
+    ["When is the Christmas market in Nijmegen in 2026?", "The biggest is Winterburg in the Kronenburgerpark, from 10 to 13 and 17 to 23 December 2026. Smaller markets in the neighbourhoods and villages are mostly on the weekend of 12 and 13 December."],
+    ["Is there an ice rink in Nijmegen at Christmas?", "Yes. From 10 to 27 December 2026 Winterburg has a covered ice rink in the Kronenburgerpark. Book a skating slot online at winterburg.nl."],
+    ["Is the Christmas market in Nijmegen free?", "Yes, entry is free. You only pay for concerts in the Spiegeltent at Winterburg."],
+    ["When is the Christmas market in Kleve?", "The Klever Weihnachtsmarkt in Germany runs from 27 November to 6 December 2026, about half an hour from Nijmegen. German markets start and end earlier than the Dutch ones."]
+   ]
+  },
+  {
+   "slug": "day-trips-from-nijmegen",
+   "titel": "Day trips from Nijmegen: hills, river, wine and Arnhem",
+   "seo_titel": "Day trips from Nijmegen: Ooijpolder, Groesbeek, Arnhem, Kleve",
+   "omschrijving": "The best day trips from Nijmegen: the Ooijpolder by bike, the hills of Berg en Dal and the Duivelsberg, Groesbeek, the Mookerheide, Arnhem and Kleve in Germany.",
+   "kaarttitel": "Day trips from Nijmegen",
+   "kort": "Cycle the Ooijpolder, walk the hills, taste wine in Groesbeek or take the train to Arnhem.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "ooijpolder", "alt": "The river landscape of the Ooijpolder near Nijmegen", "tekst": "The Ooijpolder, east of Nijmegen."},
+   "fotos": [
+    {"id": "duivelsberg", "alt": "Woodland on the Duivelsberg near Berg en Dal", "tekst": "The Duivelsberg near Berg en Dal."},
+    {"id": "mookerheide", "alt": "Heathland on the Mookerheide", "tekst": "The Mookerheide, south of Nijmegen."}
+   ],
+   "vertalingen": {"de": "ausfluege-rund-um-nijmegen"},
+   "verder": ["things-to-do-in-nijmegen", "war-cemeteries-near-nijmegen", "getting-to-nijmegen", "museums-in-nijmegen"],
+   "faq": [
+    ["What is there to do around Nijmegen?", "Cycle through the Ooijpolder, walk in the hills of Berg en Dal and Groesbeek, visit the Vrijheidsmuseum and the Canadian war cemetery, swim in the Mookerplas in summer, or take the train to Arnhem."],
+    ["Are there hills near Nijmegen?", "Yes, unusually for the Netherlands. The ridge between Nijmegen, Berg en Dal and Groesbeek rises to about 90 metres, with steep forest paths and views over the river."],
+    ["How far is Arnhem from Nijmegen?", "About 15 minutes by train. Trains run several times an hour."],
+    ["Can you visit Germany from Nijmegen?", "Yes. Kleve is about half an hour by car or bus, and the Reichswald forest starts right at the border."]
+   ]
+  }
+ ]
+}

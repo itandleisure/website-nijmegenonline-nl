@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -146,7 +154,7 @@
         <p class="bijgewerkt">Gepubliceerd op 12 juni 2023, bijgewerkt op 26 februari 2024</p>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/permanente-make-up-in-nijmegen/">Permanente make-up in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2023/06/permanente-make-up-nijmegen-602x400.webp" alt="permanente make-up nijmegen" width="602" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="permanente-make-up"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p>Ben je op zoek naar een manier om je zelfbeeld en zelfvertrouwen te verbeteren? Overweeg dan permanente make-up! Permanente make-up kan niet alleen je uiterlijk verbeteren, maar ook je innerlijke zelfvertrouwen een boost geven. In deze blog gaan we dieper in op hoe permanente make-up je kan helpen om je zelfbeeld te vergroten en je meer zelfverzekerd te laten voelen.</p>
         <h2>Wat is permanente make-up?</h2>
@@ -159,9 +167,7 @@
         <p>Daarnaast is permanente make-up een goede oplossing voor mensen met dunne of onvolledige wenkbrauwen of wimpers. Door micropigmentatie kunnen vollere wimpers en wenkbrauwen gecreëerd worden, waardoor het gezicht er voller en jonger uitziet.</p>
         <h2>Waar ga je naartoe voor permanente make-up?</h2>
         <p>Als je op zoek bent naar een goede plek voor permanente make-up, is het belangrijk om onderzoek te doen en ervoor te zorgen dat je naar een professionele en ervaren specialist gaat. Hier zijn een paar tips om je te helpen bij het vinden van de juiste plek:</p>
-        <ul>
-        <li><strong>Zoek naar gecertificeerde specialisten</strong>: Zoek naar specialisten die gecertificeerd zijn door een gerenommeerde instantie, zoals de NSGP (Nederlandse Stichting voor Geregistreerde PMU-Specialisten). Deze certificering zorgt ervoor dat de specialist voldoet aan bepaalde eisen op het gebied van veiligheid en hygiëne.</li><li><strong>Bekijk portfolio’s</strong>: Kijk naar het portfolio van de specialist om een idee te krijgen van hun werk. Bekijk voor- en na-foto’s om te zien of hun stijl en esthetiek bij jou past.</li><li><strong>Vraag om aanbevelingen:</strong> Vraag vrienden en familie om aanbevelingen voor specialisten die zij vertrouwen en waar ze goede ervaringen mee hebben gehad.</li><li><strong>Lees reviews:</strong> Lees online reviews van de specialist om te zien wat andere klanten te zeggen hebben over hun ervaring. Let op reviews die spreken over hygiëne, kwaliteit van de behandeling en klantenservice.</li>
-        </ul>
+        <ul><li><strong>Zoek naar gecertificeerde specialisten</strong>: Zoek naar specialisten die gecertificeerd zijn door een gerenommeerde instantie, zoals de NSGP (Nederlandse Stichting voor Geregistreerde PMU-Specialisten). Deze certificering zorgt ervoor dat de specialist voldoet aan bepaalde eisen op het gebied van veiligheid en hygiëne.</li><li><strong>Bekijk portfolio’s</strong>: Kijk naar het portfolio van de specialist om een idee te krijgen van hun werk. Bekijk voor- en na-foto’s om te zien of hun stijl en esthetiek bij jou past.</li><li><strong>Vraag om aanbevelingen:</strong> Vraag vrienden en familie om aanbevelingen voor specialisten die zij vertrouwen en waar ze goede ervaringen mee hebben gehad.</li><li><strong>Lees reviews:</strong> Lees online reviews van de specialist om te zien wat andere klanten te zeggen hebben over hun ervaring. Let op reviews die spreken over hygiëne, kwaliteit van de behandeling en klantenservice.</li></ul>
         <p><strong>Maak een afspraak voor een consult</strong>: Maak een afspraak voor een consult om de specialist te ontmoeten en meer te weten te komen over hun werkwijze en de behandeling. Stel vragen en let op hoe zij reageren op jouw zorgen en wensen.</p>
         <img alt="Nijmegen permanente make up" height="480" loading="lazy" src="../assets/uploads/2023/06/nijmegen-permanente-make-up.webp" width="640"/><h2>Wat zijn de risico’s van permanente make-up?</h2>
         <p>Hoewel permanente make-up over het algemeen veilig is, zijn er toch enkele risico’s verbonden aan de procedure. Infectie, allergische reacties, littekens of verkleuring zijn een paar van deze mogelijkheden. Om de kans op deze risico’s te minimaliseren is het belangrijk om een gecertificeerde specialist te kiezen die hygiëneprotocollen volgt en juiste technieken gebruikt. Het is ook essentieel om alle nazorginstructies op te volgen en je huid goed te beschermen tegen de zon.</p>
@@ -183,7 +189,6 @@
         BEKIJK
         </a>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Permanente make-up in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 3 studio's in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/permanente-make-up/">Bekijk alle 3 studio's in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een studio? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -318,7 +323,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -65,14 +65,14 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../../" data-basis="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../../">Home</a></li>
@@ -94,8 +94,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -127,7 +127,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -163,37 +171,27 @@
           <h2>Parkeren in het centrum</h2>
           <div class="inhoud-tekst"><p>In de garages Keizer Karel, Kelfkensbos, Mariënburg en Eiermarkt betaal je € 3,90 per uur overdag en € 0,50 per uur 's nachts. Op straat is het centrum duurder. Gratis parkeer je op P+R Nijmegen West; P+R Nijmegen Noord kost € 3,50 per dag inclusief de bus.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../parkeren-in-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="Parkeren in Nijmegen" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Parkeren in Nijmegen</h3><p>Parkeren in Nijmegen: alle parkeergarages in het centrum, tarieven op straat, de P+R en waar je gratis of goedkoop parkeert. Bijgewerkt voor 2026.</p></div></a></article>
-            <article class="kaart"><a href="../../parkeergarage-kelfkensbos-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="Parkeergarage Kelfkensbos" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Parkeergarage Kelfkensbos</h3><p>Parkeergarage Kelfkensbos bij Museum Het Valkhof: ingang Voerweg 2, 600 plaatsen. Openingstijden, tarief (€ 3,90 per uur, &#x27;s avonds € 0,50) en tips.</p></div></a></article>
-            <article class="kaart"><a href="../../parkeergarage-marienburg-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="Parkeergarage Mariënburg" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Parkeergarage Mariënburg</h3><p>Parkeergarage Mariënburg ligt midden in het centrum, bij LUX. Adres Arsenaalgas 8, openingstijden, tarief (€ 3,90 per uur, &#x27;s avonds € 0,50) en hoogte…</p></div></a></article>
-            <article class="kaart"><a href="../../parkeergarage-eiermarkt-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="Parkeergarage Eiermarkt" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Parkeergarage Eiermarkt</h3><p>Parkeergarage Eiermarkt ligt naast de Stevenskerk, vlak bij de Grote Markt. Adres, openingstijden, tarief (€ 3,90 per uur, &#x27;s avonds € 0,50) en hoogte.</p></div></a></article>
-            <article class="kaart"><a href="../../parkeergarage-keizer-karel-nijmegen/"><img src="../../assets/uploads/2024/01/nijmegen-Centrum-stationsplein-trein-station-ns.webp" alt="Parkeergarage Keizer Karel" loading="lazy" width="640" height="338"><div class="kaart__tekst"><h3>Parkeergarage Keizer Karel</h3><p>Parkeergarage Keizer Karel ligt naast Nijmegen Centraal Station: 684 plaatsen, open vanaf 5.00 uur, maximaal € 16,- per dag. Adres, tijden en tarieven.</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="met-trein-bus-en-fiets">
           <h2>Met trein, bus en fiets</h2>
           <div class="inhoud-tekst"><p>Station Nijmegen heeft directe intercity's naar onder meer Utrecht, Amsterdam en Den Haag; het busstation ligt ernaast. Op de fiets is de stad vlak, behalve de heuvel naar het centrum, en een e-bike helpt op de stuwwal richting Berg en Dal.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../fietsenmaker-nijmegen-per-wijk/"><img src="../../assets/uploads/2026/11/fietsenmaker-nijmegen-werkplaats-533x400.webp" alt="Fietsenmaker in Nijmegen: een goede fietsenmaker in jouw wijk" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Fietsenmaker in Nijmegen: een goede fietsenmaker in jouw wijk</h3><p>Lekke band of rammelende ketting? Per wijk in Nijmegen een fietsenmaker waar je snel terechtkunt: centrum, Oost, Brakkenstein, Zuid, West, Dukenburg…</p></div></a></article>
-            <article class="kaart"><a href="../../station-nijmegen/"><img src="../../assets/uploads/2024/01/nijmegen-Centrum-stationsplein-trein-station-ns.webp" alt="Station Nijmegen" loading="lazy" width="640" height="338"><div class="kaart__tekst"><h3>Station Nijmegen</h3><p>Alles over station Nijmegen: welke treinen er stoppen, de verbouwing tot 2028 met nieuw perron en westentree, fietsenstallingen, parkeren en de weg…</p></div></a></article>
-            <article class="kaart"><a href="../../plan-je-bezoek/"><img src="https://www.nijmegenonline.nl/assets/img/standaard/nijmegen-waal-zonsondergang.webp" alt="Plan je bezoek aan Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Plan je bezoek aan Nijmegen</h3><p>Een dagje of weekend Nijmegen? Hoe je er komt met trein, bus of auto, waar je parkeert, openingstijden, overnachten, toeristische informatie en…</p></div></a></article>
-            <article class="kaart"><a href="../../zo-vind-je-een-e-bike-die-bij-jou-past/"><img src="../../assets/uploads/2025/06/Zo-vind-je-een-e-bike-die-bij-jou-past-533x400.webp" alt="Zo vind je een e-bike die bij jou past" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zo vind je een e-bike die bij jou past</h3><p>Woon-werkverkeer, toertochten of boodschappen? Zo kies je een e-bike met de juiste motor, accu en framemaat, en waar je op let bij het proefrijden.</p></div></a></article>
-            <article class="kaart"><a href="../../nijmegen-op-de-scooter-de-leukste-routes-en-handige-weetjes/"><img src="../../assets/uploads/2025/03/Nijmegen-op-de-scooter-de-leukste-routes-en-handige-weetjes-533x400.webp" alt="Nijmegen op de scooter: de leukste routes en handige weetjes" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Nijmegen op de scooter: de leukste routes en handige weetjes</h3><p>De stad en omgeving verkennen op de scooter? De leukste routes rond Nijmegen en handige weetjes over parkeren en regels.</p></div></a></article>
-            <article class="kaart"><a href="../../pr-en-openbaar-vervoer-naar-nijmegen/"><img src="../../assets/uploads/2026/11/station-nijmegen.webp" alt="P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad" loading="lazy" width="960" height="640"><div class="kaart__tekst"><h3>P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad</h3><p>Parkeer gratis op P+R Nijmegen West of voor € 3,50 op P+R Noord met de bus naar het centrum. Plus de trein, de bus en de fiets naar Nijmegen, en welke…</p></div></a></article>
+            <article class="kaart"><a href="../../zo-vind-je-een-e-bike-die-bij-jou-past/"><img src="../../assets/uploads/2025/06/Zo-vind-je-een-e-bike-die-bij-jou-past-533x400.webp" alt="Zo vind je een e-bike die bij jou past" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zo vind je een e-bike die bij jou past</h3><p>De elektrische fiets is niet meer weg te denken uit het straatbeeld. Of je nu dagelijks naar je werk fietst, ontspannen toertochten maakt of graag zonder…</p></div></a></article>
+            <article class="kaart"><a href="../../nijmegen-op-de-scooter-de-leukste-routes-en-handige-weetjes/"><img src="../../assets/uploads/2025/03/Nijmegen-op-de-scooter-de-leukste-routes-en-handige-weetjes-533x400.webp" alt="Nijmegen op de scooter: de leukste routes en handige weetjes" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Nijmegen op de scooter: de leukste routes en handige weetjes</h3><p>Nijmegen is een stad vol historie, cultuur en verrassende plekjes. Ontdek je de stad per scooter? Je ervaart de unieke sfeer van de oudste stad van…</p></div></a></article>
+            <article class="kaart"><a href="../../pr-en-openbaar-vervoer-naar-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad" loading="lazy"><div class="kaart__tekst"><h3>P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad</h3><p>Met de auto naar het centrum van Nijmegen is duur en op drukke dagen een gedoe. Slimmer is het om aan de rand van de stad te parkeren op een P+R, of…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="onderweg-in-de-stad">
           <h2>Onderweg in de stad</h2>
           <div class="inhoud-tekst"><p>Deelauto's, deelscooters en de pont over de Waal: zo kom je rond zonder eigen auto. En over de Waalbrug rijden dagelijks tienduizenden voertuigen de stad in en uit.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../garage-en-apk-in-nijmegen-per-wijk/"><img src="../../assets/uploads/2026/11/garage-nijmegen-werkplaats-533x400.webp" alt="Garage in Nijmegen: APK en onderhoud bij een garage in jouw wijk" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Garage in Nijmegen: APK en onderhoud bij een garage in jouw wijk</h3><p>APK of een beurt nodig? Per wijk de onafhankelijke garages in Nijmegen voor alle merken, van het centrum en Oost tot West, Dukenburg, Hatert en…</p></div></a></article>
-            <article class="kaart"><a href="../../mobiliteit-in-nijmegen-hoe-flexibele-oplossingen-het-dagelijks-leven-vergemakkelijken/"><img src="../../assets/uploads/2026/04/Mobiliteit-in-Nijmegen-Auto-verhuur-533x400.webp" alt="Mobiliteit in Nijmegen: hoe flexibele oplossingen het dagelijks leven vergemakkelijken" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Mobiliteit in Nijmegen: hoe flexibele oplossingen het dagelijks leven vergemakkelijken</h3><p>Deelfietsen, deelauto&#x27;s en slim OV: zo maken flexibele vervoersoplossingen het leven in groeiend Nijmegen makkelijker.</p></div></a></article>
-            <article class="kaart"><a href="../../over-het-water-nijmegen-verkennen-zo-doe-je-dat/"><img src="../../assets/uploads/2022/12/suppen-in-nijmegen-533x400.webp" alt="Over het water Nijmegen verkennen? Zo doe je dat!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Over het water Nijmegen verkennen? Zo doe je dat!</h3><p>Nijmegen vanaf het water ontdekken? Zo kun je de Waal op, met een sloep of bootje huren, voor een dagje uit met het gezin of een bedrijfsuitje.</p></div></a></article>
-            <article class="kaart"><a href="../../waalbrug-nijmegen/"><img src="../../assets/uploads/2023/01/Skyline-1.webp" alt="De Waalbrug in Nijmegen" loading="lazy" width="640" height="426"><div class="kaart__tekst"><h3>De Waalbrug in Nijmegen</h3><p>Alles over de Waalbrug in Nijmegen: de bouw in 1936, het opblazen in 1940, de verovering in september 1944, de renovatie en hoe je over de brug naar…</p></div></a></article>
+            <article class="kaart"><a href="../../mobiliteit-in-nijmegen-hoe-flexibele-oplossingen-het-dagelijks-leven-vergemakkelijken/"><img src="../../assets/uploads/2026/04/Mobiliteit-in-Nijmegen-Auto-verhuur-533x400.webp" alt="Mobiliteit in Nijmegen: hoe flexibele oplossingen het dagelijks leven vergemakkelijken" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Mobiliteit in Nijmegen: hoe flexibele oplossingen het dagelijks leven vergemakkelijken</h3><p>De mobiliteitsuitdagingen van een groeiende stad Nijmegen groeit gestaag. Nieuwe woningen, kantoren en onderwijsinstellingen trekken steeds meer mensen…</p></div></a></article>
+            <article class="kaart"><a href="../../over-het-water-nijmegen-verkennen-zo-doe-je-dat/"><img src="../../assets/uploads/2022/12/suppen-in-nijmegen-533x400.webp" alt="Over het water Nijmegen verkennen? Zo doe je dat!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Over het water Nijmegen verkennen? Zo doe je dat!</h3><p>Of je nu met het gezin een dagje het water op gaat, een (bedrijfs)uitje zou willen organiseren of ermee op vakantie gaan. Er zijn diverse manieren om het…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie"><h2>Andere gidsen: zien en doen</h2><ul class="gids-lijst">
-          <li><a href="../../thema/centrum-nijmegen/">Het centrum van Nijmegen</a></li>
+          <li><a href="../../thema/centrum-nijmegen/">Nijmegen centrum</a></li>
           <li><a href="../../thema/natuur-nijmegen/">Natuur, parken en wandelen rond Nijmegen</a></li>
           <li><a href="../../thema/evenementen-nijmegen/">Evenementen in Nijmegen door het jaar</a></li>
           <li><a href="../../thema/sporten-in-nijmegen/">Sporten en zwemmen in Nijmegen</a></li>
@@ -330,7 +328,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

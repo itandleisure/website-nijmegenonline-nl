@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -150,13 +158,9 @@
         <h2>In welke regio valt Nijmegen?</h2>
         <p>Nijmegen hoort bij <strong>regio Zuid</strong>, net als de buurgemeenten Berg en Dal, Beuningen, Druten, Heumen, Wijchen, Overbetuwe en Lingewaard. Ook Arnhem valt in Zuid. Dat is handig om te weten als je familie of vrienden in een andere regio hebt: de herfstvakantie, de voorjaarsvakantie en de zomervakantie vallen dan vaak in een andere week.</p>
         <h2>Schoolvakanties 2026-2027 (regio Zuid)</h2>
-        <ul>
-        <li><strong>Herfstvakantie:</strong> 17 t/m 25 oktober 2026</li><li><strong>Kerstvakantie:</strong> 19 december 2026 t/m 3 januari 2027</li><li><strong>Voorjaarsvakantie:</strong> 13 t/m 21 februari 2027</li><li><strong>Meivakantie:</strong> 24 april t/m 2 mei 2027</li><li><strong>Zomervakantie:</strong> 24 juli t/m 5 september 2027</li>
-        </ul>
+        <ul><li><strong>Herfstvakantie:</strong> 17 t/m 25 oktober 2026</li><li><strong>Kerstvakantie:</strong> 19 december 2026 t/m 3 januari 2027</li><li><strong>Voorjaarsvakantie:</strong> 13 t/m 21 februari 2027</li><li><strong>Meivakantie:</strong> 24 april t/m 2 mei 2027</li><li><strong>Zomervakantie:</strong> 24 juli t/m 5 september 2027</li></ul>
         <h2>Schoolvakanties 2027-2028 (regio Zuid)</h2>
-        <ul>
-        <li><strong>Herfstvakantie:</strong> 23 t/m 31 oktober 2027</li><li><strong>Kerstvakantie:</strong> 25 december 2027 t/m 9 januari 2028</li><li><strong>Voorjaarsvakantie:</strong> 26 februari t/m 5 maart 2028</li><li><strong>Meivakantie:</strong> 29 april t/m 7 mei 2028</li><li><strong>Zomervakantie:</strong> 22 juli t/m 3 september 2028</li>
-        </ul>
+        <ul><li><strong>Herfstvakantie:</strong> 23 t/m 31 oktober 2027</li><li><strong>Kerstvakantie:</strong> 25 december 2027 t/m 9 januari 2028</li><li><strong>Voorjaarsvakantie:</strong> 26 februari t/m 5 maart 2028</li><li><strong>Meivakantie:</strong> 29 april t/m 7 mei 2028</li><li><strong>Zomervakantie:</strong> 22 juli t/m 3 september 2028</li></ul>
         <p>Dit zijn de data van de Rijksoverheid. Voor de herfst- en voorjaarsvakantie zijn het adviesdata, en scholen mogen er een beetje van afwijken. Ook kunnen ze de meivakantie met een week verlengen. Kijk dus altijd even in de schoolgids van je eigen school.</p>
         <figure><img alt="Baantjes in een binnenzwembad" height="900" loading="lazy" src="../assets/uploads/2026/11/zwembad-nijmegen-baantjes.webp" width="1200"/><figcaption>In de vakanties hebben de zwembaden vaak andere tijden. Foto: archief NijmegenOnline</figcaption></figure>
         <h2>Wat te doen in de herfstvakantie</h2>
@@ -171,9 +175,7 @@
         <h2>Wat te doen in de zomervakantie</h2>
         <p>De zomervakantie in regio Zuid begint in 2027 pas op 24 juli. De <a href="../vierdaagse-2027/">Vierdaagse</a> (20 t/m 23 juli) en de <a href="../vierdaagsefeesten-nijmegen/">Vierdaagsefeesten</a> (17 t/m 23 juli) vallen dus nog in de laatste schoolweek. Daarna is het tijd voor het water: de stadsstrandjes aan de Waal, de Lentse Plas en de recreatieplassen in de buurt. Ook de buitenzwembaden en de speeltuinen zijn dan open. Meer ideeën vind je in <a href="../nijmegen-met-kinderen/">Nijmegen met kinderen</a> en <a href="../dagje-nijmegen-met-kinderen/">een dagje Nijmegen met kinderen</a>.</p>
         <h2>Tips voor de vakantie</h2>
-        <ul>
-        <li>Kijk in de <a href="../nijmegen-evenementen-overzicht/">agenda</a>: in de vakanties zijn er veel activiteiten voor kinderen.</li><li>Populaire uitjes zijn in de vakantie snel vol. Koop je kaartjes vooraf online.</li><li>Met de fiets ben je in Nijmegen bijna overal snel. Lees <a href="../fietsen-in-nijmegen-ov-fiets-fiets-huren-en-stallen/">fietsen in Nijmegen</a>.</li>
-        </ul>
+        <ul><li>Kijk in de <a href="../nijmegen-evenementen-overzicht/">agenda</a>: in de vakanties zijn er veel activiteiten voor kinderen.</li><li>Populaire uitjes zijn in de vakantie snel vol. Koop je kaartjes vooraf online.</li><li>Met de fiets ben je in Nijmegen bijna overal snel. Lees <a href="../fietsen-in-nijmegen-ov-fiets-fiets-huren-en-stallen/">fietsen in Nijmegen</a>.</li></ul>
         <h2>Veelgestelde vragen over schoolvakanties in Nijmegen</h2>
         <h3>Valt Nijmegen in regio Zuid of Midden?</h3>
         <p>Nijmegen valt in regio Zuid. Dat geldt ook voor de gemeenten eromheen, zoals Berg en Dal, Wijchen, Heumen en Beuningen.</p>
@@ -316,7 +318,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

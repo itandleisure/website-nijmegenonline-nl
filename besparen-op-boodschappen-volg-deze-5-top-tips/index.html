@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -157,17 +165,13 @@
         <h3>Deel het lijstje op in prioriteiten</h3>
         <p>Deel het lijstje ook op in prioriteiten. Zet de belangrijkste items bovenaan, zodat je die zeker niet vergeet. Zet eventueel een sterretje naast artikelen die in de aanbieding zijn of die je binnenkort moet vervangen. Zo kun je geld besparen en voorkomen dat je zonder onmisbare producten komt te zitten.</p>
         <p>Tip: Gebruik een smartphone om een boodschappenlijstje mee te maken<br/>Papier weggooien is best zonde. Helemaal wanneer je het gebruikt voor een boodschappenlijstje. Je kunt tegenwoordig prima je smartphone app gebruiken als je naar de supermarkt gaat. Dit bespaart papier en maakt het gemakkelijk om naar behoefte items toe te voegen en te verwijderen. Bovendien kun je een digitale lijst eenvoudig delen met anderen, zodat iedereen weet wat hij of zij moet kopen. Wist je dat er tegenwoordig zelfs speciale apps zijn voor boodschappenlijstjes? Een kleine greep:</p>
-        <ul>
-        <li>Listonic</li><li>Bring!</li><li>Out of Milk</li><li>Supersimpel</li><li>Sjoprz</li>
-        </ul>
+        <ul><li>Listonic</li><li>Bring!</li><li>Out of Milk</li><li>Supersimpel</li><li>Sjoprz</li></ul>
         <h3>Een goed gepland boodschappenlijstje bespaart een hoop zorgen</h3>
         <p>Een goed gepland boodschappenlijstje bespaart jou een hoop tijd, geld en stress. En dat willen we allemaal wel in dezere tijden toch? Door vooruit te denken, je lijstje te organiseren en gefocust te blijven in de winkel, haal je alle artikelen die je nodig hebt voor een heerlijke en voedzame maaltijd in huis. Misschien wil je graag nog weten welke supermarkten nu het goedkoopst zijn. De Consumentenbond deed onderzoek en daar kwam het volgende lijstje uit:</p>
         <p>1 – Dirk van den Broek<br/>2 – Hoogvliet<br/>3 – Vomar<br/>4 – Dekamarkt<br/>5 – Deen<br/>6 – Jumbo<br/>7 – Lidl<br/>8 – Aldi<br/>9 – Albert Heijn<br/>10 – Picnic<br/>11 – Plus<br/>12 – Coop<br/>13 – Spar</p>
         <img alt="groente en fruit nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/01/groente-en-fruit-nijmegen.webp" width="640"/><h2>Tip 2: Vergelijk prijzen met elkaar</h2>
         <p>Hoog tijd voor tip nummer 2. Kijk goed rond voor de beste prijzen om de allerbeste deals te scoren.Ga er niet van uit dat de dichtstbijzijnde supermarkt de goedkoopste producten heeft. Nee, neem in plaats daarvan tijd om de prijzen bij verschillende supermarkten te vergelijken. Vaak vind je na een korte online zoektocht al de beste deals. Wil je echt besparen? Dan is het vast niet erg om 5 of 10 minuten verder te rijden naar die ene supermarkt met korting. En wist je dat er apps bestaan waarmee je in een handomdraai veel geld kunt besparen op de boodschappen? Deze 5 zijn erg populair:</p>
-        <ul>
-        <li><strong>Sjoprz:</strong> Geeft onder andere aan bij welke supermarkten je een bepaald product het goedkoopste kan halen</li><li><strong>Appie:</strong> De app van Albert Heijn geeft onder andere aan welke producten er in de aanbieding zijn</li><li><strong>Hiiper:</strong> Vergelijkt de prijzen van verschillende supermarkten met elkaar.</li>
-        </ul>
+        <ul><li><strong>Sjoprz:</strong> Geeft onder andere aan bij welke supermarkten je een bepaald product het goedkoopste kan halen</li><li><strong>Appie:</strong> De app van Albert Heijn geeft onder andere aan welke producten er in de aanbieding zijn</li><li><strong>Hiiper:</strong> Vergelijkt de prijzen van verschillende supermarkten met elkaar.</li></ul>
         <img alt="supermarktmedewerker nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/01/supermarktmedewerker-nijmegen.webp" width="640"/><h2>Tip 3: Profiteer zoveel mogelijk van aanbiedingen</h2>
         <p>Veel supermarkten bieden regelmatig korting aan op bepaalde artikelen. Zo klinkt ‘AH Bonus’ jou waarschijnlijk wel bekend in de oren. Let op mooie aanbiedingen wanneer je boodschappen doet. Ook is het handig om je aan te melden voor nieuwsbrieven. De meeste supermarkten hebben er wel een. Vaak geven ze aan welke producten er nu en binnenkort in de aanbieding zijn. En vergeet niet om de social media pagina’s van supermarkten te volgen om op de hoogte te blijven van kortingen.</p>
         <h3>Niet elke aanbieding hoeft in jouw boodschappenmandje te belanden</h3>
@@ -310,7 +314,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

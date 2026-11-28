@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -145,7 +153,7 @@
         <p class="bijgewerkt">Gepubliceerd op 11 juni 2024</p>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/studeren-in-nijmegen/">Studeren in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2024/06/Kamernets-Gids-voor-het-Vinden-van-Huurwoningen-in-Nijmegen-533x400.webp" alt="Kamernet&#x27;s Gids voor het Vinden van Huurwoningen in Nijmegen Kamernet" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="makelaar"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p><strong>Het vinden van <a href="https://kamernet.nl/huren/huurwoningen-nijmegen" rel="noopener" target="_blank">huurwoningen in Nijmegen</a> kan een behoorlijke uitdaging zijn, vooral als je vanuit het buitenland zoekt. Kamernet begrijpt het belang van het vinden van de perfecte huurwoning in deze bruisende stad en biedt een uitgebreide gids om huurders te helpen bij hun zoektocht. Van het gezellige stadscentrum tot de rustige buitenwijken, deze gids biedt essentiële inzichten en strategieën om je ideale thuis in Nijmegen te vinden.</strong></p>
         <img alt="Huur een kamer, appartement of studio - Kamernet - kamernet.nl in Nijmegen" height="625" loading="lazy" src="../assets/uploads/2024/06/Huur-een-kamer-appartement-of-studio-Kamernet-kamernet.nl-in-Nijmegen.webp" width="1900"/><h2>1 – Begrijp het Huurlandschap van Nijmegen</h2>
@@ -161,7 +169,6 @@
         <h2>Conclusie</h2>
         <p>Het vinden van een huurwoning in Nijmegen kan een spannende reis zijn maar met de ondersteuning en begeleiding van Kamernet ben je goed voorbereid. Ons platform biedt de noodzakelijke tools en middelen om je zoektocht efficiënt te laten verlopen en je ideale thuis veilig te stellen in deze bruisende stad.  Of je nu een huurder bent die op zoek is naar je volgende woning of een verhuurder die zijn woning wil adverteren, Kamernet is toegewijd aan het faciliteren van succesvolle huurervaringen voor alle betrokken partijen.</p>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Makelaars in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 48 makelaars in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/makelaar/">Bekijk alle 48 makelaars in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een makelaar? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -296,7 +303,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

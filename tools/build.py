@@ -31,11 +31,15 @@
     zoals een ticketlink in een evenement of een mailadres in een persbericht, worden klikbare links.
 14. tools/bedrijflinks.py: bedrijven die in een artikel of gids genoemd worden, linken naar hun pagina in de
     bedrijvengids (welke naam bij welk bedrijf hoort staat in data/artikel-bedrijflinks.json).
+15. Vertalingen (tools/toerist.py, data/toerist/hreflang.json): zet <link rel="alternate" hreflang> tussen
+    <!-- hreflang --> en <!-- /hreflang --> in de <head> van elke pagina die een Engelse of Duitse tegenhanger heeft,
+    ook op de Nederlandse homepagina. De taalkeuze in de kop gebruikt die links om naar de vertaling te springen.
 
 Gebruik: python tools/build.py [--live]
 """
 import collections
 import html as html_lib
+import json
 import pathlib
 import re
 import sys
@@ -131,8 +135,31 @@ def ongebruikte_doorverwijzingen_weg():
     print("_redirects: %d doorverwijzingen" % sum(r.startswith("/") for r in over))
 
 
+HREFLANG = ROOT / "data" / "toerist" / "hreflang.json"
+HREFLANG_VOLGORDE = ("nl", "en", "de", "x-default")
+
+
+def hreflang(page, html, kaart):
+    """Stap 15: de hreflang-links van deze pagina in de <head>, of weg als de pagina geen vertaling (meer) heeft."""
+    rel = page.parent.relative_to(ROOT).as_posix()
+    groep = kaart.get("/" if rel == "." else "/%s/" % rel)
+    regels = ['<link rel="alternate" hreflang="%s" href="%s%s">' % (t, SITE, groep[t]) for t in HREFLANG_VOLGORDE if groep and t in groep]
+    if "<!-- hreflang -->" in html:
+        return re.sub(r"([ \t]*)<!-- hreflang -->.*?<!-- /hreflang -->",
+                      lambda m: m.group(1) + "<!-- hreflang -->" + "".join("\n" + m.group(1) + r for r in regels)
+                      + ("\n" + m.group(1) if regels else "") + "<!-- /hreflang -->", html, count=1, flags=re.S)
+    if not regels:
+        return html
+    blok = "<!-- hreflang -->" + "".join("\n  " + r for r in regels) + "\n  <!-- /hreflang -->"
+    for anker in (r'(\n[ \t]*<link rel="canonical"[^>]*>)', r'(\n[ \t]*<meta name="description"[^>]*>)'):
+        if re.search(anker, html):
+            return re.sub(anker, lambda m: m.group(1) + "\n  " + blok, html, count=1)
+    return html.replace("</head>", "  " + blok + "\n</head>", 1)
+
+
 def main(live=False):
     partials = {p.stem: p.read_text(encoding="utf-8").rstrip("\n") for p in PARTIALS.glob("*.html")}
+    taalkaart = json.loads(HREFLANG.read_text(encoding="utf-8")) if HREFLANG.exists() else {}
     kaart = doorverwijzingen()
     extern = collections.Counter()
     for page in pages():
@@ -146,6 +173,7 @@ def main(live=False):
         if "<!-- pwa -->" not in nieuw:
             nieuw = re.sub(r"\n([ \t]*)<!-- analytics -->", r"\n\1<!-- pwa --><!-- /pwa -->\n\1<!-- analytics -->", nieuw, count=1)
         nieuw = CSS.sub(CSS_VERSIE, nieuw)
+        nieuw = hreflang(page, nieuw, taalkaart)
         for naam, inhoud in partials.items():
             blok = inhoud.replace("{{root}}", root)
             patroon = re.compile(r"([ \t]*)<!-- %s -->.*?<!-- /%s -->" % (naam, naam), re.S)

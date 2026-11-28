@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -166,9 +174,7 @@
         <h2>Buiten het centrum: Daalseweg en Berg en Dalseweg</h2>
         <p>In Nijmegen-Oost zijn de <strong>Daalseweg</strong> en de <strong>Berg en Dalseweg</strong> de levendigste straten, met buurtrestaurants, bakkers, koffiebars en kleine winkels. Wie hier gaat eten, vindt bij <a href="../uit-eten-in-nijmegen-oost-de-beste-restaurants/">uit eten in Nijmegen-Oost</a> de beste adressen per straat.</p>
         <h2>Tips</h2>
-        <ul>
-        <li>Begin op de <a href="../grote-markt/">Grote Markt</a>: de meeste straten lopen vanaf daar uit.</li><li>Op zondag zijn de winkels open van 12.00 tot 17.00 uur; zie de <a href="../openingstijden-centrum-nijmegen/">openingstijden van het centrum</a>.</li><li>Kom je met de auto, parkeer dan in een garage aan de rand van het centrum. Lees <a href="../parkeren-in-nijmegen/">parkeren in Nijmegen</a>.</li>
-        </ul>
+        <ul><li>Begin op de <a href="../grote-markt/">Grote Markt</a>: de meeste straten lopen vanaf daar uit.</li><li>Op zondag zijn de winkels open van 12.00 tot 17.00 uur; zie de <a href="../openingstijden-centrum-nijmegen/">openingstijden van het centrum</a>.</li><li>Kom je met de auto, parkeer dan in een garage aan de rand van het centrum. Lees <a href="../parkeren-in-nijmegen/">parkeren in Nijmegen</a>.</li></ul>
         <p>Meer winkeltips vind je in de gids <a href="../thema/winkelen-in-nijmegen/">winkelen in Nijmegen</a> en in <a href="../vintage-en-tweedehands-kleding-in-nijmegen/">vintage en tweedehands kleding</a>.</p>
         <h2>Veelgestelde vragen over de straten van Nijmegen</h2>
         <h3>Wat is de oudste winkelstraat van Nederland?</h3>
@@ -241,7 +247,7 @@
         <div class="raster">
           <article class="kaart"><a href="../parels-vinden-in-nijmeegse-kringloopwinkels/"><img src="../assets/uploads/2022/12/nijmegen-antiekwinkel-533x400.webp" alt="Parels vinden in Nijmeegse kringloopwinkels" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Parels vinden in Nijmeegse kringloopwinkels</h3><p>Het is een fenomeen dat steeds bekender is geworden in de afgelopen jaren, namelijk het shoppen in een kringloopwinkel. Dit is niet alleen goed voor de…</p></div></a></article>
           <article class="kaart"><a href="../bloemist-nijmegen-waar-kun-je-terecht/"><img src="../assets/uploads/2022/12/bloemen-kopen-bij-de-bloemist-533x400.webp" alt="Bloemist Nijmegen – Waar Kun je Terecht?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Bloemist Nijmegen – Waar Kun je Terecht?</h3><p>Bloemen, de meeste vrouwen zijn er dol op. Maar ook veel mannen kunnen een mooi boeket wel waarderen. Naast het gebruik van bloemen om de sfeer in huis te…</p></div></a></article>
-          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><img src="../assets/uploads/2026/11/plein-1944-houtstraat-nijmegen.webp" alt="Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer" loading="lazy"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
+          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
           <article class="kaart"><a href="../laat-je-verleiden-door-de-geuren-uit-de-parfumerieen-van-nijmegen/"><img src="../assets/uploads/2023/05/parfumerie-nijmegen-601x400.webp" alt="Laat je verleiden door de geuren uit de parfumerieën van Nijmegen" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>Laat je verleiden door de geuren uit de parfumerieën van Nijmegen</h3><p>De wereld van de parfumerie. Een plek waar je heerlijke geuren en prachtige cosmetica kunt vinden. Als je op zoek bent naar een nieuwe geur of cosmetica…</p></div></a></article>
         </div>
         <p class="gids-verder"><a href="../thema/winkelen-in-nijmegen/">Bekijk de hele gids Winkelen in Nijmegen</a></p>
@@ -312,7 +318,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

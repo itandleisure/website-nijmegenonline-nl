@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -159,9 +167,7 @@
         <p>Werken in de kindergeneeskunde is een continue leerschool. Je ontwikkelt niet alleen je medisch-technische vaardigheden, maar groeit ook enorm op persoonlijk vlak. Je leert omgaan met intense emoties, ontwikkelt een groot probleemoplossend vermogen en wordt een expert in creatieve communicatie. Deze vaardigheden zijn waardevol in elke fase van je carrière, zowel binnen als buiten de zorg.</p>
         <h3>Eigenschappen voor succes</h3>
         <p>Hoewel veel vaardigheden te leren zijn, helpt het als je van nature over bepaalde eigenschappen beschikt. Denk hierbij aan:</p>
-        <ul>
-        <li>Geduld en empathie: het vermogen om je in te leven in de situatie van kind en ouder.</li><li>Sterke communicatieve vaardigheden: duidelijk en rustig kunnen communiceren op verschillende niveaus.</li><li>Stressbestendigheid: kalm blijven en professioneel handelen in acute en emotionele situaties.</li><li>Creativiteit in het vinden van oplossingen: soms is een onconventionele aanpak nodig om een kind te helpen.</li>
-        </ul>
+        <ul><li>Geduld en empathie: het vermogen om je in te leven in de situatie van kind en ouder.</li><li>Sterke communicatieve vaardigheden: duidelijk en rustig kunnen communiceren op verschillende niveaus.</li><li>Stressbestendigheid: kalm blijven en professioneel handelen in acute en emotionele situaties.</li><li>Creativiteit in het vinden van oplossingen: soms is een onconventionele aanpak nodig om een kind te helpen.</li></ul>
         <h2>Een carrière met toekomstperspectief</h2>
         <p>De zorgsector biedt veel stabiliteit en volop mogelijkheden voor groei. Binnen een ziekenhuis kun je je verder specialiseren, doorgroeien naar een leidinggevende functie of je richten op onderwijs en onderzoek. De ervaring die je opdoet in de kindergeneeskunde is een solide basis voor een lange en betekenisvolle loopbaan.</p>
         <p>Een carrière in de zorg is een investering in jezelf en in de maatschappij. Het biedt de kans om elke dag een positieve bijdrage te leveren aan het leven van anderen. Als je op zoek bent naar een dynamische werkomgeving met veel doorgroeimogelijkheden, dan kun je de actuele <a href="https://vacatures.diakonessenhuis.nl/" rel="sponsored noopener" target="_blank">vacatures Diakonessenhuis</a> bekijken voor een overzicht van de diverse functies die beschikbaar zijn.</p>
@@ -305,7 +311,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

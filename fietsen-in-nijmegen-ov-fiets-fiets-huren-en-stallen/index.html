@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,21 +157,15 @@
         <p><strong>Nijmegen is een echte fietsstad. Je fietst in een paar minuten van het station naar de Waalkade, en over de Waalbrug of de Oversteek ben je zo in de Ooijpolder of de Betuwe. Kom je met de trein, of wil je de heuvels rond Berg en Dal op een e-bike verkennen? Hier lees je waar je een OV-fiets pakt, waar je een fiets huurt en waar je hem veilig neerzet.</strong></p>
         <h2>Een OV-fiets op station Nijmegen</h2>
         <p>De OV-fiets is de blauw-gele huurfiets van de NS. Op station Nijmegen staan ze in de bewaakte fietsenstalling. Je opent ze met een persoonlijke OV-chipkaart waarop je een OV-fiets-abonnement hebt gezet, of met de NS-app. Dat abonnement is gratis. Je betaalt per rit, ongeveer 4,50 euro per 24 uur, en het bedrag wordt later van je rekening afgeschreven.</p>
-        <ul>
-        <li>Je mag de fiets meerdere dagen houden, maar je betaalt dan per 24 uur.</li><li>Breng hem terug naar dezelfde plek, anders betaal je een toeslag.</li><li>Kijk op de site of in de app van de NS hoeveel OV-fietsen er nu beschikbaar zijn. Op zonnige zaterdagen zijn ze op Nijmegen Centraal soms op.</li>
-        </ul>
+        <ul><li>Je mag de fiets meerdere dagen houden, maar je betaalt dan per 24 uur.</li><li>Breng hem terug naar dezelfde plek, anders betaal je een toeslag.</li><li>Kijk op de site of in de app van de NS hoeveel OV-fietsen er nu beschikbaar zijn. Op zonnige zaterdagen zijn ze op Nijmegen Centraal soms op.</li></ul>
         <figure><img alt="Een rij blauw-gele OV-fietsen" height="640" loading="lazy" src="../assets/uploads/2026/11/ov-fiets-stalling.webp" width="960"/><figcaption>OV-fietsen van de NS. Foto: Willem_90, <a href="https://commons.wikimedia.org/wiki/File:OV-fiets_recycle_Spoorparade.jpg" rel="noopener" target="_blank">CC0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Een fiets huren in Nijmegen</h2>
         <p>Wil je een gewone fiets, een e-bike of een tandem voor een dag of een week? Dan kun je terecht bij een van de verhuurders in de stad:</p>
-        <ul>
-        <li><strong>Rijwielshop bij het station</strong> (Stationsplein): handig als je met de trein komt. Je kunt er fietsen huren en laten repareren.</li><li><strong>Halfords &amp; Rent a Bike</strong> aan de Burchtstraat 128, midden in het centrum.</li><li><strong><a href="../bedrijvengids/jasperfietsen-voor-verhuur-en-onderhoud-nijmegen/">JasperFietsen</a></strong> in Nijmegen-West, voor verhuur en onderhoud, ook op afspraak buiten de openingstijden.</li><li><strong>Nijmegen Actief</strong> aan de Oosterhoutsedijk 16 in Lent, met e-bikes, mountainbikes, steps en e-scooters. Handig voor een tocht door de Betuwe.</li><li><strong>Koloon</strong> verhuurt fietsen die je ophaalt bij een afhaalpunt, onder meer bij de Radboud Universiteit en aan de Coehoornstraat.</li>
-        </ul>
+        <ul><li><strong>Rijwielshop bij het station</strong> (Stationsplein): handig als je met de trein komt. Je kunt er fietsen huren en laten repareren.</li><li><strong>Halfords &amp; Rent a Bike</strong> aan de Burchtstraat 128, midden in het centrum.</li><li><strong><a href="../bedrijvengids/jasperfietsen-voor-verhuur-en-onderhoud-nijmegen/">JasperFietsen</a></strong> in Nijmegen-West, voor verhuur en onderhoud, ook op afspraak buiten de openingstijden.</li><li><strong>Nijmegen Actief</strong> aan de Oosterhoutsedijk 16 in Lent, met e-bikes, mountainbikes, steps en e-scooters. Handig voor een tocht door de Betuwe.</li><li><strong>Koloon</strong> verhuurt fietsen die je ophaalt bij een afhaalpunt, onder meer bij de Radboud Universiteit en aan de Coehoornstraat.</li></ul>
         <p>Woon of studeer je hier een paar maanden? Dan is een fiets-abonnement, zoals Swapfiets aan de Burchtstraat 114, vaak voordeliger. Je betaalt per maand en reparaties zitten erbij. Een tweedehands fiets kopen kan ook, bijvoorbeeld bij 024 Fietsen aan de Daalseweg 205. Meer adressen voor reparatie vind je in onze gids <a href="../fietsenmaker-nijmegen-per-wijk/">fietsenmaker in Nijmegen per wijk</a>.</p>
         <h2>Je fiets stallen in het centrum</h2>
         <p>In de binnenstad mag je je fiets niet overal neerzetten. In het voetgangersgebied haalt de gemeente fout geparkeerde fietsen weg. Gebruik daarom een van de bewaakte stallingen. Daar staat je fiets droog en veilig:</p>
-        <ul>
-        <li><strong>Fietsenstalling Plein 1944</strong>, midden in het winkelgebied. Deze stalling raakt op zaterdag als eerste vol.</li><li><strong>Fietsenstalling Kelfkensbos</strong> aan de Voerweg, vlak bij het Valkhof en de terrassen.</li><li><strong>Fietstransferium Doornroosje</strong> aan de Stieltjesstraat, naast het station. Deze is dag en nacht open.</li>
-        </ul>
+        <ul><li><strong>Fietsenstalling Plein 1944</strong>, midden in het winkelgebied. Deze stalling raakt op zaterdag als eerste vol.</li><li><strong>Fietsenstalling Kelfkensbos</strong> aan de Voerweg, vlak bij het Valkhof en de terrassen.</li><li><strong>Fietstransferium Doornroosje</strong> aan de Stieltjesstraat, naast het station. Deze is dag en nacht open.</li></ul>
         <p>De bewaakte stallingen in de binnenstad zijn gratis. Let wel op de openingstijden: de meeste gaan 's ochtends om 8.00 uur open en sluiten 's nachts. Op de kaart van de gemeente Nijmegen zie je alle stallingen en fietsenrekken.</p>
         <figure><img alt="Fietsenstalling bij station Nijmegen Goffert" height="721" loading="lazy" src="../assets/uploads/2026/11/fietsenstalling-station-goffert-nijmegen.webp" width="960"/><figcaption>De fietsenstalling bij station Nijmegen Goffert. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2019-02-15_Station_Nijmegen_Goffert_fietsenstalling_%281%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Je fiets stallen bij het station</h2>
@@ -312,7 +314,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

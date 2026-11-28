@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -157,9 +165,7 @@
         <p>Het eerste restaurant dat we absoluut niet over mogen slaan is MIA. Deze afkorting staat voor ‘Made in Asia’. Dit restaurant ligt op steenworp afstand van het oude stadscentrum. Het is dus de ideale plek om neer te strijken na een dagje sightseeing in het prachtige centrum van Nijmegen.</p>
         <p>Restaurant MIA biedt een unieke menukaart aan, met daarop heerlijke gerechten uit verschillende Aziatische landen. Van Thaise curry tot rijst uit Singapore, de menukaart is enorm veelzijdig. Gasten zijn dan ook zeer enthousiast over het ruime aanbod. Er is voor ieder wat wils te vinden op deze uitgebreide menukaart.</p>
         <p>De ruime keuze is echter niet de enige reden dat dit restaurant bij zo velen geliefd is. Onderstaand enkele opvallende punten uit de lovende reviews van hun gasten.</p>
-        <ul>
-        <li><strong><em>Goede kwaliteit</em></strong></li><li><strong><em>Vriendelijk personeel</em></strong></li><li><strong><em>Sfeervol restaurant</em></strong></li><li><strong><em>Pal naast het centraal station van Nijmegen</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Goede kwaliteit</em></strong></li><li><strong><em>Vriendelijk personeel</em></strong></li><li><strong><em>Sfeervol restaurant</em></strong></li><li><strong><em>Pal naast het centraal station van Nijmegen</em></strong></li></ul>
         <p>De fantastische sfeer en het goede eten zijn absoluut kenmerkend voor dit geliefde restaurant in hartje Nijmegen.</p>
         <img alt="lekker aziatisch eten in nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/02/lekker-aziatisch-eten-in-nijmegen.webp" width="640"/><h3><em>2.    </em><em>Saison Restaurant Nijmegen</em></h3>
         <p>Een stukje verder van het stadscentrum, op ongeveer 5 kilometer afstand, vind je het Saison restaurant. Dit sfeervolle restaurant is zowel van buiten als van binnen een lust voor het oog. Van prachtig en comfortabel meubilair tot prachtige sfeerverlichting, werkelijk waar overal is aan gedacht.</p>
@@ -171,17 +177,13 @@
         <p>Bij het derde restaurant op onze lijst wordt het wederom culinair genieten. Maar dit keer pal aan het water, met een prachtig uitzicht over de rivier de Waal. Je kunt op een mooie dag neerploffen op het terras, maar ook binnen in het restaurant hangt er een fijne sfeer. Restaurant Izzi ligt op minder dan 10 minuten lopen van het oude stadscentrum. We hebben het dus echt over hartje Nijmegen.</p>
         <p>In dit heerlijke restaurant worden diverse Aziatische gerechten geserveerd, die jou zonder twijfel zullen verrassen. Izzi staat echter voornamelijk bekend als sushi specialist. Alle sushi fans moeten deze plek in Nijmegen een keer uitgeprobeerd hebben. Het eten is niet alleen ontzettend lekker, maar het zijn ook ware kunstwerken. Er wordt duidelijk veel aandacht besteedt aan de presentatie, om de beleving van de gasten te optimaliseren.</p>
         <p>Wat hebben gasten zoal gezegd over dit sushi restaurant in Nijmegen? Onderstaand een greep uit de lovende reviews.</p>
-        <ul>
-        <li><strong><em>Zeer vriendelijke en behulpzame bediening</em></strong></li><li><strong><em>De gerechten zijn stuk voor stuk een lust voor het oog</em></strong></li><li><strong><em>Sfeervol met een fantastisch uitzicht</em></strong></li><li><strong><em>Volgens velen de beste sushi van Nijmegen</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Zeer vriendelijke en behulpzame bediening</em></strong></li><li><strong><em>De gerechten zijn stuk voor stuk een lust voor het oog</em></strong></li><li><strong><em>Sfeervol met een fantastisch uitzicht</em></strong></li><li><strong><em>Volgens velen de beste sushi van Nijmegen</em></strong></li></ul>
         <p>Dat belooft wat! Wanneer probeer jij dit bijzondere Aziatische restaurant in Nijmegen?</p>
         <img alt="chinees aziatisch eten in nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/02/chinees-aziatisch-eten-in-nijmegen.webp" width="640"/><h3>–          <em>Orient Plaza Honyun</em></h3>
         <p>De laatste eetgelegenheid die ook zeker niet mag ontbreken in onze lijst is restaurant <a class="bedrijflink" href="../bedrijvengids/orient-plaza/">Orient Plaza</a> in Nijmegen. Al meer dan 30 jaar is dit een vertrouwde plek voor verschillende Oriëntaalse restaurants.</p>
         <p>Orient Plaza bestaat uit vier verschillende restaurants. Eén daarvan is specifiek gefocust op de Chinese keuken. Dit is restaurant Honyun. In dit veelzijdige Chinees Kantonese restaurant geniet je van alle authentieke gerechten uit de Chinese keuken. Van Pekingeend tot zwaluwnestjes, de mogelijkheden zijn zeer divers.</p>
         <p>Naast het Chinese restaurant Honyun, zijn er onder het dak van Orient Plaza nog drie andere restaurants te vinden.</p>
-        <ul>
-        <li><strong><em>Jiro (sushi&amp;grill)</em></strong></li><li><strong><em>Kyoto (Japans)</em></strong></li><li><strong><em>Korea (Koreaanse bbq)</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Jiro (sushi&amp;grill)</em></strong></li><li><strong><em>Kyoto (Japans)</em></strong></li><li><strong><em>Korea (Koreaanse bbq)</em></strong></li></ul>
         <p>Wanneer we het hebben over Orient Plaza, kunnen we dus wel spreken van een zeer veelzijdige eetgelegenheid met daarin voor ieder wat wils.</p>
         <h3>MEER RESTAURANT INSPIRATIE VIND JE HIER</h3>
         <a href="../thema/restaurants-in-nijmegen-restaurant/">
@@ -249,7 +251,7 @@
       <section class="gerelateerd" aria-labelledby="meer-lezen">
         <h2 id="meer-lezen">Meer uit de gids Restaurants in Nijmegen</h2>
         <div class="raster">
-          <article class="kaart"><a href="../de-10-beste-restaurants-in-nijmegen-centrum/"><img src="../assets/uploads/2026/11/restaurant-nijmegen-centrum-avond-533x400.webp" alt="De 10 Beste Restaurants in Nijmegen Centrum" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 10 Beste Restaurants in Nijmegen Centrum</h3><p>In Nijmegen, de oudste stad van Nederland, schuilt een gastronomische schat die even divers is als zijn rijke geschiedenis. Deze bruisende stad aan de…</p></div></a></article>
+          <article class="kaart"><a href="../de-10-beste-restaurants-in-nijmegen-centrum/"><img src="../assets/uploads/2023/02/frans-restaurant-in-nijmegen-533x400.webp" alt="De 10 Beste Restaurants in Nijmegen Centrum" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 10 Beste Restaurants in Nijmegen Centrum</h3><p>In Nijmegen, de oudste stad van Nederland, schuilt een gastronomische schat die even divers is als zijn rijke geschiedenis. Deze bruisende stad aan de…</p></div></a></article>
           <article class="kaart"><a href="../exclusief-dineren-in-nijmegen-wat-kan-je-verwachten/"><img src="../assets/uploads/2023/02/exclusief-dineren-in-nijmegen-533x400.webp" alt="Exclusief dineren in Nijmegen, wat kan je verwachten?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Exclusief dineren in Nijmegen, wat kan je verwachten?</h3><p>In Nijmegen zijn er een aantal opties te vinden wanneer je graag exclusief wilt dineren. Exclusief dineren houdt in dat je een gezellige avond uit…</p></div></a></article>
           <article class="kaart"><a href="../heerlijke-turkse-specialiteiten-in-nijmegen/"><img src="../assets/uploads/2023/02/turks-eten-in-nijmegen-533x400.webp" alt="Heerlijke Turkse Specialiteiten in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Heerlijke Turkse Specialiteiten in Nijmegen</h3><p>Zoals de meeste van ons wel weten, heeft de Turkse keuken enorm veel te bieden. Een broodje köfte of een heerlijke baklava, veel Nederlanders zijn dol op…</p></div></a></article>
           <article class="kaart"><a href="../thais-eten-in-nijmegen-onze-top-3-thaise-restaurants/"><img src="../assets/uploads/2023/02/thais-eten-in-nijmegen-533x400.webp" alt="Thais eten in Nijmegen – Onze Top 3 Thaise restaurants" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Thais eten in Nijmegen – Onze Top 3 Thaise restaurants</h3><p>Thais eten is door de jaren heen onder steeds meer mensen geliefd geworden. Populaire gerechten zoals Pad Thai en de verschillende romige curry’s, zijn…</p></div></a></article>
@@ -322,7 +324,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

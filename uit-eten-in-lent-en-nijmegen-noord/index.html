@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/uit-eten-in-lent-en-nijmegen-noord/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2026/11/lent-lentse-schoolstraat-klooster.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=37">
+  <link rel="stylesheet" href="../assets/css/site.css?v=38">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,22 +156,16 @@
         <div class="inhoud-tekst">
         <p><strong>Nijmegen-Noord groeit hard, en daarmee ook het aantal plekken om te eten. Van een café in het oude dorp tot sushi in een groot restaurant en pizza aan het Oranje Marieplein: dit zijn de restaurants in Lent en de Waalsprong.</strong></p>
         <h2>In het oude dorp Lent</h2>
-        <ul>
-        <li><strong>Café Eten en Drinken Lent</strong>, Lentse Schoolstraat 61. Elke dag open vanaf 10.00 uur, voor koffie, lunch en diner.</li><li><strong>Stroom Lent</strong>, Vossenpelssestraat 16. Een restaurant met een groot terras.</li>
-        </ul>
+        <ul><li><strong>Café Eten en Drinken Lent</strong>, Lentse Schoolstraat 61. Elke dag open vanaf 10.00 uur, voor koffie, lunch en diner.</li><li><strong>Stroom Lent</strong>, Vossenpelssestraat 16. Een restaurant met een groot terras.</li></ul>
         <figure><img alt="Het voormalige klooster aan de Lentse Schoolstraat" height="720" loading="lazy" src="../assets/uploads/2026/11/lent-lentse-schoolstraat-klooster.webp" width="960"/><figcaption>Het voormalige klooster aan de Lentse Schoolstraat in het oude dorp Lent. Foto: Havang(nl), <a href="https://commons.wikimedia.org/wiki/File:Nijmegen_Lent%2C_Lentse_Schoolstraat_5-55_klooster_%2802%29.JPG" rel="noopener" target="_blank">CC0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Het Oranje Marieplein</h2>
         <p>Op het Oranje Marieplein zitten een paar restaurants naast elkaar:</p>
-        <ul>
-        <li><strong>Restaurant Alba</strong>, nummer 5.</li><li><strong>De Pizzabakkers</strong>, nummer 3.</li><li><strong>Sound &amp; Soul Foodbar</strong>, nummer 4.</li>
-        </ul>
+        <ul><li><strong>Restaurant Alba</strong>, nummer 5.</li><li><strong>De Pizzabakkers</strong>, nummer 3.</li><li><strong>Sound &amp; Soul Foodbar</strong>, nummer 4.</li></ul>
         <h2>Bij station Lent</h2>
         <p>Bij station Nijmegen Lent staat <strong>Van der Valk Hotel Nijmegen-Lent</strong> aan het Hertog Eduardplein 4. Er is een restaurant en <strong>Lola's Bar</strong>. Handig voor een etentje met een groep of als je van ver komt.</p>
         <figure><img alt="Station Nijmegen Lent" height="622" loading="lazy" src="../assets/uploads/2026/11/station-nijmegen-lent.webp" width="960"/><figcaption>Station Nijmegen Lent. Aan het plein ernaast staat het Van der Valk Hotel. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Station_Nijmegen_Lent%2C_Nijmegen_Noord.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Meer in de Waalsprong</h2>
-        <ul>
-        <li><strong>Bregje Lent</strong>, Truus Gelsingstraat 305.</li><li><strong>Lent Plaza</strong>, Griftdijk Zuid 125. Onbeperkt sushi en grill. Zie ook <a href="../waarom-is-een-all-you-can-eat-restaurant-in-nijmegen-een-goede-keuze/">all-you-can-eat in Nijmegen</a>.</li><li><strong>De Warmoes</strong>, Griftdijk Noord 11. Een historische tuinderij.</li>
-        </ul>
+        <ul><li><strong>Bregje Lent</strong>, Truus Gelsingstraat 305.</li><li><strong>Lent Plaza</strong>, Griftdijk Zuid 125. Onbeperkt sushi en grill. Zie ook <a href="../waarom-is-een-all-you-can-eat-restaurant-in-nijmegen-een-goede-keuze/">all-you-can-eat in Nijmegen</a>.</li><li><strong>De Warmoes</strong>, Griftdijk Noord 11. Een historische tuinderij.</li></ul>
         <p>Aan de Lentse Plas zit restaurant Moeke. Check de website voor de openingstijden.</p>
         <h2>Meer over Lent</h2>
         <p>Lent is meer dan eten: er is de Spiegelwaal, het stadseiland en een oud dorpshart. Lees alles in <a href="../lent-nijmegen/">Lent, Nijmegen</a>.</p>
@@ -309,7 +311,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

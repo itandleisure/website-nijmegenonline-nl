@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/wijkcentra-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2026/11/daalseweg-nijmegen-oost.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=37">
+  <link rel="stylesheet" href="../assets/css/site.css?v=38">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,37 +157,23 @@
         <p><strong>Een wijkcentrum is de huiskamer van de buurt. Er zijn cursussen, spreekuren, koffieochtenden en clubs, en je kunt er een ruimte huren voor een vergadering of feest. De gemeente Nijmegen heeft 19 wijkcentra. Hier vind je ze per stadsdeel.</strong></p>
         <h2>De wijkcentra per stadsdeel</h2>
         <h3>Centrum en Midden</h3>
-        <ul>
-        <li>'t Oude Weeshuis, Papengas 8 (Centrum)</li><li>De Inloop, Kolpingstraat 2A (Midden)</li><li>'t Hert, Thijmstraat 40 (Midden)</li>
-        </ul>
+        <ul><li>'t Oude Weeshuis, Papengas 8 (Centrum)</li><li>De Inloop, Kolpingstraat 2A (Midden)</li><li>'t Hert, Thijmstraat 40 (Midden)</li></ul>
         <h3>Oost</h3>
-        <ul>
-        <li>Daalsehof, Daalsehof 2</li><li>Ark van Oost, Cipresstraat 154</li><li>Burghardt, Burghardt van den Berghstraat 114</li>
-        </ul>
+        <ul><li>Daalsehof, Daalsehof 2</li><li>Ark van Oost, Cipresstraat 154</li><li>Burghardt, Burghardt van den Berghstraat 114</li></ul>
         <figure><img alt="De Daalseweg in Nijmegen-Oost" height="574" loading="lazy" src="../assets/uploads/2026/11/daalseweg-nijmegen-oost.webp" width="960"/><figcaption>De Daalseweg in Nijmegen-Oost. In dit stadsdeel zitten drie wijkcentra. Foto: Agora, <a href="https://commons.wikimedia.org/wiki/File:Daalseweg_Nijmegen.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h3>Oud-West en Nieuw-West</h3>
-        <ul>
-        <li>Titus Brandsma, Tweede Oude Heselaan 386 (Oud-West)</li><li>Villa Nova, Derde van Hezewijkstraat 2 (Oud-West)</li><li>De Biezantijn, Waterstraat 146 (Oud-West)</li><li>De Schalmei, Symfoniestraat 204 (Nieuw-West)</li><li>Heseweide, Daniëlsplein 3 (Nieuw-West)</li>
-        </ul>
+        <ul><li>Titus Brandsma, Tweede Oude Heselaan 386 (Oud-West)</li><li>Villa Nova, Derde van Hezewijkstraat 2 (Oud-West)</li><li>De Biezantijn, Waterstraat 146 (Oud-West)</li><li>De Schalmei, Symfoniestraat 204 (Nieuw-West)</li><li>Heseweide, Daniëlsplein 3 (Nieuw-West)</li></ul>
         <h3>Zuid</h3>
-        <ul>
-        <li>Hatert, Couwenbergstraat 22</li><li>De Schakel, Archimedesstraat 9</li>
-        </ul>
+        <ul><li>Hatert, Couwenbergstraat 22</li><li>De Schakel, Archimedesstraat 9</li></ul>
         <h3>Dukenburg en Lindenholt</h3>
-        <ul>
-        <li>Dukenburg, Meijhorst 7039</li><li>De Turf, Malvert 5134</li><li>De Brack, Leuvensbroek 1200 (Lindenholt)</li><li>Wijkatelier, Zellersacker 1003 (Lindenholt)</li>
-        </ul>
+        <ul><li>Dukenburg, Meijhorst 7039</li><li>De Turf, Malvert 5134</li><li>De Brack, Leuvensbroek 1200 (Lindenholt)</li><li>Wijkatelier, Zellersacker 1003 (Lindenholt)</li></ul>
         <h3>Noord</h3>
-        <ul>
-        <li>De Klif, Pijlpuntstraat 1</li><li>De Ster, Queenstraat 37B</li>
-        </ul>
+        <ul><li>De Klif, Pijlpuntstraat 1</li><li>De Ster, Queenstraat 37B</li></ul>
         <figure><img alt="Het buurtwinkelcentrum in Meijhorst, Dukenburg" height="720" loading="lazy" src="../assets/uploads/2026/11/meijhorst-buurtwinkelcentrum.webp" width="960"/><figcaption>Het buurtwinkelcentrum in Meijhorst, waar ook Wijkcentrum Dukenburg zit. Foto: Havang(nl), <a href="https://commons.wikimedia.org/wiki/File:Nijmegen_Dukenburg%2C_Wereldwinkel_in_buurtwinkelcentrum_Meijhorst.JPG" rel="noopener" target="_blank">CC0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Een ruimte huren</h2>
         <p>Je huurt een ruimte via de Verhuurbalie van de gemeente, Mariënburg 30. Bel 024 329 33 00 of mail naar <a href="mailto:verhuurwijkcentra@nijmegen.nl">verhuurwijkcentra@nijmegen.nl</a>, op werkdagen van 9.00 tot 17.00 uur. Wil je De Sprok huren, bel dan ook de Verhuurbalie.</p>
         <p>De tarieven per uur voor 2026-2027:</p>
-        <ul>
-        <li>1 tot 25 m²: €6,60</li><li>26 tot 50 m²: €12,60</li><li>51 tot 100 m²: €19,10</li><li>101 tot 150 m²: €25,20</li><li>151 tot 200 m²: €31,40</li><li>201 tot 600 m²: €37,60</li><li>Keuken: €11,60</li>
-        </ul>
+        <ul><li>1 tot 25 m²: €6,60</li><li>26 tot 50 m²: €12,60</li><li>51 tot 100 m²: €19,10</li><li>101 tot 150 m²: €25,20</li><li>151 tot 200 m²: €31,40</li><li>201 tot 600 m²: €37,60</li><li>Keuken: €11,60</li></ul>
         <p>Een professionele keuken is er in De Biezantijn, Dukenburg, Hatert, 't Hert, De Schakel, De Schalmei en het Wijkatelier.</p>
         <h2>Andere buurtplekken</h2>
         <p>Naast de wijkcentra van de gemeente zijn er andere buurtplekken, zoals De Broederij aan de Nieuwstadweg 37 en de Wijkfabriek aan de Koninginnelaan 1 in de Wolfskuil. Voor een grotere zaal: zie <a href="../7x-een-zaal-huren-in-nijmegen/">zaal huren in Nijmegen</a>. Zoek je iets te doen in de wijk? Lees <a href="../tenten-voor-cultuur-en-buurtactiviteiten-in-nijmegen/">cultuur en buurtactiviteiten in Nijmegen</a>.</p>
@@ -325,7 +319,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

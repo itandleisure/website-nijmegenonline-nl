@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -143,11 +151,9 @@
         <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/uitgaan-en-cultuur/">Uitgaan &amp; cultuur</a></div>
         <h1>Hoe het Afrika museum je elke keer weer inspireert</h1>
         <p class="bijgewerkt">Gepubliceerd op 17 oktober 2022, bijgewerkt op 21 oktober 2026</p>
-
-        <div class="gids-kort hub-link"><p><strong>Alles op een rij:</strong> lees ook onze hoofdpagina <a href="../museums-in-nijmegen-wat-ga-jij-ontdekken/">musea in Nijmegen</a>.</p></div>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/museums-nijmegen/">Musea in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2022/10/Afrika-museum-5502.webp" alt="Foto: Afrika Museum - Inspirerend Afrika" width="640" height="392"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="musea"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p><strong>Per 27 november 2023 heeft het Afrika Museum (Wereldmuseum) de deuren gesloten voor het publiek</strong>.</p>
         <p>Het Afrika museum is een museum over de mens. Naast regelmatig wisselende exposities toont het museum traditionele Afrikaanse objecten, een grote collectie hedendaagse Afrikaanse kunst en heeft het voorwerpen die vertellen over de gebruiken en gewoonten van verschillende Afrikaanse volkeren. In het buitenmuseum maakt de bezoeker kennis met de traditionele architectuur van verschillende volkeren uit Ghana, Lesotho, Mali, Kameroen en Benin. In het Afrika Museum ontdek je dat we ondanks de verschillen, allemaal hetzelfde zijn.</p>
@@ -167,7 +173,6 @@
 <h2>Waar kun je nu terecht?</h2>
 <p>Het Afrika Museum is dicht, maar in en rond Nijmegen zijn nog genoeg musea te ontdekken. Denk aan Museum Het Valkhof in het centrum, <a class="bedrijflink" href="../bedrijvengids/museumpark-orientalis/">Museumpark Oriëntalis</a> in Heilig Landstichting en het <a class="bedrijflink" href="../bedrijvengids/vrijheidsmuseum/">Vrijheidsmuseum</a> in Groesbeek. Alle tips vind je in onze gids <a href="../thema/museums-nijmegen/">Musea in Nijmegen</a>.</p>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Musea uitgelicht</h2><div class="bedrijflijst bedrijflijst--uitgelicht"><a class="bedrijfkaart bedrijfkaart--uitgelicht" href="../bedrijvengids/vrijheidsmuseum/" data-kenmerken="kinderen|rondleiding|wisseltentoonstellingen|groepen|online tickets|slecht weer|museumkaart"><img src="../assets/uploads/2023/09/zja-vrijheidsmuseum-groesbeek-8-kleiner.webp" alt="Vrijheidsmuseum" loading="lazy"><span class="bedrijfkaart__tekst"><span class="bedrijfkaart__label">Uitgelicht</span><strong>Vrijheidsmuseum</strong><span>Wylerbaan 4G, 6561 KR Groesbeek</span><span class="bedrijfkaart__kenmerken"><span>kinderen</span><span>rondleiding</span><span>wisseltentoonstellingen</span><span>groepen</span></span><span class="bedrijfkaart__knop">Bekijk aanbod</span></span></a></div><p><a href="../bedrijvengids-categorie/musea/">Bekijk alle 16 musea in Nijmegen</a></p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -302,7 +307,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

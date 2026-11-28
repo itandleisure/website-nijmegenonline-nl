@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -152,22 +160,16 @@
         <p>Na de oorlog verhuisde de universiteit stap voor stap naar het landgoed Heyendael. De medische faculteit was in 1951 als eerste klaar, in 1956 volgde het Sint Radboudziekenhuis, het huidige Radboudumc. Daarna kwamen de andere faculteiten.</p>
         <figure><img alt="Het Erasmusgebouw van de Radboud Universiteit in Nijmegen" height="638" loading="lazy" src="../assets/uploads/2026/11/radboud-erasmusgebouw-nijmegen.webp" width="960"/><figcaption>Het Erasmusgebouw op de campus van de Radboud Universiteit. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Erasmusgebouw_Erasmusplein_1_Radboud_Universiteit_Nijmegen.jpg" rel="noopener" target="_blank">CC BY 3.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>De campus in het kort</h2>
-        <ul>
-        <li><strong>Waar:</strong> in de wijk Heyendaal, tussen de Heyendaalseweg, de Kapittelweg en de Erasmuslaan.</li><li><strong>Wat:</strong> de universiteit, het Radboudumc en een deel van de HAN liggen naast elkaar.</li><li><strong>Studenten:</strong> ruim 23.000 aan de Radboud Universiteit.</li><li><strong>Station:</strong> Nijmegen Heyendaal, aan de spoorlijn naar Venlo, sinds 1972.</li>
-        </ul>
+        <ul><li><strong>Waar:</strong> in de wijk Heyendaal, tussen de Heyendaalseweg, de Kapittelweg en de Erasmuslaan.</li><li><strong>Wat:</strong> de universiteit, het Radboudumc en een deel van de HAN liggen naast elkaar.</li><li><strong>Studenten:</strong> ruim 23.000 aan de Radboud Universiteit.</li><li><strong>Station:</strong> Nijmegen Heyendaal, aan de spoorlijn naar Venlo, sinds 1972.</li></ul>
         <h2>Gebouwen die je moet kennen</h2>
-        <ul>
-        <li><strong>Erasmusgebouw:</strong> het hoogste gebouw van de campus, met de faculteit der Letteren. Je ziet de toren al van ver.</li><li><strong>Huygensgebouw:</strong> het grote gebouw van de bètafaculteit, met natuurkunde, scheikunde, biologie en informatica.</li><li><strong>Grotiusgebouw:</strong> het gebouw van de rechtenfaculteit.</li><li><strong>Spinozagebouw:</strong> hier zitten de sociale wetenschappen.</li><li><strong>Maria Montessorigebouw:</strong> een van de nieuwste gebouwen, met collegezalen en studieplekken.</li><li><strong>Elinor Ostromgebouw:</strong> het gebouw van de Nijmegen School of Management.</li><li><strong>Universiteitsbibliotheek:</strong> met honderden studieplekken, ook voor wie niet aan de Radboud studeert.</li>
-        </ul>
+        <ul><li><strong>Erasmusgebouw:</strong> het hoogste gebouw van de campus, met de faculteit der Letteren. Je ziet de toren al van ver.</li><li><strong>Huygensgebouw:</strong> het grote gebouw van de bètafaculteit, met natuurkunde, scheikunde, biologie en informatica.</li><li><strong>Grotiusgebouw:</strong> het gebouw van de rechtenfaculteit.</li><li><strong>Spinozagebouw:</strong> hier zitten de sociale wetenschappen.</li><li><strong>Maria Montessorigebouw:</strong> een van de nieuwste gebouwen, met collegezalen en studieplekken.</li><li><strong>Elinor Ostromgebouw:</strong> het gebouw van de Nijmegen School of Management.</li><li><strong>Universiteitsbibliotheek:</strong> met honderden studieplekken, ook voor wie niet aan de Radboud studeert.</li></ul>
         <h2>Eten, sporten en ontspannen</h2>
         <p>Op de campus kun je op veel plekken lunchen, van de grote restaurants in de faculteitsgebouwen tot koffiebars. Het <strong>Radboud Sportcentrum</strong> is een groot sportcentrum met binnen- en buitensport voor studenten en medewerkers. Er is ook een botanische tuin, de Hortus, waar je even tot rust komt tussen de colleges. Op de campus worden ook cursussen, lezingen en voorstellingen georganiseerd.</p>
         <figure><img alt="Het beeld Alma Mater op de campus in Nijmegen" height="932" loading="lazy" src="../assets/uploads/2026/11/alma-mater-comeniuslaan.webp" width="960"/><figcaption>Het beeld Alma Mater van Nic Jonk aan de Comeniuslaan. Foto: FakirNL, <a href="https://commons.wikimedia.org/wiki/File:Alma_Mater_door_Nic_Jonk%2C_Comeniuslaan%2C_Nijmegen.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Wonen bij de campus</h2>
         <p>Rond de campus staan grote studentencomplexen, zoals Hoogeveldt, de Proosdij, Sterrenbosch en Nestor. Ook in Nijmegen-Oost en in de wijken Hengstdal en Brakkenstein wonen veel studenten. Op zoek naar een kamer? Lees <a href="../het-geheim-van-een-studentenkamer-vinden-in-nijmegen/">kamer huren in Nijmegen</a>.</p>
         <h2>Zo kom je op de campus</h2>
-        <ul>
-        <li><strong>Trein:</strong> stap op station Nijmegen Centraal over op de sprinter naar Venlo en stap na een paar minuten uit op Nijmegen Heyendaal, midden op de campus.</li><li><strong>Bus:</strong> vanaf het busstation bij het centraal station rijden veel bussen naar de campus en het Radboudumc.</li><li><strong>Fiets:</strong> vanaf het centrum fiets je in zo'n tien minuten naar de campus. Er zijn grote fietsenstallingen. Lees ook <a href="../fietsen-in-nijmegen-ov-fiets-fiets-huren-en-stallen/">fietsen in Nijmegen</a>.</li><li><strong>Auto:</strong> parkeren op de campus is betaald en vaak vol. Kijk bij <a href="../parkeren-in-nijmegen/">parkeren bij het ziekenhuis en de universiteit</a>.</li>
-        </ul>
+        <ul><li><strong>Trein:</strong> stap op station Nijmegen Centraal over op de sprinter naar Venlo en stap na een paar minuten uit op Nijmegen Heyendaal, midden op de campus.</li><li><strong>Bus:</strong> vanaf het busstation bij het centraal station rijden veel bussen naar de campus en het Radboudumc.</li><li><strong>Fiets:</strong> vanaf het centrum fiets je in zo'n tien minuten naar de campus. Er zijn grote fietsenstallingen. Lees ook <a href="../fietsen-in-nijmegen-ov-fiets-fiets-huren-en-stallen/">fietsen in Nijmegen</a>.</li><li><strong>Auto:</strong> parkeren op de campus is betaald en vaak vol. Kijk bij <a href="../parkeren-in-nijmegen/">parkeren bij het ziekenhuis en de universiteit</a>.</li></ul>
         <p>Wil je eerst kennismaken? Lees dan <a href="../open-dagen-in-nijmegen-radboud-han-en-roc/">open dagen in Nijmegen</a>. Meer over studeren in de stad staat in de gids <a href="../thema/studeren-in-nijmegen/">studeren in Nijmegen</a>.</p>
         <h2>Veelgestelde vragen over de Radboud Universiteit</h2>
         <h3>Waar ligt de Radboud Universiteit?</h3>
@@ -311,7 +313,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

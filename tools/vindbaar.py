@@ -151,6 +151,20 @@ def organisatie():
         pad.write_text(nieuw, encoding="utf-8")
 
 
+
+def toerist_regels():
+    """De Engelse en Duitse pagina's voor bezoekers (data/toerist/*.json, gebouwd door tools/toerist.py)."""
+    import json
+    uit = []
+    for taal, kop in (("en", "Visitor guide in English"), ("de", "Reiseführer auf Deutsch")):
+        pad = ROOT / "data" / "toerist" / ("%s.json" % taal)
+        if not pad.exists():
+            continue
+        data = json.loads(pad.read_text(encoding="utf-8"))
+        uit.append("- [%s](%s/%s/): %s" % (kop, SITE, taal, data["home"]["omschrijving"]))
+        for p in data["paginas"]:
+            uit.append("  - [%s](%s/%s/%s/): %s" % (p["kaarttitel"], SITE, taal, p["slug"], p["omschrijving"]))
+    return uit
 # Pagina's met een kort, feitelijk antwoord op de vragen die mensen het vaakst aan AI-assistenten stellen over Nijmegen
 # (onderzoek AI-zoekvolume november 2026). Titel en omschrijving komen uit de pagina zelf.
 PRAKTISCH = ["/openingstijden-centrum-nijmegen/", "/markten-nijmegen/", "/parkeren-in-nijmegen/", "/nijmegen-in-cijfers/",
@@ -167,17 +181,12 @@ def llms_txt(alle):
         "in Nijmegen.",
         "",
         "Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wijchen, Groesbeek, Berg en Dal, "
-        "Beuningen, Lent, Mook en net over de grens Kleef). Voor bezoekers uit het buitenland is er een gids in het Engels "
-        "en een in het Duits. De gidsen worden door de redactie geschreven en bijgehouden.",
+        "Beuningen, Lent, Mook en net over de grens Kleef). Voor bezoekers uit het buitenland zijn er aparte delen in het Engels (/en/) "
+        "en het Duits (/de/). De gidsen worden door de redactie geschreven en bijgehouden.",
         "",
         "## In English / Auf Deutsch",
         "",
-        "- [Things to do in Nijmegen](%s/things-to-do-in-nijmegen/): English visitor guide to Nijmegen, the oldest city "
-        "in the Netherlands: the Valkhof, the Stevenskerk, the Waalbrug and the Second World War, museums, markets, "
-        "nature in the hills and practical tips" % SITE,
-        "- [Nimwegen: Sehenswürdigkeiten und Tipps](%s/nimwegen-tipps-fuer-deutsche-besucher/): deutscher Reiseführer "
-        "für Nimwegen, die älteste Stadt der Niederlande: Sehenswürdigkeiten, Shopping am Sonntag, Markttage, Museen, "
-        "Parken und Anreise aus Deutschland" % SITE,
+    ] + toerist_regels() + [
         "",
         "## Belangrijkste pagina's",
         "",

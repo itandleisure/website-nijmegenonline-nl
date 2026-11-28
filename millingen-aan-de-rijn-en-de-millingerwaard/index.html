@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,9 +156,7 @@
         <div class="inhoud-tekst">
         <p><strong>Millingen aan de Rijn ligt in het oosten van de Ooijpolder, vlak bij de Duitse grens, precies op de plek waar de Rijn Nederland binnenkomt. Het dorp is de toegangspoort tot de Millingerwaard, een van de wildste natuurgebieden van Nederland. Vanuit Nijmegen fiets je er in een uur heen, door een van de mooiste polders van het land.</strong></p>
         <h2>Millingen in het kort</h2>
-        <ul>
-        <li><strong>Gemeente:</strong> Berg en Dal. Tot 2015 was Millingen aan de Rijn een eigen gemeente.</li><li><strong>Ligging:</strong> aan het Bijlandsch Kanaal, het eerste stuk van de Rijn in Nederland, in de streek de Duffelt.</li><li><strong>Afstand:</strong> zo'n twintig kilometer ten oosten van Nijmegen.</li>
-        </ul>
+        <ul><li><strong>Gemeente:</strong> Berg en Dal. Tot 2015 was Millingen aan de Rijn een eigen gemeente.</li><li><strong>Ligging:</strong> aan het Bijlandsch Kanaal, het eerste stuk van de Rijn in Nederland, in de streek de Duffelt.</li><li><strong>Afstand:</strong> zo'n twintig kilometer ten oosten van Nijmegen.</li></ul>
         <h2>Waar komt de Rijn Nederland binnen?</h2>
         <p>Volgens de schoolboekjes komt de Rijn bij Lobith ons land binnen. Maar in Millingen denken ze daar anders over. Vanaf de grens heet het water officieel Bijlandsch Kanaal, en pas bij de gemeentegrens van Millingen is het water helemaal Nederlands. Daarvoor stroomt de rivier half door Duitsland.</p>
         <h2>De Millingerwaard</h2>
@@ -164,9 +170,7 @@
         <h2>Fietsen door de Ooijpolder</h2>
         <p>De mooiste manier om naar Millingen te gaan, is met de fiets door de <a href="../ooijpolder/">Ooijpolder</a>. Je rijdt vanuit Nijmegen via Ooij, Persingen en Leuth over de dijken, met uitzicht over de uiterwaarden. Onderweg kun je stoppen bij een van de cafés en theetuinen. Terug kun je via de heuvels van <a href="../bestemmingen/berg-en-dal/">Berg en Dal</a> rijden, of via <a href="../bestemmingen/kranenburg/">Kranenburg</a> over de grens. Routes vind je bij <a href="../fietsen-langs-knooppunten-rond-nijmegen/">fietsen langs knooppunten</a>.</p>
         <h2>Zo kom je er</h2>
-        <ul>
-        <li><strong>Fiets:</strong> ongeveer een uur vanaf het centrum van Nijmegen, door de Ooijpolder.</li><li><strong>Bus:</strong> er rijden bussen van Nijmegen naar Millingen.</li><li><strong>Auto:</strong> een half uur via de Ooijse dijkwegen of via Kekerdom. In de Millingerwaard zelf kun je niet met de auto komen.</li>
-        </ul>
+        <ul><li><strong>Fiets:</strong> ongeveer een uur vanaf het centrum van Nijmegen, door de Ooijpolder.</li><li><strong>Bus:</strong> er rijden bussen van Nijmegen naar Millingen.</li><li><strong>Auto:</strong> een half uur via de Ooijse dijkwegen of via Kekerdom. In de Millingerwaard zelf kun je niet met de auto komen.</li></ul>
         <h2>Veelgestelde vragen over Millingen aan de Rijn</h2>
         <h3>Bij welke gemeente hoort Millingen aan de Rijn?</h3>
         <p>Sinds 2015 bij de gemeente Berg en Dal, samen met onder meer Groesbeek, Beek, Ooij en Leuth.</p>
@@ -309,7 +313,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

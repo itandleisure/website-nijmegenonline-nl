@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -143,8 +151,6 @@
         <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/overnachten-in-nijmegen/">Overnachten</a></div>
         <h1>Inpaklijst Kamperen – Dit Mag je Niet Vergeten</h1>
         <p class="bijgewerkt">Gepubliceerd op 24 januari 2023, bijgewerkt op 21 oktober 2023</p>
-
-        <div class="gids-kort hub-link"><p><strong>Alles op een rij:</strong> lees ook onze hoofdpagina <a href="../vierdaagsecamping-nijmegen-welke-kies-je/">Vierdaagsecamping in Nijmegen: welke kies je?</a>.</p></div>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/campings-in-nijmegen/">Campings in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2023/01/inpaklijst-overnachten-in-nijmegen-533x400.webp" alt="inpaklijst overnachten in nijmegen" width="533" height="400"></figure>
         <div class="partner-slider" data-plaatsing="blog"></div>
@@ -156,38 +162,26 @@
         <p>Of je nu gaat kamperen in een tent of dat je de caravan meeneemt, er zijn bepaalde zaken die je onder geen beding mag vergeten. Je wilt immers wel goed beslagen ten ijs komen. Onderstaand bespreken we enkele categorieën met een bijbehorende checklist van spullen die jij niet mag vergeten.</p>
         <h2>Persoonlijke documenten</h2>
         <p>Het maakt niet uit of je binnen Nederland blijft of naar het buitenland reist, het is wat ons betreft altijd belangrijk om je persoonlijke documenten mee op reis te nemen. Waar moet je dan zoal aan denken? Onderstaand een handige checklist.</p>
-        <ul>
-        <li><strong><em>Paspoort/ID-kaart</em></strong></li><li><strong><em>Rijbewijs</em></strong></li><li><strong><em>Kentekenbewijs</em></strong></li><li><strong><em>Zorgpas</em></strong></li><li><strong><em>Documenten reisverzekering</em></strong></li><li><strong><em>Bankpas</em></strong></li><li><strong><em>Creditcard</em></strong></li><li><strong><em>Eventuele milieustickers/vignet</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Paspoort/ID-kaart</em></strong></li><li><strong><em>Rijbewijs</em></strong></li><li><strong><em>Kentekenbewijs</em></strong></li><li><strong><em>Zorgpas</em></strong></li><li><strong><em>Documenten reisverzekering</em></strong></li><li><strong><em>Bankpas</em></strong></li><li><strong><em>Creditcard</em></strong></li><li><strong><em>Eventuele milieustickers/vignet</em></strong></li></ul>
         <p>Wanneer je al deze documenten bij je hebt, kun je met een gerust hart gaan kamperen. Jij komt in ieder geval niet voor verrassingen te staan!</p>
         <img alt="toiletspullen inpaklijst" height="480" loading="lazy" src="../assets/uploads/2023/01/toiletspullen-inpaklijst.webp" width="640"/><h2>Toiletartikelen</h2>
         <p>Zowel mannen als vrouwen gebruiken dagelijks diverse verzorgingsproducten. Deze wil je ook tijdens het kamperen natuurlijk bij je hebben. Onderstaand een checklist van toiletartikelen die hoe dan ook ingepakt moeten worden.</p>
-        <ul>
-        <li><strong><em>Tandenborstel + tandpasta</em></strong></li><li><strong><em>Medicijnen</em></strong></li><li><strong><em>Verbanddoos</em></strong></li><li><strong><em>Haarverzorgingsproducten (shampoo/haarlak/gel)</em></strong></li><li><strong><em>Haaraccessoires (borstel/kam/elastiekjes)</em></strong></li><li><strong><em>Douchegel</em></strong></li><li><strong><em>Make-up</em></strong></li><li><strong><em>Deo</em></strong></li><li><strong><em>Scheerapparaat</em></strong></li><li><strong><em>Parfum</em></strong></li><li><strong><em>Zonnebrandcrème</em></strong></li><li><strong><em>Nagelschaar</em></strong></li><li><strong><em>Wc-papier</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Tandenborstel + tandpasta</em></strong></li><li><strong><em>Medicijnen</em></strong></li><li><strong><em>Verbanddoos</em></strong></li><li><strong><em>Haarverzorgingsproducten (shampoo/haarlak/gel)</em></strong></li><li><strong><em>Haaraccessoires (borstel/kam/elastiekjes)</em></strong></li><li><strong><em>Douchegel</em></strong></li><li><strong><em>Make-up</em></strong></li><li><strong><em>Deo</em></strong></li><li><strong><em>Scheerapparaat</em></strong></li><li><strong><em>Parfum</em></strong></li><li><strong><em>Zonnebrandcrème</em></strong></li><li><strong><em>Nagelschaar</em></strong></li><li><strong><em>Wc-papier</em></strong></li></ul>
         <p>De ene vakantieganger zal meer van deze producten nodig hebben dan de ander. Toch zijn dit over het algemeen producten die iedereen dagelijks wel gebruikt.</p>
         <h2>Persoonlijke spullen</h2>
         <p>Tot slot is het natuurlijk ook belangrijk om je persoonlijke spullen niet te vergeten. Wat verstaan we hier precies onder? Laten we eens gaan kijken naar de onderstaande checklist.</p>
-        <ul>
-        <li><strong><em>Kleding (incl. ondergoed, sokken, schoenen)</em></strong></li><li><strong><em>Zwemkleding</em></strong></li><li><strong><em>Sportkleding</em></strong></li><li><strong><em>Zonnebril</em></strong></li><li><strong><em>Badlaken</em></strong></li><li><strong><em>Opladers elektronische apparaten</em></strong></li><li><strong><em>Portemonnee</em></strong></li><li><strong><em>Zaklamp</em></strong></li><li><strong><em>Waterfles</em></strong></li><li><strong><em>Batterijen</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Kleding (incl. ondergoed, sokken, schoenen)</em></strong></li><li><strong><em>Zwemkleding</em></strong></li><li><strong><em>Sportkleding</em></strong></li><li><strong><em>Zonnebril</em></strong></li><li><strong><em>Badlaken</em></strong></li><li><strong><em>Opladers elektronische apparaten</em></strong></li><li><strong><em>Portemonnee</em></strong></li><li><strong><em>Zaklamp</em></strong></li><li><strong><em>Waterfles</em></strong></li><li><strong><em>Batterijen</em></strong></li></ul>
         <p>Diverse soorten kleding zijn absoluut belangrijk wanneer je gaat kamperen. Je weet immers nooit zeker wat voor weer het wordt, en je wilt natuurlijk overal zo goed mogelijk op voorbereid zijn. Met de bovenstaande checklist gaat dat zeker lukken!</p>
         <img alt="inpaklijst tent" height="480" loading="lazy" src="../assets/uploads/2023/01/inpaklijst-tent.webp" width="640"/><h2><strong>Checklist kamperen in een tent</strong></h2>
         <p>Ben jij een fanatiek kampeerder, en slaap je het liefst in een tent? Dan is deze checklist voor jou. Wij vertellen je precies welke items niet mogen ontbreken wanneer je inpakt voor een kampeervakantie met de tent.</p>
-        <ul>
-        <li><strong><em>Tent (incl. frame/tentstokken)</em></strong></li><li><strong><em>Haringen</em></strong></li><li><strong><em>Pomp</em></strong></li><li><strong><em>Hamer</em></strong></li><li><strong><em>Duct tape</em></strong></li><li><strong><em>Grondzeil</em></strong></li><li><strong><em>Luchtbed</em></strong></li><li><strong><em>Dekbed/slaapzak</em></strong></li><li><strong><em>Kussen</em></strong></li><li><strong><em>Tafel</em></strong></li><li><strong><em>Stoelen</em></strong></li><li><strong><em>Wereldstekker</em></strong></li><li><strong><em>Waslijn</em></strong></li><li><strong><em>Parasol</em></strong></li><li><strong><em>Koelbox</em></strong></li><li><strong><em>Jerrycan</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Tent (incl. frame/tentstokken)</em></strong></li><li><strong><em>Haringen</em></strong></li><li><strong><em>Pomp</em></strong></li><li><strong><em>Hamer</em></strong></li><li><strong><em>Duct tape</em></strong></li><li><strong><em>Grondzeil</em></strong></li><li><strong><em>Luchtbed</em></strong></li><li><strong><em>Dekbed/slaapzak</em></strong></li><li><strong><em>Kussen</em></strong></li><li><strong><em>Tafel</em></strong></li><li><strong><em>Stoelen</em></strong></li><li><strong><em>Wereldstekker</em></strong></li><li><strong><em>Waslijn</em></strong></li><li><strong><em>Parasol</em></strong></li><li><strong><em>Koelbox</em></strong></li><li><strong><em>Jerrycan</em></strong></li></ul>
         <p>Sommige items op deze lijst zullen wellicht niet relevant zijn voor jou. Je hebt immers geen tentstokken nodig wanneer je een volledig opblaasbare tent hebt. Toch is het gros van de items op deze lijst zeer nuttig tijdens het kamperen.</p>
         <p>Er moet natuurlijk ook gegeten worden op de camping. Het is dan ook handig om keukengerei mee te nemen. Alhoewel de benodigde tools zullen afhangen van jouw persoonlijke wensen, hebben we hieronder een lijstje opgesteld met de belangrijkste zaken.</p>
-        <ul>
-        <li><strong><em>Afwas spulletjes</em></strong></li><li><strong><em>Bekers</em></strong></li><li><strong><em>Bestek</em></strong></li><li><strong><em>Borden</em></strong></li><li><strong><em>Pannen</em></strong></li><li><strong><em>Koffiezetapparaat</em></strong></li><li><strong><em>Waterkoker</em></strong></li><li><strong><em>Maatbeker</em></strong></li><li><strong><em>Spatel</em></strong></li><li><strong><em>Theedoeken</em></strong></li><li><strong><em>Vuilniszakken</em></strong></li><li><strong><em>Kruiden</em></strong></li><li><strong><em>Kooktoestel</em></strong></li><li><strong><em>Lucifers</em></strong></li><li><strong><em>Snijplank</em></strong></li><li><strong><em>Schaar</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Afwas spulletjes</em></strong></li><li><strong><em>Bekers</em></strong></li><li><strong><em>Bestek</em></strong></li><li><strong><em>Borden</em></strong></li><li><strong><em>Pannen</em></strong></li><li><strong><em>Koffiezetapparaat</em></strong></li><li><strong><em>Waterkoker</em></strong></li><li><strong><em>Maatbeker</em></strong></li><li><strong><em>Spatel</em></strong></li><li><strong><em>Theedoeken</em></strong></li><li><strong><em>Vuilniszakken</em></strong></li><li><strong><em>Kruiden</em></strong></li><li><strong><em>Kooktoestel</em></strong></li><li><strong><em>Lucifers</em></strong></li><li><strong><em>Snijplank</em></strong></li><li><strong><em>Schaar</em></strong></li></ul>
         <p>Naast het inpakken van keukengerei, moeten er natuurlijk ook boodschappen worden gedaan. Zorg hierbij dat je in ieder geval de belangrijkste producten in huis haalt. Denk bijvoorbeeld aan thee, koffie, suiker, brood, boter, beleg en diverse éénpansgerechten.</p>
         <img alt="inpaklijst caravan" height="480" loading="lazy" src="../assets/uploads/2023/01/inpaklijst-caravan.webp" width="640"/><h2><strong>Checklist kamperen met een caravan</strong></h2>
         <p>Sommige mensen vinden het slapen in een tentje toch net een stap te ver, en vertoeven liever in een caravan. Hoor jij ook bij deze groep mensen? Dan ben je ongetwijfeld benieuwd wat je allemaal moet inpakken voor een kampeervakantie met de caravan. Onderstaand de belangrijkste items.</p>
-        <ul>
-        <li><strong><em>Voortent</em></strong></li><li><strong><em>Reservesleutel caravan/auto</em></strong></li><li><strong><em>Bijzet tent</em></strong></li><li><strong><em>Luifel</em></strong></li><li><strong><em>Gasflessen</em></strong></li><li><strong><em>Reserve verlichting</em></strong></li><li><strong><em>Wielklem</em></strong></li><li><strong><em>Grondzeil</em></strong></li><li><strong><em>CAI kabel</em></strong></li><li><strong><em>Kabelhaspel</em></strong></li><li><strong><em>Aardlekschakelaar</em></strong></li><li><strong><em>Hulpspiegels auto</em></strong></li><li><strong><em>Krik</em></strong></li><li><strong><em>Campingstekker</em></strong></li>
-        </ul>
+        <ul><li><strong><em>Voortent</em></strong></li><li><strong><em>Reservesleutel caravan/auto</em></strong></li><li><strong><em>Bijzet tent</em></strong></li><li><strong><em>Luifel</em></strong></li><li><strong><em>Gasflessen</em></strong></li><li><strong><em>Reserve verlichting</em></strong></li><li><strong><em>Wielklem</em></strong></li><li><strong><em>Grondzeil</em></strong></li><li><strong><em>CAI kabel</em></strong></li><li><strong><em>Kabelhaspel</em></strong></li><li><strong><em>Aardlekschakelaar</em></strong></li><li><strong><em>Hulpspiegels auto</em></strong></li><li><strong><em>Krik</em></strong></li><li><strong><em>Campingstekker</em></strong></li></ul>
         <p>Al deze items zijn relevant wanneer je met de caravan op vakantie gaat. Echter raden wij je ook aan om de eerdere checklist voor reizigers met de tent door te lezen. In deze lijst staan namelijk ook diverse items die kampeerders met de caravan zonder twijfel nodig zullen hebben. Je doet er goed aan om alle checklists in dit artikel grondig door te nemen, zodat jij goed voorbereid op pad gaat wanneer je gaat overnachten in Nijmegen.</p>
         </div>
       </article>
@@ -251,9 +245,10 @@
       <section class="gerelateerd" aria-labelledby="meer-lezen">
         <h2 id="meer-lezen">Meer uit de gids Campings in Nijmegen</h2>
         <div class="raster">
+          <article class="kaart"><a href="../de-leukste-vakantieparken-in-nijmegen-vind-je-hier/"><img src="../assets/uploads/2023/01/vakantiepark-in-nijmegen-533x400.webp" alt="De Leukste Vakantieparken in Nijmegen Vind je Hier" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De Leukste Vakantieparken in Nijmegen Vind je Hier</h3><p>Wil jij er binnenkort in eigen land op uit? Dan dien je Nijmegen absoluut in overweging te nemen als jouw vakantiebestemming. Het is een prachtige stad…</p></div></a></article>
           <article class="kaart"><a href="../de-5-leukste-camperplaatsen-in-nijmegen/"><img src="../assets/uploads/2022/12/camperplaats-in-nijmegen-533x400.webp" alt="De 5 Leukste Camperplaatsen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 5 Leukste Camperplaatsen in Nijmegen</h3><p>Houd jij van kamperen, maar gaat het slapen in een tent jou toch net een stapje te ver? Dan kun je ervoor kiezen om met de camper uit kamperen te gaan. Op…</p></div></a></article>
           <article class="kaart"><a href="../campings-rond-nijmegen/"><img src="../assets/uploads/2022/12/nijmegen-camping-533x400.webp" alt="Campings rond Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Campings rond Nijmegen</h3><p>Ben jij een echte kampeerliefhebber? Kom dan eens kijken in en rondom Nijmegen. Zeker weten dat je daar op één van de vele campings een heerlijk plekje…</p></div></a></article>
-          <article class="kaart"><a href="../kamperen-in-groesbeek-en-berg-en-dal/"><img src="../assets/uploads/2026/11/groesbeek-heuvelpanorama.webp" alt="Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen</h3><p>De heuvels tussen Nijmegen, Berg en Dal en Groesbeek zijn een van de mooiste stukjes van Nederland om te kamperen. Je zit in het bos of tussen de…</p></div></a></article>
+          <article class="kaart"><a href="../kamperen-in-groesbeek-en-berg-en-dal/"><img src="../assets/uploads/2026/11/vierdaagsecamping-nijmegen-tenten.webp" alt="Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen</h3><p>De heuvels tussen Nijmegen, Berg en Dal en Groesbeek zijn een van de mooiste stukjes van Nederland om te kamperen. Je zit in het bos of tussen de…</p></div></a></article>
         </div>
         <p class="gids-verder"><a href="../thema/campings-in-nijmegen/">Bekijk de hele gids Campings in Nijmegen</a></p>
       </section>
@@ -323,7 +318,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");
