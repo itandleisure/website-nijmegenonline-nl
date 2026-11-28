@@ -82,6 +82,15 @@ def punten(root):
     return groepen, lijst
 
 
+PLATTEGROND = """      <section class="inhoud-tekst">
+        <h2>Plattegrond van het centrum van Nijmegen</h2>
+        <p>Het centrum van Nijmegen is klein genoeg om te lopen. Van het station loop je in zo'n kwartier via Plein 1944 en de Broerstraat naar de Grote Markt. Daar begint de oude stad: de Stevenskerk, de Waalkade langs de rivier en het Valkhofpark liggen op een paar minuten van elkaar. De winkelstraten, zoals de Broerstraat, de Lange Hezelstraat en de Ziekerstraat, lopen tussen Plein 1944 en de Grote Markt.</p>
+        <p>Zet op de kaart hierboven alleen de groep Parkeren en station aan, dan zie je in één oogopslag waar de parkeergarages liggen. Meer over tarieven lees je bij <a href="../parkeren-in-nijmegen/">parkeren in Nijmegen</a>. Wat je onderweg kunt doen, staat bij <a href="../wat-te-doen-in-nijmegen/">wat te doen in Nijmegen</a> en in onze gids <a href="../thema/centrum-nijmegen/">het centrum van Nijmegen</a>.</p>
+        <h2>Map of Nijmegen</h2>
+        <p>Looking for a map of Nijmegen? This interactive map shows the main sights, parks, museums, theatres, hotels, car parks and the railway station. Click a point for details; the names of streets and places are in Dutch.</p>
+      </section>"""
+
+
 def pagina():
     root = "../"
     canonical = "%s/%s/" % (SITE, SLUG)
@@ -96,14 +105,15 @@ def pagina():
         {"@type": "ListItem", "position": 2, "name": "Plan je bezoek", "item": SITE + "/plan-je-bezoek/"},
         {"@type": "ListItem", "position": 3, "name": "Kaart", "item": canonical}]}
     extra = LEAFLET + '\n  <script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
-    out = [kop("Kaart van Nijmegen: bezienswaardigheden, musea en parkeren",
-               "Kaart van Nijmegen voor bezoekers: bezienswaardigheden, parken, musea, theaters, hotels, parkeergarages en het station.",
+    out = [kop("Kaart en plattegrond van Nijmegen: bezienswaardigheden en parkeren",
+               "Interactieve kaart en plattegrond van Nijmegen voor bezoekers: bezienswaardigheden, parken, musea, theaters, hotels, parkeergarages en het station. Ook als map in het Engels te gebruiken.",
                canonical, root, None, extra)]
     out.append('  <main class="artikel-wrap">\n    <div class="container">')
     out.append('      <div class="kruimelpad"><a href="../">Home</a> › <a href="../plan-je-bezoek/">Plan je bezoek</a> › Kaart</div>')
-    out.append('      <header class="rubriek-kop">\n        <h1>Kaart van Nijmegen</h1>\n'
+    out.append('      <header class="rubriek-kop">\n        <h1>Kaart en plattegrond van Nijmegen</h1>\n'
                '        <p>Alles wat je als bezoeker wilt vinden op één kaart: bezienswaardigheden, parken, musea, theaters, hotels, '
-               'parkeergarages en het station. Zet met de knoppen groepen aan of uit en klik op een punt voor meer informatie.</p>\n      </header>')
+               'parkeergarages en het station. Zet met de knoppen groepen aan of uit en klik op een punt voor meer informatie. '
+               'Op je telefoon gebruik je deze plattegrond van Nijmegen ook onderweg.</p>\n      </header>')
     out.append('      <div id="kaartgroepen" class="kaartgroepen"></div>')
     out.append('      <div id="gidskaart" class="gidskaart stadskaart" role="region" aria-label="Kaart van Nijmegen"></div>')
     out.append('      <script type="application/json" id="kaartdata">%s</script>' % data)
@@ -114,6 +124,7 @@ def pagina():
         out.append('        <h3>%s</h3>\n        <ul>%s</ul>' % (esc(g), "".join(
             '<li><a href="%s">%s</a> <span>%s</span></li>' % (esc(p[3]), esc(p[0]), esc(p[4])) for p in lijst if p[5] == g)))
     out.append("      </section>")
+    out.append(PLATTEGROND)
     out.append("    </div>\n  </main>")
     out.append(VOET)
     return "\n".join(out)
