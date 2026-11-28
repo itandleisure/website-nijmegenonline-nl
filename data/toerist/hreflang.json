@@ -17,10 +17,27 @@
   "nl": "/",
   "x-default": "/"
  },
+ "/de/anreise-nach-nijmegen/": {
+  "de": "/de/anreise-nach-nijmegen/",
+  "en": "/en/getting-to-nijmegen/",
+  "x-default": "/en/getting-to-nijmegen/"
+ },
  "/de/ausfluege-rund-um-nijmegen/": {
   "de": "/de/ausfluege-rund-um-nijmegen/",
   "en": "/en/day-trips-from-nijmegen/",
   "x-default": "/en/day-trips-from-nijmegen/"
+ },
+ "/de/doornroosje-nijmegen/": {
+  "de": "/de/doornroosje-nijmegen/",
+  "en": "/en/doornroosje-nijmegen/",
+  "nl": "/doornroosje-nijmegen/",
+  "x-default": "/doornroosje-nijmegen/"
+ },
+ "/de/nec-nijmegen/": {
+  "de": "/de/nec-nijmegen/",
+  "en": "/en/nec-nijmegen-football/",
+  "nl": "/goffertstadion-nijmegen/",
+  "x-default": "/goffertstadion-nijmegen/"
  },
  "/de/nijmegen-hotels/": {
   "de": "/de/nijmegen-hotels/",
@@ -68,11 +85,23 @@
   "nl": "/kerstmarkten-in-nijmegen/",
   "x-default": "/kerstmarkten-in-nijmegen/"
  },
+ "/de/sanadome-nijmegen/": {
+  "de": "/de/sanadome-nijmegen/",
+  "en": "/en/sanadome-nijmegen/",
+  "nl": "/sauna-nijmegen/",
+  "x-default": "/sauna-nijmegen/"
+ },
  "/de/vierdaagse-nijmegen/": {
   "de": "/de/vierdaagse-nijmegen/",
   "en": "/en/four-days-marches-nijmegen/",
   "nl": "/vierdaagse-2027/",
   "x-default": "/vierdaagse-2027/"
+ },
+ "/doornroosje-nijmegen/": {
+  "de": "/de/doornroosje-nijmegen/",
+  "en": "/en/doornroosje-nijmegen/",
+  "nl": "/doornroosje-nijmegen/",
+  "x-default": "/doornroosje-nijmegen/"
  },
  "/en/": {
   "de": "/de/",
@@ -91,11 +120,22 @@
   "en": "/en/day-trips-from-nijmegen/",
   "x-default": "/en/day-trips-from-nijmegen/"
  },
+ "/en/doornroosje-nijmegen/": {
+  "de": "/de/doornroosje-nijmegen/",
+  "en": "/en/doornroosje-nijmegen/",
+  "nl": "/doornroosje-nijmegen/",
+  "x-default": "/doornroosje-nijmegen/"
+ },
  "/en/four-days-marches-nijmegen/": {
   "de": "/de/vierdaagse-nijmegen/",
   "en": "/en/four-days-marches-nijmegen/",
   "nl": "/vierdaagse-2027/",
   "x-default": "/vierdaagse-2027/"
+ },
+ "/en/getting-to-nijmegen/": {
+  "de": "/de/anreise-nach-nijmegen/",
+  "en": "/en/getting-to-nijmegen/",
+  "x-default": "/en/getting-to-nijmegen/"
  },
  "/en/hotels-in-nijmegen/": {
   "de": "/de/nijmegen-hotels/",
@@ -108,6 +148,12 @@
   "en": "/en/museums-in-nijmegen/",
   "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/",
   "x-default": "/musea-in-nijmegen-welk-museum-past-bij-jou/"
+ },
+ "/en/nec-nijmegen-football/": {
+  "de": "/de/nec-nijmegen/",
+  "en": "/en/nec-nijmegen-football/",
+  "nl": "/goffertstadion-nijmegen/",
+  "x-default": "/goffertstadion-nijmegen/"
  },
  "/en/nijmegen-bridge-ww2/": {
   "en": "/en/nijmegen-bridge-ww2/",
@@ -125,6 +171,12 @@
   "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/",
   "x-default": "/de-10-beste-restaurants-in-nijmegen-centrum/"
  },
+ "/en/sanadome-nijmegen/": {
+  "de": "/de/sanadome-nijmegen/",
+  "en": "/en/sanadome-nijmegen/",
+  "nl": "/sauna-nijmegen/",
+  "x-default": "/sauna-nijmegen/"
+ },
  "/en/shopping-in-nijmegen/": {
   "de": "/de/nijmegen-shopping/",
   "en": "/en/shopping-in-nijmegen/",
@@ -136,6 +188,12 @@
   "en": "/en/things-to-do-in-nijmegen/",
   "nl": "/wat-te-doen-in-nijmegen/",
   "x-default": "/wat-te-doen-in-nijmegen/"
+ },
+ "/goffertstadion-nijmegen/": {
+  "de": "/de/nec-nijmegen/",
+  "en": "/en/nec-nijmegen-football/",
+  "nl": "/goffertstadion-nijmegen/",
+  "x-default": "/goffertstadion-nijmegen/"
  },
  "/hotel-in-nijmegen-waar-slaap-je-het-best/": {
   "de": "/de/nijmegen-hotels/",
@@ -175,6 +233,12 @@
   "de": "/de/nijmegen-parken/",
   "nl": "/parkeren-in-nijmegen/",
   "x-default": "/parkeren-in-nijmegen/"
+ },
+ "/sauna-nijmegen/": {
+  "de": "/de/sanadome-nijmegen/",
+  "en": "/en/sanadome-nijmegen/",
+  "nl": "/sauna-nijmegen/",
+  "x-default": "/sauna-nijmegen/"
  },
  "/vierdaagse-2027/": {
   "de": "/de/vierdaagse-nijmegen/",

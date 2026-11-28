@@ -242,8 +242,8 @@
    "licentie": "CC BY-SA 4.0",
    "bijschrift": "Foto: Roger Veringmeier, CC BY-SA 4.0, via Wikimedia Commons",
    "toestemming": "vrije licentie",
-   "status": "kandidaat",
-   "opmerking": "",
+   "status": "gebruikt",
+   "opmerking": "Toeristenpagina /en/nec-nijmegen-football/, /de/nec-nijmegen/",
    "gevonden": "2026-11-03"
   },
   {
@@ -309,8 +309,8 @@
    "licentie": "CC BY-SA 4.0",
    "bijschrift": "Foto: Agora, CC BY-SA 4.0, via Wikimedia Commons",
    "toestemming": "vrije licentie",
-   "status": "kandidaat",
-   "opmerking": "",
+   "status": "gebruikt",
+   "opmerking": "Toeristenpagina /en/doornroosje-nijmegen/, /de/doornroosje-nijmegen/",
    "gevonden": "2026-11-03"
   },
   {
@@ -2289,6 +2289,20 @@
    "toestemming": "vrije licentie",
    "status": "gebruikt",
    "opmerking": "Artikel /lokaal-nieuws-in-nijmegen/",
+   "gevonden": "2026-11-28"
+  },
+  {
+   "id": "sanadome",
+   "plek": "Sanadome Hotel & Spa in Nijmegen",
+   "gidsen": [],
+   "bron": "Wikimedia Commons",
+   "bestand": "https://commons.wikimedia.org/wiki/File:Sanadome.jpg",
+   "maker": "Agora",
+   "licentie": "CC BY-SA 4.0",
+   "bijschrift": "Foto: Agora, CC BY-SA 4.0, via Wikimedia Commons",
+   "toestemming": "vrije licentie",
+   "status": "gebruikt",
+   "opmerking": "Toeristenpagina /en/sanadome-nijmegen/, /de/sanadome-nijmegen/",
    "gevonden": "2026-11-28"
   }
  ],

@@ -19,6 +19,9 @@ Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wij
   - [Shopping](https://www.nijmegenonline.nl/en/shopping-in-nijmegen/): Shopping in Nijmegen: shops open every Sunday, late shopping on Thursday, the best shopping streets, the Monday and Saturday markets and opening hours on public holidays.
   - [Christmas markets](https://www.nijmegenonline.nl/en/christmas-market-nijmegen/): Christmas markets in and around Nijmegen in 2026: Winterburg in the Kronenburgerpark with an ice rink, the Route of Light, the Feest van Licht and the markets in Kleve and Goch.
   - [Day trips from Nijmegen](https://www.nijmegenonline.nl/en/day-trips-from-nijmegen/): The best day trips from Nijmegen: the Ooijpolder by bike, the hills of Berg en Dal and the Duivelsberg, Groesbeek, the Mookerheide, Arnhem and Kleve in Germany.
+  - [NEC Nijmegen football](https://www.nijmegenonline.nl/en/nec-nijmegen-football/): Going to see NEC Nijmegen? The club, the Goffert stadium in the Goffertpark, how to get there on match day, tickets and what to combine it with.
+  - [Doornroosje concerts](https://www.nijmegenonline.nl/en/doornroosje-nijmegen/): Doornroosje is Nijmegen's pop venue, right next to the station. The halls, tickets, age limits, paying cashless, the cloakroom and accessibility.
+  - [Sanadome thermal baths](https://www.nijmegenonline.nl/en/sanadome-nijmegen/): Sanadome in Nijmegen has thermal baths fed by its own springs, a spa and a hotel. Opening hours, the rules on swimwear and children, parking and Thermen Berendonck nearby.
 - [Reiseführer auf Deutsch](https://www.nijmegenonline.nl/de/): Nijmegen besuchen: Sehenswürdigkeiten, Altstadt, Shopping am Sonntag, Markt, Parken, Restaurants, Hotels, Strand und Weihnachtsmarkt. Der Reiseführer auf Deutsch.
   - [Sehenswürdigkeiten](https://www.nijmegenonline.nl/de/nijmegen-sehenswuerdigkeiten/): Die schönsten Sehenswürdigkeiten in Nijmegen (Nimwegen): Valkhof, Stevenskirche, Grote Markt, Waalbrücke, Museen, Altstadt und Ausflüge, mit praktischen Tipps.
   - [Die Altstadt](https://www.nijmegenonline.nl/de/nijmegen-altstadt/): Ein Rundgang durch die Altstadt von Nijmegen: Grote Markt, Stevenskirche, Lange Hezelstraat, Valkhof, Waalkade und Kronenburgerpark, mit Karte der schönsten Straßen.
@@ -32,6 +35,10 @@ Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wij
   - [Museen](https://www.nijmegenonline.nl/de/nijmegen-museen/): Die besten Museen in und um Nijmegen: Valkhof Museum, De Bastei, Museumpark Orientalis, Vrijheidsmuseum in Groesbeek und Velorama, mit Öffnungszeiten und Preisen.
   - [Vierdaagse (Nimwegenmarsch)](https://www.nijmegenonline.nl/de/vierdaagse-nijmegen/): Der Internationale Vierdaagse, auch Nimwegenmarsch genannt, findet vom 20. bis 23. Juli 2027 statt. Termine, Strecken, Anmeldung, Zuschauen und die Vierdaagsefeesten.
   - [Ausflüge](https://www.nijmegenonline.nl/de/ausfluege-rund-um-nijmegen/): Die schönsten Ausflüge rund um Nijmegen: Ooijpolder, Berg en Dal und Duivelsberg, Groesbeek mit Weinbergen und Freiheitsmuseum, Mookerheide und Sint-Jansberg.
+  - [NEC Nijmegen](https://www.nijmegenonline.nl/de/nec-nijmegen/): NEC Nijmegen live erleben: der Verein, das Goffertstadion im Goffertpark, Anreise am Spieltag, Tickets und was Sie damit verbinden können.
+  - [Doornroosje](https://www.nijmegenonline.nl/de/doornroosje-nijmegen/): Doornroosje ist der Musikclub von Nijmegen, direkt am Bahnhof. Säle, Tickets, Altersgrenzen, bargeldlos bezahlen, Garderobe und Barrierefreiheit.
+  - [Sanadome Therme](https://www.nijmegenonline.nl/de/sanadome-nijmegen/): Das Sanadome in Nijmegen hat eine Therme mit Wasser aus eigenen Quellen, ein Spa und ein Hotel. Öffnungszeiten, Badekleidung, Kinder, Parken und die Thermen Berendonck in der Nähe.
+  - [Anreise nach Nijmegen](https://www.nijmegenonline.nl/de/anreise-nach-nijmegen/): So kommen Sie nach Nijmegen: mit dem Zug über Arnhem, mit dem Bus ab Kleve, mit dem Auto über A3 oder A57, vom Flughafen Weeze und unterwegs in der Stadt.
 
 ## Belangrijkste pagina's
 

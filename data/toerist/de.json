@@ -10,8 +10,9 @@
   "groepen": [
    {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand"]},
    {"id": "einkaufen", "naam": "Einkaufen", "intro": "Shopping am Sonntag und der Wochenmarkt.", "paginas": ["nijmegen-shopping", "nijmegen-markt"]},
-   {"id": "planen", "naam": "Ihren Besuch planen", "intro": "Parken, essen und übernachten.", "paginas": ["nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels"]},
-   {"id": "veranstaltungen", "naam": "Veranstaltungen", "intro": "Die zwei Höhepunkte des Jahres.", "paginas": ["nijmegen-weihnachtsmarkt", "vierdaagse-nijmegen"]}
+   {"id": "planen", "naam": "Ihren Besuch planen", "intro": "Anreise, parken, essen und übernachten.", "paginas": ["anreise-nach-nijmegen", "nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels"]},
+   {"id": "veranstaltungen", "naam": "Veranstaltungen", "intro": "Die zwei Höhepunkte des Jahres.", "paginas": ["nijmegen-weihnachtsmarkt", "vierdaagse-nijmegen"]},
+   {"id": "freizeit", "naam": "Fußball, Konzerte und Wellness", "intro": "Ein Spiel im Goffertstadion, ein Konzert bei Doornroosje oder ein Tag in der Therme.", "paginas": ["nec-nijmegen", "doornroosje-nijmegen", "sanadome-nijmegen"]}
   ],
   "praktisch": {
    "id": "praktisch",
@@ -285,6 +286,90 @@
     ["Gibt es Berge bei Nijmegen?", "Ja, zumindest für niederländische Verhältnisse. Der Höhenzug zwischen Nijmegen, Berg en Dal und Groesbeek erreicht rund 90 Meter, mit steilen Waldwegen und weitem Blick über die Flusslandschaft."],
     ["Warum gehörte der Duivelsberg zu Deutschland?", "Der Duivelsberg, auf Deutsch Wylerberg, gehörte bis 1949 zum deutschen Dorf Wyler. Nach dem Krieg kam er zu den Niederlanden."],
     ["Wie kommt man ohne Auto nach Berg en Dal?", "Mit dem Bus 8 ab Bahnhof Nijmegen in etwa 20 Minuten."]
+   ]
+  },
+  {
+   "slug": "nec-nijmegen",
+   "titel": "NEC Nijmegen: Fußball im Stadion De Goffert",
+   "seo_titel": "NEC Nijmegen: Stadion, Tickets und Anreise zum Spiel",
+   "omschrijving": "NEC Nijmegen live erleben: der Verein, das Goffertstadion im Goffertpark, Anreise am Spieltag, Tickets und was Sie damit verbinden können.",
+   "kaarttitel": "NEC Nijmegen",
+   "kort": "Der Fußballverein der Stadt spielt in einem Stadion mitten im Park. Anreise und Tickets.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "goffertstadion", "alt": "Der Haupteingang des Goffertstadions von NEC Nijmegen", "tekst": "Das Goffertstadion, die Heimat von NEC."},
+   "fotos": [
+    {"id": "goffertpark", "alt": "Rasen und Bäume im Goffertpark", "tekst": "Der Goffertpark rund um das Stadion."}
+   ],
+   "vertalingen": {"en": "nec-nijmegen-football", "nl": "/goffertstadion-nijmegen/"},
+   "verder": ["anreise-nach-nijmegen", "nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels"],
+   "faq": [
+    ["Wo spielt NEC Nijmegen?", "Im Goffertstadion (Stadion De Goffert), Stadionplein 1, mitten im Goffertpark, etwa 3 km südwestlich der Innenstadt."],
+    ["Wie viele Zuschauer passen ins Stadion?", "Etwa 12.500. Der Verein hat das Stadion 2025 von der Stadt gekauft und will es auf rund 17.500 bis 20.000 Plätze erweitern."],
+    ["Wie komme ich am Spieltag zum Stadion?", "Mit dem Rad oder mit dem Zug bis zum Bahnhof Nijmegen Goffert, von dort etwa zehn Minuten zu Fuß. Parken im Park ist an Spieltagen nicht möglich."],
+    ["Wo kaufe ich Tickets für NEC?", "Über die offizielle Website von NEC. Kaufen Sie nur beim Verein, dann haben Sie sicher einen gültigen Platz."]
+   ]
+  },
+  {
+   "slug": "doornroosje-nijmegen",
+   "titel": "Doornroosje: Konzerte und Clubnächte in Nijmegen",
+   "seo_titel": "Doornroosje Nijmegen: Konzerte, Tickets und Tipps",
+   "omschrijving": "Doornroosje ist der Musikclub von Nijmegen, direkt am Bahnhof. Säle, Tickets, Altersgrenzen, bargeldlos bezahlen, Garderobe und Barrierefreiheit.",
+   "kaarttitel": "Doornroosje",
+   "kort": "Der Musikclub von Nijmegen, wenige Minuten vom Bahnhof. Tickets, Altersgrenzen und praktische Tipps.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "doornroosje", "alt": "Das Gebäude von Doornroosje am Stationsplein in Nijmegen", "tekst": "Doornroosje, direkt am Bahnhof Nijmegen."},
+   "fotos": [
+    {"id": "talia-stationsplein", "alt": "Die Statue Talia vor Doornroosje", "tekst": "Die Statue Talia auf dem Platz vor dem Club."}
+   ],
+   "vertalingen": {"en": "doornroosje-nijmegen", "nl": "/doornroosje-nijmegen/"},
+   "verder": ["anreise-nach-nijmegen", "nijmegen-restaurants", "nijmegen-hotels", "nijmegen-sehenswuerdigkeiten"],
+   "faq": [
+    ["Wo ist Doornroosje?", "Am Stationsplein 11, direkt neben dem Bahnhof Nijmegen."],
+    ["Gibt es eine Altersgrenze?", "Für die meisten Konzerte nicht, aber Kinder unter 14 Jahren nur in Begleitung eines Erwachsenen. Dance-Abende ab 16 Jahren. Unter 18 gibt es keinen Alkohol."],
+    ["Kann man bei Doornroosje bar bezahlen?", "Nein. Kasse und Bars sind bargeldlos: Sie zahlen mit Karte oder Handy."],
+    ["Gibt es eine Garderobe?", "Ja, eine kostenlose, bewachte Garderobe. Außerdem gibt es kostenpflichtige Schließfächer."]
+   ]
+  },
+  {
+   "slug": "sanadome-nijmegen",
+   "titel": "Sanadome Nijmegen: Therme, Spa und Hotel",
+   "seo_titel": "Sanadome Nijmegen: Therme, Öffnungszeiten und Regeln",
+   "omschrijving": "Das Sanadome in Nijmegen hat eine Therme mit Wasser aus eigenen Quellen, ein Spa und ein Hotel. Öffnungszeiten, Badekleidung, Kinder, Parken und die Thermen Berendonck in der Nähe.",
+   "kaarttitel": "Sanadome Therme",
+   "kort": "Warmes Salzwasser, Dampfbäder und ein Thermengarten am Waldrand von Nijmegen.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "sanadome", "alt": "Das Gebäude von Sanadome Hotel und Spa in Nijmegen", "tekst": "Das Sanadome in Nijmegen."},
+   "fotos": [
+    {"id": "heumensoord", "alt": "Der Waldrand von Heumensoord bei Malden", "tekst": "Der Wald Heumensoord, gleich neben dem Sanadome."}
+   ],
+   "vertalingen": {"en": "sanadome-nijmegen", "nl": "/sauna-nijmegen/"},
+   "verder": ["nijmegen-hotels", "ausfluege-rund-um-nijmegen", "nijmegen-strand", "anreise-nach-nijmegen"],
+   "faq": [
+    ["Wann hat das Sanadome geöffnet?", "Die Therme ist täglich von 9.00 bis 23.00 Uhr geöffnet; einchecken können Sie bis 21.00 Uhr. Das Außenbecken ist von 10.00 bis 22.30 Uhr geöffnet."],
+    ["Ist im Sanadome Badekleidung Pflicht?", "Ja. In der Therme sind Badekleidung und Badeschuhe Pflicht, und Sie müssen online reservieren."],
+    ["Dürfen Kinder ins Sanadome?", "Kinder sind ab 8 Jahren willkommen, unter 18 Jahren nur in Begleitung."],
+    ["Gibt es bei Nijmegen eine Sauna ohne Badekleidung?", "Ja. Die Thermen Berendonck in Wijchen, etwa 15 Minuten mit dem Auto, sind ein Saunaresort ohne Badekleidung, mit einzelnen Badekleidungstagen."]
+   ]
+  },
+  {
+   "slug": "anreise-nach-nijmegen",
+   "titel": "Anreise nach Nijmegen: mit Zug, Bus, Auto und Flugzeug",
+   "seo_titel": "Anreise nach Nijmegen aus Deutschland: Zug, Bus und Auto",
+   "omschrijving": "So kommen Sie nach Nijmegen: mit dem Zug über Arnhem, mit dem Bus ab Kleve, mit dem Auto über A3 oder A57, vom Flughafen Weeze und unterwegs in der Stadt.",
+   "kaarttitel": "Anreise nach Nijmegen",
+   "kort": "Zug über Arnhem, Bus ab Kleve, Auto über die A57. Und wie Sie sich in der Stadt bewegen.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "station", "alt": "Der Bahnhof von Nijmegen", "tekst": "Der Bahnhof Nijmegen, wenige Minuten von der Altstadt."},
+   "fotos": [
+    {"id": "ov-fiets", "alt": "Blau-gelbe OV-Leihfahrräder", "tekst": "OV-fiets: Leihräder der Niederländischen Bahn."}
+   ],
+   "vertalingen": {"en": "getting-to-nijmegen"},
+   "verder": ["nijmegen-parken", "nijmegen-hotels", "nijmegen-sehenswuerdigkeiten", "nijmegen-shopping"],
+   "faq": [
+    ["Gibt es einen direkten Zug von Deutschland nach Nijmegen?", "Nein. Fahren Sie mit dem ICE oder einem Regionalzug bis Arnhem und steigen Sie dort um; die Fahrt nach Nijmegen dauert etwa 15 Minuten."],
+    ["Wie komme ich von Kleve nach Nijmegen?", "Mit dem Bus 58 in etwa 45 Minuten bis zum Bahnhof Nijmegen, oder mit dem Auto in etwa 30 Minuten."],
+    ["Welcher Flughafen liegt am nächsten?", "Der Flughafen Weeze, etwa 40 km südlich. Ein Expressbus fährt in etwa einer Stunde zum Bahnhof Nijmegen; prüfen Sie den Fahrplan vorher."],
+    ["Wie bezahle ich Bus und Bahn in den Niederlanden?", "Am einfachsten mit einer kontaktlosen Bankkarte oder dem Handy: beim Ein- und Aussteigen an den Kartenlesern ein- und auschecken."]
    ]
   }
  ]
