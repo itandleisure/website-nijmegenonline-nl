@@ -138,6 +138,11 @@ html { scroll-padding-top: 72px; }
 .taalkeuze__lijst a:hover { background: rgba(13, 58, 99, 0.08); color: var(--donkerblauw); }
 .taalkeuze__lijst a[aria-current] { background: rgba(13, 58, 99, 0.1); box-shadow: inset 3px 0 0 var(--blauw); }
 .taalkeuze__lijst b { display: inline-block; min-width: 24px; font-size: 0.8rem; color: var(--blauw); }
+/* Op desktop staat de taalkeuze als NL EN DE rechts in de bovenbalk */
+.bovenbalk__taal { display: flex; gap: 4px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+.bovenbalk__taal a { padding: 0 4px; border-radius: 4px; opacity: 0.75; }
+.bovenbalk__taal a:hover { opacity: 1; }
+.bovenbalk__taal a[aria-current] { opacity: 1; box-shadow: inset 0 -2px 0 #b9e58f; }
 .kop__menuknop .dicht { display: none; }
 .kop__menuknop[aria-expanded="true"] .open { display: none; }
 .kop__menuknop[aria-expanded="true"] .dicht { display: block; }
@@ -163,6 +168,7 @@ body:has(.onderbalk) { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0
   .hoofdmenu .hoofdmenu__aanmelden a { display: block; padding-left: 13px; padding-right: 13px; }
   .kop > .kop__knop[href] { display: inline-flex; width: 42px; height: 42px; }
   .kop__menuknop { display: none; }
+  .taalkeuze { display: none; }
   .onderbalk { display: none; }
   body:has(.onderbalk) { padding-bottom: 0; }
 }

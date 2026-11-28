@@ -4,6 +4,7 @@
       <li><a href="https://www.nijmegenonline.nl/kom-in-contact/">Kom in contact</a></li>
       <li><a href="https://www.nijmegenonline.nl/adverteren-bij-nijmegenonline/">Adverteren</a></li>
       <li><a href="https://www.nijmegenonline.nl/vacatures/">Vacatures</a></li>
+      <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="{{root}}" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="{{root}}things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="{{root}}nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
     </ul>
   </div>
 </div>
@@ -54,7 +55,7 @@
     var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
     if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
     taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
-    taallijst.querySelector('[data-taal="' + taal + '"]').setAttribute("aria-current", "true");
+    document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
     function taalmenu(open) {
       taalknop.setAttribute("aria-expanded", open);
       taallijst.hidden = !open;
