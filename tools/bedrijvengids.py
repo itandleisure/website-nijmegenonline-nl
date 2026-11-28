@@ -629,9 +629,16 @@ CATEGORIEEN = [{
     "soorten": {"Taxi"},
     "schema": "TaxiService",
     "beschrijving": "Taxibedrijven in Nijmegen, voor een rit in de stad, naar Schiphol of Weeze, rolstoelvervoer en groepsvervoer.",
-    "intro": "<p>Na het stappen naar huis, vroeg naar Schiphol of Weeze, of vervoer met een rolstoel: in Nijmegen zijn "
-             "verschillende taxibedrijven die je kunt bellen of online boeken.</p>"
+    "intro": "<p>Na het stappen in de Molenstraat of op de Waalkade veilig naar huis, om vier uur 's nachts naar Schiphol "
+             "of Weeze voor een vroege vlucht, of met de koffers van het Centraal Station naar je hotel: een taxi brengt je "
+             "van deur tot deur, ook als de bus niet meer rijdt.</p>"
+             "<p>Taxibedrijven in Nijmegen rijden ook voor groepen en bedrijven, naar het ziekenhuis of de bruiloft, en met "
+             "een rolstoelbus. Boek een rit naar het vliegveld een paar dagen van tevoren en vraag naar een vaste prijs, dan "
+             "weet je vooraf waar je aan toe bent.</p>"
              "<p>Op deze pagina vind je alle taxibedrijven in Nijmegen.</p>",
+    # Op verzoek van de partner (Frans, 28-11-2026): geen advertentieblokken en op de kaart alleen de betalende bedrijven
+    "zonder_verkoop": True,
+    "kaart_alleen_betaald": True,
     "faq": [
         ("Waar vind ik een taxi in Nijmegen?",
          "Bij het Centraal Station staat een taxistandplaats. Je kunt ook een taxibedrijf bellen of online boeken."),
@@ -2829,7 +2836,7 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     out.extend("            " + uitgelicht_kaart(b, root) for b in uitgelicht)
     if not uitgelicht:
         out.append("            " + uitgelicht_kaart(voorbeeld(cat), root, voorbeeld=True))
-    if len(uitgelicht) < MAX_UITGELICHT:
+    if len(uitgelicht) < MAX_UITGELICHT and not cat.get("zonder_verkoop"):
         out.append('            <a class="vrijeplek" href="%sbedrijf-aanmelden/?pakket=uitgelicht&amp;categorie=%s"><strong>Nog %d %s vrij</strong>'
                    '<span>Zet jouw %s hier bovenaan, boven %d andere %s. Met foto\'s, je actie, een eigen knop en je banner bij onze blogs over %s.</span>'
                    '<span class="vrijeplek__prijs">&euro; 249 per jaar</span></a>'
@@ -2842,7 +2849,8 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     out.append('          </div>\n        </section>')
     out.append('        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="%s"></div>' % cat.get("ouder", cat["slug"]))
     out.append('        <section class="gids-sectie">\n          <h2>Op de kaart</h2>')
-    out.append(kaart_blok([(cat["groep"], b) for b in alle], root))
+    op_kaart = [b for b in alle if b.get("uitgelicht")] if cat.get("kaart_alleen_betaald") and uitgelicht else alle
+    out.append(kaart_blok([(cat["groep"], b) for b in op_kaart], root))
     out.append('        </section>')
     # Vergelijking voor ondernemers: wat levert betalen op
     rijen = [("Eigen pagina met adres, kaart en openingstijden", "ja", "ja", "ja"),
@@ -2855,6 +2863,7 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
              ("Artikel over je bedrijf en een plek in de nieuwsbrief", "nee", "nee", "ja"),
              ("Overzicht van weergaven en kliks", "jaarlijks", "jaarlijks", "elk kwartaal")]
     enk = esc(cat["enkelvoud"].lower())
+    begin_verkoop = len(out)
     # Kop voor ondernemers die voor elke categorie klopt; "Heb je een kapper" las als "ben je klant" (Frans, 5-11-2026)
     out.append('        <section class="gids-sectie pakketvergelijk">\n          <h2>Voor ondernemers: val op tussen %d %s</h2>'
                '\n          <p>Elk%s %s staat gratis in onze gids. Wil je beter gezien worden? Kies dan voor Uitgelicht of Partner.</p>'
@@ -2868,6 +2877,8 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     out.append('          <p class="pakketvergelijk__knoppen"><a class="knop" href="%sbedrijf-aanmelden/?pakket=uitgelicht&amp;categorie=%s">Kies Uitgelicht</a> '
                '<a href="%sadverteren-bij-nijmegenonline/">Alle mogelijkheden</a> &middot; Staat je %s er al? Klik op je pagina op <em>Dit is mijn bedrijf</em>.</p>'
                '\n        </section>' % (root, esc(cat.get("ouder", cat["slug"])), root, enk))
+    if cat.get("zonder_verkoop"):
+        del out[begin_verkoop:]
     if artikelen:
         out.append('        <section class="gids-sectie">\n          <h2>Lees ook</h2>\n          <ul>')
         out.extend('            <li><a href="%s%s/">%s</a></li>' % (root, s, esc(t)) for s, t in artikelen)
