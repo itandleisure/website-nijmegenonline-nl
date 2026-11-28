@@ -1,0 +1,11 @@
+{
+ "_uitleg": "Instellingen voor tools/video.py (elke week een korte video '5 dingen om te doen dit weekend' als Reel op Instagram en Facebook en als Short op YouTube). aan: false zet alles uit. dagen: op welke dagen geplaatst mag worden (0 = maandag, 4 = vrijdag); de workflow draait die dagen elk uur en plaatst één keer per week. plaatsen_tussen: uren (Nederlandse tijd). youtube: pas op true zetten als de YouTube-koppeling werkt en Google de API-controle heeft goedgekeurd (anders blijven video's privé), zie docs/youtube-koppelen.md. youtube_zichtbaar: public, unlisted of private.",
+ "aan": true,
+ "dagen": [4],
+ "plaatsen_tussen": [11, 21],
+ "instagram": true,
+ "facebook": true,
+ "youtube": false,
+ "youtube_zichtbaar": "public",
+ "hashtags": ["nijmegen", "nijmegenonline", "weekendtips"]
+}
