@@ -74,6 +74,16 @@ LOSSE_WOORDEN = {"de", "het", "een", "en", "of", "met", "op", "van", "voor", "na
 LINK = re.compile(r'(<a\b[^>]*?\bhref=")https?://(?:www\.)?nijmegenonline\.nl(/[^"#?]*)([^"]*")')
 
 
+# robots.txt van de live site. AI-zoekmachines staan er met naam in, zodat duidelijk is dat ze welkom zijn: zo kunnen
+# ChatGPT, Claude, Perplexity, Gemini en Copilot onze pagina's lezen en als bron noemen (advies/seo/ai-zoekvragen-*.md).
+# Een eigen groep voor een bot vervangt de groep voor *, dus /statistiek/ staat er bij elke groep opnieuw in.
+AI_BOTS = ("OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot",
+           "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "DuckAssistBot", "MistralAI-User")
+ROBOTS = ("User-agent: *\nAllow: /\nDisallow: /statistiek/\n\n# AI-zoekmachines en AI-assistenten: welkom\n"
+          + "".join("User-agent: %s\n" % b for b in AI_BOTS)
+          + "Allow: /\nDisallow: /statistiek/\n\nSitemap: %s/sitemap.xml\n")
+
+
 def root_prefix(page):
     depth = len(page.relative_to(ROOT).parts) - 1
     return "../" * depth or "./"
@@ -225,7 +235,7 @@ def main(live=False):
         pagina = ROOT / "404.html"
         pagina.write_text(pagina.read_text(encoding="utf-8").replace("/website-nijmegenonline-nl/", "/")
                           .replace(" in de testomgeving", ""), encoding="utf-8")
-        (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /statistiek/\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
+        (ROOT / "robots.txt").write_text(ROBOTS % SITE, encoding="utf-8")
         print("Live-versie gemaakt: testbalk en noindex verwijderd, robots.txt open.")
 
     if extern:
