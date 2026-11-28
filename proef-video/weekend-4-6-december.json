@@ -1,0 +1,57 @@
+{
+ "week": "2026-W49",
+ "titel": "5 dingen om te doen dit weekend",
+ "periode": "4 t/m 6 december",
+ "sleutels": [
+  "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+  "evenement:sinterklaas-komt-over-het-water",
+  "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+  "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht",
+  "evenement:lotte-walda"
+ ],
+ "script": {
+  "intro": "Dit weekend zit vol sfeer, muziek en kunst rond Nijmegen.",
+  "afsluiter": "Meer tips vind je in de agenda op nijmegen online punt nl.",
+  "evenementen": [
+   "Kerstmarkt bij Klooster Graefenthal in Goch, nog tot en met zondag 6 december, in een historisch klooster.",
+   "Sinterklaas komt over het water in Kleve, vrijdag 4 december om 15.15 uur.",
+   "Expositie Fusion in het kerkje van Persingen, van zaterdag 5 tot en met zondag 6 december, met werk van drie kunstenaars.",
+   "In de Stevenskerk in Nijmegen opent de fototentoonstelling In de omarming van kracht, zaterdag 5 december om 14 uur.",
+   "Lotte Walda geeft een concert bij De Brauerij in Kranenburg, zondag 6 december om 15 uur, met liedjes van haar album Dandelion."
+  ],
+  "hashtags": [
+   "nijmegen",
+   "weekendtips",
+   "uitinnijmegen"
+  ],
+  "door": "claude"
+ },
+ "duur": 58.6,
+ "evenementen": [
+  {
+   "titel": "Kerstmarkt Klooster Graefenthal",
+   "wanneer": "nu, t/m zo 6 dec",
+   "locatie": "Kloster Graefenthal Goch"
+  },
+  {
+   "titel": "Sinterklaas komt over het water",
+   "wanneer": "vr 4 dec, 15.15 uur",
+   "locatie": "Kleve"
+  },
+  {
+   "titel": "Expositie fusion 5 en 6 december kerkje van Persingen",
+   "wanneer": "za 5 dec t/m zo 6 dec",
+   "locatie": "Het Kerkje van Persingen"
+  },
+  {
+   "titel": "Opening fototentoonstelling ‘In de omarming van kracht’",
+   "wanneer": "za 5 dec, 14.00 uur",
+   "locatie": "Stevenskerk Nijmegen"
+  },
+  {
+   "titel": "Lotte Walda bij de Brauerij",
+   "wanneer": "zo 6 dec, 15.00 uur",
+   "locatie": "De Brauerij Kranenburg"
+  }
+ ]
+}
