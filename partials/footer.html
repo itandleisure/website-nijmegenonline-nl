@@ -60,7 +60,7 @@
 <script>
   /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
   (function () {
-    var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "{{root}}", location.href).pathname;
+    var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "{{root}}", location.href).pathname;
     var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
     document.querySelectorAll(".onderbalk a").forEach(function (a) {
       var paden = a.getAttribute("data-paden").split(" ");

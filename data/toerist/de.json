@@ -1,0 +1,291 @@
+{
+ "_uitleg": "Duitse toeristensite op /de/, gebouwd door tools/toerist.py. Tekst per pagina in data/toerist/de/<slug>.html. Duitsers zoeken vooral op 'nijmegen', niet op 'nimwegen'. Zoekwoorden: advies/seo/zoekwoorden-toeristen-en-de.md (DataForSEO, Duitsland, november 2026).",
+ "home": {
+  "kruimel": "Auf Deutsch",
+  "seo_titel": "Nijmegen (Nimwegen): Tipps für Ihren Besuch in Holland",
+  "omschrijving": "Nijmegen besuchen: Sehenswürdigkeiten, Altstadt, Shopping am Sonntag, Markt, Parken, Restaurants, Hotels, Strand und Weihnachtsmarkt. Der Reiseführer auf Deutsch.",
+  "kop": "Nijmegen besuchen",
+  "intro": "Nijmegen, auf Deutsch auch Nimwegen, ist die älteste Stadt der Niederlande und liegt nur wenige Kilometer hinter der Grenze bei Kleve. Die Altstadt an der Waal lädt zum Bummeln und Shoppen ein, die Geschäfte haben jeden Sonntag geöffnet, und rund um die Stadt warten Wälder, Hügel und Badeseen. Hier finden Sie alles für einen Tagesausflug oder ein Wochenende.",
+  "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen", "tekst": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen."},
+  "groepen": [
+   {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand"]},
+   {"id": "einkaufen", "naam": "Einkaufen", "intro": "Shopping am Sonntag und der Wochenmarkt.", "paginas": ["nijmegen-shopping", "nijmegen-markt"]},
+   {"id": "planen", "naam": "Ihren Besuch planen", "intro": "Parken, essen und übernachten.", "paginas": ["nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels"]},
+   {"id": "veranstaltungen", "naam": "Veranstaltungen", "intro": "Die zwei Höhepunkte des Jahres.", "paginas": ["nijmegen-weihnachtsmarkt", "vierdaagse-nijmegen"]}
+  ],
+  "praktisch": {
+   "id": "praktisch",
+   "naam": "Nijmegen auf einen Blick",
+   "html": "<ul>\n<li><strong>Lage:</strong> im Osten der Niederlande, in der Provinz Gelderland, an der Waal. Von Kleve sind es etwa 25 Kilometer, von Düsseldorf rund 110 Kilometer.</li>\n<li><strong>Anreise:</strong> mit dem Auto über die A57 und Kleve oder über die A3 und Arnheim. Mit der Bahn über Arnheim, mit dem Bus 58 ab Kleve. Siehe <a href=\"/de/nijmegen-parken/\">Parken in Nijmegen</a>.</li>\n<li><strong>Geschäfte:</strong> jeden Sonntag von 12 bis 17 Uhr geöffnet, donnerstags bis 21 Uhr. Siehe <a href=\"/de/nijmegen-shopping/\">Shopping in Nijmegen</a>.</li>\n<li><strong>Markt:</strong> montags und samstags in der Altstadt.</li>\n<li><strong>Bezahlen:</strong> fast überall mit Karte, manche Geschäfte nehmen kein Bargeld mehr.</li>\n<li><strong>Sprache:</strong> viele Menschen in Nijmegen sprechen Deutsch oder verstehen es gut.</li>\n</ul>"
+  },
+  "faq": [
+   ["Lohnt sich ein Besuch in Nijmegen?", "Ja. Nijmegen ist die älteste Stadt der Niederlande, mit einer gemütlichen Altstadt, vielen Geschäften, die auch sonntags geöffnet haben, Cafés an der Waal und Wäldern und Hügeln direkt vor der Stadt."],
+   ["Wie weit ist Nijmegen von der deutschen Grenze entfernt?", "Etwa zehn Kilometer. Von Kleve fahren Sie mit dem Auto rund eine halbe Stunde, mit dem Bus 58 etwa 45 Minuten."],
+   ["Haben die Geschäfte in Nijmegen sonntags geöffnet?", "Ja, jeden Sonntag, meist von 12 bis 17 Uhr. Donnerstags ist bis 21 Uhr Abendverkauf."],
+   ["Heißt es Nijmegen oder Nimwegen?", "Beides ist richtig. Nimwegen ist der deutsche Name, in den Niederlanden und auf allen Schildern heißt die Stadt Nijmegen. Ausgesprochen etwa: Nei-mee-chen."]
+  ]
+ },
+ "paginas": [
+  {
+   "slug": "nijmegen-sehenswuerdigkeiten",
+   "titel": "Nijmegen Sehenswürdigkeiten: die schönsten Tipps für die älteste Stadt der Niederlande",
+   "seo_titel": "Nijmegen Sehenswürdigkeiten: Top-Tipps für Ihren Besuch",
+   "omschrijving": "Die schönsten Sehenswürdigkeiten in Nijmegen (Nimwegen): Valkhof, Stevenskirche, Grote Markt, Waalbrücke, Museen, Altstadt und Ausflüge, mit praktischen Tipps.",
+   "kaarttitel": "Sehenswürdigkeiten",
+   "kort": "Valkhof, Stevenskirche, Waalkade und Altstadt: die Höhepunkte der ältesten Stadt der Niederlande.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "waag", "alt": "Die Waag am Grote Markt in Nijmegen", "tekst": "Die Waag (1612) am Grote Markt."},
+   "fotos": [
+    {"id": "valkhof-museum", "alt": "Das Valkhof Museum in Nijmegen", "tekst": "Das Valkhof Museum."},
+    {"id": "waalbrug", "alt": "Die Waalbrücke in Nijmegen", "tekst": "Die Waalbrücke von 1936."}
+   ],
+   "vertalingen": {"en": "things-to-do-in-nijmegen", "nl": "/wat-te-doen-in-nijmegen/"},
+   "verder": ["nijmegen-altstadt", "nijmegen-shopping", "ausfluege-rund-um-nijmegen", "nijmegen-museen"],
+   "faq": [
+    ["Was kann man in Nijmegen unternehmen?", "Bummeln Sie durch die Altstadt, steigen Sie auf den Turm der Stevenskirche, besuchen Sie den Valkhof-Park und das Valkhof Museum, trinken Sie etwas an der Waalkade und gehen Sie shoppen, auch am Sonntag. Rund um die Stadt laden Hügel, Wälder und Seen zu Ausflügen ein."],
+   ["Was ist die bekannteste Sehenswürdigkeit in Nijmegen?", "Der Valkhof mit der Sint-Nicolaaskapelle aus dem 11. Jahrhundert und der Barbarossa-Ruine, dazu die Stevenskirche und die Waalbrücke."],
+   ["Reicht ein Tag für Nijmegen?", "Für die Altstadt, einen Einkaufsbummel und die Waalkade reicht ein Tag. Wer Museen besuchen oder in den Hügeln wandern möchte, bleibt ein Wochenende."],
+   ["Was kann man in Nijmegen bei Regen machen?", "Das Valkhof Museum, De Bastei, die Stevenskirche, die überdachte Molenpoortpassage und die vielen Cafés der Altstadt. Das Vrijheidsmuseum in Groesbeek ist eine Viertelstunde entfernt."]
+   ]
+  },
+  {
+   "slug": "nijmegen-altstadt",
+   "titel": "Die Altstadt von Nijmegen: Rundgang durch das Zentrum",
+   "seo_titel": "Nijmegen Altstadt: Rundgang durch das Zentrum",
+   "omschrijving": "Ein Rundgang durch die Altstadt von Nijmegen: Grote Markt, Stevenskirche, Lange Hezelstraat, Valkhof, Waalkade und Kronenburgerpark, mit Karte der schönsten Straßen.",
+   "kaarttitel": "Die Altstadt",
+   "kort": "Ein Spaziergang vom Grote Markt über den Valkhof zur Waalkade und durch die ältesten Gassen.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "grote-markt", "alt": "Der Grote Markt in der Altstadt von Nijmegen", "tekst": "Der Grote Markt."},
+   "fotos": [
+    {"id": "stevenskerk", "alt": "Die Stevenskirche in Nijmegen", "tekst": "Die Stevenskirche, geweiht 1272."},
+    {"id": "lange-hezelstraat", "alt": "Historische Fassaden in der Lange Hezelstraat", "tekst": "Die Lange Hezelstraat, die als älteste Einkaufsstraße der Niederlande gilt."},
+    {"id": "kruittoren", "alt": "Der Kruittoren im Kronenburgerpark", "tekst": "Der Kruittoren (Pulverturm) im Kronenburgerpark."}
+   ],
+   "verder": ["nijmegen-sehenswuerdigkeiten", "nijmegen-shopping", "nijmegen-restaurants", "nijmegen-parken"],
+   "faq": [
+    ["Wo ist die Altstadt von Nijmegen?", "Zwischen dem Bahnhof und der Waal. Das Herz ist der Grote Markt mit der Stevenskirche. Vom Bahnhof laufen Sie etwa 10 bis 15 Minuten."],
+    ["Wie lange dauert ein Rundgang durch die Altstadt?", "Für den Rundgang auf dieser Seite brauchen Sie ohne Pausen etwa anderthalb Stunden. Mit Turmbesteigung, Museum und Café wird schnell ein ganzer Tag daraus."],
+    ["Wo parkt man am besten für die Altstadt?", "In den Parkhäusern Kelfkensbos, Mariënburg oder Eiermarkt am Rand der Altstadt, oder kostenlos am P+R West mit dem Bus ins Zentrum."],
+    ["Warum gibt es in Nijmegen so viele moderne Gebäude im Zentrum?", "Am 22. Februar 1944 wurde die Innenstadt bei einem irrtümlichen Bombenangriff der Alliierten schwer zerstört. Der Bereich um den heutigen Plein 1944 wurde nach dem Krieg neu aufgebaut."]
+   ]
+  },
+  {
+   "slug": "nijmegen-shopping",
+   "titel": "Shopping in Nijmegen: Öffnungszeiten, Sonntagsshopping und die besten Straßen",
+   "seo_titel": "Nijmegen Shopping: Öffnungszeiten, Sonntag und Feiertage",
+   "omschrijving": "Shopping in Nijmegen: Geschäfte jeden Sonntag geöffnet, Öffnungszeiten, Einkaufen an deutschen Feiertagen 2027, die besten Einkaufsstraßen, Primark und Parken.",
+   "kaarttitel": "Shopping",
+   "kort": "Jeden Sonntag geöffnet, auch an vielen deutschen Feiertagen: Öffnungszeiten, Einkaufsstraßen und Tipps.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "ziekerstraat", "alt": "Die Ziekerstraat, eine Einkaufsstraße in Nijmegen", "tekst": "Die Ziekerstraat in der Altstadt."},
+   "fotos": [
+    {"id": "plein-1944", "alt": "Geschäfte am Plein 1944 in Nijmegen", "tekst": "Der Plein 1944 mit Primark und anderen großen Geschäften."},
+    {"id": "kledingwinkel", "alt": "Eine Modeboutique in Nijmegen", "tekst": "Kleine Boutiquen in den Seitenstraßen."}
+   ],
+   "vertalingen": {"en": "shopping-in-nijmegen", "nl": "/openingstijden-centrum-nijmegen/"},
+   "verder": ["nijmegen-markt", "nijmegen-parken", "nijmegen-restaurants", "nijmegen-weihnachtsmarkt"],
+   "faq": [
+    ["Haben die Geschäfte in Nijmegen sonntags geöffnet?", "Ja, jeden Sonntag, meist von 12 bis 17 Uhr. Das gilt das ganze Jahr."],
+    ["Kann man an deutschen Feiertagen in Nijmegen einkaufen?", "An vielen, ja. Fronleichnam (27. Mai 2027) und Allerheiligen (1. November 2027) sind in den Niederlanden normale Werktage, die Geschäfte haben also wie gewohnt geöffnet. Auch am Ostermontag, an Christi Himmelfahrt, am Pfingstmontag und am 26. Dezember haben viele Geschäfte geöffnet, oft mit Sonntagszeiten."],
+   ["Gibt es einen Primark in Nijmegen?", "Ja, am Plein 1944 in der Innenstadt, wenige Minuten vom Bahnhof entfernt."],
+   ["Wann ist in Nijmegen Abendverkauf?", "Donnerstags. Viele Geschäfte in der Innenstadt haben dann bis 21 Uhr geöffnet."],
+   ["Wo parkt man zum Shoppen in Nijmegen?", "In den Parkhäusern Mariënburg, Eiermarkt, Kelfkensbos oder Keizer Karel, oder günstig am Park-and-ride-Platz mit dem Bus in die Stadt."]
+   ]
+  },
+  {
+   "slug": "nijmegen-markt",
+   "titel": "Markt in Nijmegen: Wochenmarkt, Bauernmarkt und Flohmarkt",
+   "seo_titel": "Markt Nijmegen: Markttage, Zeiten und Tipps",
+   "omschrijving": "Der Markt in Nijmegen: Wochenmarkt montags und samstags in der Altstadt, Biobauernmarkt am Kelfkensbos, Flohmarkt, Büchermarkt, Öffnungszeiten und Parken.",
+   "kaarttitel": "Der Markt",
+   "kort": "Montags und samstags ist Markt in der Altstadt. Zeiten, Bauernmarkt, Flohmarkt und Tipps.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "grote-markt", "alt": "Der Grote Markt in Nijmegen", "tekst": "Der Grote Markt, wo der Wochenmarkt beginnt."},
+   "fotos": [
+    {"id": "stevenskerk", "alt": "Die Stevenskirche in Nijmegen", "tekst": "Rund um die Stevenskirche findet montags der Flohmarkt statt."}
+   ],
+   "vertalingen": {"nl": "/markten-nijmegen/"},
+   "verder": ["nijmegen-shopping", "nijmegen-parken", "nijmegen-altstadt", "nijmegen-restaurants"],
+   "faq": [
+    ["Wann ist Markt in Nijmegen?", "Montags und samstags, vom Grote Markt über die Burchtstraat bis zur Augustijnenstraat, von 9 bis 17 Uhr (von Oktober bis März bis 16 Uhr)."],
+    ["Ist am Sonntag Markt in Nijmegen?", "Nein, sonntags gibt es keinen Wochenmarkt. Die Geschäfte haben aber jeden Sonntag von 12 bis 17 Uhr geöffnet."],
+    ["Gibt es einen Flohmarkt in Nijmegen?", "Ja, montags von 9 bis 14 Uhr rund um die Stevenskirche."],
+    ["Was kauft man auf dem Markt in Nijmegen?", "Käse, Fisch wie Kibbeling und Matjes, Obst und Gemüse, Blumen, Stroopwafels und Kleidung."]
+   ]
+  },
+  {
+   "slug": "nijmegen-parken",
+   "titel": "Parken in Nijmegen: Parkhäuser, Preise und kostenloses Park and Ride",
+   "seo_titel": "Parken in Nijmegen: Parkhäuser, Preise und P+R",
+   "omschrijving": "Parken in Nijmegen: die Parkhäuser in der Innenstadt mit Preisen und Einfahrtshöhen, Straßenparken, kostenloses Park and Ride, Parken am Sonntag und Tipps zur Anreise.",
+   "kaarttitel": "Parken",
+   "kort": "Parkhäuser, Preise, Einfahrtshöhen und kostenloses Park and Ride: so parken Sie stressfrei.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "parkeergarage", "alt": "Ein Parkhaus in Nijmegen", "tekst": "Am besten parken Sie in einem Parkhaus am Rand der Altstadt."},
+   "fotos": [
+    {"id": "station", "alt": "Der Bahnhof von Nijmegen", "tekst": "Der Bahnhof Nijmegen, neben dem Parkhaus Keizer Karel."}
+   ],
+   "vertalingen": {"nl": "/parkeren-in-nijmegen/"},
+   "verder": ["nijmegen-shopping", "nijmegen-altstadt", "nijmegen-markt", "nijmegen-hotels"],
+   "faq": [
+    ["Wo parkt man am besten in Nijmegen?", "In einem der städtischen Parkhäuser am Rand der Altstadt: Keizer Karel, Kelfkensbos, Mariënburg oder Eiermarkt. Kostenlos parken Sie am P+R West in Lindenholt und fahren mit dem Bus ins Zentrum."],
+   ["Was kostet Parken in Nijmegen?", "In den städtischen Parkhäusern etwa 3,90 Euro pro Stunde, nach 18 Uhr 0,50 Euro pro Stunde, mit einem Tageshöchstpreis von 16 Euro (außer am Kelfkensbos). Auf der Straße in der Innenstadt zahlen Sie etwa 4 Euro pro Stunde."],
+   ["Ist Parken in Nijmegen sonntags kostenlos?", "Nein. Auf der Straße in der Innenstadt zahlen Sie sonntags von 12 bis 18 Uhr, in den Parkhäusern den ganzen Tag."],
+   ["Kann man in Nijmegen mit deutscher Karte bezahlen?", "Ja. An den Parkhäusern und Parkautomaten können Sie mit Debit- oder Kreditkarte bezahlen. Alternativ gibt es Park-Apps."]
+   ]
+  },
+  {
+   "slug": "nijmegen-weihnachtsmarkt",
+   "titel": "Weihnachtsmarkt Nijmegen 2026: Winterburg, Lichterroute und Eisbahn",
+   "seo_titel": "Weihnachtsmarkt Nijmegen 2026: Termine und Tipps",
+   "omschrijving": "Weihnachtsmarkt in Nijmegen 2026: Winterburg im Kronenburgerpark mit Eisbahn, die Route van het Licht, Paraden, Shopping im Advent und die Weihnachtsmärkte in Kleve und Goch.",
+   "kaarttitel": "Weihnachtsmarkt",
+   "kort": "Winterburg mit Eisbahn, eine Lichterroute durch die Altstadt und Shopping im Advent, auch am Sonntag.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "kerstmarkt-kraam", "alt": "Ein Stand auf dem Weihnachtsmarkt", "tekst": "Auf dem Weihnachtsmarkt."},
+   "fotos": [
+    {"id": "kronenburgerpark", "alt": "Der Kronenburgerpark in Nijmegen", "tekst": "Der Kronenburgerpark, im Dezember Schauplatz von Winterburg."},
+    {"id": "winterweken", "alt": "Straßentheater bei der Eröffnung der Nijmeegse Winterweken", "tekst": "Straßentheater bei der Eröffnung der Nijmeegse Winterweken."}
+   ],
+   "vertalingen": {"en": "christmas-market-nijmegen", "nl": "/kerstmarkten-in-nijmegen/"},
+   "verder": ["nijmegen-shopping", "nijmegen-parken", "nijmegen-hotels", "nijmegen-altstadt"],
+   "faq": [
+    ["Wann ist der Weihnachtsmarkt in Nijmegen 2026?", "Der größte Weihnachtsmarkt, Winterburg im Kronenburgerpark, ist vom 10. bis 13. und vom 17. bis 23. Dezember 2026. Die Eisbahn ist vom 10. bis 27. Dezember geöffnet."],
+    ["Gibt es in Nijmegen einen großen Weihnachtsmarkt wie in Deutschland?", "Nicht in dieser Form. Winterburg ist kleiner und eher ein Winterfestival mit Ständen von Kunsthandwerkern, Foodtrucks, Musik und Eisbahn. Dazu kommen eine Lichterroute durch die Altstadt und kleinere Märkte in den Stadtteilen."],
+    ["Haben die Geschäfte in Nijmegen im Advent sonntags geöffnet?", "Ja, wie jeden Sonntag von 12 bis 17 Uhr. Am 26. Dezember haben viele Geschäfte ebenfalls geöffnet."],
+    ["Ist der Eintritt zum Weihnachtsmarkt kostenlos?", "Ja. Nur für die Konzerte im Spiegelzelt und für die Eisbahn brauchen Sie ein Ticket."]
+   ]
+  },
+  {
+   "slug": "nijmegen-restaurants",
+   "titel": "Restaurants in Nijmegen: wo man gut isst und trinkt",
+   "seo_titel": "Restaurants in Nijmegen: Essen gehen in der Altstadt",
+   "omschrijving": "Essen gehen in Nijmegen: die besten Straßen für Restaurants und Terrassen, ein Zwei-Sterne-Restaurant, historische Kneipen, niederländische Spezialitäten und Tipps zu Reservierung und Trinkgeld.",
+   "kaarttitel": "Essen und trinken",
+   "kort": "Die besten Straßen zum Essen gehen, niederländische Spezialitäten und Tipps zu Reservierung und Trinkgeld.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "restaurant", "alt": "Abendessen in einem Restaurant in Nijmegen", "tekst": "Abendessen in der Altstadt (Illustration)."},
+   "fotos": [
+    {"id": "grote-markt", "alt": "Terrassen am Grote Markt in Nijmegen", "tekst": "Terrassen am Grote Markt."}
+   ],
+   "vertalingen": {"en": "restaurants-in-nijmegen", "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/"},
+   "verder": ["nijmegen-hotels", "nijmegen-altstadt", "nijmegen-shopping", "ausfluege-rund-um-nijmegen"],
+   "faq": [
+    ["Wo isst man in Nijmegen am besten?", "In der Altstadt rund um den Grote Markt, an der Waalkade mit Blick auf den Fluss, in der Lange Hezelstraat und in der Van Welderenstraat. Im Stadtteil Nijmegen-Oost gibt es viele beliebte Nachbarschaftsrestaurants."],
+    ["Hat Nijmegen ein Sternerestaurant?", "Ja. De Nieuwe Winkel, ein rein pflanzliches Restaurant, hat im Guide Michelin 2025 zwei Sterne und einen grünen Stern."],
+    ["Gibt man in den Niederlanden Trinkgeld?", "Der Service ist im Preis enthalten. Aufrunden oder 5 bis 10 Prozent bei gutem Service sind üblich, aber keine Pflicht."],
+    ["Wann isst man in den Niederlanden zu Abend?", "Früher als in Deutschland üblich: Viele Küchen öffnen gegen 17.30 Uhr und schließen um 21.30 oder 22 Uhr."]
+   ]
+  },
+  {
+   "slug": "nijmegen-hotels",
+   "titel": "Hotels in Nijmegen: wo Sie am besten übernachten",
+   "seo_titel": "Hotels in Nijmegen: Altstadt, Bahnhof, Camping, Wohnmobil",
+   "omschrijving": "Übernachten in Nijmegen: Hotels in der Altstadt und an der Waal, am Bahnhof, mit kostenlosem Parkplatz, Wellnesshotel, Hostel, Campingplätze und Stellplätze für Wohnmobile.",
+   "kaarttitel": "Übernachten",
+   "kort": "Hotels in der Altstadt, am Bahnhof und mit kostenlosem Parkplatz, dazu Camping und Wohnmobil.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "hotelkamer", "alt": "Ein Hotelzimmer in Nijmegen mit Blick auf die Waalbrücke", "tekst": "Ein Zimmer mit Blick auf den Fluss (Illustration)."},
+   "fotos": [
+    {"id": "camping", "alt": "Ein Campingplatz in der Nähe von Nijmegen", "tekst": "Campen in den Hügeln rund um Nijmegen (Illustration)."},
+    {"id": "camper", "alt": "Ein Wohnmobil in der Nähe von Nijmegen", "tekst": "Mit dem Wohnmobil nach Nijmegen (Illustration)."}
+   ],
+   "vertalingen": {"en": "hotels-in-nijmegen", "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/"},
+   "verder": ["nijmegen-restaurants", "nijmegen-parken", "vierdaagse-nijmegen", "ausfluege-rund-um-nijmegen"],
+   "faq": [
+    ["Wo übernachtet man am besten in Nijmegen?", "In der Altstadt zwischen Grote Markt und Waalkade, wenn Sie alles zu Fuß erreichen möchten. Am Stadtrand, etwa in Lent, wenn Sie mit dem Auto kommen und kostenlos parken möchten."],
+    ["Gibt es Hotels mit kostenlosem Parkplatz in Nijmegen?", "Ja, vor allem am Stadtrand. Gäste des Van der Valk Hotels in Lent parken kostenlos in der hoteleigenen Garage."],
+    ["Gibt es einen Wohnmobilstellplatz in Nijmegen?", "Ja, in und um Nijmegen gibt es mehrere Stellplätze und Campingplätze, die Wohnmobile aufnehmen. Prüfen Sie vorab Preise und Verfügbarkeit beim Betreiber."],
+    ["Wann sind die Hotels in Nijmegen ausgebucht?", "Vor allem während der Vierdaagse im Juli (2027 vom 20. bis 23. Juli). Buchen Sie dann sehr früh oder weichen Sie auf Arnheim oder Kleve aus."]
+   ]
+  },
+  {
+   "slug": "nijmegen-strand",
+   "titel": "Strand und Baden in Nijmegen: Stadtstrand und Badeseen",
+   "seo_titel": "Nijmegen Strand: Spiegelwaal, Badeseen und Tipps",
+   "omschrijving": "Baden in Nijmegen: der Stadtstrand an der Spiegelwaal, die Lentse Plas, die Mookerplas, De Groene Heuvels, De Berendonck und warum man nie in der Waal schwimmen sollte.",
+   "kaarttitel": "Strand und Baden",
+   "kort": "Der Stadtstrand an der Spiegelwaal und die schönsten Badeseen rund um Nijmegen, mit Sicherheitstipps.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "spiegelwaal", "alt": "Die Spiegelwaal in Nijmegen mit Strand", "tekst": "Die Spiegelwaal mit Stadtstrand."},
+   "fotos": [
+    {"id": "mookerplas", "alt": "Die Mookerplas bei Nijmegen", "tekst": "Die Mookerplas südlich von Nijmegen."}
+   ],
+   "verder": ["ausfluege-rund-um-nijmegen", "nijmegen-sehenswuerdigkeiten", "nijmegen-parken", "nijmegen-hotels"],
+   "faq": [
+    ["Hat Nijmegen einen Strand?", "Ja. An der Spiegelwaal, einem Nebenarm der Waal gegenüber der Altstadt, gibt es einen Stadtstrand. Dazu kommen mehrere Badeseen in der Umgebung."],
+    ["Kann man in der Waal schwimmen?", "Nein, tun Sie das nie. Die Waal hat starke Strömungen und viel Schiffsverkehr, und es ertrinken immer wieder Menschen. Baden Sie in der Spiegelwaal an den ausgewiesenen Stellen oder in einem Badesee."],
+    ["Welcher Badesee bei Nijmegen ist der schönste?", "Die Mookerplas mit Sandstränden am Waldrand ist besonders beliebt. Für Familien eignen sich De Groene Heuvels bei Ewijk und De Berendonck bei Wijchen."],
+    ["Gibt es Rettungsschwimmer an den Badestellen?", "Nicht überall. An der Bisonbaai zum Beispiel gibt es keine Aufsicht. Achten Sie auf die Schilder vor Ort und lassen Sie Kinder nicht allein schwimmen."]
+   ]
+  },
+  {
+   "slug": "nijmegen-museen",
+   "titel": "Museen in Nijmegen: Römer, Fluss und Zweiter Weltkrieg",
+   "seo_titel": "Museen in Nijmegen: Valkhof, Bastei, Orientalis",
+   "omschrijving": "Die besten Museen in und um Nijmegen: Valkhof Museum, De Bastei, Museumpark Orientalis, Vrijheidsmuseum in Groesbeek und Velorama, mit Öffnungszeiten und Preisen.",
+   "kaarttitel": "Museen",
+   "kort": "Vom römischen Erbe im Valkhof Museum bis zum Freiheitsmuseum in Groesbeek: Öffnungszeiten und Preise.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "valkhof-museum", "alt": "Das Valkhof Museum in Nijmegen", "tekst": "Das Valkhof Museum, wiedereröffnet im Juni 2026."},
+   "fotos": [
+    {"id": "orientalis", "alt": "Museumpark Orientalis bei Nijmegen", "tekst": "Museumpark Orientalis in Heilig Landstichting."},
+    {"id": "vrijheidsmuseum", "alt": "Das Vrijheidsmuseum in Groesbeek", "tekst": "Das Vrijheidsmuseum in Groesbeek."}
+   ],
+   "vertalingen": {"en": "museums-in-nijmegen", "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/"},
+   "verder": ["nijmegen-sehenswuerdigkeiten", "ausfluege-rund-um-nijmegen", "nijmegen-altstadt", "nijmegen-restaurants"],
+   "faq": [
+    ["Welches Museum in Nijmegen lohnt sich?", "Das Valkhof Museum für die römische Geschichte der ältesten Stadt der Niederlande, De Bastei für Familien mit Kindern und das Vrijheidsmuseum in Groesbeek für den Zweiten Weltkrieg."],
+    ["Ist das Valkhof Museum wieder geöffnet?", "Ja. Nach einer langen Renovierung hat das Valkhof Museum am 6. Juni 2026 wiedereröffnet. Es ist dienstags bis sonntags geöffnet, unter 18 Jahren ist der Eintritt frei."],
+    ["Wann hat das Museumpark Orientalis geöffnet?", "In der Saison 2026 vom 1. März bis 2. November, dienstags bis sonntags von 11 bis 17 Uhr. Zur Weihnachtszeit öffnet der Park abends für das Feest van Licht, 2026 vom 15. Dezember bis 3. Januar."],
+    ["Welche Museen in Nijmegen sind kostenlos?", "Das Huis van de Nijmeegse Geschiedenis und das Binnenvaartmuseum haben freien Eintritt."]
+   ]
+  },
+  {
+   "slug": "vierdaagse-nijmegen",
+   "titel": "Vierdaagse Nijmegen 2027: der Nimwegenmarsch, Termine und Tipps",
+   "seo_titel": "Vierdaagse Nijmegen 2027: Nimwegenmarsch und Feste",
+   "omschrijving": "Der Internationale Vierdaagse, auch Nimwegenmarsch genannt, findet vom 20. bis 23. Juli 2027 statt. Termine, Strecken, Anmeldung, Zuschauen und die Vierdaagsefeesten.",
+   "kaarttitel": "Vierdaagse (Nimwegenmarsch)",
+   "kort": "Jeden Juli wandern mehr als 45.000 Menschen vier Tage lang durch Nijmegen. Termine, Strecken und Tipps.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "vierdaagse-lopers", "alt": "Wanderer beim Vierdaagse in Nijmegen", "tekst": "Wanderer beim Vierdaagse."},
+   "fotos": [
+    {"id": "vierdaagse-finish", "alt": "Zivile und militärische Wanderer kurz vor dem Ziel", "tekst": "Zivile und militärische Teilnehmer auf dem Weg ins Ziel."},
+    {"id": "vierdaagsefeesten", "alt": "Besucher der Vierdaagsefeesten auf der Stadtinsel Stek", "tekst": "Die Stadtinsel Stek während der Vierdaagsefeesten 2023."}
+   ],
+   "vertalingen": {"en": "four-days-marches-nijmegen", "nl": "/vierdaagse-2027/"},
+   "verder": ["nijmegen-hotels", "nijmegen-parken", "nijmegen-sehenswuerdigkeiten", "ausfluege-rund-um-nijmegen"],
+   "faq": [
+    ["Wann ist der Vierdaagse 2027?", "Der 109. Vierdaagse findet von Dienstag, 20. Juli, bis Freitag, 23. Juli 2027 statt. Die Vierdaagsefeesten beginnen schon am Samstag, 17. Juli."],
+    ["Wie lang sind die Strecken beim Nimwegenmarsch?", "30, 40 oder 50 Kilometer pro Tag, an vier Tagen hintereinander. Welche Strecke Sie laufen, hängt von Alter und Kategorie ab."],
+    ["Wie meldet man sich für den Vierdaagse an?", "Online über 4daagse.nl. Für 2026 begann die Anmeldung Ende Januar für frühere Teilnehmer und Anfang Februar für alle, bis zur Höchstzahl von 47.000. Für 2027 ist ein ähnlicher Ablauf zu erwarten."],
+    ["Kann man beim Vierdaagse kostenlos zuschauen?", "Ja. Am schönsten ist es am Freitagnachmittag an der Via Gladiola (Sint Annastraat), wenn die Wanderer mit Gladiolen in die Stadt zurückkehren."]
+   ]
+  },
+  {
+   "slug": "ausfluege-rund-um-nijmegen",
+   "titel": "Ausflüge rund um Nijmegen: Hügel, Wälder, Wein und Flusslandschaft",
+   "seo_titel": "Ausflüge rund um Nijmegen: Berg en Dal, Groesbeek, Ooij",
+   "omschrijving": "Die schönsten Ausflüge rund um Nijmegen: Ooijpolder, Berg en Dal und Duivelsberg, Groesbeek mit Weinbergen und Freiheitsmuseum, Mookerheide und Sint-Jansberg.",
+   "kaarttitel": "Ausflüge",
+   "kort": "Radfahren im Ooijpolder, Wandern in den Hügeln von Berg en Dal, Wein in Groesbeek und die Heide bei Mook.",
+   "datum": "2026-11-28T12:00:00",
+   "foto": {"id": "ooijpolder", "alt": "Die Flusslandschaft des Ooijpolder bei Nijmegen", "tekst": "Der Ooijpolder östlich von Nijmegen."},
+   "fotos": [
+    {"id": "duivelsberg", "alt": "Wald am Duivelsberg bei Berg en Dal", "tekst": "Am Duivelsberg bei Berg en Dal."},
+    {"id": "groesbeek-heuvels", "alt": "Die Hügel bei Groesbeek", "tekst": "Die Hügel rund um Groesbeek."},
+    {"id": "sint-jansberg", "alt": "Buchenwald am Sint-Jansberg bei Mook", "tekst": "Der Sint-Jansberg bei Mook."}
+   ],
+   "vertalingen": {"en": "day-trips-from-nijmegen"},
+   "verder": ["nijmegen-strand", "nijmegen-sehenswuerdigkeiten", "nijmegen-museen", "nijmegen-hotels"],
+   "faq": [
+    ["Was kann man rund um Nijmegen unternehmen?", "Radfahren im Ooijpolder, Wandern in den Hügeln von Berg en Dal und Groesbeek, Weinberge besuchen, das Vrijheidsmuseum und den kanadischen Soldatenfriedhof besichtigen oder im Sommer in der Mookerplas baden."],
+    ["Gibt es Berge bei Nijmegen?", "Ja, zumindest für niederländische Verhältnisse. Der Höhenzug zwischen Nijmegen, Berg en Dal und Groesbeek erreicht rund 90 Meter, mit steilen Waldwegen und weitem Blick über die Flusslandschaft."],
+    ["Warum gehörte der Duivelsberg zu Deutschland?", "Der Duivelsberg, auf Deutsch Wylerberg, gehörte bis 1949 zum deutschen Dorf Wyler. Nach dem Krieg kam er zu den Niederlanden."],
+    ["Wie kommt man ohne Auto nach Berg en Dal?", "Mit dem Bus 8 ab Bahnhof Nijmegen in etwa 20 Minuten."]
+   ]
+  }
+ ]
+}

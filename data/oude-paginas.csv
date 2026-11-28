@@ -1,5 +1,4 @@
 oud;nieuw;reden
-/en/*;/:splat;Engelse adressen van de vertaalplugin, bijvoorbeeld /en/bedrijvengids/sussies-vintage/
 /webcam-waalkade/;/nijmegen-de-oudste-stad-met-de-jongste-energie/;de gemeente heeft de webcam niet meer
 /overzicht/;/bedrijvengids/;oude lijstjes, vervangen door de bedrijvengids
 /overzicht/sportscholen-in-nijmegen/;/bedrijvengids-categorie/sportschool/;
@@ -741,3 +740,5 @@ oud;nieuw;reden
 /nijmegen-evenementen-overzicht/locatie/pottenbakkerij-de-mussepot/;/nijmegen-evenementen-overzicht/;kapotte backlink vanaf 2 sites (nieuwsnijmegen.nl, www.agendanijmegen.nl), DataForSEO nov 2026
 /nijmegen-evenementen-overzicht/locatie/valkhofpark/;/valkhof-nijmegen/;kapotte backlink vanaf 2 sites (supertravelr.com, www.agendanijmegen.nl), DataForSEO nov 2026
 /yoga/;/bedrijvengids-categorie/yoga/;kapotte backlink vanaf 1 site (nieuwsnijmegen.nl), DataForSEO nov 2026
+/things-to-do-in-nijmegen/;/en/things-to-do-in-nijmegen/;Engelse toeristenpagina's staan nu onder /en/ (tools/toerist.py)
+/nimwegen-tipps-fuer-deutsche-besucher/;/de/nijmegen-sehenswuerdigkeiten/;Duitse toeristenpagina's staan nu onder /de/ (tools/toerist.py)
