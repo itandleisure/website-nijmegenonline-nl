@@ -101,6 +101,36 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# Teksten op een artikelpagina in het Engels of Duits (veld "taal" in data/nieuwe-artikelen)
+VERTALING = {
+    "en": {"gepubliceerd": "Published on %s", "bijgewerkt": ", updated on %s",
+           "maanden": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                       "October", "November", "December"], "datum": "%d %s %d"},
+    "de": {"gepubliceerd": "Veröffentlicht am %s", "bijgewerkt": ", aktualisiert am %s",
+           "maanden": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                       "November", "Dezember"], "datum": "%d. %s %d"},
+}
+FAQ_KOP = re.compile(r"<h2[^>]*>(?:Frequently asked questions|Häufige Fragen)</h2>(.*)$", re.S)
+
+
+def datum_taal(iso, taal):
+    v = VERTALING.get(taal)
+    if not v:
+        return datum_nl(iso)
+    d = datetime.date.fromisoformat(iso[:10])
+    return v["datum"] % (d.day, v["maanden"][d.month - 1], d.year)
+
+
+def faq_uit_tekst(tekst):
+    """Vragen (h3) en antwoorden (p) onder het kopje met veelgestelde vragen, voor FAQPage-schema."""
+    m = FAQ_KOP.search(tekst)
+    if not m:
+        return []
+    paren = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>", m.group(1), re.S)
+    schoon = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    return [(schoon(v), schoon(a)) for v, a in paren]
+
+
 def featured(post, maat="medium_large"):
     if "uitgelicht" in post:  # nieuwe artikelen uit data/nieuwe-artikelen/ geven hun foto zelf op
         return dict(post["uitgelicht"])
@@ -289,7 +319,7 @@ def kop(titel, beschrijving, canonical, root, afbeelding=None, extra="", taal="n
   <meta property="og:description" content="{beschrijving}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:site_name" content="NijmegenOnline">{og_img}
-  <link rel="stylesheet" href="{root}assets/css/site.css?v=36">
+  <link rel="stylesheet" href="{root}assets/css/site.css?v=37">
   <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="{root}partners/slider.css?v=5">
@@ -398,6 +428,12 @@ def artikel_pagina(a, gerelateerd):
     if a["img"]:
         ld["image"] = a["img"]["src"]
     extra = '\n  <script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    faq = faq_uit_tekst(a["html"]) if a.get("taal", "nl") != "nl" else []
+    if faq:
+        extra += '\n  <script type="application/ld+json">%s</script>' % json.dumps({
+            "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": a["taal"], "mainEntity": [
+                {"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": t}} for v, t in faq]},
+            ensure_ascii=False)
     seo = SEO.get("/%s/" % a["slug"], {})
     out = [kop(seo.get("seo_titel") or a["titel"], seo.get("meta_description") or a["samenvatting"], canonical, root,
                a["img"]["src"] if a["img"] else a["eerste_img"], extra, a.get("taal", "nl"))]
@@ -407,9 +443,11 @@ def artikel_pagina(a, gerelateerd):
     if rub == "partnerbijdragen":
         out.append('        <p class="partnerlabel">Partnerbijdrage</p>')
     out.append("        <h1>%s</h1>" % esc(a["titel"]))
-    bij = "Gepubliceerd op %s" % datum_nl(a["date"])
+    taal = a.get("taal", "nl")
+    v = VERTALING.get(taal, {"gepubliceerd": "Gepubliceerd op %s", "bijgewerkt": ", bijgewerkt op %s"})
+    bij = v["gepubliceerd"] % datum_taal(a["date"], taal)
     if a["modified"][:10] != a["date"][:10]:
-        bij += ", bijgewerkt op %s" % datum_nl(a["modified"])
+        bij += v["bijgewerkt"] % datum_taal(a["modified"], taal)
     out.append('        <p class="bijgewerkt">%s</p>' % bij)
     gids = ARTIKEL_GIDS.get(a["slug"])
     gidsen = ARTIKEL_GIDSEN.get(a["slug"], [])

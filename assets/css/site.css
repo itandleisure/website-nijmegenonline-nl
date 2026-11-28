@@ -127,6 +127,17 @@ html { scroll-padding-top: 72px; }
 .kop__knop:hover { background: rgba(255, 255, 255, 0.26); color: var(--wit); }
 .kop__knop svg { width: 20px; height: 20px; }
 .kop > .kop__knop[href] { display: none; } /* zoeken staat op de telefoon in de onderbalk */
+/* Taalkeuze (NL, EN, DE): rechtsboven naast zoeken en de menuknop, ook op de telefoon */
+.taalkeuze { position: relative; flex: none; }
+.taalkeuze__knop { display: inline-flex; align-items: center; gap: 5px; height: 44px; padding: 0 12px 0 10px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, 0.14); color: var(--wit); font: inherit; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.4px; cursor: pointer; transition: background-color 0.15s ease; }
+.taalkeuze__knop:hover, .taalkeuze__knop[aria-expanded="true"] { background: rgba(255, 255, 255, 0.26); }
+.taalkeuze__knop svg { width: 18px; height: 18px; }
+.taalkeuze__lijst { position: absolute; right: 0; top: calc(100% + 8px); z-index: 1001; list-style: none; margin: 0; padding: 6px; min-width: 180px; background: var(--wit); border-radius: 10px; box-shadow: 0 8px 24px rgba(13, 58, 99, 0.22); }
+.taalkeuze__lijst[hidden] { display: none; }
+.taalkeuze__lijst a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: 6px; color: var(--donkerblauw); text-decoration: none; font-weight: 600; }
+.taalkeuze__lijst a:hover { background: rgba(13, 58, 99, 0.08); color: var(--donkerblauw); }
+.taalkeuze__lijst a[aria-current] { background: rgba(13, 58, 99, 0.1); box-shadow: inset 3px 0 0 var(--blauw); }
+.taalkeuze__lijst b { display: inline-block; min-width: 24px; font-size: 0.8rem; color: var(--blauw); }
 .kop__menuknop .dicht { display: none; }
 .kop__menuknop[aria-expanded="true"] .open { display: none; }
 .kop__menuknop[aria-expanded="true"] .dicht { display: block; }
