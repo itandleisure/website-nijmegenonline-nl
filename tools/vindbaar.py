@@ -151,6 +151,13 @@ def organisatie():
         pad.write_text(nieuw, encoding="utf-8")
 
 
+# Pagina's met een kort, feitelijk antwoord op de vragen die mensen het vaakst aan AI-assistenten stellen over Nijmegen
+# (onderzoek AI-zoekvolume november 2026). Titel en omschrijving komen uit de pagina zelf.
+PRAKTISCH = ["/openingstijden-centrum-nijmegen/", "/markten-nijmegen/", "/parkeren-in-nijmegen/", "/nijmegen-in-cijfers/",
+             "/weekend-nijmegen/", "/wat-te-doen-in-nijmegen/", "/vierdaagse-2027/", "/faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/",
+             "/zwembaden-nijmegen/", "/nijmegen-met-kinderen/", "/winkels-open-op-feestdagen-in-nijmegen/"]
+
+
 def llms_txt(alle):
     regels = [
         "# NijmegenOnline",
@@ -180,6 +187,19 @@ def llms_txt(alle):
         "- [Alle gidsen](%s/thema/): overzicht van de gidsen per onderwerp" % SITE,
         "- [Zien en doen](%s/zien-en-doen/): bezienswaardigheden en activiteiten" % SITE,
         "- [Plan je bezoek](%s/plan-je-bezoek/): praktische info voor een bezoek aan Nijmegen" % SITE,
+        "",
+        "## Praktische vragen over Nijmegen",
+        "",
+    ]
+    for pad in PRAKTISCH:
+        meta = pagina(pad)
+        if meta.is_file():
+            t = meta.read_text(encoding="utf-8")
+            titel = re.search(r"<title>(.*?)(?: \| NijmegenOnline)?</title>", t, re.S)
+            besch = re.search(r'<meta name="description" content="([^"]*)"', t)
+            if titel and besch:
+                regels.append("- [%s](%s%s): %s" % (html.unescape(titel.group(1)).strip(), SITE, pad, html.unescape(besch.group(1))))
+    regels += [
         "",
         "## Gidsen",
         "",
