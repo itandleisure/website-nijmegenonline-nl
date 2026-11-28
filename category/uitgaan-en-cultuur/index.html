@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/category/uitgaan-en-cultuur/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/img/logo-nijmegenonline.png">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -62,6 +62,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -86,6 +87,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -99,6 +108,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -135,10 +160,11 @@
         <article class="kaart"><a href="../../de-beste-dansscholen-in-nijmegen/"><img src="../../assets/uploads/2022/12/beste-dansschool-nijmegen-533x400.webp" alt="De beste dansscholen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De beste dansscholen in Nijmegen</h3><p>Dansen is weer helemaal hip. Jongeren, dertigers, ouderen en koppels: steeds meer mensen gaan op dansles. Het is gezellig, uitdagend en ook nog eens…</p></div></a></article>
         <article class="kaart"><a href="../../borrelen-in-nijmegen-de-leukste-bars-en-kroegen/"><img src="../../assets/uploads/2026/11/waag-grote-markt-nijmegen.webp" alt="Borrelen in Nijmegen: de leukste bars, kroegen en een verborgen speakeasy" loading="lazy"><div class="kaart__tekst"><h3>Borrelen in Nijmegen: de leukste bars, kroegen en een verborgen speakeasy</h3><p>Een biertje na het werk, een wijntje met vrienden of een cocktail op vrijdagavond: in Nijmegen heb je daar volop keus. De oudste stad van Nederland heeft…</p></div></a></article>
         <article class="kaart"><a href="../../de-bruggen-van-nijmegen/"><img src="../../assets/uploads/2026/11/waalbrug.webp" alt="De bruggen van Nijmegen: Waalbrug, Oversteek, Snelbinder en spoorbrug" loading="lazy"><div class="kaart__tekst"><h3>De bruggen van Nijmegen: Waalbrug, Oversteek, Snelbinder en spoorbrug</h3><p>De bruggen over de Waal horen bij het beeld van Nijmegen. Vier stuks liggen er naast elkaar: een spoorbrug, een fietsbrug die eraan hangt, en twee grote…</p></div></a></article>
-        <article class="kaart"><a href="../../drift-festival-nijmegen/"><img src="../../assets/uploads/2026/11/vasim-graffiti.webp" alt="Drift in Nijmegen: Paasdrift, Herfstdrift en het festival" loading="lazy"><div class="kaart__tekst"><h3>Drift in Nijmegen: Paasdrift, Herfstdrift en het festival</h3><p>Drift is al zo&#x27;n tien jaar een vaste naam voor house en techno in Nijmegen. Organisator Drift om te Dansen begon met een festival op het Vasim-terrein en…</p></div></a></article>
         <article class="kaart"><a href="../../gebroeders-van-lymborch-uit-nijmegen/"><img src="../../assets/uploads/2026/11/tres-riches-heures-annunciatie.webp" alt="De gebroeders Van Lymborch: de Nijmeegse schilders van het mooiste boek ter wereld" loading="lazy"><div class="kaart__tekst"><h3>De gebroeders Van Lymborch: de Nijmeegse schilders van het mooiste boek ter wereld</h3><p>Ze worden vaak de gebroeders Van Limburg genoemd, maar ze kwamen uit Nijmegen. Rond 1400 maakten de broers Herman, Paul en Johan van Lymborch in Frankrijk…</p></div></a></article>
-        <article class="kaart"><a href="../../moskeeen-in-nijmegen/"><img src="../../assets/uploads/2026/11/moskee-eyup-sultan-vondelstraat.webp" alt="Moskeeën in Nijmegen: adressen en wat je moet weten" loading="lazy"><div class="kaart__tekst"><h3>Moskeeën in Nijmegen: adressen en wat je moet weten</h3><p>Nijmegen heeft meerdere moskeeën, verspreid over de stad. Ze zijn er voor het vrijdaggebed en de dagelijkse gebeden, maar vaak ook voor lessen, ontmoeting…</p></div></a></article>
+        <article class="kaart"><a href="../../honigcomplex-nijmegen/"><img src="../../assets/uploads/2026/11/honigcomplex-vanaf-de-oversteek.webp" alt="Het Honigcomplex in Nijmegen: van stijfselfabriek tot cultuurplek aan de Waal" loading="lazy"><div class="kaart__tekst"><h3>Het Honigcomplex in Nijmegen: van stijfselfabriek tot cultuurplek aan de Waal</h3><p>Wie over De Oversteek naar Nijmegen rijdt, ziet hem meteen: de hoge meelsilo met het logo van Honig. Het Honigcomplex aan de Waalbandijk was bijna een…</p></div></a></article>
+        <article class="kaart"><a href="../../mariken-van-nieumeghen/"><img src="../../assets/uploads/2026/11/mariken-van-nieumeghen-1608.webp" alt="Mariken van Nieumeghen: het verhaal van Nijmegens beroemdste inwoonster" loading="lazy"><div class="kaart__tekst"><h3>Mariken van Nieumeghen: het verhaal van Nijmegens beroemdste inwoonster</h3><p>Ze heeft nooit bestaan, en toch is ze het symbool van Nijmegen: Mariken. Haar beeld staat op de Grote Markt, Moenen staat bij de Stevenskerk en een straat…</p></div></a></article>
         <article class="kaart"><a href="../../nijmegen-de-oudste-stad-van-nederland/"><img src="../../assets/uploads/2026/11/museum-het-valkhof.webp" alt="Nijmegen, de oudste stad van Nederland: van Romeins legerkamp tot nu" loading="lazy"><div class="kaart__tekst"><h3>Nijmegen, de oudste stad van Nederland: van Romeins legerkamp tot nu</h3><p>Nijmegen noemt zich graag de oudste stad van Nederland. Dat is niet zomaar een slogan: al meer dan tweeduizend jaar wonen hier mensen, en de Romeinen…</p></div></a></article>
+        <article class="kaart"><a href="../../stadhuis-van-nijmegen/"><img src="../../assets/uploads/2026/11/stadhuis-nijmegen.webp" alt="Het stadhuis van Nijmegen: renaissance, keizers en de Vrede van Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Het stadhuis van Nijmegen: renaissance, keizers en de Vrede van Nijmegen</h3><p>Aan de Burchtstraat staat een van de mooiste gebouwen van de stad: het stadhuis van Nijmegen. Een renaissancegevel vol keizers, een zaal waar in 1678…</p></div></a></article>
         <article class="kaart"><a href="../../stadsmuur-torens-en-belvedere-nijmegen/"><img src="../../assets/uploads/2026/11/kruittoren-spoorbrug.webp" alt="De stadsmuur, torens en de Belvédère: wandelen langs het verdedigde Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>De stadsmuur, torens en de Belvédère: wandelen langs het verdedigde Nijmegen</h3><p>Nijmegen was eeuwenlang een vestingstad, met muren, torens en grachten om de stad. Het meeste is na 1874 gesloopt, maar op een paar plekken zie je nog…</p></div></a></article>
         <article class="kaart"><a href="../../tenten-voor-cultuur-en-buurtactiviteiten-in-nijmegen/"><img src="../../assets/uploads/2026/06/tentenverhuur-in-nijmegen-768x543.webp" alt="Tenten voor cultuur en buurtactiviteiten in Nijmegen" loading="lazy" width="768" height="543"><div class="kaart__tekst"><h3>Tenten voor cultuur en buurtactiviteiten in Nijmegen</h3><p>Nijmegen bruist het hele jaar door van cultuur. Van openluchtconcerten aan de Waalkade en kleinschalige kunstmarkten in het centrum tot de grote…</p></div></a></article>
         <article class="kaart"><a href="../../lekker-uitgaan-in-nijmegen-hier-doe-je-dat/"><img src="../../assets/uploads/2022/10/biertje-drinken-in-nijmegen-768x432.webp" alt="Lekker uitgaan in Nijmegen, hier doe je dat" loading="lazy" width="768" height="432"><div class="kaart__tekst"><h3>Lekker uitgaan in Nijmegen, hier doe je dat</h3><p>Uitgaan in Nijmegen is niet zo moeilijk. Je kunt er in bijna elke categorie wel wat vinden om een avondje plezier te maken! Waar je moet zijn, hangt een…</p></div></a></article>

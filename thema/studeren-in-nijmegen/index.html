@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/thema/studeren-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2023/01/studentenkamer-in-nijmegen-601x400.webp">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -65,6 +65,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -89,6 +90,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -102,6 +111,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -141,6 +166,7 @@
             <article class="kaart"><a href="../../kamernets-gids-voor-het-vinden-van-huurwoningen-in-nijmegen/"><img src="../../assets/uploads/2024/06/Kamernets-Gids-voor-het-Vinden-van-Huurwoningen-in-Nijmegen-533x400.webp" alt="Kamernet’s Gids voor het Vinden van Huurwoningen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Kamernet’s Gids voor het Vinden van Huurwoningen in Nijmegen</h3><p>Op zoek naar een huurwoning in Nijmegen, ook vanuit het buitenland? Tips om sneller een kamer of appartement te vinden.</p></div></a></article>
             <article class="kaart"><a href="../../lang-huren-in-nijmegen-tips-voor-de-perfecte-plek/"><img src="../../assets/uploads/2023/01/langdurig-huren-in-nijmegen-533x400.webp" alt="Lang huren in Nijmegen: Tips voor de perfecte plek!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Lang huren in Nijmegen: Tips voor de perfecte plek!</h3><p>Langdurig een woning huren in Nijmegen? Tips om de perfecte plek te vinden, van de keuze voor een wijk tot het huurcontract en de kosten.</p></div></a></article>
             <article class="kaart"><a href="../../bottendaal-nijmegen/"><img src="../../assets/uploads/2023/01/Bottendaal-Thiemepark-nijmegen.webp" alt="Bottendaal: de gezellige negentiende-eeuwse wijk naast het centrum" loading="lazy" width="640" height="352"><div class="kaart__tekst"><h3>Bottendaal: de gezellige negentiende-eeuwse wijk naast het centrum</h3><p>Bottendaal is een van de populairste wijken van Nijmegen, tussen het station en Nijmegen-Oost. Lees over de geschiedenis, de naam, de straten, het…</p></div></a></article>
+            <article class="kaart"><a href="../../huis-kopen-in-nijmegen/"><img src="../../assets/uploads/2026/11/makelaar-nijmegen-huis.webp" alt="Een huis kopen in Nijmegen: prijzen, wijken en tips" loading="lazy" width="1200" height="900"><div class="kaart__tekst"><h3>Een huis kopen in Nijmegen: prijzen, wijken en tips</h3><p>Wat kost een huis in Nijmegen? De gemiddelde verkoopprijs, de WOZ-waarde per wijk en tips voor kopers: van overbieden tot makelaar, hypotheek en de…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="wegwijs-in-de-stad">
@@ -161,9 +187,14 @@
             <article class="kaart"><a href="../../heyendaal-nijmegen-campus-en-wijk/"><img src="../../assets/uploads/2026/11/radboud-erasmusgebouw-nijmegen.webp" alt="Heyendaal in Nijmegen: de wijk van de universiteit en het ziekenhuis" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Heyendaal in Nijmegen: de wijk van de universiteit en het ziekenhuis</h3><p>Heyendaal (officieel Heijendaal) is de wijk van de Radboud Universiteit, het Radboudumc en de HAN. Lees over het station, het oude landgoed, de…</p></div></a></article>
             <article class="kaart"><a href="../../ziekenhuizen-en-spoedhulp-in-nijmegen/"><img src="../../assets/uploads/2026/11/cwz-nijmegen-goffert.webp" alt="Ziekenhuizen en spoedhulp in Nijmegen: waar moet je heen?" loading="lazy" width="960" height="652"><div class="kaart__tekst"><h3>Ziekenhuizen en spoedhulp in Nijmegen: waar moet je heen?</h3><p>Welke ziekenhuizen heeft Nijmegen en waar ga je heen bij spoed? Radboudumc, CWZ en de Sint Maartenskliniek op een rij, met de adressen en wanneer je de…</p></div></a></article>
             <article class="kaart"><a href="../../oosterhout-nijmegen-noord/"><img src="../../assets/uploads/2026/11/oosterhout-griftdijk.webp" alt="Oosterhout in Nijmegen-Noord: dorp aan de Waal in de Waalsprong" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Oosterhout in Nijmegen-Noord: dorp aan de Waal in de Waalsprong</h3><p>Oosterhout is een wijk in Nijmegen-Noord, ontstaan uit een oud dijkdorp aan de Waal. Lees over de geschiedenis, Huis Waaienstein, voorzieningenhart De…</p></div></a></article>
-            <article class="kaart"><a href="../../openbare-toiletten-en-watertappunten-in-nijmegen/"><img src="../../assets/uploads/2026/11/station-nijmegen.webp" alt="Openbare toiletten en watertappunten in Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Openbare toiletten en watertappunten in Nijmegen</h3><p>Hoge nood in de stad, of je waterfles is leeg? In de binnenstad van Nijmegen staan veel watertappunten, en er zijn een paar manieren om snel een toilet te…</p></div></a></article>
-            <article class="kaart"><a href="../../pakketpunten-en-pinautomaten-in-nijmegen/"><img src="../../assets/uploads/2026/11/pakketautomaat.webp" alt="Pakketpunten en pinautomaten in Nijmegen: zo vind je ze" loading="lazy"><div class="kaart__tekst"><h3>Pakketpunten en pinautomaten in Nijmegen: zo vind je ze</h3><p>Een pakket ophalen, een retourtje wegbrengen of contant geld nodig? In Nijmegen zitten tientallen pakketpunten, pakketautomaten en pinautomaten. Ze…</p></div></a></article>
-            <article class="kaart"><a href="../../wijkcentra-in-nijmegen/"><img src="../../assets/uploads/2026/11/daalseweg-nijmegen-oost.webp" alt="Wijkcentra in Nijmegen: alle adressen en ruimte huren" loading="lazy"><div class="kaart__tekst"><h3>Wijkcentra in Nijmegen: alle adressen en ruimte huren</h3><p>Een wijkcentrum is de huiskamer van de buurt. Er zijn cursussen, spreekuren, koffieochtenden en clubs, en je kunt er een ruimte huren voor een vergadering…</p></div></a></article>
+            <article class="kaart"><a href="../../weezenhof-nijmegen/"><img src="../../assets/uploads/2026/11/laagbouw-weezenhof.webp" alt="Weezenhof in Nijmegen: wonen tussen het kanaal en de Vogelzang" loading="lazy" width="960" height="717"><div class="kaart__tekst"><h3>Weezenhof in Nijmegen: wonen tussen het kanaal en de Vogelzang</h3><p>Weezenhof is een groene wijk in Dukenburg, tussen het Maas-Waalkanaal, de A73 en natuurgebied Vogelzang. Lees hoe de wijk in elkaar zit, wat er is en…</p></div></a></article>
+            <article class="kaart"><a href="../../meijhorst-nijmegen/"><img src="../../assets/uploads/2026/11/laagbouw-meijhorst.webp" alt="Meijhorst in Nijmegen: de wijk met genummerde straten en een bomenpark" loading="lazy" width="960" height="717"><div class="kaart__tekst"><h3>Meijhorst in Nijmegen: de wijk met genummerde straten en een bomenpark</h3><p>Meijhorst ligt midden in Dukenburg, met genummerde straten, een bomenleerpark, een eigen winkelcentrum en het zwembad. Lees wat er in de wijk is en hoe…</p></div></a></article>
+            <article class="kaart"><a href="../../hazenkamp-nijmegen/"><img src="../../assets/uploads/2026/11/hazenkampseweg.webp" alt="Hazenkamp in Nijmegen: de wijk met de dierenstraten en de Sint Annamolen" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Hazenkamp in Nijmegen: de wijk met de dierenstraten en de Sint Annamolen</h3><p>Hazenkamp ligt in Nijmegen-Midden, met straten vernoemd naar dieren, jaren-30-huizen, de Sint Annamolen en de Groenestraatkerk. Lees wat de wijk…</p></div></a></article>
+            <article class="kaart"><a href="../../hengstdal-nijmegen/"><img src="../../assets/uploads/2026/11/limospark-koningstoren.webp" alt="Hengstdal in Nijmegen: het Rode Dorp, Limos en het Romeinse forum" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Hengstdal in Nijmegen: het Rode Dorp, Limos en het Romeinse forum</h3><p>Hengstdal is een wijk in Nijmegen-Oost met vijf buurten, van het Rode Dorp tot Limos. Lees over het Pegasusbeeld, de Koningstoren, de Romeinse…</p></div></a></article>
+            <article class="kaart"><a href="../../middelbare-scholen-in-nijmegen/"><img src="../../assets/uploads/2026/11/stedelijk-gymnasium-nijmegen.webp" alt="Middelbare scholen in Nijmegen: overzicht en aanmelden" loading="lazy" width="960" height="640"><div class="kaart__tekst"><h3>Middelbare scholen in Nijmegen: overzicht en aanmelden</h3><p>Welke middelbare scholen heeft Nijmegen, en hoe meld je je kind aan? Een overzicht van vmbo, havo, vwo en gymnasium, plus de centrale aanmeldweek van…</p></div></a></article>
+            <article class="kaart"><a href="../../vrijwilligerswerk-in-nijmegen/"><img src="../../assets/uploads/2026/11/vierdaagsecamping-nijmegen-tenten.webp" alt="Vrijwilligerswerk in Nijmegen: zo vind je iets dat bij je past" loading="lazy" width="1200" height="900"><div class="kaart__tekst"><h3>Vrijwilligerswerk in Nijmegen: zo vind je iets dat bij je past</h3><p>Vrijwilligerswerk doen in Nijmegen? Via de Vrijwilligerscentrale Nijmegen vind je vacatures, van de Vierdaagse tot de buurt. Lees hoe je begint en waar…</p></div></a></article>
+            <article class="kaart"><a href="../../kleding-inleveren-in-nijmegen/"><img src="../../assets/uploads/2026/11/kledingwinkel-nijmegen-rekken.webp" alt="Kleding inleveren in Nijmegen: textielcontainers, milieustraat en winkels" loading="lazy" width="1200" height="900"><div class="kaart__tekst"><h3>Kleding inleveren in Nijmegen: textielcontainers, milieustraat en winkels</h3><p>Oude kleding kwijt in Nijmegen? Lees waar de textielcontainers staan, wat je er wel en niet in mag doen, wanneer de milieustraat open is en waar je…</p></div></a></article>
+            <article class="kaart"><a href="../../dierenambulance-en-dierenopvang-nijmegen/"><img src="../../assets/uploads/2026/11/dierenarts-nijmegen-hond.webp" alt="Dierenambulance en dierenopvang in Nijmegen: wie bel je als een dier hulp nodig heeft?" loading="lazy" width="940" height="705"><div class="kaart__tekst"><h3>Dierenambulance en dierenopvang in Nijmegen: wie bel je als een dier hulp nodig heeft?</h3><p>Een gewond dier gevonden in Nijmegen? Bel de Dierenambulance Nijmegen: 024 355 02 22, dag en nacht. Lees ook waar je een konijn adopteert, wie honden…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie"><h2>Andere gidsen: wonen, leren en werken</h2><ul class="gids-lijst">

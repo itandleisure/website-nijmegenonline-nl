@@ -101,6 +101,36 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# Teksten op een artikelpagina in het Engels of Duits (veld "taal" in data/nieuwe-artikelen)
+VERTALING = {
+    "en": {"gepubliceerd": "Published on %s", "bijgewerkt": ", updated on %s",
+           "maanden": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                       "October", "November", "December"], "datum": "%d %s %d"},
+    "de": {"gepubliceerd": "Veröffentlicht am %s", "bijgewerkt": ", aktualisiert am %s",
+           "maanden": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+                       "November", "Dezember"], "datum": "%d. %s %d"},
+}
+FAQ_KOP = re.compile(r"<h2[^>]*>(?:Frequently asked questions|Häufige Fragen)</h2>(.*)$", re.S)
+
+
+def datum_taal(iso, taal):
+    v = VERTALING.get(taal)
+    if not v:
+        return datum_nl(iso)
+    d = datetime.date.fromisoformat(iso[:10])
+    return v["datum"] % (d.day, v["maanden"][d.month - 1], d.year)
+
+
+def faq_uit_tekst(tekst):
+    """Vragen (h3) en antwoorden (p) onder het kopje met veelgestelde vragen, voor FAQPage-schema."""
+    m = FAQ_KOP.search(tekst)
+    if not m:
+        return []
+    paren = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>", m.group(1), re.S)
+    schoon = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    return [(schoon(v), schoon(a)) for v, a in paren]
+
+
 def featured(post, maat="medium_large"):
     if "uitgelicht" in post:  # nieuwe artikelen uit data/nieuwe-artikelen/ geven hun foto zelf op
         return dict(post["uitgelicht"])
@@ -267,25 +297,29 @@ def samenvatting(content, n=155):
     return t[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
-def kop(titel, beschrijving, canonical, root, afbeelding=None, extra=""):
+# Artikelen in een andere taal (veld "taal" in data/nieuwe-artikelen) krijgen eigen lang en og:locale
+LOCALE = {"nl": "nl_NL", "en": "en_GB", "de": "de_DE"}
+
+
+def kop(titel, beschrijving, canonical, root, afbeelding=None, extra="", taal="nl"):
     og_img = '\n  <meta property="og:image" content="%s">' % esc(afbeelding or STANDAARD_AFBEELDING)
     # Google toont ongeveer 60 tekens; de sitenaam alleen erachter als het past
     paginatitel = titel + " | NijmegenOnline" if len(titel) <= 43 else titel
     return """<!doctype html>
-<html lang="nl">
+<html lang="{taal}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>{paginatitel}</title>
   <meta name="description" content="{beschrijving}">
-  <link rel="canonical" href="{canonical}">
-  <meta property="og:locale" content="nl_NL">
+  <link rel="canonical" href="{canonical}">{hreflang}
+  <meta property="og:locale" content="{locale}">
   <meta property="og:title" content="{titel}">
   <meta property="og:description" content="{beschrijving}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:site_name" content="NijmegenOnline">{og_img}
-  <link rel="stylesheet" href="{root}assets/css/site.css?v=36">
+  <link rel="stylesheet" href="{root}assets/css/site.css?v=37">
   <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="{root}partners/slider.css?v=5">
@@ -296,7 +330,8 @@ def kop(titel, beschrijving, canonical, root, afbeelding=None, extra=""):
 
   <!-- header --><!-- /header -->
 """.format(titel=esc(titel), paginatitel=esc(paginatitel), beschrijving=esc(beschrijving), canonical=esc(canonical), root=root,
-           og_img=og_img, extra=extra)
+           og_img=og_img, extra=extra, taal=taal, locale=LOCALE.get(taal, "nl_NL"),
+           hreflang="" if taal == "nl" else '\n  <link rel="alternate" hreflang="%s" href="%s">' % (taal, esc(canonical)))
 
 
 VOET = """
@@ -388,21 +423,31 @@ def artikel_pagina(a, gerelateerd):
         "datePublished": a["date"], "dateModified": a["modified"], "mainEntityOfPage": canonical,
         "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": SITE + "/"},
     }
+    if a.get("taal", "nl") != "nl":
+        ld["inLanguage"] = a["taal"]
     if a["img"]:
         ld["image"] = a["img"]["src"]
     extra = '\n  <script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
+    faq = faq_uit_tekst(a["html"]) if a.get("taal", "nl") != "nl" else []
+    if faq:
+        extra += '\n  <script type="application/ld+json">%s</script>' % json.dumps({
+            "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": a["taal"], "mainEntity": [
+                {"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": t}} for v, t in faq]},
+            ensure_ascii=False)
     seo = SEO.get("/%s/" % a["slug"], {})
     out = [kop(seo.get("seo_titel") or a["titel"], seo.get("meta_description") or a["samenvatting"], canonical, root,
-               a["img"]["src"] if a["img"] else a["eerste_img"], extra)]
+               a["img"]["src"] if a["img"] else a["eerste_img"], extra, a.get("taal", "nl"))]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel">')
     out.append('        <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/%s/">%s</a></div>'
                % (rub, esc(RUBRIEK_NAAM[rub])))
     if rub == "partnerbijdragen":
         out.append('        <p class="partnerlabel">Partnerbijdrage</p>')
     out.append("        <h1>%s</h1>" % esc(a["titel"]))
-    bij = "Gepubliceerd op %s" % datum_nl(a["date"])
+    taal = a.get("taal", "nl")
+    v = VERTALING.get(taal, {"gepubliceerd": "Gepubliceerd op %s", "bijgewerkt": ", bijgewerkt op %s"})
+    bij = v["gepubliceerd"] % datum_taal(a["date"], taal)
     if a["modified"][:10] != a["date"][:10]:
-        bij += ", bijgewerkt op %s" % datum_nl(a["modified"])
+        bij += v["bijgewerkt"] % datum_taal(a["modified"], taal)
     out.append('        <p class="bijgewerkt">%s</p>' % bij)
     gids = ARTIKEL_GIDS.get(a["slug"])
     gidsen = ARTIKEL_GIDSEN.get(a["slug"], [])
@@ -813,6 +858,7 @@ def main(bron):
             "slug": p["slug"], "titel": html.unescape(p["title"]["rendered"]), "date": p["date"], "modified": p["modified"],
             "rubriek": rub, "img": featured(p), "samenvatting": samenvatting(p["content"]["rendered"]),
             "verkeer": int(r["verkeer"]) if r and r["verkeer"] else 0, "cats": p["categories"],
+            "taal": p.get("taal", "nl"),
         }
         a["html"] = schoon(p["content"]["rendered"], slugs, "../", rub == "partnerbijdragen", a["titel"])
         eigen = ROOT / "data" / "samengevoegd" / ("%s.html" % p["slug"])

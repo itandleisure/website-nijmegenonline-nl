@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/laat-de-zon-jouw-huis-verwarmen-met-zonnepanelen-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2023/06/zonnepanelen-nijmegen-533x400.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../assets/css/site.css?v=37">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,6 +63,7 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -87,6 +88,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -100,6 +109,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -215,6 +240,7 @@
         <div class="raster">
           <article class="kaart"><a href="../op-zoek-naar-een-apotheek-in-nijmegen-hier-vind-je-ze/"><img src="../assets/uploads/2022/12/apotheek-nijmegen-533x400.webp" alt="Op zoek naar een apotheek in Nijmegen? Hier vind je ze!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Op zoek naar een apotheek in Nijmegen? Hier vind je ze!</h3><p>Met ruim 177.000 inwoners telt de stad Nijmegen zo’n 25 apotheken. Of je nu inwoner bent, een student of een toerist, er zal zich altijd een moment…</p></div></a></article>
           <article class="kaart"><a href="../een-verwenmoment-voor-je-voeten-luxe-pedicurebehandelingen-in-nijmegen/"><img src="../assets/uploads/2023/08/luxe-pedicurebehandelingen-bij-een-pedicure-in-nijmegen-533x400.webp" alt="Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen</h3><p>Toe aan een verwenmoment voor je voeten, of heb je last van eelt, een likdoorn of een ingegroeide nagel? Een goede pedicure helpt in beide gevallen. In…</p></div></a></article>
+          <article class="kaart"><a href="../activiteiten-voor-ouderen-in-nijmegen/"><img src="../assets/uploads/2026/11/de-meiberg-meijhorst.webp" alt="Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp" loading="lazy"><div class="kaart__tekst"><h3>Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp</h3><p>Even de deur uit, samen eten, bewegen of iets nieuws leren: in Nijmegen is genoeg te doen voor ouderen. Maar waar begin je? De belangrijkste plek is het…</p></div></a></article>
           <article class="kaart"><a href="../bibliotheken-in-nijmegen/"><img src="../assets/uploads/2026/11/boekhandel-nijmegen-boekenkasten.webp" alt="Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden" loading="lazy"><div class="kaart__tekst"><h3>Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden</h3><p>Nijmegen heeft een grote centrale bibliotheek in de binnenstad en een handvol vestigingen in de wijken. Ze horen allemaal bij Bibliotheek Gelderland Zuid…</p></div></a></article>
           <article class="kaart"><a href="../bijbaan-in-nijmegen-zo-vind-je-er-een/"><img src="../assets/uploads/2026/11/grote-markt-nijmegen-cafe-daen.webp" alt="Een bijbaan in Nijmegen: zo vind je er een als scholier of student" loading="lazy"><div class="kaart__tekst"><h3>Een bijbaan in Nijmegen: zo vind je er een als scholier of student</h3><p>Met meer dan 50.000 studenten en een binnenstad vol cafés en winkels is Nijmegen een goede stad om een bijbaan te vinden. Maar waar begin je? Hier lees je…</p></div></a></article>
           <article class="kaart"><a href="../goedkoop-tanken-in-nijmegen-en-over-de-grens/"><img src="../assets/uploads/2026/11/tanken-argos-kranenburg.webp" alt="Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg" loading="lazy"><div class="kaart__tekst"><h3>Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg</h3><p>Wie in Nijmegen woont, heeft geluk: nergens in Nederland ligt de Duitse grens zo dichtbij. Maar ook in de stad zelf kun je flink besparen als je weet waar…</p></div></a></article>

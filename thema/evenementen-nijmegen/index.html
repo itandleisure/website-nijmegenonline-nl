@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/thema/evenementen-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2024/03/vierdaagsefeesten-nijmegen-15-07-2023_StadseilandStek_Edwin-Smits_Rechtenvrij.webp">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -65,6 +65,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -89,6 +90,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -102,6 +111,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -158,8 +183,7 @@
             <article class="kaart"><a href="../../via-gladiola/"><img src="../../assets/uploads/2023/01/finish-bij-de-nijmeegse-vierdaagse-601x400.webp" alt="Via Gladiola: de intocht van de Vierdaagse" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>Via Gladiola: de intocht van de Vierdaagse</h3><p>Alles over de Via Gladiola, de intocht van de Nijmeegse Vierdaagse: waar het is, hoe laat de wandelaars komen, de beste kijkplekken, tribunes en…</p></div></a></article>
             <article class="kaart"><a href="../../festivals-nijmegen/"><img src="../../assets/uploads/2024/03/vierdaagsefeesten-nijmegen-15-07-2023_StadseilandStek_Edwin-Smits_Rechtenvrij.webp" alt="Festivals in Nijmegen" loading="lazy" width="640" height="426"><div class="kaart__tekst"><h3>Festivals in Nijmegen</h3><p>Alle festivals in Nijmegen en omgeving op een rij: Vierdaagsefeesten, Valkhof Festival, Bevrijdingsfestival, Code Oranje, Music Meeting, Go Short en…</p></div></a></article>
             <article class="kaart"><a href="../../kermis-nijmegen/"><img src="../../assets/uploads/2023/01/Skyline-1.webp" alt="Kermis in Nijmegen" loading="lazy" width="640" height="426"><div class="kaart__tekst"><h3>Kermis in Nijmegen</h3><p>Kermis in Nijmegen: de zomerkermis in juni en de najaarskermis in oktober. Data, waar de attracties staan, openingstijden, prikkelarme middag en parkeren.</p></div></a></article>
-            <article class="kaart"><a href="../../trek-foodtruckfestival-nijmegen/"><img src="../../assets/uploads/2026/11/foodtruck.webp" alt="TREK in Nijmegen: het rondreizende foodtruckfestival" loading="lazy" width="960" height="594"><div class="kaart__tekst"><h3>TREK in Nijmegen: het rondreizende foodtruckfestival</h3><p>TREK is het grootste rondreizende foodfestival van Nederland. In 2026 stond het van 29 tot en met 31 mei in het Hunnerpark in Nijmegen. Gratis toegang,…</p></div></a></article>
-            <article class="kaart"><a href="../../drift-festival-nijmegen/"><img src="../../assets/uploads/2026/11/vasim-graffiti.webp" alt="Drift in Nijmegen: Paasdrift, Herfstdrift en het festival" loading="lazy" width="960" height="517"><div class="kaart__tekst"><h3>Drift in Nijmegen: Paasdrift, Herfstdrift en het festival</h3><p>Drift om te Dansen organiseert house- en technofeesten in Nijmegen. Lees over Paasdrift en Herfstdrift in de Papierfabriek, en waarom het grote…</p></div></a></article>
+            <article class="kaart"><a href="../../avondvierdaagse-nijmegen/"><img src="../../assets/uploads/2026/11/goffertpark.webp" alt="Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark</h3><p>De 75e Avondvierdaagse van Nijmegen is van 1 tot en met 4 juni 2027, met start en finish in het Goffertpark. Lees welke afstanden er zijn, hoe laat je…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="najaar-en-kerst">
@@ -174,7 +198,7 @@
             <article class="kaart"><a href="../../kerstmarkt-kleve/"><img src="../../assets/uploads/2022/10/Haus-Koekkoek-Kleve-Kleef.webp" alt="Kerstmarkt Kleve 2026" loading="lazy" width="640" height="456"><div class="kaart__tekst"><h3>Kerstmarkt Kleve 2026</h3><p>De kerstmarkt in Kleve (Kleef) is van 27 november t/m 6 december 2026. Met openingstijden, parkeren, de bus vanuit Nijmegen en de koopzondag op 29…</p></div></a></article>
             <article class="kaart"><a href="../../schaatsen-in-nijmegen/"><img src="../../assets/uploads/2022/11/nijmegen-kerstmarkten-533x400.webp" alt="Schaatsen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Schaatsen in Nijmegen</h3><p>Schaatsen in Nijmegen doe je bij Triavium in Dukenburg: drie overdekte ijsbanen. Met prijzen voor 2026-2027, schaatsverhuur, parkeren en peuterschaatsen.</p></div></a></article>
             <article class="kaart"><a href="../../uit-eten-met-kerst-in-nijmegen/"><img src="../../assets/uploads/2026/11/restaurant-nijmegen-centrum-avond.webp" alt="Uit eten met kerst in Nijmegen: zo vind en reserveer je een plek" loading="lazy" width="1200" height="900"><div class="kaart__tekst"><h3>Uit eten met kerst in Nijmegen: zo vind en reserveer je een plek</h3><p>Uit eten met kerst in Nijmegen? Wanneer je moet reserveren, welke soorten kerstdiners er zijn, uit eten met kinderen of een groep, en wat je op…</p></div></a></article>
-            <article class="kaart"><a href="../../intocht-van-sinterklaas-in-nijmegen/"><img src="../../assets/uploads/2026/11/intocht-sinterklaas-hustinx.webp" alt="Intocht van Sinterklaas in Nijmegen en de regio" loading="lazy" width="960" height="628"><div class="kaart__tekst"><h3>Intocht van Sinterklaas in Nijmegen en de regio</h3><p>De intocht van Sinterklaas in Nijmegen was op zaterdag 14 november 2026 aan de Waalkade. Plus het Huis van Sinterklaas in de Sint-Nicolaaskapel en de…</p></div></a></article>
+            <article class="kaart"><a href="../../open-monumentendag-nijmegen/"><img src="../../assets/uploads/2026/11/stevenskerk.webp" alt="Open Monumentendag in Nijmegen: gratis binnenkijken in monumenten" loading="lazy" width="960" height="626"><div class="kaart__tekst"><h3>Open Monumentendag in Nijmegen: gratis binnenkijken in monumenten</h3><p>Op Open Monumentendag kun je in september gratis monumenten in Nijmegen bezoeken. Lees wanneer het is, wie het organiseert en welke monumenten in de…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="agenda-en-markten">
@@ -183,6 +207,7 @@
           <div class="raster">
             <article class="kaart"><a href="../../nijmegen-evenementen-overzicht/"><img src="../../assets/uploads/2023/07/vrijheidsmuseum-groesbeek-gebouw.webp" alt="Agenda: evenementen in Nijmegen" loading="lazy" width="480" height="300"><div class="kaart__tekst"><h3>Agenda: evenementen in Nijmegen</h3><p>Wat is er te doen in Nijmegen? De agenda met concerten, exposities, markten, rondleidingen en andere evenementen in Nijmegen en de regio, elke dag…</p></div></a></article>
             <article class="kaart"><a href="../../markten-nijmegen/"><img src="../../assets/img/logo-nijmegenonline.png" alt="Markten in en om Nijmegen" loading="lazy" width="603" height="120"><div class="kaart__tekst"><h3>Markten in en om Nijmegen</h3><p>Wist je dat er bijna elke dag wel een markt is in Nijmegen of omgeving? Op deze pagina staan alle markten op een rij</p></div></a></article>
+            <article class="kaart"><a href="../../sunset-march-nijmegen/"><img src="../../assets/uploads/2026/11/zonsondergang-waal-nijmegen-avond.webp" alt="De Sunset March in Nijmegen: elke avond over De Oversteek" loading="lazy" width="960" height="462"><div class="kaart__tekst"><h3>De Sunset March in Nijmegen: elke avond over De Oversteek</h3><p>De Sunset March is een dagelijkse herdenkingswandeling over brug De Oversteek, bij zonsondergang. Lees waar je start, hoe laat het begint, wat de 48…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie"><h2>Andere gidsen: zien en doen</h2><ul class="gids-lijst">

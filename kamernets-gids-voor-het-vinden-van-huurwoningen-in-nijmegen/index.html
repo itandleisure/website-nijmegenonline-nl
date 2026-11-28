@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/kamernets-gids-voor-het-vinden-van-huurwoningen-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2024/06/Kamernets-Gids-voor-het-Vinden-van-Huurwoningen-in-Nijmegen-533x400.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../assets/css/site.css?v=37">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,6 +63,7 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -87,6 +88,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -100,6 +109,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -201,8 +226,7 @@
           <article class="kaart"><a href="../het-geheim-van-een-studentenkamer-vinden-in-nijmegen/"><img src="../assets/uploads/2023/01/studentenkamer-in-nijmegen-601x400.webp" alt="Het geheim van een studentenkamer vinden in Nijmegen" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>Het geheim van een studentenkamer vinden in Nijmegen</h3><p>Je wilt op kamers gaan in Nijmegen , maar je weet niet waar je moet beginnen. De één zoekt al maanden, terwijl de ander het zo voorgeschoteld krijgt. Het…</p></div></a></article>
           <article class="kaart"><a href="../lang-huren-in-nijmegen-tips-voor-de-perfecte-plek/"><img src="../assets/uploads/2023/01/langdurig-huren-in-nijmegen-533x400.webp" alt="Lang huren in Nijmegen: Tips voor de perfecte plek!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Lang huren in Nijmegen: Tips voor de perfecte plek!</h3><p>Nijmegen is een bruisende stad, en er zijn dan ook veel mensen die graag in deze prachtige plaats zouden willen wonen. Langdurig huren in Nijmegen is…</p></div></a></article>
           <article class="kaart"><a href="../bottendaal-nijmegen/"><img src="../assets/uploads/2023/01/Bottendaal-Thiemepark-nijmegen.webp" alt="Bottendaal: de gezellige negentiende-eeuwse wijk naast het centrum" loading="lazy"><div class="kaart__tekst"><h3>Bottendaal: de gezellige negentiende-eeuwse wijk naast het centrum</h3><p>Achter het station, tussen de singels en de Sint Annastraat, ligt Bottendaal. Een wijk met smalle straten, negentiende-eeuwse huizen, veel studenten en…</p></div></a></article>
-          <article class="kaart"><a href="../nieuw-in-nijmegen-voor-studie-of-werk-zo-start-je-slim-met-een-prepaid-simkaart/"><img src="../assets/uploads/2025/10/Nieuw-in-Nijmegen-voor-studie-of-werk-Zo-start-je-slim-met-een-prepaid-simkaart-533x400.webp" alt="Nieuw in Nijmegen voor studie of werk? Zo start je slim met een prepaid simkaart!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Nieuw in Nijmegen voor studie of werk? Zo start je slim met een prepaid simkaart!</h3><p>Ga je binnenkort in Nijmegen wonen voor je studie of een nieuwe baan? Spannend! De oudste stad van Nederland heeft veel te bieden: sfeervolle straatjes…</p></div></a></article>
-          <article class="kaart"><a href="../nijmegen-in-je-broekzak-digitale-hulpmiddelen-voor-iedere-inwoner/"><img src="../assets/uploads/2025/09/Nijmegen-in-je-broekzak-digitale-hulpmiddelen-voor-iedere-inwoner-533x400.webp" alt="Nijmegen in je broekzak: digitale hulpmiddelen voor iedere inwoner" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Nijmegen in je broekzak: digitale hulpmiddelen voor iedere inwoner</h3><p>Ga jij binnenkort in Nijmegen wonen of ben je er net komen wonen? Dan is het handig om een aantal apps op je smartphone te installeren. Op deze manier kun…</p></div></a></article>
+          <article class="kaart"><a href="../huis-kopen-in-nijmegen/"><img src="../assets/uploads/2026/11/makelaar-nijmegen-huis.webp" alt="Een huis kopen in Nijmegen: prijzen, wijken en tips" loading="lazy"><div class="kaart__tekst"><h3>Een huis kopen in Nijmegen: prijzen, wijken en tips</h3><p>Nijmegen is een populaire stad om te wonen, en dat merk je op de huizenmarkt. Wat kost een huis hier, hoe verschillen de wijken en waar moet je op letten?…</p></div></a></article>
         </div>
         <p class="gids-verder"><a href="../thema/studeren-in-nijmegen/">Bekijk de hele gids Studeren in Nijmegen</a></p>
       </section>

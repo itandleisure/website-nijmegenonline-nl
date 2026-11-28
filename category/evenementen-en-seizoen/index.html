@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/category/evenementen-en-seizoen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/img/logo-nijmegenonline.png">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -62,6 +62,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -86,6 +87,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -99,6 +108,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -133,10 +158,11 @@
         <article class="kaart"><a href="../../kerstmarkten-in-nijmegen/"><img src="../../assets/uploads/2022/11/nijmegen-kerstmarkten-533x400.webp" alt="Kerstmarkten in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Kerstmarkten in Nijmegen</h3><p>Wil je een leuke kerstmarkt bezoeken? Ook in Nijmegen zijn in december volop leuke dingen te beleven rond het thema Kerst – kerstmarkten ontbreken daarbij…</p></div></a></article>
         <article class="kaart"><a href="../../faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/"><img src="../../assets/uploads/2023/01/finish-bij-de-nijmeegse-vierdaagse-601x400.webp" alt="FAQ over de Nijmeegse Vierdaagse: Alle antwoorden" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>FAQ over de Nijmeegse Vierdaagse: Alle antwoorden</h3><p>De Nijmeegse Vierdaagse 2027. Het lopen is al een uitdaging, maar waar moet je allemaal nog meer aan denken? Lees hier de meest gestelde vragen over de…</p></div></a></article>
         <article class="kaart"><a href="../../4-en-5-mei-in-nijmegen/"><img src="../../assets/uploads/2026/11/groesbeek-canadian-war-cemetery.webp" alt="4 en 5 mei in Nijmegen: herdenken en vieren" loading="lazy"><div class="kaart__tekst"><h3>4 en 5 mei in Nijmegen: herdenken en vieren</h3><p>Op 4 mei staat Nijmegen stil bij de slachtoffers van oorlog, op 5 mei viert de stad de vrijheid. In 2027 valt Dodenherdenking op dinsdag 4 mei en…</p></div></a></article>
+        <article class="kaart"><a href="../../avondvierdaagse-nijmegen/"><img src="../../assets/uploads/2026/11/goffertpark.webp" alt="Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark" loading="lazy"><div class="kaart__tekst"><h3>Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark</h3><p>Vier avonden wandelen, met vlaggetjes, liedjes en aan het eind een medaille: de Avondvierdaagse is in juni een vaste traditie voor scholen en gezinnen in…</p></div></a></article>
         <article class="kaart"><a href="../../hemelvaart-en-pinksteren-in-nijmegen/"><img src="../../assets/uploads/2026/11/tres-riches-heures-pinksteren.webp" alt="Hemelvaart en Pinksteren in Nijmegen: wat te doen in 2027" loading="lazy"><div class="kaart__tekst"><h3>Hemelvaart en Pinksteren in Nijmegen: wat te doen in 2027</h3><p>In mei heb je in 2027 twee lange weekenden kort na elkaar: Hemelvaart en Pinksteren. Ideaal voor een fietstocht, een weekendje kamperen of een dagje uit…</p></div></a></article>
-        <article class="kaart"><a href="../../intocht-van-sinterklaas-in-nijmegen/"><img src="../../assets/uploads/2026/11/intocht-sinterklaas-hustinx.webp" alt="Intocht van Sinterklaas in Nijmegen en de regio" loading="lazy"><div class="kaart__tekst"><h3>Intocht van Sinterklaas in Nijmegen en de regio</h3><p>Sinterklaas kwam in 2026 op zaterdag 14 november rond 12.00 uur aan in Nijmegen, aan de Waalkade. Burgemeester Bruls heette hem welkom. Tot 5 december is…</p></div></a></article>
+        <article class="kaart"><a href="../../open-monumentendag-nijmegen/"><img src="../../assets/uploads/2026/11/stevenskerk.webp" alt="Open Monumentendag in Nijmegen: gratis binnenkijken in monumenten" loading="lazy"><div class="kaart__tekst"><h3>Open Monumentendag in Nijmegen: gratis binnenkijken in monumenten</h3><p>Eén weekend per jaar gaan in heel Nederland de deuren van monumenten open, vaak gratis. In de oudste stad van het land is dat een feest: kerken, torens…</p></div></a></article>
         <article class="kaart"><a href="../../pasen-in-nijmegen/"><img src="../../assets/uploads/2026/11/tres-riches-heures-opstanding.webp" alt="Pasen in Nijmegen 2027: wat te doen en wat is er open" loading="lazy"><div class="kaart__tekst"><h3>Pasen in Nijmegen 2027: wat te doen en wat is er open</h3><p>Pasen is in 2027 vroeg: eerste paasdag valt op zondag 28 maart, tweede paasdag op maandag 29 maart. Een lang weekend in het vroege voorjaar, met de eerste…</p></div></a></article>
-        <article class="kaart"><a href="../../trek-foodtruckfestival-nijmegen/"><img src="../../assets/uploads/2026/11/foodtruck.webp" alt="TREK in Nijmegen: het rondreizende foodtruckfestival" loading="lazy"><div class="kaart__tekst"><h3>TREK in Nijmegen: het rondreizende foodtruckfestival</h3><p>TREK is het grootste rondreizende foodfestival van Nederland. Elk jaar trekken de foodtrucks langs steden in het hele land, en Nijmegen is een van de…</p></div></a></article>
+        <article class="kaart"><a href="../../sunset-march-nijmegen/"><img src="../../assets/uploads/2026/11/zonsondergang-waal-nijmegen-avond.webp" alt="De Sunset March in Nijmegen: elke avond over De Oversteek" loading="lazy"><div class="kaart__tekst"><h3>De Sunset March in Nijmegen: elke avond over De Oversteek</h3><p>Elke avond, bij zonsondergang, loopt er een kleine groep mensen over brug De Oversteek in Nijmegen. Ze lopen achter een veteraan aan, terwijl naast hen…</p></div></a></article>
         <article class="kaart"><a href="../../valentijnsdag-in-nijmegen-ideeen-voor-een-date/"><img src="../../assets/uploads/2026/11/cocktailbar-nijmegen-bartender.webp" alt="Valentijnsdag in Nijmegen: 12 ideeën voor een date" loading="lazy"><div class="kaart__tekst"><h3>Valentijnsdag in Nijmegen: 12 ideeën voor een date</h3><p>Valentijnsdag valt in 2027 op zondag 14 februari. Een mooie dag om er samen op uit te gaan, en in Nijmegen hoef je daarvoor niet ver te zoeken…</p></div></a></article>
         <article class="kaart"><a href="../../blessures-voorkomen-tijdens-de-voorbereiding-op-de-nijmeegse-vierdaagse-7-slimme-tips/"><img src="../../assets/uploads/2023/01/nijmegen-vierdaagse-feest.webp" alt="Blessures voorkomen tijdens de voorbereiding op de Nijmeegse Vierdaagse: 7 slimme tips" loading="lazy"><div class="kaart__tekst"><h3>Blessures voorkomen tijdens de voorbereiding op de Nijmeegse Vierdaagse: 7 slimme tips</h3><p>De Nijmeegse Vierdaagse is voor duizenden wandelaars hét hoogtepunt van het jaar. Vier dagen lang, tientallen kilometers per dag: het vraagt veel van je…</p></div></a></article>
       </div>

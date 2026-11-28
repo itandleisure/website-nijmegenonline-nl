@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/thema/over-de-grens/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2023/08/kleve-kleef-duitsland-winkelstraat.webp">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -65,6 +65,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -89,6 +90,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -102,6 +111,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -161,6 +186,8 @@
             <article class="kaart"><a href="../../ooijpolder/"><img src="../../assets/uploads/2022/09/Ooijpolder-in-nijmegen.webp" alt="Ooijpolder bij Nijmegen" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Ooijpolder bij Nijmegen</h3><p>Alles over de Ooijpolder bij Nijmegen: wandel- en fietsroutes, de Bisonbaai, de Duivelsberg, dieren, eten en drinken en waar je parkeert.</p></div></a></article>
             <article class="kaart"><a href="../../zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-nijmegen/"><img src="../../assets/uploads/2025/11/Zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-Nijmegen-533x400.webp" alt="Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen</h3><p>Even de stad uit? Drie perfecte uitstapjes vanuit Nijmegen, naar zee, een bruisende stad of de natuur, voor een dag of een heel weekend.</p></div></a></article>
             <article class="kaart"><a href="../../millingen-aan-de-rijn-en-de-millingerwaard/"><img src="../../assets/uploads/2026/11/galloways-millingerwaard.webp" alt="Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens</h3><p>Millingen aan de Rijn ligt waar de Rijn Nederland binnenkomt. De Millingerwaard met konikpaarden, bevers en rivierduinen, de Theetuin, de kerk met…</p></div></a></article>
+            <article class="kaart"><a href="../../reichswald-bos-net-over-de-grens/"><img src="../../assets/uploads/2026/11/im-reichswald.webp" alt="Het Reichswald: het grote bos net over de grens bij Nijmegen" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Het Reichswald: het grote bos net over de grens bij Nijmegen</h3><p>Het Reichswald is een bos van 5.100 hectare net over de grens tussen Kranenburg, Kleef en Goch. Lees wat je er ziet, van edelherten tot de…</p></div></a></article>
+            <article class="kaart"><a href="../../nimwegen-tipps-fuer-deutsche-besucher/"><img src="../../assets/uploads/2026/11/zonsondergang-waalbrug-nijmegen.webp" alt="Nimwegen: Tipps für deutsche Besucher" loading="lazy" width="960" height="531"><div class="kaart__tekst"><h3>Nimwegen: Tipps für deutsche Besucher</h3><p>Nimwegen besuchen? Tipps für deutsche Besucher: Sehenswürdigkeiten, Kneipen, Shopping am Sonntag, Parken, die Waal, Museen und die Natur direkt an der…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie"><h2>Andere gidsen: zien en doen</h2><ul class="gids-lijst">

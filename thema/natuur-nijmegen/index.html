@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/thema/natuur-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2022/09/Ooijpolder-in-nijmegen.webp">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -65,6 +65,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -89,6 +90,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -102,6 +111,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -145,6 +170,8 @@
             <article class="kaart"><a href="../../fietsen-langs-knooppunten-rond-nijmegen/"><img src="../../assets/uploads/2022/09/Ooijpolder-in-nijmegen.webp" alt="Fietsen langs knooppunten rond Nijmegen: de mooiste routes" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Fietsen langs knooppunten rond Nijmegen: de mooiste routes</h3><p>Zo fiets je langs knooppunten rond Nijmegen. Routes door de Ooijpolder, over de heuvels naar Groesbeek, langs de Maas en over de grens naar Kranenburg.…</p></div></a></article>
             <article class="kaart"><a href="../../n70-natuurwandelroute-nijmegen/"><img src="../../assets/uploads/2026/11/duivelsberg.webp" alt="De N70: de natuurwandelroute over acht &#x27;bergen&#x27; bij Nijmegen" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>De N70: de natuurwandelroute over acht &#x27;bergen&#x27; bij Nijmegen</h3><p>De N70 is een groen gemarkeerde wandelroute van 14,2 kilometer door de bossen van Beek en Berg en Dal, over acht &#x27;bergen&#x27;. Lees waar je start, hoe…</p></div></a></article>
             <article class="kaart"><a href="../../walk-of-wisdom-pelgrimsroute-rond-nijmegen/"><img src="../../assets/uploads/2026/11/stevenskerk.webp" alt="Walk of Wisdom: de pelgrimsroute van 147 kilometer rond Nijmegen" loading="lazy" width="960" height="626"><div class="kaart__tekst"><h3>Walk of Wisdom: de pelgrimsroute van 147 kilometer rond Nijmegen</h3><p>De Walk of Wisdom is een pelgrimsroute van 147 kilometer rond Nijmegen, met start en finish bij de Stevenskerk. Lees waar de route langs gaat, hoe hij…</p></div></a></article>
+            <article class="kaart"><a href="../../stadswandeling-door-nijmegen/"><img src="../../assets/uploads/2026/11/waag-grote-markt-nijmegen.webp" alt="Een stadswandeling door Nijmegen: de mooiste route langs de bezienswaardigheden" loading="lazy" width="960" height="721"><div class="kaart__tekst"><h3>Een stadswandeling door Nijmegen: de mooiste route langs de bezienswaardigheden</h3><p>Een stadswandeling door Nijmegen van ongeveer drie kilometer: van het station via Plein 1944, de Grote Markt, de Stevenskerk, het Valkhof en de…</p></div></a></article>
+            <article class="kaart"><a href="../../avondvierdaagse-nijmegen/"><img src="../../assets/uploads/2026/11/goffertpark.webp" alt="Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark" loading="lazy" width="960" height="638"><div class="kaart__tekst"><h3>Avondvierdaagse Nijmegen 2027: data, afstanden en start in het Goffertpark</h3><p>De 75e Avondvierdaagse van Nijmegen is van 1 tot en met 4 juni 2027, met start en finish in het Goffertpark. Lees welke afstanden er zijn, hoe laat je…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="polder-en-rivier">
@@ -172,6 +199,7 @@
             <article class="kaart"><a href="../../molenhoek-en-mook-tussen-heide-en-maas/"><img src="../../assets/uploads/2026/11/winkelcentrum-molenhoek.webp" alt="Molenhoek en Mook: dorpen tussen de heide en de Maas" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Molenhoek en Mook: dorpen tussen de heide en de Maas</h3><p>Molenhoek ligt op de grens van Gelderland en Limburg, Mook aan de Maas. De Mookerheide, de Slag op de Mookerheide, het bikepark, de fietsbrug naar…</p></div></a></article>
             <article class="kaart"><a href="../../beek-ubbergen-dorp-tegen-nijmegen-aan/"><img src="../../assets/uploads/2026/11/villa-margot-beek.webp" alt="Beek-Ubbergen: het groene dorp tegen Nijmegen aan" loading="lazy" width="960" height="615"><div class="kaart__tekst"><h3>Beek-Ubbergen: het groene dorp tegen Nijmegen aan</h3><p>Beek en Ubbergen liggen tegen Nijmegen-Oost aan, tussen de heuvels en de Ooijpolder. Lees over de wasboerderijtjes, de villa&#x27;s aan de Rijksstraatweg,…</p></div></a></article>
             <article class="kaart"><a href="../../hatertse-en-overasseltse-vennen/"><img src="../../assets/uploads/2026/11/hatertse-overasseltse-vennen.webp" alt="De Hatertse en Overasseltse Vennen: wandelen tussen heide en vennen" loading="lazy" width="960" height="540"><div class="kaart__tekst"><h3>De Hatertse en Overasseltse Vennen: wandelen tussen heide en vennen</h3><p>De Hatertse en Overasseltse Vennen zijn een natuurgebied van 520 hectare vlak bij Nijmegen, met zo&#x27;n twintig vennen, heide en bos. Lees wat je er ziet,…</p></div></a></article>
+            <article class="kaart"><a href="../../reichswald-bos-net-over-de-grens/"><img src="../../assets/uploads/2026/11/im-reichswald.webp" alt="Het Reichswald: het grote bos net over de grens bij Nijmegen" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Het Reichswald: het grote bos net over de grens bij Nijmegen</h3><p>Het Reichswald is een bos van 5.100 hectare net over de grens tussen Kranenburg, Kleef en Goch. Lees wat je er ziet, van edelherten tot de…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="parken-in-de-stad">

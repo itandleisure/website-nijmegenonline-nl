@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/category/regio-en-dagtrips/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/img/logo-nijmegenonline.png">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -62,6 +62,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -86,6 +87,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -99,6 +108,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -147,6 +172,7 @@
         <article class="kaart"><a href="../../musea-rond-nijmegen-dagje-uit/"><img src="../../assets/uploads/2023/07/vrijheidsmuseum-groesbeek-gebouw.webp" alt="Musea rond Nijmegen: de mooiste musea voor een dagje uit" loading="lazy"><div class="kaart__tekst"><h3>Musea rond Nijmegen: de mooiste musea voor een dagje uit</h3><p>In Nijmegen zelf zijn al genoeg musea, maar binnen een uur rijden vind je er nog veel meer. Van oorlogsmusea over de bevrijding tot kunst in het bos en…</p></div></a></article>
         <article class="kaart"><a href="../../park-lingezegen-tussen-arnhem-en-nijmegen/"><img src="../../assets/uploads/2026/11/akkerkruiden-park-lingezegen.webp" alt="Park Lingezegen: het grote landschapspark tussen Nijmegen en Arnhem" loading="lazy"><div class="kaart__tekst"><h3>Park Lingezegen: het grote landschapspark tussen Nijmegen en Arnhem</h3><p>Tussen Nijmegen en Arnhem ligt een park dat groter is dan je denkt: Park Lingezegen. Een landschap van 1700 hectare met boerenland, nieuwe natuur, water…</p></div></a></article>
         <article class="kaart"><a href="../../plasmolen-en-de-mookerplas/"><img src="../../assets/uploads/2026/11/mookerplas-panorama.webp" alt="Plasmolen en de Mookerplas: water, heide en een kunstenaarsdorp" loading="lazy"><div class="kaart__tekst"><h3>Plasmolen en de Mookerplas: water, heide en een kunstenaarsdorp</h3><p>Plasmolen is een klein dorp in het uiterste noorden van Limburg, met nog geen vierhonderd inwoners. Maar het ligt op een van de mooiste plekken van de…</p></div></a></article>
+        <article class="kaart"><a href="../../reichswald-bos-net-over-de-grens/"><img src="../../assets/uploads/2026/11/im-reichswald.webp" alt="Het Reichswald: het grote bos net over de grens bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Het Reichswald: het grote bos net over de grens bij Nijmegen</h3><p>Rij vanuit Nijmegen een kwartiertje richting Kleef en je zit in het grootste bos van de streek: het Reichswald. Ruim vijfduizend hectare bos, met heuvels…</p></div></a></article>
         <article class="kaart"><a href="../../rijkerswoerdse-plassen/"><img src="../../assets/uploads/2026/11/rijkerswoerdse-plassen.webp" alt="De Rijkerswoerdse Plassen: zwemmen en recreëren tussen Nijmegen en Arnhem" loading="lazy"><div class="kaart__tekst"><h3>De Rijkerswoerdse Plassen: zwemmen en recreëren tussen Nijmegen en Arnhem</h3><p>Op een warme zomerdag trekken veel Nijmegenaren naar het water. Een van de grootste zwemplekken in de buurt zijn de Rijkerswoerdse Plassen, tussen Elst en…</p></div></a></article>
         <article class="kaart"><a href="../../weurt-dorp-aan-de-waal/"><img src="../../assets/uploads/2026/11/weurt-waalbandijk.webp" alt="Weurt: het dorp aan de Waal, vlak naast Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Weurt: het dorp aan de Waal, vlak naast Nijmegen</h3><p>Weurt is het eerste dorp dat je tegenkomt als je vanuit Nijmegen-West langs de Waal naar het westen rijdt. Een rustig rivierdorp met een neogotische kerk…</p></div></a></article>
         <article class="kaart"><a href="../../op-vakantie-dichtbij-huis-drie-heerlijke-vakantieparken-vlakbij-nijmegen/"><img src="../../assets/uploads/2023/01/vakantiepark-in-nijmegen.webp" alt="Op vakantie dichtbij huis: drie heerlijke vakantieparken vlakbij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Op vakantie dichtbij huis: drie heerlijke vakantieparken vlakbij Nijmegen</h3><p>Blijf je tijdens de vakantie graag dichtbij huis, maar wil je wel het gevoel hebben dat je er heerlijk tussenuit bent geweest? In de omgeving van Nijmegen…</p></div></a></article>

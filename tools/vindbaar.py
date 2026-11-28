@@ -159,8 +159,18 @@ def llms_txt(alle):
         "lokaal nieuws, gidsen per onderwerp en een bedrijvengids met adressen en openingstijden van duizenden bedrijven "
         "in Nijmegen.",
         "",
-        "Alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wijchen, Groesbeek, Berg en Dal, Beuningen, "
-        "Lent, Mook en net over de grens Kleef). De gidsen worden door de redactie geschreven en bijgehouden.",
+        "Bijna alle teksten zijn in het Nederlands en gaan over Nijmegen en de regio (Wijchen, Groesbeek, Berg en Dal, "
+        "Beuningen, Lent, Mook en net over de grens Kleef). Voor bezoekers uit het buitenland is er een gids in het Engels "
+        "en een in het Duits. De gidsen worden door de redactie geschreven en bijgehouden.",
+        "",
+        "## In English / Auf Deutsch",
+        "",
+        "- [Things to do in Nijmegen](%s/things-to-do-in-nijmegen/): English visitor guide to Nijmegen, the oldest city "
+        "in the Netherlands: the Valkhof, the Stevenskerk, the Waalbrug and the Second World War, museums, markets, "
+        "nature in the hills and practical tips" % SITE,
+        "- [Nimwegen: Sehenswürdigkeiten und Tipps](%s/nimwegen-tipps-fuer-deutsche-besucher/): deutscher Reiseführer "
+        "für Nimwegen, die älteste Stadt der Niederlande: Sehenswürdigkeiten, Shopping am Sonntag, Markttage, Museen, "
+        "Parken und Anreise aus Deutschland" % SITE,
         "",
         "## Belangrijkste pagina's",
         "",

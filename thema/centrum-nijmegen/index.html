@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/thema/centrum-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2023/01/Skyline-1.webp">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=36">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=37">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -65,6 +65,7 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
@@ -89,6 +90,14 @@
           </ul>
         </nav>
         <a class="kop__knop" href="../../zoeken/" aria-label="Zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+        <div class="taalkeuze">
+          <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
+          <ul class="taalkeuze__lijst" id="taalmenu" hidden>
+            <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
+            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+          </ul>
+        </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
@@ -102,6 +111,22 @@
         knop.setAttribute("aria-expanded", open);
         menu.classList.toggle("open", open);
       });
+      /* Taalkeuze: knop met de taal van de pagina, lijstje met NL, EN en DE */
+      var taalknop = document.querySelector(".taalkeuze__knop"), taallijst = document.getElementById("taalmenu");
+      var taal = (document.documentElement.lang || "nl").slice(0, 2).toLowerCase();
+      if (!/^(nl|en|de)$/.test(taal)) taal = "nl";
+      taalknop.querySelector(".taalkeuze__code").textContent = taal.toUpperCase();
+      document.querySelectorAll('[data-taal="' + taal + '"]').forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      function taalmenu(open) {
+        taalknop.setAttribute("aria-expanded", open);
+        taallijst.hidden = !open;
+      }
+      taalknop.addEventListener("click", function (e) {
+        e.stopPropagation();
+        taalmenu(taallijst.hidden);
+      });
+      document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
       var basis = new URL(document.querySelector(".logo").href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
@@ -147,6 +172,11 @@
             <article class="kaart"><a href="../../keizer-karelplein-nijmegen/"><img src="../../assets/uploads/nieuwsnijmegen/2021/04/PB_60-Jaar-Schouwburg.webp" alt="Het Keizer Karelplein in Nijmegen" loading="lazy" width="640" height="426"><div class="kaart__tekst"><h3>Het Keizer Karelplein in Nijmegen</h3><p>Het Keizer Karelplein in Nijmegen: de grote rotonde met het standbeeld van Karel de Grote, de Stadsschouwburg, De Vereeniging, parkeren en hoe je er komt.</p></div></a></article>
             <article class="kaart"><a href="../../24-uur-in-nijmegen/"><img src="../../assets/uploads/2023/01/Skyline-1-601x400.webp" alt="24 uur in Nijmegen" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>24 uur in Nijmegen</h3><p>Eén dag in Nijmegen? Zo haal je er het meeste uit: het Valkhof, de Stevenskerk, de Waalkade, lunch in de binnenstad en &#x27;s avonds een café of podium.</p></div></a></article>
             <article class="kaart"><a href="../../stadsmuur-torens-en-belvedere-nijmegen/"><img src="../../assets/uploads/2026/11/kruittoren-spoorbrug.webp" alt="De stadsmuur, torens en de Belvédère: wandelen langs het verdedigde Nijmegen" loading="lazy" width="960" height="1279"><div class="kaart__tekst"><h3>De stadsmuur, torens en de Belvédère: wandelen langs het verdedigde Nijmegen</h3><p>Van de oude stadsmuur van Nijmegen is meer over dan je denkt. Een wandeling langs de Kruittoren, de torens in het Kronenburgerpark, het Valkhof, de…</p></div></a></article>
+            <article class="kaart"><a href="../../stadswandeling-door-nijmegen/"><img src="../../assets/uploads/2026/11/waag-grote-markt-nijmegen.webp" alt="Een stadswandeling door Nijmegen: de mooiste route langs de bezienswaardigheden" loading="lazy" width="960" height="721"><div class="kaart__tekst"><h3>Een stadswandeling door Nijmegen: de mooiste route langs de bezienswaardigheden</h3><p>Een stadswandeling door Nijmegen van ongeveer drie kilometer: van het station via Plein 1944, de Grote Markt, de Stevenskerk, het Valkhof en de…</p></div></a></article>
+            <article class="kaart"><a href="../../stadhuis-van-nijmegen/"><img src="../../assets/uploads/2026/11/stadhuis-nijmegen.webp" alt="Het stadhuis van Nijmegen: renaissance, keizers en de Vrede van Nijmegen" loading="lazy" width="960" height="721"><div class="kaart__tekst"><h3>Het stadhuis van Nijmegen: renaissance, keizers en de Vrede van Nijmegen</h3><p>Het stadhuis van Nijmegen aan de Burchtstraat is uit 1555. Lees over de gevel met keizers, de Trêveszaal waar de Vrede van Nijmegen werd getekend, de…</p></div></a></article>
+            <article class="kaart"><a href="../../mariken-van-nieumeghen/"><img src="../../assets/uploads/2026/11/mariken-van-nieumeghen-1608.webp" alt="Mariken van Nieumeghen: het verhaal van Nijmegens beroemdste inwoonster" loading="lazy" width="960" height="1309"><div class="kaart__tekst"><h3>Mariken van Nieumeghen: het verhaal van Nijmegens beroemdste inwoonster</h3><p>Mariken van Nieumeghen is een middeleeuws verhaal over een meisje dat zeven jaar met de duivel Moenen leefde. Lees het verhaal, waar het beeld staat en…</p></div></a></article>
+            <article class="kaart"><a href="../../toeristische-informatie-en-vvv-nijmegen/"><img src="../../assets/uploads/2026/11/grote-markt-nijmegen-cafe-daen.webp" alt="Toeristische informatie in Nijmegen: de VVV, kaarten en tips" loading="lazy" width="960" height="719"><div class="kaart__tekst"><h3>Toeristische informatie in Nijmegen: de VVV, kaarten en tips</h3><p>De VVV van Nijmegen heet nu Citystore Nijmegen en zit aan de Grote Markt 17. Lees wat je er kunt halen, hoe je hen bereikt en waar je online alle…</p></div></a></article>
+            <article class="kaart"><a href="../../things-to-do-in-nijmegen/"><img src="../../assets/uploads/2026/11/museum-het-valkhof.webp" alt="Things to do in Nijmegen: a guide to the oldest city in the Netherlands" loading="lazy" width="960" height="636"><div class="kaart__tekst"><h3>Things to do in Nijmegen: a guide to the oldest city in the Netherlands</h3><p>Visiting Nijmegen? The best things to do in the oldest city of the Netherlands: the Valkhof, the Stevenskerk, the Waalkade, museums, nature in the…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="aan-de-waal">
