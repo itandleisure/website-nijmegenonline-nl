@@ -11,7 +11,8 @@
    {"id": "see-and-do", "naam": "See and do", "intro": "The sights, the stories and the museums.", "paginas": ["things-to-do-in-nijmegen", "oldest-city-in-the-netherlands", "museums-in-nijmegen", "day-trips-from-nijmegen"]},
    {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen"]},
    {"id": "events", "naam": "Events", "intro": "The two moments in the year when Nijmegen is at its busiest.", "paginas": ["four-days-marches-nijmegen", "christmas-market-nijmegen"]},
-   {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen"]}
+   {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen"]},
+   {"id": "sport-music-spa", "naam": "Football, concerts and spa", "intro": "A match at De Goffert, a gig at Doornroosje or a day at the thermal baths.", "paginas": ["nec-nijmegen-football", "doornroosje-nijmegen", "sanadome-nijmegen"]}
   ],
   "praktisch": {
    "id": "practical",
@@ -171,6 +172,7 @@
     {"id": "ov-fiets", "alt": "Blue and yellow OV-fiets rental bikes", "tekst": "OV-fiets rental bikes from Dutch Railways."},
     {"id": "parkeergarage", "alt": "A car park in Nijmegen", "tekst": "Coming by car? Use a car park or a park and ride."}
    ],
+   "vertalingen": {"de": "anreise-nach-nijmegen"},
    "verder": ["hotels-in-nijmegen", "things-to-do-in-nijmegen", "four-days-marches-nijmegen", "day-trips-from-nijmegen"],
    "faq": [
     ["How do you get from Amsterdam to Nijmegen?", "By train. Direct intercity trains run from Amsterdam Centraal via Utrecht and Arnhem and take about an hour and a half."],
@@ -284,6 +286,69 @@
     ["Are there hills near Nijmegen?", "Yes, unusually for the Netherlands. The ridge between Nijmegen, Berg en Dal and Groesbeek rises to about 90 metres, with steep forest paths and views over the river."],
     ["How far is Arnhem from Nijmegen?", "About 15 minutes by train. Trains run several times an hour."],
     ["Can you visit Germany from Nijmegen?", "Yes. Kleve is about half an hour by car or bus, and the Reichswald forest starts right at the border."]
+   ]
+  },
+  {
+   "slug": "nec-nijmegen-football",
+   "titel": "NEC Nijmegen: football at De Goffert stadium",
+   "seo_titel": "NEC Nijmegen: stadium, tickets and match day tips",
+   "omschrijving": "Going to see NEC Nijmegen? The club, the Goffert stadium in the Goffertpark, how to get there on match day, tickets and what to combine it with.",
+   "kaarttitel": "NEC Nijmegen football",
+   "kort": "The city's football club plays in a stadium sunk into a park. How to get there and get tickets.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "goffertstadion", "alt": "The main entrance of the Goffert stadium of NEC Nijmegen", "tekst": "The Goffert stadium, home of NEC."},
+   "fotos": [
+    {"id": "goffertpark", "alt": "Lawns and trees in the Goffertpark", "tekst": "The Goffertpark around the stadium."}
+   ],
+   "vertalingen": {"de": "nec-nijmegen", "nl": "/goffertstadion-nijmegen/"},
+   "verder": ["getting-to-nijmegen", "things-to-do-in-nijmegen", "restaurants-in-nijmegen", "hotels-in-nijmegen"],
+   "faq": [
+    ["Where does NEC Nijmegen play?", "In the Goffert stadium (Stadion De Goffert), Stadionplein 1, in the middle of the Goffertpark, about 3 km south-west of the city centre."],
+    ["How many people fit in the stadium?", "About 12,500. The club bought the stadium from the city in 2025 and wants to expand it to around 17,500 to 20,000 seats."],
+    ["How do I get to the stadium on match day?", "By bike, or by train to Nijmegen Goffert station, about a ten-minute walk away. Parking in the park is not possible on match days."],
+    ["Where do I buy NEC tickets?", "Through the official website of NEC. Buy tickets only from the club, so you are sure of a valid seat."]
+   ]
+  },
+  {
+   "slug": "doornroosje-nijmegen",
+   "titel": "Doornroosje: concerts and club nights in Nijmegen",
+   "seo_titel": "Doornroosje Nijmegen: concert venue, tickets and tips",
+   "omschrijving": "Doornroosje is Nijmegen's pop venue, right next to the station. The halls, tickets, age limits, paying cashless, the cloakroom and accessibility.",
+   "kaarttitel": "Doornroosje concerts",
+   "kort": "Nijmegen's pop venue, a few minutes from the station. Tickets, age limits and practical tips.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "doornroosje", "alt": "The Doornroosje building on the Stationsplein in Nijmegen", "tekst": "Doornroosje, next to Nijmegen station."},
+   "fotos": [
+    {"id": "talia-stationsplein", "alt": "The statue Talia in front of Doornroosje", "tekst": "The statue Talia on the square in front of the venue."}
+   ],
+   "vertalingen": {"de": "doornroosje-nijmegen", "nl": "/doornroosje-nijmegen/"},
+   "verder": ["getting-to-nijmegen", "restaurants-in-nijmegen", "hotels-in-nijmegen", "things-to-do-in-nijmegen"],
+   "faq": [
+    ["Where is Doornroosje?", "At Stationsplein 11, right next to Nijmegen station."],
+    ["Is there an age limit at Doornroosje?", "For most concerts there is no minimum age, but children under 14 must come with an adult. Dance nights are 16+. No alcohol is served under 18."],
+    ["Can I pay cash at Doornroosje?", "No. The box office and the bars are cashless: pay by debit or credit card or phone."],
+    ["Is there a cloakroom?", "Yes, a free staffed cloakroom. There are also lockers, for a fee."]
+   ]
+  },
+  {
+   "slug": "sanadome-nijmegen",
+   "titel": "Sanadome Nijmegen: thermal baths, spa and hotel",
+   "seo_titel": "Sanadome Nijmegen: thermal baths, opening hours and rules",
+   "omschrijving": "Sanadome in Nijmegen has thermal baths fed by its own springs, a spa and a hotel. Opening hours, the rules on swimwear and children, parking and Thermen Berendonck nearby.",
+   "kaarttitel": "Sanadome thermal baths",
+   "kort": "Warm salt-water baths, steam rooms and a garden, on the edge of the woods in Nijmegen.",
+   "datum": "2026-11-28T23:30:00",
+   "foto": {"id": "sanadome", "alt": "The Sanadome hotel and spa building in Nijmegen", "tekst": "Sanadome in Nijmegen."},
+   "fotos": [
+    {"id": "heumensoord", "alt": "The edge of the Heumensoord woods near Malden", "tekst": "The Heumensoord woods, close to Sanadome."}
+   ],
+   "vertalingen": {"de": "sanadome-nijmegen", "nl": "/sauna-nijmegen/"},
+   "verder": ["hotels-in-nijmegen", "day-trips-from-nijmegen", "getting-to-nijmegen", "things-to-do-in-nijmegen"],
+   "faq": [
+    ["What are the opening hours of Sanadome?", "The thermal baths are open daily from 9:00 to 23:00; you can check in until 21:00. The outdoor pool is open from 10:00 to 22:30."],
+    ["Do you need swimwear at Sanadome?", "Yes. Swimwear and bath slippers are required in the thermal baths, and booking online is required too."],
+    ["Can children go to Sanadome?", "Children are welcome from the age of 8; under 18 they must be accompanied."],
+    ["Is there a sauna without swimwear near Nijmegen?", "Yes. Thermen Berendonck in Wijchen, about 15 minutes by car, is a textile-free sauna resort, with occasional swimwear days."]
    ]
   }
  ]

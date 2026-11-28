@@ -242,5 +242,41 @@
  "kleve": {
   "src": "assets/uploads/2022/10/Haus-Koekkoek-Kleve-Kleef.webp",
   "maker": "archief"
+ },
+ "goffertstadion": {
+  "src": "assets/uploads/2026/11/goffertstadion-nec.webp",
+  "maker": "Roger Veringmeier",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Goffertstadion_N.E.C._Nijmegen.jpg"
+ },
+ "goffertpark": {
+  "src": "assets/uploads/2026/11/goffertpark.webp",
+  "maker": "Roger Veringmeier",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Goffertpark_Nijmegen.jpg"
+ },
+ "doornroosje": {
+  "src": "assets/uploads/2026/11/doornroosje-gebouw.webp",
+  "maker": "Agora",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Doornroosje_Nijmegen_SSHN_Talia.jpg"
+ },
+ "talia-stationsplein": {
+  "src": "assets/uploads/2026/11/talia-doornroosje-stationsplein.webp",
+  "maker": "FakirNL",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Talia-Doornroosje%2C_Stationsplein%2C_Nijmegen.jpg"
+ },
+ "sanadome": {
+  "src": "assets/uploads/2026/11/sanadome.webp",
+  "maker": "Agora",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Sanadome.jpg"
+ },
+ "heumensoord": {
+  "src": "assets/uploads/2026/11/malden-heumensoord.webp",
+  "maker": "Adriaan Castermans",
+  "licentie": "CC BY-SA 3.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:6581_Malden%2C_Netherlands_-_panoramio.jpg"
  }
 }
