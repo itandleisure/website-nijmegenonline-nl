@@ -4,6 +4,7 @@ Artikelen die niet uit de WordPress-export komen. Eén JSON-bestand per artikel,
 
 - `slug`, `title.rendered`, `date`, `modified`, `content.rendered` (de HTML van de tekst), `categories` (leeg laten)
 - optioneel `uitgelicht`: `{"src", "w", "h", "alt"}`. Zonder uitgelichte foto wordt de eerste foto uit de tekst de foto op de kaartjes.
+- optioneel `taal`: `"en"` of `"de"` voor een artikel in een andere taal. Dat zet `lang`, `og:locale`, `hreflang` en `inLanguage` goed. Zonder dit veld is het Nederlands.
 
 `tools/import_wordpress.py` leest ze mee met de berichten uit WordPress. Zet het artikel ook in
 `data/indeling-artikelen.csv` (rubriek) en `data/seo-artikelen.csv` (zoekwoord, titel en meta description).

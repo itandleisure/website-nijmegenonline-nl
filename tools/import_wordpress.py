@@ -267,20 +267,24 @@ def samenvatting(content, n=155):
     return t[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
-def kop(titel, beschrijving, canonical, root, afbeelding=None, extra=""):
+# Artikelen in een andere taal (veld "taal" in data/nieuwe-artikelen) krijgen eigen lang en og:locale
+LOCALE = {"nl": "nl_NL", "en": "en_GB", "de": "de_DE"}
+
+
+def kop(titel, beschrijving, canonical, root, afbeelding=None, extra="", taal="nl"):
     og_img = '\n  <meta property="og:image" content="%s">' % esc(afbeelding or STANDAARD_AFBEELDING)
     # Google toont ongeveer 60 tekens; de sitenaam alleen erachter als het past
     paginatitel = titel + " | NijmegenOnline" if len(titel) <= 43 else titel
     return """<!doctype html>
-<html lang="nl">
+<html lang="{taal}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>{paginatitel}</title>
   <meta name="description" content="{beschrijving}">
-  <link rel="canonical" href="{canonical}">
-  <meta property="og:locale" content="nl_NL">
+  <link rel="canonical" href="{canonical}">{hreflang}
+  <meta property="og:locale" content="{locale}">
   <meta property="og:title" content="{titel}">
   <meta property="og:description" content="{beschrijving}">
   <meta property="og:url" content="{canonical}">
@@ -296,7 +300,8 @@ def kop(titel, beschrijving, canonical, root, afbeelding=None, extra=""):
 
   <!-- header --><!-- /header -->
 """.format(titel=esc(titel), paginatitel=esc(paginatitel), beschrijving=esc(beschrijving), canonical=esc(canonical), root=root,
-           og_img=og_img, extra=extra)
+           og_img=og_img, extra=extra, taal=taal, locale=LOCALE.get(taal, "nl_NL"),
+           hreflang="" if taal == "nl" else '\n  <link rel="alternate" hreflang="%s" href="%s">' % (taal, esc(canonical)))
 
 
 VOET = """
@@ -388,12 +393,14 @@ def artikel_pagina(a, gerelateerd):
         "datePublished": a["date"], "dateModified": a["modified"], "mainEntityOfPage": canonical,
         "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": SITE + "/"},
     }
+    if a.get("taal", "nl") != "nl":
+        ld["inLanguage"] = a["taal"]
     if a["img"]:
         ld["image"] = a["img"]["src"]
     extra = '\n  <script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)
     seo = SEO.get("/%s/" % a["slug"], {})
     out = [kop(seo.get("seo_titel") or a["titel"], seo.get("meta_description") or a["samenvatting"], canonical, root,
-               a["img"]["src"] if a["img"] else a["eerste_img"], extra)]
+               a["img"]["src"] if a["img"] else a["eerste_img"], extra, a.get("taal", "nl"))]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel">')
     out.append('        <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/%s/">%s</a></div>'
                % (rub, esc(RUBRIEK_NAAM[rub])))
@@ -813,6 +820,7 @@ def main(bron):
             "slug": p["slug"], "titel": html.unescape(p["title"]["rendered"]), "date": p["date"], "modified": p["modified"],
             "rubriek": rub, "img": featured(p), "samenvatting": samenvatting(p["content"]["rendered"]),
             "verkeer": int(r["verkeer"]) if r and r["verkeer"] else 0, "cats": p["categories"],
+            "taal": p.get("taal", "nl"),
         }
         a["html"] = schoon(p["content"]["rendered"], slugs, "../", rub == "partnerbijdragen", a["titel"])
         eigen = ROOT / "data" / "samengevoegd" / ("%s.html" % p["slug"])
