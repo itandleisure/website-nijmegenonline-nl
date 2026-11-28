@@ -79,13 +79,31 @@ def evenement(sleutel):
     return _EV[sleutel.split(":", 1)[1]]
 
 
+GETAL = ["twaalf", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf"]
+
+
+def klok(u, m):
+    """Tijd zoals je hem zegt (de stem leest '15.15 uur' niet altijd goed): 'om kwart over drie 's middags'."""
+    deel = " 's ochtends" if u < 12 else " 's middags" if u < 18 else " 's avonds"
+    if u in (0, 12) and not m:
+        return "om middernacht" if u == 0 else "om twaalf uur 's middags"
+    if m == 0:
+        return "om %s uur%s" % (GETAL[u % 12], deel)
+    if m == 15:
+        return "om kwart over %s%s" % (GETAL[u % 12], deel)
+    if m == 30:
+        return "om half %s%s" % (GETAL[(u + 1) % 12], deel)
+    if m == 45:
+        return "om kwart voor %s%s" % (GETAL[(u + 1) % 12], deel)
+    return "om %d uur %d" % (u, m)
+
+
 def gesproken_wanneer(e, van):
     s, t = dag(e, "start"), dag(e, "eind")
     if s == t:
         tekst = "%s %d %s" % (DAGEN[s.weekday()], s.day, MAANDEN[s.month - 1])
         if "T" in e["start"]:
-            u, m = int(e["start"][11:13]), int(e["start"][14:16])
-            tekst += " om %d uur" % u if not m else " om %d.%02d uur" % (u, m)
+            tekst += " " + klok(int(e["start"][11:13]), int(e["start"][14:16]))
         return tekst
     if s < van:
         return "nog tot en met %s %d %s" % (DAGEN[t.weekday()], t.day, MAANDEN[t.month - 1])
@@ -360,9 +378,10 @@ def maak(vandaag, uit):
         invoer += ["-stream_loop", "-1", "-i", str(MUZIEK)]
         n = len(starts)
         filters.append("[%d:a]volume=0.12,atrim=0:%.2f,afade=t=out:st=%.2f:d=1.5[muz]" % (n, totaal, totaal - 1.5))
-        filters.append("[stem][muz]amix=inputs=2:normalize=0[uit]")
+        filters.append("[stem][muz]amix=inputs=2:normalize=0[ruw]")
     else:
-        filters.append("[stem]anull[uit]")
+        filters.append("[stem]anull[ruw]")
+    filters.append("[ruw]loudnorm=I=-14:TP=-1.5:LRA=11[uit]")   # even hard als andere Reels en Shorts
     subprocess.run(["ffmpeg", "-y", "-v", "error", *invoer, "-filter_complex", ";".join(filters), "-map", "[uit]",
                     "-ar", "44100", "-ac", "2", str(tmp / "geluid.wav")], check=True)
 
