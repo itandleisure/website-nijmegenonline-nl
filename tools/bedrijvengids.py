@@ -2423,16 +2423,58 @@ def adresregel(b):
     return ", ".join(x for x in (b["adres"], " ".join(x for x in (pc, b["plaats"]) if x)) if x)
 
 
+MAX_BEDRIJFSTITEL = 60  # wat Google ongeveer laat zien
+
+
+def plaatsnaam(b):
+    """De plaats zoals een zoeker hem typt ("EG Nijmegen" uit een rommelige bron wordt "Nijmegen")."""
+    p = re.sub(r"\s+", " ", b.get("plaats") or "").strip()
+    return "Nijmegen" if p.lower().endswith("nijmegen") else p
+
+
+def naam_en_plaats(b):
+    """"Tante Koosje Nijmegen", maar "Pathé Nijmegen" blijft "Pathé Nijmegen"."""
+    plaats = plaatsnaam(b)
+    return b["naam"] if not plaats or plaats.lower() in b["naam"].lower() else "%s %s" % (b["naam"], plaats)
+
+
+def bedrijf_titel(b):
+    """<title> van een bedrijfspagina: naam + plaats vooraan (zo zoeken mensen: "tante koosje nijmegen"), daarna wat
+    ze zoeken en wat op de pagina staat. Alleen "openingstijden" als die er ook echt staan."""
+    basis = naam_en_plaats(b)
+    tijden = bool(b.get("openingstijden") or b.get("tijden_site"))
+    for staart in (["openingstijden, adres en contact", "openingstijden en adres"] if tijden else ["adres en contact"]):
+        if len(basis) + 2 + len(staart) <= MAX_BEDRIJFSTITEL:
+            return "%s: %s" % (basis, staart)
+    return basis
+
+
+def bedrijf_beschrijving(b, soort):
+    """Meta description: eerst de feiten waar iemand die op de naam zoekt op let (soort zaak, plaats, adres), dan de tekst."""
+    plaats = plaatsnaam(b)
+    wie = b["naam"] if not plaats or plaats.lower() in b["naam"].lower() else "%s in %s" % (b["naam"], plaats)
+    feit = "%s (%s)%s." % (wie, soort, ", " + b["adres"] if b["adres"] else "")
+    rest = 158 - len(feit)
+    tekst = samenvatting(b["tekst"], n=rest) if b["tekst"] and rest >= 60 else ""
+    return "%s %s" % (feit, tekst or "Openingstijden, contactgegevens en route op NijmegenOnline.")
+
+
 def bedrijf_pagina(b, cat, root="../../", berichten=(), evenementen=(), vacatures_=()):
     canonical = "%s/bedrijvengids/%s/" % (SITE, b["slug"])
     soort = (b.get("soort") or cat["enkelvoud"]).lower()
     kort = "<p>%s is een %s aan de %s in %s.</p>" % (esc(b["naam"]), esc(soort), esc(b["adres"]), esc(b["plaats"])) if b["adres"] else ""
-    beschrijving = b["beschrijving"] or samenvatting(b["tekst"] or kort)
-    ld = {"@context": "https://schema.org", "@type": cat["schema"], "name": b["naam"], "url": canonical,
+    # Een eigen beschrijving (van de eigenaar of de oude site) gaat voor; anders feiten + tekst
+    beschrijving = b["beschrijving"] or bedrijf_beschrijving(b, soort)
+    ld = {"@context": "https://schema.org", "@type": cat["schema"], "@id": canonical + "#bedrijf", "name": b["naam"],
+          "url": canonical, "description": beschrijving,
           "address": {"@type": "PostalAddress", "streetAddress": b["adres"], "postalCode": b["postcode"],
                       "addressLocality": b["plaats"], "addressCountry": "NL"}}
     if b["telefoon"]:
         ld["telephone"] = b["telefoon"]
+    # De eigen website en socials als sameAs: zo weet Google dat deze pagina over hetzelfde bedrijf gaat
+    zelfde = [u for u in (b.get("website"), b.get("facebook"), b.get("instagram")) if u and u.startswith("http")]
+    if zelfde:
+        ld["sameAs"] = zelfde
     if b["lat"]:
         ld["geo"] = {"@type": "GeoCoordinates", "latitude": float(b["lat"]), "longitude": float(b["lon"])}
     if b["foto"]:
@@ -2450,11 +2492,12 @@ def bedrijf_pagina(b, cat, root="../../", berichten=(), evenementen=(), vacature
         # Helemaal geen tekst: wel een pagina (klikbaar vanuit de lijst), maar niet in Google tot er tekst is.
         # Een concepttekst uit de scan mag wel in Google (besluit Frans bij de livegang, 26-10-2026).
         extra += '\n  <meta name="robots" content="noindex">'
-    out = [kop(b["naam"], beschrijving, canonical, root, foto_url(b["foto"], SITE + "/") or None, extra)]
+    out = [kop(bedrijf_titel(b), beschrijving, canonical, root, foto_url(b["foto"], SITE + "/") or None, extra)]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel bedrijf">')
     out.append('        <div class="kruimelpad"><a href="%s">Home</a> › <a href="%sbedrijvengids-categorie/%s/">%s</a> › %s</div>'
                % (root, root, cat["slug"], esc(cat["naam"]), esc(b["naam"])))
-    out.append('        <p class="gidslabel">%s</p>' % esc(cat["enkelvoud"]))
+    plaats = plaatsnaam(b)
+    out.append('        <p class="gidslabel">%s</p>' % esc("%s in %s" % (cat["enkelvoud"], plaats) if plaats else cat["enkelvoud"]))
     out.append("        <h1>%s</h1>" % esc(b["naam"]))
     regels = []
     route = "https://www.openstreetmap.org/?mlat=%s&mlon=%s#map=17/%s/%s" % (b["lat"], b["lon"], b["lat"], b["lon"]) if b["lat"] else ""
