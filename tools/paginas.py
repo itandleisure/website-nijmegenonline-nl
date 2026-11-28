@@ -796,7 +796,21 @@ def markten(meta):
                   extra='\n  <script type="application/ld+json">%s</script>' % ld)
 
 
+OPENINGSTIJDEN_FAQ = [
+    ("Hoe laat gaan de winkels in Nijmegen centrum open?", "Van dinsdag tot en met zaterdag gaan de meeste winkels in de binnenstad om 10.00 uur open, een deel al om 9.30 uur. Op maandag openen ze om 12.00 uur en op zondag ook om 12.00 uur."),
+    ("Zijn de winkels in Nijmegen op maandag open?", "Ja, maar pas vanaf 12.00 uur. Op maandag zijn de meeste winkels in het centrum open van 12.00 tot 18.00 uur. 's Ochtends is er wel markt op de Grote Markt en het Kelfkensbos."),
+    ("Wanneer is de koopavond in Nijmegen?", "Op donderdag. Veel winkels in de binnenstad zijn dan open tot 21.00 uur."),
+    ("Is het elke zondag koopzondag in Nijmegen?", "Ja. In Nijmegen is het elke zondag koopzondag. De winkels in de binnenstad zijn dan meestal open van 12.00 tot 17.00 uur."),
+    ("Hoe laat gaan de winkels in Nijmegen op zaterdag dicht?", "Op zaterdag zijn de winkels in het centrum open van 10.00 tot 17.00 uur. Veel winkels blijven open tot 18.00 uur."),
+    ("Zijn de winkels in Nijmegen open op feestdagen?", "Dat verschilt per feestdag en per winkel. Op de meeste feestdagen is een deel van de winkels open met zondagtijden, op eerste kerstdag en nieuwjaarsdag zijn bijna alle winkels dicht. Per feestdag staat het in ons overzicht van winkels open op feestdagen."),
+    ("Wanneer is er markt in het centrum van Nijmegen?", "Op maandag en zaterdag, van 9.00 tot 17.00 uur (van oktober tot en met maart tot 16.00 uur), van de Grote Markt via de Burchtstraat tot de Augustijnenstraat. Groente, fruit, vis en kaas staan op het Kelfkensbos."),
+]
+
+
 def openingstijden(meta):
+    faq = "".join("          <details><summary>%s</summary><p>%s</p></details>\n" % (esc(v), esc(a)) for v, a in OPENINGSTIJDEN_FAQ)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": v, "acceptedAnswer": {"@type": "Answer", "text": a}} for v, a in OPENINGSTIJDEN_FAQ]}, ensure_ascii=False)
     inhoud = """        <h1>Openingstijden centrum Nijmegen</h1>
         <div class="inhoud-tekst">
         <p class="pagina__intro">Wanneer zijn de winkels in de binnenstad van Nijmegen open? Hier lees je de gewone openingstijden, wanneer de koopavond is en hoe het zit met de koopzondag.</p>
@@ -810,11 +824,17 @@ def openingstijden(meta):
         <h2>Markt in het centrum</h2>
         <p>Op maandag en zaterdag is er markt in de binnenstad, van de Grote Markt tot de Augustijnenstraat en op het Kelfkensbos. Alle dagen en tijden staan in het overzicht van de <a href="../markten-nijmegen/">markten in en om Nijmegen</a>.</p>
         <h2>Handig voor je bezoek</h2>
-        <p>Kom je met de auto? Lees dan eerst onze tips over <a href="../parkeren-in-nijmegen-met-een-aantal-slimme-tips/">parkeren in Nijmegen</a>. Op zoek naar leuke winkels? In onze gids <a href="../thema/winkelen-in-nijmegen/">winkelen in Nijmegen</a> lees je welke winkelstraten de moeite waard zijn, van de Broerstraat tot de Lange Hezelstraat. Alle winkels staan in de <a href="../bedrijvengids/">bedrijvengids</a>.</p>
+        <p>Kom je met de auto? Lees dan eerst onze tips over <a href="../parkeren-in-nijmegen/">parkeren in Nijmegen</a>. Op zoek naar leuke winkels? In onze gids <a href="../thema/winkelen-in-nijmegen/">winkelen in Nijmegen</a> lees je welke winkelstraten de moeite waard zijn, van de Broerstraat tot de Lange Hezelstraat. Alle winkels staan in de <a href="../bedrijvengids/">bedrijvengids</a>.</p>
+        <h2>Open op feestdagen?</h2>
+        <p>Rond feestdagen wijken de tijden vaak af. Op Tweede Paasdag, Hemelvaart, Tweede Pinksterdag en Koningsdag is een groot deel van de binnenstad open, meestal met zondagtijden. Op eerste kerstdag en nieuwjaarsdag zijn bijna alle winkels dicht. Per feestdag lees je het in ons overzicht van <a href="../winkels-open-op-feestdagen-in-nijmegen/">winkels open op feestdagen in Nijmegen</a>.</p>
         <p class="formulier__hint">Gecontroleerd in {datum}. Rond feestdagen kunnen de tijden afwijken.</p>
-        </div>""".format(tijden=tabel(("Dag", "Openingstijden"), WINKELTIJDEN), datum=GECONTROLEERD)
+        </div>
+        <section class="faq" id="veelgestelde-vragen">
+          <h2>Veelgestelde vragen over de openingstijden in Nijmegen</h2>
+{faq}        </section>""".format(tijden=tabel(("Dag", "Openingstijden"), WINKELTIJDEN), datum=GECONTROLEERD, faq=faq)
     return pagina("Openingstijden centrum Nijmegen en koopzondag", "Openingstijden van de winkels in het centrum van Nijmegen: maandag vanaf 12.00 uur, koopavond op donderdag tot 21.00 uur en elke zondag koopzondag van 12.00 tot 17.00 uur.", "openingstijden-centrum-nijmegen",
-                  "Openingstijden centrum Nijmegen", inhoud)
+                  "Openingstijden centrum Nijmegen", inhoud,
+                  extra='\n  <script type="application/ld+json">%s</script>' % ld)
 
 
 def schrijf(pad, tekst):
