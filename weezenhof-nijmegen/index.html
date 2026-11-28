@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -152,9 +160,7 @@
         <p>De wijk is genoemd naar boerderij De Weezenhof, die in 1911 werd gebouwd aan de Staddijk. Die dijk heette vroeger de Vossendijk.</p>
         <figure><img alt="Rijtjeshuizen in de wijk Weezenhof" height="717" loading="lazy" src="../assets/uploads/2026/11/laagbouw-weezenhof.webp" width="960"/><figcaption>Laagbouw in Weezenhof. Foto: A.Vermolen, <a href="https://commons.wikimedia.org/wiki/File:Laagbouw_in_Weezenhof.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Weezenhof in cijfers</h2>
-        <ul>
-        <li><strong>Inwoners:</strong> 3.555 (1 januari 2023)</li><li><strong>Woningen:</strong> 1.703</li><li><strong>Gemiddelde WOZ-waarde:</strong> €336.000 (2023)</li><li><strong>Oppervlakte:</strong> 0,86 km²</li><li><strong>Postcode:</strong> 6536</li>
-        </ul>
+        <ul><li><strong>Inwoners:</strong> 3.555 (1 januari 2023)</li><li><strong>Woningen:</strong> 1.703</li><li><strong>Gemiddelde WOZ-waarde:</strong> €336.000 (2023)</li><li><strong>Oppervlakte:</strong> 0,86 km²</li><li><strong>Postcode:</strong> 6536</li></ul>
         <p>De cijfers komen van het CBS. Kijk voor actuele cijfers over de hele stad bij <a href="../nijmegen-in-cijfers/">Nijmegen in cijfers</a>.</p>
         <h2>Hoe ziet de wijk eruit?</h2>
         <p>Het grootste deel van Weezenhof is laagbouw, afgewisseld met lage seniorenflats. Aan de rand, langs de Van Boetbergweg, staan een paar flats. Opvallend is de opzet van de straten: die zijn aangelegd met een boom als voorbeeld, met een 'stam' en 'takken' die de wijk in lopen. De wijk werd in de jaren zeventig gebouwd.</p>
@@ -307,7 +313,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

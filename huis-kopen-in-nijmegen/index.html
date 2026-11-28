@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,21 +156,15 @@
         <div class="inhoud-tekst">
         <p><strong>Nijmegen is een populaire stad om te wonen, en dat merk je op de huizenmarkt. Wat kost een huis hier, hoe verschillen de wijken en waar moet je op letten? Een overzicht met de laatste cijfers.</strong></p>
         <h2>Wat kost een huis in Nijmegen?</h2>
-        <ul>
-        <li><strong>Gemiddelde verkoopprijs 2025:</strong> €454.000 voor een bestaande koopwoning in Nijmegen. In heel Nederland was dat €479.500 (CBS en Kadaster, februari 2026).</li><li><strong>Gemiddelde WOZ-waarde 2026:</strong> €426.000 in Nijmegen, 10,1 procent hoger dan een jaar eerder. Landelijk is dat €439.000 (CBS, juni 2026).</li>
-        </ul>
+        <ul><li><strong>Gemiddelde verkoopprijs 2025:</strong> €454.000 voor een bestaande koopwoning in Nijmegen. In heel Nederland was dat €479.500 (CBS en Kadaster, februari 2026).</li><li><strong>Gemiddelde WOZ-waarde 2026:</strong> €426.000 in Nijmegen, 10,1 procent hoger dan een jaar eerder. Landelijk is dat €439.000 (CBS, juni 2026).</li></ul>
         <p>Overbieden is nog steeds gewoon. In het derde kwartaal van 2026 werd landelijk bijna twee derde van de huizen boven de vraagprijs verkocht, volgens de NVM. Een jaar eerder was dat nog ongeveer 72 procent.</p>
         <figure><img alt="Een woonhuis met een tuin" height="900" loading="lazy" src="../assets/uploads/2026/11/makelaar-nijmegen-huis.webp" width="1200"/><figcaption>Een huis kopen in Nijmegen vraagt een goede voorbereiding. Foto: archief NijmegenOnline</figcaption></figure>
         <h2>De wijken verschillen flink</h2>
         <p>De gemiddelde WOZ-waarde loopt per wijk sterk uiteen. Een paar voorbeelden uit 2023:</p>
-        <ul>
-        <li><a href="../meijhorst-nijmegen/">Meijhorst</a> in Dukenburg: €228.000</li><li><a href="../weezenhof-nijmegen/">Weezenhof</a> in Dukenburg: €336.000</li><li><a href="../hengstdal-nijmegen/">Hengstdal</a> in Oost: €394.000</li><li><a href="../hazenkamp-nijmegen/">Hazenkamp</a> in Midden: €475.000</li>
-        </ul>
+        <ul><li><a href="../meijhorst-nijmegen/">Meijhorst</a> in Dukenburg: €228.000</li><li><a href="../weezenhof-nijmegen/">Weezenhof</a> in Dukenburg: €336.000</li><li><a href="../hengstdal-nijmegen/">Hengstdal</a> in Oost: €394.000</li><li><a href="../hazenkamp-nijmegen/">Hazenkamp</a> in Midden: €475.000</li></ul>
         <p>Oost en Midden zijn duurder, Dukenburg en Lindenholt goedkoper. In Nijmegen-Noord, met <a href="../lent-nijmegen/">Lent</a> en <a href="../oosterhout-nijmegen-noord/">Oosterhout</a>, staat veel nieuwbouw. Meer over de wijken lees je bij <a href="../wijken-nijmegen/">de wijken van Nijmegen</a> en <a href="../in-deze-wijken-in-nijmegen-vind-je-prachtige-nieuwbouw/">nieuwbouw in Nijmegen</a>.</p>
         <h2>Zo pak je het aan</h2>
-        <ol>
-        <li><strong>Weet wat je kunt lenen.</strong> Laat je eerst adviseren over je hypotheek, zodat je weet waar je staat als je huis vindt. Lees meer in <a href="../zoek-je-een-hypotheek-lees-deze-essentiele-info/">zoek je een hypotheek?</a></li><li><strong>Kies je wijk.</strong> Fiets en loop er eens rond, op verschillende tijden. Kijk naar scholen, winkels, het openbaar vervoer en groen.</li><li><strong>Neem een aankoopmakelaar.</strong> In een krappe markt helpt iemand die de buurt en de prijzen kent. Zie <a href="../makelaar-nijmegen-welke-past-bij-jou/">welke makelaar past bij jou</a>.</li><li><strong>Laat het huis keuren.</strong> Zeker bij een ouder huis is een bouwkundige keuring geen overbodige luxe.</li><li><strong>Bied met beleid.</strong> Spreek vooraf met jezelf af wat je maximaal wilt betalen, ook als er veel kijkers zijn.</li>
-        </ol>
+        <ol><li><strong>Weet wat je kunt lenen.</strong> Laat je eerst adviseren over je hypotheek, zodat je weet waar je staat als je huis vindt. Lees meer in <a href="../zoek-je-een-hypotheek-lees-deze-essentiele-info/">zoek je een hypotheek?</a></li><li><strong>Kies je wijk.</strong> Fiets en loop er eens rond, op verschillende tijden. Kijk naar scholen, winkels, het openbaar vervoer en groen.</li><li><strong>Neem een aankoopmakelaar.</strong> In een krappe markt helpt iemand die de buurt en de prijzen kent. Zie <a href="../makelaar-nijmegen-welke-past-bij-jou/">welke makelaar past bij jou</a>.</li><li><strong>Laat het huis keuren.</strong> Zeker bij een ouder huis is een bouwkundige keuring geen overbodige luxe.</li><li><strong>Bied met beleid.</strong> Spreek vooraf met jezelf af wat je maximaal wilt betalen, ook als er veel kijkers zijn.</li></ol>
         <figure><img alt="Herenhuizen aan de Berg en Dalseweg" height="621" loading="lazy" src="../assets/uploads/2026/11/berg-en-dalseweg-nijmegen-oost.webp" width="960"/><figcaption>Huizen aan de Berg en Dalseweg in Nijmegen-Oost. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Berg_en_Dalseweg_Nijmegen_met_het_Canisius_College_%28internaat%29_aan_de_rechterzijde_Nicolaas_Molenaar_sr.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Praktische zaken na de koop</h2>
         <p>Heb je de sleutel? Denk dan aan de verhuizing, het doorgeven van je adres aan de gemeente, energie, internet en verzekeringen. Een checklist vind je in <a href="../een-woning-in-nijmegen-zorg-dat-deze-zaken-geregeld-zijn/">een woning in Nijmegen: zorg dat deze zaken geregeld zijn</a>.</p>
@@ -308,7 +310,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -62,14 +62,14 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../../" data-basis="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../../">Home</a></li>
@@ -91,8 +91,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -124,7 +124,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -158,10 +166,10 @@
         <article class="kaart"><a href="../../de-leukste-vakantieparken-in-nijmegen-vind-je-hier/"><img src="../../assets/uploads/2023/01/vakantiepark-in-nijmegen-533x400.webp" alt="De Leukste Vakantieparken in Nijmegen Vind je Hier" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De Leukste Vakantieparken in Nijmegen Vind je Hier</h3><p>Wil jij er binnenkort in eigen land op uit? Dan dien je Nijmegen absoluut in overweging te nemen als jouw vakantiebestemming. Het is een prachtige stad…</p></div></a></article>
         <article class="kaart"><a href="../../de-5-leukste-camperplaatsen-in-nijmegen/"><img src="../../assets/uploads/2022/12/camperplaats-in-nijmegen-533x400.webp" alt="De 5 Leukste Camperplaatsen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 5 Leukste Camperplaatsen in Nijmegen</h3><p>Houd jij van kamperen, maar gaat het slapen in een tent jou toch net een stapje te ver? Dan kun je ervoor kiezen om met de camper uit kamperen te gaan. Op…</p></div></a></article>
         <article class="kaart"><a href="../../de-5-beste-airbnbs-in-nijmegen/"><img src="../../assets/uploads/2023/01/airbnb-in-nijmegen-533x400.webp" alt="De 5 Beste AirBnB’s in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 5 Beste AirBnB’s in Nijmegen</h3><p>Verblijven in een AirBnB is de afgelopen jaren steeds populairder geworden onder vakantiegangers. Of je nu zelf in Nijmegen woont en er even tussenuit…</p></div></a></article>
-        <article class="kaart"><a href="../../kamperen-in-groesbeek-en-berg-en-dal/"><img src="../../assets/uploads/2026/11/groesbeek-heuvelpanorama.webp" alt="Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen</h3><p>De heuvels tussen Nijmegen, Berg en Dal en Groesbeek zijn een van de mooiste stukjes van Nederland om te kamperen. Je zit in het bos of tussen de…</p></div></a></article>
         <article class="kaart"><a href="../../groepsaccommodaties-rond-nijmegen/"><img src="../../assets/uploads/2026/11/haps-sint-nicolaaskerk.webp" alt="Groepsaccommodaties rond Nijmegen: met de hele groep logeren" loading="lazy"><div class="kaart__tekst"><h3>Groepsaccommodaties rond Nijmegen: met de hele groep logeren</h3><p>Een familieweekend, een clubuitje of een reünie: met een grote groep wil je samen onder één dak. Rond Nijmegen liggen groepsaccommodaties in het bos, op…</p></div></a></article>
         <article class="kaart"><a href="../../hostels-en-goedkoop-overnachten-in-nijmegen/"><img src="../../assets/uploads/2026/11/sint-anthoniusplaats-nijmegen.webp" alt="Hostels en goedkoop overnachten in Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Hostels en goedkoop overnachten in Nijmegen</h3><p>Een hotel in Nijmegen kan duur zijn, zeker tijdens de Vierdaagse of een groot evenement. Gelukkig zijn er ook goedkopere opties: een hostel in het…</p></div></a></article>
         <article class="kaart"><a href="../../hotels-in-groesbeek-berg-en-dal-wijchen-en-cuijk/"><img src="../../assets/uploads/2026/11/cenakelkerk-heilig-landstichting.webp" alt="Hotels in Groesbeek, Berg en Dal, Wijchen en Cuijk" loading="lazy"><div class="kaart__tekst"><h3>Hotels in Groesbeek, Berg en Dal, Wijchen en Cuijk</h3><p>Niet in de stad, maar net erbuiten slapen: in de heuvels van Groesbeek en Berg en Dal, bij de thermen in Wijchen of aan de Maas in Cuijk. Dit zijn de…</p></div></a></article>
+        <article class="kaart"><a href="../../kamperen-in-groesbeek-en-berg-en-dal/"><img src="../../assets/uploads/2026/11/vierdaagsecamping-nijmegen-tenten.webp" alt="Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen</h3><p>De heuvels tussen Nijmegen, Berg en Dal en Groesbeek zijn een van de mooiste stukjes van Nederland om te kamperen. Je zit in het bos of tussen de…</p></div></a></article>
         <article class="kaart"><a href="../../inpaklijst-kamperen-dit-mag-je-niet-vergeten/"><img src="../../assets/uploads/2023/01/inpaklijst-overnachten-in-nijmegen-533x400.webp" alt="Inpaklijst Kamperen – Dit Mag je Niet Vergeten" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Inpaklijst Kamperen – Dit Mag je Niet Vergeten</h3><p>Kamperen is een favoriete bezigheid van veel Nederlanders. Zowel jong als oud vertoeven jaarlijks met plezier een weekje in hun tent of caravan, terwijl…</p></div></a></article>
         <article class="kaart"><a href="../../weekendje-nijmegen-hier-kun-je-leuk-overnachten/"><img src="../../assets/uploads/2022/12/overnachten-in-nijmegen-1-533x400.webp" alt="Weekendje Nijmegen? Hier Kun je Leuk Overnachten" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Weekendje Nijmegen? Hier Kun je Leuk Overnachten</h3><p>Staat een weekendje weg in Nijmegen ook op jouw bucketlist? Dan ben je zeker niet de enige. Veel toeristen vanuit binnen- en buitenland reizen af om het…</p></div></a></article>
         <article class="kaart"><a href="../../wat-zijn-de-mooiste-hotels-in-nijmegen-onze-top-5/"><img src="../../assets/uploads/2023/01/booking.com-Sanadome-Hotel-Spa-Nijmegen-768x432.webp" alt="Wat Zijn de Mooiste Hotels in Nijmegen? Onze Top 5" loading="lazy" width="768" height="432"><div class="kaart__tekst"><h3>Wat Zijn de Mooiste Hotels in Nijmegen? Onze Top 5</h3><p>Nijmegen is een fantastische stad waar jij absoluut een keer geweest moet zijn. In de bruisende binnenstad van Nijmegen kun je heerlijk winkelen…</p></div></a></article>
@@ -234,7 +242,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

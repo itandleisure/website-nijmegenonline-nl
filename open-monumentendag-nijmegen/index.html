@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -154,14 +162,10 @@
         <figure><img alt="De Stevenskerk in Nijmegen" height="626" loading="lazy" src="../assets/uploads/2026/11/stevenskerk.webp" width="960"/><figcaption>De Stevenskerk. Foto: Marc Ryckaert (MJJR), <a href="https://commons.wikimedia.org/wiki/File:Nijmegen_Stevenskerk_R02.jpg" rel="noopener" target="_blank">CC BY-SA 3.0 nl</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Welke monumenten zijn de moeite waard?</h2>
         <p>Het programma wisselt per jaar, dus kijk vooraf wat er open is. Een paar monumenten in Nijmegen die het waard zijn om te zien:</p>
-        <ul>
-        <li><strong>Het <a href="../stadhuis-van-nijmegen/">stadhuis</a></strong>, met de Trêveszaal waar de Vrede van Nijmegen werd getekend.</li><li><strong>De <a href="../stevenskerk-nijmegen/">Stevenskerk</a></strong> en de toren.</li><li><strong>De Sint-Nicolaaskapel</strong> op het <a href="../valkhof-nijmegen/">Valkhof</a>, een van de oudste gebouwen van Nederland.</li><li><strong>De torens van de oude stadsmuur</strong>, zoals de Kruittoren en de Belvédère. Lees meer bij <a href="../stadsmuur-torens-en-belvedere-nijmegen/">de stadsmuur en torens</a>.</li><li><strong>De Waag</strong> op de <a href="../grote-markt/">Grote Markt</a>, uit 1612.</li><li><strong>Kerken in de wijken.</strong> Zie <a href="../wat-zijn-de-meest-bekende-kerken-in-nijmegen/">de bekendste kerken van Nijmegen</a>.</li>
-        </ul>
+        <ul><li><strong>Het <a href="../stadhuis-van-nijmegen/">stadhuis</a></strong>, met de Trêveszaal waar de Vrede van Nijmegen werd getekend.</li><li><strong>De <a href="../stevenskerk-nijmegen/">Stevenskerk</a></strong> en de toren.</li><li><strong>De Sint-Nicolaaskapel</strong> op het <a href="../valkhof-nijmegen/">Valkhof</a>, een van de oudste gebouwen van Nederland.</li><li><strong>De torens van de oude stadsmuur</strong>, zoals de Kruittoren en de Belvédère. Lees meer bij <a href="../stadsmuur-torens-en-belvedere-nijmegen/">de stadsmuur en torens</a>.</li><li><strong>De Waag</strong> op de <a href="../grote-markt/">Grote Markt</a>, uit 1612.</li><li><strong>Kerken in de wijken.</strong> Zie <a href="../wat-zijn-de-meest-bekende-kerken-in-nijmegen/">de bekendste kerken van Nijmegen</a>.</li></ul>
         <figure><img alt="De Kruittoren in het Kronenburgerpark" height="1279" loading="lazy" src="../assets/uploads/2026/11/kruittoren-spoorbrug.webp" width="960"/><figcaption>De Kruittoren in het Kronenburgerpark. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2018-01-06_Nijmegen_Kruittoren_Spoorbrug.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Tips</h2>
-        <ul>
-        <li>Pak het programma erbij en kies een paar monumenten die dicht bij elkaar liggen. In het centrum loop je makkelijk van de een naar de ander.</li><li>Ga vroeg. Bij populaire plekken staan in de middag soms rijen.</li><li>Combineer het met een <a href="../stadswandeling-door-nijmegen/">stadswandeling door Nijmegen</a>.</li>
-        </ul>
+        <ul><li>Pak het programma erbij en kies een paar monumenten die dicht bij elkaar liggen. In het centrum loop je makkelijk van de een naar de ander.</li><li>Ga vroeg. Bij populaire plekken staan in de middag soms rijen.</li><li>Combineer het met een <a href="../stadswandeling-door-nijmegen/">stadswandeling door Nijmegen</a>.</li></ul>
         <h2>Veelgestelde vragen over Open Monumentendag</h2>
         <h3>Wanneer is Open Monumentendag 2027?</h3>
         <p>Eind november 2026 was de datum nog niet bekend. Het is meestal het tweede weekend van september.</p>
@@ -304,7 +308,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

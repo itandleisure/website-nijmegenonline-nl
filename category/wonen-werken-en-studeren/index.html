@@ -62,14 +62,14 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../../" data-basis="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../../">Home</a></li>
@@ -91,8 +91,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -124,7 +124,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -172,10 +180,10 @@
         <article class="kaart"><a href="../../meijhorst-nijmegen/"><img src="../../assets/uploads/2026/11/laagbouw-meijhorst.webp" alt="Meijhorst in Nijmegen: de wijk met genummerde straten en een bomenpark" loading="lazy"><div class="kaart__tekst"><h3>Meijhorst in Nijmegen: de wijk met genummerde straten en een bomenpark</h3><p>Meijhorst ligt midden in Dukenburg, in het zuidwesten van Nijmegen. De wijk heeft veel groen, een eigen winkelcentrum met een weekmarkt, een zwembad en…</p></div></a></article>
         <article class="kaart"><a href="../../middelbare-scholen-in-nijmegen/"><img src="../../assets/uploads/2026/11/stedelijk-gymnasium-nijmegen.webp" alt="Middelbare scholen in Nijmegen: overzicht en aanmelden" loading="lazy"><div class="kaart__tekst"><h3>Middelbare scholen in Nijmegen: overzicht en aanmelden</h3><p>Gaat je kind naar de middelbare school? In Nijmegen is de keuze groot, van vmbo tot gymnasium. En aanmelden gaat hier op een vaste manier, in één centrale…</p></div></a></article>
         <article class="kaart"><a href="../../oosterhout-nijmegen-noord/"><img src="../../assets/uploads/2026/11/oosterhout-griftdijk.webp" alt="Oosterhout in Nijmegen-Noord: dorp aan de Waal in de Waalsprong" loading="lazy"><div class="kaart__tekst"><h3>Oosterhout in Nijmegen-Noord: dorp aan de Waal in de Waalsprong</h3><p>Oosterhout ligt aan de noordkant van de Waal, ten westen van Lent. Ooit een dorp vol boomgaarden, nu een groeiende wijk van Nijmegen-Noord. Let op: er is…</p></div></a></article>
-        <article class="kaart"><a href="../../open-dagen-in-nijmegen-radboud-han-en-roc/"><img src="../../assets/uploads/2026/11/radboud-erasmusgebouw-nijmegen.webp" alt="Open dagen in Nijmegen: Radboud, HAN en ROC Nijmegen in 2027" loading="lazy"><div class="kaart__tekst"><h3>Open dagen in Nijmegen: Radboud, HAN en ROC Nijmegen in 2027</h3><p>Ga je volgend jaar studeren en twijfel je nog tussen mbo, hbo en universiteit? Dan zijn de open dagen in Nijmegen de beste manier om te kiezen. In deze…</p></div></a></article>
-        <article class="kaart"><a href="../../pr-en-openbaar-vervoer-naar-nijmegen/"><img src="../../assets/uploads/2026/11/station-nijmegen.webp" alt="P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad" loading="lazy"><div class="kaart__tekst"><h3>P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad</h3><p>Met de auto naar het centrum van Nijmegen is duur en op drukke dagen een gedoe. Slimmer is het om aan de rand van de stad te parkeren op een P+R, of…</p></div></a></article>
+        <article class="kaart"><a href="../../open-dagen-in-nijmegen-radboud-han-en-roc/"><img src="../../assets/uploads/2026/11/han-kapittelweg-nijmegen.webp" alt="Open dagen in Nijmegen: Radboud, HAN en ROC Nijmegen in 2027" loading="lazy"><div class="kaart__tekst"><h3>Open dagen in Nijmegen: Radboud, HAN en ROC Nijmegen in 2027</h3><p>Ga je volgend jaar studeren en twijfel je nog tussen mbo, hbo en universiteit? Dan zijn de open dagen in Nijmegen de beste manier om te kiezen. In deze…</p></div></a></article>
         <article class="kaart"><a href="../../openbare-toiletten-en-watertappunten-in-nijmegen/"><img src="../../assets/uploads/2026/11/station-nijmegen.webp" alt="Openbare toiletten en watertappunten in Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Openbare toiletten en watertappunten in Nijmegen</h3><p>Hoge nood in de stad, of je waterfles is leeg? In de binnenstad van Nijmegen staan veel watertappunten, en er zijn een paar manieren om snel een toilet te…</p></div></a></article>
         <article class="kaart"><a href="../../pakketpunten-en-pinautomaten-in-nijmegen/"><img src="../../assets/uploads/2026/11/pakketautomaat.webp" alt="Pakketpunten en pinautomaten in Nijmegen: zo vind je ze" loading="lazy"><div class="kaart__tekst"><h3>Pakketpunten en pinautomaten in Nijmegen: zo vind je ze</h3><p>Een pakket ophalen, een retourtje wegbrengen of contant geld nodig? In Nijmegen zitten tientallen pakketpunten, pakketautomaten en pinautomaten. Ze…</p></div></a></article>
+        <article class="kaart"><a href="../../pr-en-openbaar-vervoer-naar-nijmegen/"><img src="../../assets/uploads/2022/09/parkeren-in-de-parkeergarage-in-nijmegen.webp" alt="P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad" loading="lazy"><div class="kaart__tekst"><h3>P+R en openbaar vervoer naar Nijmegen: zo kom je goedkoop in de stad</h3><p>Met de auto naar het centrum van Nijmegen is duur en op drukke dagen een gedoe. Slimmer is het om aan de rand van de stad te parkeren op een P+R, of…</p></div></a></article>
         <article class="kaart"><a href="../../printen-in-nijmegen-printshops-en-copyshops/"><img src="../../assets/uploads/2023/01/student-in-nijmegen.webp" alt="Printen in Nijmegen: printshops en copyshops voor je scriptie, poster of flyer" loading="lazy"><div class="kaart__tekst"><h3>Printen in Nijmegen: printshops en copyshops voor je scriptie, poster of flyer</h3><p>Je scriptie moet morgen ingeleverd worden, je wilt een poster voor een feest of je hebt als ondernemer flyers nodig. Thuis printen is dan vaak te duur of…</p></div></a></article>
         <article class="kaart"><a href="../../vrijwilligerswerk-in-nijmegen/"><div class="kaart__tekst"><h3>Vrijwilligerswerk in Nijmegen: zo vind je iets dat bij je past</h3><p>Iets doen voor een ander, mensen leren kennen of ervaring opdoen: in Nijmegen zetten heel veel mensen zich als vrijwilliger in. Bij de Vierdaagse, in de…</p></div></a></article>
         <article class="kaart"><a href="../../weezenhof-nijmegen/"><img src="../../assets/uploads/2026/11/laagbouw-weezenhof.webp" alt="Weezenhof in Nijmegen: wonen tussen het kanaal en de Vogelzang" loading="lazy"><div class="kaart__tekst"><h3>Weezenhof in Nijmegen: wonen tussen het kanaal en de Vogelzang</h3><p>Weezenhof ligt helemaal in het zuidwesten van Nijmegen, in het stadsdeel Dukenburg. Een rustige wijk met veel laagbouw, met aan de ene kant het…</p></div></a></article>
@@ -296,7 +304,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -26,6 +26,7 @@ tools/genoemd.py      bedrijfspagina's linken terug naar de lijstartikelen waari
 tools/bedrijflinks.py  bedrijfsnamen in artikelen en gidsen linken naar de bedrijvengids (data/artikel-bedrijflinks.json,
                       build.py zet ze; --voorstellen geeft nieuwe namen om na te kijken)
 zien-en-doen/, plan-je-bezoek/  bezoekersrubrieken, gemaakt door tools/bezoekers.py uit data/bezoekers.json
+en/, de/              Engelse en Duitse pagina's voor toeristen, gemaakt door tools/toerist.py (zie hieronder)
 zoeken/               zoekpagina (Pagefind), het zoekveld in de zijbalk stuurt hierheen
 pagefind/             zoekindex, gebouwd door tools/zoekindex.py (niet met de hand aanpassen)
 robots.txt            blokkeert zoekmachines zolang dit een test is
@@ -347,3 +348,19 @@ heeft elke pagina noindex, staat de winkel niet in de sitemap of de zoekfunctie 
   bevestiging aan de klant, mail aan de redactie. Bestellingen worden niet opgeruimd (7 jaar bewaarplicht).
 - **Open zetten:** voorwaarden nalopen, voorbeeldproducten vervangen, Mollie live-sleutel instellen, `"open": true`,
   en een link in het menu of de footer.
+
+## Engels en Duits voor toeristen (/en/ en /de/)
+
+Geen vertaling van de hele site, maar een eigen set pagina's voor bezoekers, met een eigen homepage per taal.
+`tools/toerist.py` bouwt ze uit `data/toerist/en.json` en `data/toerist/de.json` (homepage, groepen, praktische info en per
+pagina titel, omschrijving, foto's, FAQ en vertalingen) en de tekst per pagina in `data/toerist/<taal>/<slug>.html`.
+Foto's komen uit `data/toerist/fotos.json`; `<!-- foto 1 -->` in de tekst wordt de eerste foto uit `fotos`.
+
+- **Nieuwe pagina**: voeg hem toe aan `paginas` en aan een groep op de homepage, schrijf de tekst, en draai
+  `python3 tools/toerist.py && python3 tools/build.py`. toerist.py waarschuwt voor kapotte links en pagina's die niet
+  op de homepage staan.
+- **Koppelen aan een Nederlandse pagina**: zet `"vertalingen": {"nl": "/pad/", "de": "<slug>"}` bij de pagina. toerist.py
+  schrijft `data/toerist/hreflang.json` en build.py zet de hreflang-links op alle pagina's van die groep, ook de
+  Nederlandse. De taalkeuze in de kop springt dan naar de vertaling, anders naar /en/ of /de/.
+- Kop en voet (`partials/header-en.html` enz.) maakt toerist.py uit de Nederlandse; pas die niet met de hand aan.
+- De zoekwoorden staan in `advies/seo/zoekwoorden-toeristen-en-de.md` in de projectmap.

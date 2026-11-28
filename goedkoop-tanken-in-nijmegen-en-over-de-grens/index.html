@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,25 +157,19 @@
         <p><strong>Wie in Nijmegen woont, heeft geluk: nergens in Nederland ligt de Duitse grens zo dichtbij. Maar ook in de stad zelf kun je flink besparen als je weet waar je moet zijn. Hier lees je waar je in Nijmegen goedkoop tankt, en wanneer een ritje naar Kranenburg of Kleef de moeite waard is.</strong></p>
         <h2>Goedkoop tanken in Nijmegen: kies een onbemand station</h2>
         <p>De prijs van een liter benzine of diesel verschilt in Nijmegen per station soms meer dan tien cent. De goedkoopste zijn bijna altijd de onbemande stations, zonder winkel en zonder personeel. Je betaalt met je pinpas aan de pomp. Dit zijn de bekendste in en rond de stad:</p>
-        <ul>
-        <li><strong>TinQ</strong> heeft de meeste stations in Nijmegen: aan de Berg en Dalseweg 432 en de Groesbeekseweg 297 (Oost), de Heyendaalseweg 94 (bij de campus), de Tarweweg 1 en het Aldenhof 1101 (Dukenburg) en de Scheepvaartweg 7 (bedrijventerrein Haven).</li><li><strong>Tango</strong> zit aan de Hatertseweg 615b en de Hogelandseweg 84.</li><li><strong>Haan</strong> aan de Molenweg 119 in Nijmegen-West.</li><li><strong>Argos</strong> aan de Winkelsteegseweg 148, vlak bij de Graafseweg.</li>
-        </ul>
+        <ul><li><strong>TinQ</strong> heeft de meeste stations in Nijmegen: aan de Berg en Dalseweg 432 en de Groesbeekseweg 297 (Oost), de Heyendaalseweg 94 (bij de campus), de Tarweweg 1 en het Aldenhof 1101 (Dukenburg) en de Scheepvaartweg 7 (bedrijventerrein Haven).</li><li><strong>Tango</strong> zit aan de Hatertseweg 615b en de Hogelandseweg 84.</li><li><strong>Haan</strong> aan de Molenweg 119 in Nijmegen-West.</li><li><strong>Argos</strong> aan de Winkelsteegseweg 148, vlak bij de Graafseweg.</li></ul>
         <p>De stations van de grote merken, zoals Shell, Esso en TotalEnergies, zijn meestal duurder. Daar betaal je voor de winkel, het toilet en de koffie. Langs de snelweg A73 en de A325 liggen de prijzen nog hoger. Tank je daar alleen als het echt niet anders kan.</p>
         <figure><img alt="Auto's bij de pompen van een tankstation in Kranenburg" height="721" loading="lazy" src="../assets/uploads/2026/11/tanken-argos-kranenburg.webp" width="960"/><figcaption>Drukte bij een tankstation in Kranenburg, net over de grens. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2022-06-11_Tanktourismus_im_Kleverland%2C_Argos_Kranenburg_%2810%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>De actuele benzineprijs in Nijmegen vinden</h2>
         <p>Prijzen veranderen soms meerdere keren per week. Kijk daarom vlak voor je vertrekt in een app of op een vergelijkingssite. De ANWB heeft een overzicht met de actuele prijzen per station, en ook in de apps van de ketens zelf zie je wat een liter vandaag kost. Een paar vuistregels:</p>
-        <ul>
-        <li>Onbemand is bijna altijd goedkoper dan een station met winkel.</li><li>Diesel en benzine zijn niet bij hetzelfde station het goedkoopst. Vergelijk dus de brandstof die jij nodig hebt.</li><li>Tanken op een bedrijventerrein, zoals bij de Haven of in Dukenburg, is vaak voordeliger dan in een woonwijk.</li>
-        </ul>
+        <ul><li>Onbemand is bijna altijd goedkoper dan een station met winkel.</li><li>Diesel en benzine zijn niet bij hetzelfde station het goedkoopst. Vergelijk dus de brandstof die jij nodig hebt.</li><li>Tanken op een bedrijventerrein, zoals bij de Haven of in Dukenburg, is vaak voordeliger dan in een woonwijk.</li></ul>
         <h2>Tanken in Kranenburg: het dichtstbij over de grens</h2>
         <p>Vanuit Nijmegen rij je via Groesbeek of de Ooijpolder in een kwartier naar <a href="../bestemmingen/kranenburg/">Kranenburg</a>. Aan de Klever Straße, de doorgaande weg door het dorp, staan een Aral (nummer 85) en een Classic (nummer 91) vlak bij elkaar. Vooral op zaterdag zie je daar veel Nederlandse kentekens. In Duitsland is benzine vaak goedkoper dan bij ons, omdat de accijns lager is. Het verschil wisselt wel: soms is het meer dan twintig cent per liter, soms bijna niks.</p>
         <h2>Tanken in Kleef (Kleve)</h2>
         <p>In <a href="../bestemmingen/kleve/">Kleef</a>, zo'n 25 kilometer van Nijmegen, heb je meer keus. Grote stations zijn de JET aan de Klever Ring 3 en aan de Kalkarer Straße 49, de TotalEnergies aan de Emmericher Straße 99, de Classic aan de Querallee 4 en de Riswicker Straße 87, en Esso en Shell aan de Tiergartenstraße en de Hoffmannallee. Combineer het tanken met een middag winkelen: in ons artikel <a href="../7x-kleef-net-over-de-grens-bij-nijmegen/">7x Kleef net over de grens</a> lees je wat er te doen is.</p>
         <figure><img alt="Tankstation van Aral in Kranenburg" height="721" loading="lazy" src="../assets/uploads/2026/11/tanken-aral-kranenburg.webp" width="960"/><figcaption>Het Aral-station aan de Klever Straße in Kranenburg. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2022-06-11_Tanktourismus_im_Kleverland%2C_Aral_Kranenburg_%281%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h3>Zo haal je het meeste uit tanken in Duitsland</h3>
-        <ul>
-        <li><strong>Tank 's avonds.</strong> Duitse stations passen hun prijzen meerdere keren per dag aan. 's Ochtends is het meestal het duurst, tussen ongeveer 18.00 en 22.00 uur het goedkoopst.</li><li><strong>Kijk vooraf naar de prijs.</strong> Alle Duitse stations moeten hun prijzen doorgeven aan een centrale databank. Sites en apps als clever-tanken.de tonen die prijzen live.</li><li><strong>Let op E10 en E5.</strong> In Duitsland heet Euro 95 "Super E10" of "Super E5". De meeste auto's kunnen E10 tanken, dat is ook bij ons de standaard. Super Plus is de 98.</li><li><strong>Reken even mee.</strong> Een retourtje Kranenburg is ongeveer 30 kilometer. Bij 15 cent verschil bespaar je op een tank van 50 liter zo'n 7,50 euro, en daar gaat de brandstof voor de rit nog vanaf. Alleen voor een halve tank rijden levert dus weinig op.</li><li><strong>Jerrycan mee?</strong> Je mag brandstof in de tank van je auto meenemen. In een reservekan mag je maximaal 10 liter belastingvrij invoeren.</li>
-        </ul>
+        <ul><li><strong>Tank 's avonds.</strong> Duitse stations passen hun prijzen meerdere keren per dag aan. 's Ochtends is het meestal het duurst, tussen ongeveer 18.00 en 22.00 uur het goedkoopst.</li><li><strong>Kijk vooraf naar de prijs.</strong> Alle Duitse stations moeten hun prijzen doorgeven aan een centrale databank. Sites en apps als clever-tanken.de tonen die prijzen live.</li><li><strong>Let op E10 en E5.</strong> In Duitsland heet Euro 95 "Super E10" of "Super E5". De meeste auto's kunnen E10 tanken, dat is ook bij ons de standaard. Super Plus is de 98.</li><li><strong>Reken even mee.</strong> Een retourtje Kranenburg is ongeveer 30 kilometer. Bij 15 cent verschil bespaar je op een tank van 50 liter zo'n 7,50 euro, en daar gaat de brandstof voor de rit nog vanaf. Alleen voor een halve tank rijden levert dus weinig op.</li><li><strong>Jerrycan mee?</strong> Je mag brandstof in de tank van je auto meenemen. In een reservekan mag je maximaal 10 liter belastingvrij invoeren.</li></ul>
         <h2>Elektrisch of op gas</h2>
         <p>Rijd je elektrisch, dan heeft Nijmegen honderden openbare laadpalen en snelladers bij onder meer de grote tankstations. CNG (aardgas) tank je bij PitPoint aan de Industrieweg 107. Parkeren in de stad? In onze gids <a href="../parkeren-in-nijmegen/">parkeren in Nijmegen</a> vind je de garages en de tarieven.</p>
         <h2>Veelgestelde vragen over goedkoop tanken</h2>
@@ -312,7 +314,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

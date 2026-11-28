@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -143,11 +151,9 @@
         <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/winkelen-in-nijmegen/">Winkelen</a></div>
         <h1>Bloemist Nijmegen – Waar Kun je Terecht?</h1>
         <p class="bijgewerkt">Gepubliceerd op 5 december 2022, bijgewerkt op 20 februari 2024</p>
-
-        <div class="gids-kort hub-link"><p><strong>Een bloemist bij jou in de buurt?</strong> In <a href="../bloemist-nijmegen-per-wijk/">bloemist in de buurt</a> vind je per wijk een bloemenwinkel die wij aanraden, ook in Dukenburg en Lent.</p></div>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/winkelen-in-nijmegen/">Winkelen in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2022/12/bloemen-kopen-bij-de-bloemist-533x400.webp" alt="bloemen kopen bij de bloemist" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="bloemist"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p>Bloemen, de meeste vrouwen zijn er dol op. Maar ook veel mannen kunnen een mooi boeket wel waarderen. Naast het gebruik van bloemen om de sfeer in huis te bevorderen, geven wij Nederlanders ook graag een boeket bloemen cadeau. Zo is het binnen onze cultuur heel normaal om een bosje bloemen mee te brengen naar een verjaardag, jubileum of andere feestelijke gebeurtenis.</p>
         <p><strong>Ben jij op zoek naar een bloemist in Nijmegen? Dan ben je bij ons aan het juiste adres. Wij vertellen je namelijk alles over de beste bloemisten in de regio. Een bos rode rozen voor jouw geliefde of een bosje tulpje om iets mee te vieren? In Nijmegen vind je diverse bloemisten die jou hierbij kunnen helpen.</strong></p>
@@ -155,21 +161,13 @@
         <img alt="bloemetje kopen in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/12/bloemetje-kopen-in-nijmegen.webp" width="640"/><h2><strong>Welke bloemen kun je kopen bij een bloemist?</strong></h2>
         <p>Wellicht heb je ook wel eens overweldigd in een bloemenwinkel gestaan. Dan ben je zeker niet de enige. Het aanbod is enorm groot, en het kan dan ook een hele uitdaging zijn om een passend boeket te vinden. Het aantal verschillende soorten bloemen dat je bij de bloemist kunt kopen is enorm. Wij vertellen je graag wat meer over de mogelijkheden.</p>
         <p>Bij de lokale bloemist in Nijmegen vind je dermate veel verschillende bloemen, dat we die onmogelijk allemaal kunnen benoemen. Toch willen we jou een indruk geven van de bloemen die per seizoen populair zijn onder het grote publiek. Onderstaand een impressie van de bloemen die jij per seizoen bij de bloemist kunt kopen.</p>
-        <ul>
-        <li><strong><em>Winter: </em></strong><em>Amaryllis, Anemoon, Krokus, Winterjasmijn.</em></li>
-        </ul>
+        <ul><li><strong><em>Winter: </em></strong><em>Amaryllis, Anemoon, Krokus, Winterjasmijn.</em></li></ul>
         <p>Juist in de koude wintermaanden kun je wel wat gezelligheid gebruiken in huis. Deze prachtige winterbloemen gaan jou hier zeker bij helpen. Van koele tinten tot juist enorm vrolijke kleuren, de winterbloemen zijn van alle markten thuis.</p>
-        <ul>
-        <li><strong><em>Lente:</em></strong><em> Iris, Narcis, Fresia, Blauwe druif, Tulpen.</em></li>
-        </ul>
+        <ul><li><strong><em>Lente:</em></strong><em> Iris, Narcis, Fresia, Blauwe druif, Tulpen.</em></li></ul>
         <p>De zomer staat voor de deur, en de bovenstaande lentebloemen tonen dit maar al te duidelijk aan. Wens jij ook alvast in de warme zomersfeer te komen? Haal dan alvast een boeket van deze prachtige lentebloemen in huis.</p>
-        <ul>
-        <li><strong><em>Zomer: </em></strong><em>Fuchsia, Hortensia, Lelie, Pioenen, Roos, Zonnebloem, Gladiool, Margriet.</em></li>
-        </ul>
+        <ul><li><strong><em>Zomer: </em></strong><em>Fuchsia, Hortensia, Lelie, Pioenen, Roos, Zonnebloem, Gladiool, Margriet.</em></li></ul>
         <p>Deze populaire zomerbloemen kenmerken zich met een kleurrijk uiterlijk. Je haalt echt het zonnetje in huis wanneer je een heerlijk ruikend bosje bloemen op de eettafel zet.</p>
-        <ul>
-        <li><strong><em>Herfst: </em></strong><em>Chrysant, Anjer, Orchidee, Helleborus.</em></li>
-        </ul>
+        <ul><li><strong><em>Herfst: </em></strong><em>Chrysant, Anjer, Orchidee, Helleborus.</em></li></ul>
         <p>Na de zomer is het gelukkig niet direct uit met de pret. Je kunt diverse prachtige herfstbloemen kopen bij de bloemist. De bovengenoemde varianten zijn enkele populaire opties.</p>
         <p>Bij de bloemist in Nijmegen kun je bovendien meer kopen dan alleen bloemen. Je kunt bij diverse speciaalzaken ook terecht voor planten, zaden, potten en andere aanverwante producten. Voor een huis vol groen raden we jou absoluut een bezoekje aan naar één van de velen bloemisten in Nijmegen.</p>
         <img alt="Bloemstuk kopen bij de bloemist in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/12/bloemstuk-kopen-bij-de-bloemist-in-nijmegen.webp" width="640"/><h2><strong>5 redenen om iemand een bloemetje te geven</strong></h2>
@@ -204,7 +202,6 @@
         <h3>Decora</h3>
         <p>Decora is een prachtige winkel in het centrum van Nijmegen, gespecialiseerd in interieur- en lifestyle-accessoires. Bij Decora vind je een unieke mix van moderne en klassieke stijlen, van Scandinavische minimalisme tot Mediterrane gezelligheid. Het assortiment van Decora is zorgvuldig samengesteld en biedt voor ieder wat wils, van sfeervolle verlichting tot bijzondere kunstobjecten. Decora heeft ook een uitgebreide selectie aan mooie en bijzondere cadeau-artikelen, perfect voor elke gelegenheid. De ervaren medewerkers van Decora staan altijd klaar om je te adviseren en inspireren, zodat je met een tevreden gevoel de winkel verlaat.</p>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Bloemisten in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 21 bloemisten in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/bloemist/">Bekijk alle 21 bloemisten in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een bloemist? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -266,13 +263,10 @@
       <section class="gerelateerd" aria-labelledby="meer-lezen">
         <h2 id="meer-lezen">Meer uit de gids Winkelen in Nijmegen</h2>
         <div class="raster">
-          <article class="kaart"><a href="../parkeren-in-nijmegen/"><img src="../assets/uploads/2022/09/parkeren-in-nijmegen-533x400.webp" alt="Parkeren in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Parkeren in Nijmegen</h3><p>Alle parkeergarages in het centrum, de tarieven op straat en waar je in Nijmegen gratis of goedkoop parkeert.</p></div></a></article>
           <article class="kaart"><a href="../parels-vinden-in-nijmeegse-kringloopwinkels/"><img src="../assets/uploads/2022/12/nijmegen-antiekwinkel-533x400.webp" alt="Parels vinden in Nijmeegse kringloopwinkels" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Parels vinden in Nijmeegse kringloopwinkels</h3><p>Het is een fenomeen dat steeds bekender is geworden in de afgelopen jaren, namelijk het shoppen in een kringloopwinkel. Dit is niet alleen goed voor de…</p></div></a></article>
           <article class="kaart"><a href="../de-leukste-straten-van-nijmegen/"><img src="../assets/uploads/2026/11/ziekerstraat-nijmegen.webp" alt="De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat" loading="lazy"><div class="kaart__tekst"><h3>De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat</h3><p>Nijmegen leer je het best kennen door straat voor straat te lopen. Elke straat heeft zijn eigen karakter: hier de oudste winkelstraat van het land, daar…</p></div></a></article>
-          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><img src="../assets/uploads/2026/11/plein-1944-houtstraat-nijmegen.webp" alt="Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer" loading="lazy"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
+          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
           <article class="kaart"><a href="../laat-je-verleiden-door-de-geuren-uit-de-parfumerieen-van-nijmegen/"><img src="../assets/uploads/2023/05/parfumerie-nijmegen-601x400.webp" alt="Laat je verleiden door de geuren uit de parfumerieën van Nijmegen" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>Laat je verleiden door de geuren uit de parfumerieën van Nijmegen</h3><p>De wereld van de parfumerie. Een plek waar je heerlijke geuren en prachtige cosmetica kunt vinden. Als je op zoek bent naar een nieuwe geur of cosmetica…</p></div></a></article>
-          <article class="kaart"><a href="../ga-eens-naar-de-juwelier-om-te-shinen/"><img src="../assets/uploads/2023/05/juwelier-nijmegen-533x400.webp" alt="Ga eens naar de juwelier, om te shinen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Ga eens naar de juwelier, om te shinen</h3><p>Je loopt vast wel eens een juwelier voorbij, of je blijft even turen in de etalage. Misschien probeer je dan een reden te verzinnen voor zo’n bijzonder…</p></div></a></article>
-          <article class="kaart"><a href="../kookwinkels-in-nijmegen/"><img src="../assets/uploads/2026/11/houtstraat-nijmegen-winkels.webp" alt="Kookwinkels in Nijmegen: hier koop je pannen, messen en keukengerei" loading="lazy"><div class="kaart__tekst"><h3>Kookwinkels in Nijmegen: hier koop je pannen, messen en keukengerei</h3><p>Een goed mes, een gietijzeren pan of een nieuwe taartvorm: wie graag kookt, wil die spullen eerst in handen hebben. In Nijmegen kun je bij een paar…</p></div></a></article>
         </div>
         <p class="gids-verder"><a href="../thema/winkelen-in-nijmegen/">Bekijk de hele gids Winkelen in Nijmegen</a></p>
       </section>
@@ -342,7 +336,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -62,14 +62,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -91,8 +91,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -124,7 +124,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -144,7 +152,7 @@
       </header>
       <div class="partner-slider" data-plaatsing="blog"></div>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Eten &amp; drinken</h2><a href="../category/eten-drinken-in-nijmegen/">Alle 35 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Eten &amp; drinken</h2><a href="../category/eten-drinken-in-nijmegen/">Alle 39 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../de-10-beste-restaurants-in-nijmegen-centrum/"><img src="../assets/uploads/2023/02/frans-restaurant-in-nijmegen-533x400.webp" alt="De 10 Beste Restaurants in Nijmegen Centrum" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 10 Beste Restaurants in Nijmegen Centrum</h3><p>In Nijmegen, de oudste stad van Nederland, schuilt een gastronomische schat die even divers is als zijn rijke geschiedenis. Deze bruisende stad aan de…</p></div></a></article>
           <article class="kaart"><a href="../exclusief-dineren-in-nijmegen-wat-kan-je-verwachten/"><img src="../assets/uploads/2023/02/exclusief-dineren-in-nijmegen-533x400.webp" alt="Exclusief dineren in Nijmegen, wat kan je verwachten?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Exclusief dineren in Nijmegen, wat kan je verwachten?</h3><p>In Nijmegen zijn er een aantal opties te vinden wanneer je graag exclusief wilt dineren. Exclusief dineren houdt in dat je een gezellige avond uit…</p></div></a></article>
@@ -153,7 +161,7 @@
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Uitgaan &amp; cultuur</h2><a href="../category/uitgaan-en-cultuur/">Alle 16 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Uitgaan &amp; cultuur</h2><a href="../category/uitgaan-en-cultuur/">Alle 18 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../wat-zijn-de-meest-bekende-kerken-in-nijmegen/"><img src="../assets/uploads/2022/11/sint-stevenskerk-nijmegen-533x400.webp" alt="Wat zijn de meest bekende kerken in Nijmegen?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Wat zijn de meest bekende kerken in Nijmegen?</h3><p>De stad Nijmegen telt vele kerken. Elke kerk heeft zijn eigen oorsprong en geschiedenis: van vrij recent, tot lang geleden of juist al van eeuwen geleden…</p></div></a></article>
           <article class="kaart"><a href="../bioscopen-in-nijmegen/"><img src="../assets/uploads/2022/12/bioscoop-nijmegen-533x400.webp" alt="Bioscopen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Bioscopen in Nijmegen</h3><p>Nijmegen telt drie bioscopen, waarvan twee in het centrum en één in Nijmegen-Noord. Een avondje uit naar een van deze gezellige filmzalen kan goed…</p></div></a></article>
@@ -162,7 +170,7 @@
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Uitjes &amp; activiteiten</h2><a href="../category/uitjes-en-activiteiten/">Alle 34 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Uitjes &amp; activiteiten</h2><a href="../category/uitjes-en-activiteiten/">Alle 33 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../7x-een-zaal-huren-in-nijmegen/"><img src="../assets/uploads/2022/12/vergaderlocatie-huren-nijmegen-533x400.webp" alt="7x een zaal huren in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>7x een zaal huren in Nijmegen</h3><p>In de bruisende stad Nijmegen is van alles te doen. Voor zowel inwoners, studenten als toeristen is het niet nodig om voor festiviteiten of…</p></div></a></article>
           <article class="kaart"><a href="../top-5-cursussen-edelsmeden-in-nijmegen-vind-jouw-creatieve-spark/"><img src="../assets/uploads/2023/12/cursus-edelsmeden-in-nijmegen-533x400.webp" alt="Top 5 Cursussen Edelsmeden in Nijmegen: Vind Jouw Creatieve Spark" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Top 5 Cursussen Edelsmeden in Nijmegen: Vind Jouw Creatieve Spark</h3><p>Ontdek de Kunst van Edelsmeden in Nijmegen Ben je gefascineerd door de wereld van edelsmeden en wil je je eigen sieraden maken? In Nijmegen vind je een…</p></div></a></article>
@@ -171,7 +179,7 @@
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Evenementen &amp; seizoen</h2><a href="../category/evenementen-en-seizoen/">Alle 10 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Evenementen &amp; seizoen</h2><a href="../category/evenementen-en-seizoen/">Alle 12 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../kerstmarkten-in-nijmegen/"><img src="../assets/uploads/2022/11/nijmegen-kerstmarkten-533x400.webp" alt="Kerstmarkten in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Kerstmarkten in Nijmegen</h3><p>Wil je een leuke kerstmarkt bezoeken? Ook in Nijmegen zijn in december volop leuke dingen te beleven rond het thema Kerst – kerstmarkten ontbreken daarbij…</p></div></a></article>
           <article class="kaart"><a href="../faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/"><img src="../assets/uploads/2023/01/finish-bij-de-nijmeegse-vierdaagse-601x400.webp" alt="FAQ over de Nijmeegse Vierdaagse: Alle antwoorden" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>FAQ over de Nijmeegse Vierdaagse: Alle antwoorden</h3><p>De Nijmeegse Vierdaagse 2027. Het lopen is al een uitdaging, maar waar moet je allemaal nog meer aan denken? Lees hier de meest gestelde vragen over de…</p></div></a></article>
@@ -180,23 +188,21 @@
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Overnachten</h2><a href="../category/overnachten-in-nijmegen/">Alle 9 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Overnachten</h2><a href="../category/overnachten-in-nijmegen/">Alle 12 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../de-leukste-vakantieparken-in-nijmegen-vind-je-hier/"><img src="../assets/uploads/2023/01/vakantiepark-in-nijmegen-533x400.webp" alt="De Leukste Vakantieparken in Nijmegen Vind je Hier" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De Leukste Vakantieparken in Nijmegen Vind je Hier</h3><p>Wil jij er binnenkort in eigen land op uit? Dan dien je Nijmegen absoluut in overweging te nemen als jouw vakantiebestemming. Het is een prachtige stad…</p></div></a></article>
           <article class="kaart"><a href="../de-5-leukste-camperplaatsen-in-nijmegen/"><img src="../assets/uploads/2022/12/camperplaats-in-nijmegen-533x400.webp" alt="De 5 Leukste Camperplaatsen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 5 Leukste Camperplaatsen in Nijmegen</h3><p>Houd jij van kamperen, maar gaat het slapen in een tent jou toch net een stapje te ver? Dan kun je ervoor kiezen om met de camper uit kamperen te gaan. Op…</p></div></a></article>
           <article class="kaart"><a href="../de-5-beste-airbnbs-in-nijmegen/"><img src="../assets/uploads/2023/01/airbnb-in-nijmegen-533x400.webp" alt="De 5 Beste AirBnB’s in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De 5 Beste AirBnB’s in Nijmegen</h3><p>Verblijven in een AirBnB is de afgelopen jaren steeds populairder geworden onder vakantiegangers. Of je nu zelf in Nijmegen woont en er even tussenuit…</p></div></a></article>
-          <article class="kaart"><a href="../kamperen-in-groesbeek-en-berg-en-dal/"><img src="../assets/uploads/2026/11/groesbeek-heuvelpanorama.webp" alt="Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Kamperen in Groesbeek en Berg en Dal: campings in de heuvels bij Nijmegen</h3><p>De heuvels tussen Nijmegen, Berg en Dal en Groesbeek zijn een van de mooiste stukjes van Nederland om te kamperen. Je zit in het bos of tussen de…</p></div></a></article>
           <article class="kaart"><a href="../groepsaccommodaties-rond-nijmegen/"><img src="../assets/uploads/2026/11/haps-sint-nicolaaskerk.webp" alt="Groepsaccommodaties rond Nijmegen: met de hele groep logeren" loading="lazy"><div class="kaart__tekst"><h3>Groepsaccommodaties rond Nijmegen: met de hele groep logeren</h3><p>Een familieweekend, een clubuitje of een reünie: met een grote groep wil je samen onder één dak. Rond Nijmegen liggen groepsaccommodaties in het bos, op…</p></div></a></article>
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Winkelen</h2><a href="../category/winkelen-in-nijmegen/">Alle 9 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Winkelen</h2><a href="../category/winkelen-in-nijmegen/">Alle 15 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../parels-vinden-in-nijmeegse-kringloopwinkels/"><img src="../assets/uploads/2022/12/nijmegen-antiekwinkel-533x400.webp" alt="Parels vinden in Nijmeegse kringloopwinkels" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Parels vinden in Nijmeegse kringloopwinkels</h3><p>Het is een fenomeen dat steeds bekender is geworden in de afgelopen jaren, namelijk het shoppen in een kringloopwinkel. Dit is niet alleen goed voor de…</p></div></a></article>
           <article class="kaart"><a href="../bloemist-nijmegen-waar-kun-je-terecht/"><img src="../assets/uploads/2022/12/bloemen-kopen-bij-de-bloemist-533x400.webp" alt="Bloemist Nijmegen – Waar Kun je Terecht?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Bloemist Nijmegen – Waar Kun je Terecht?</h3><p>Bloemen, de meeste vrouwen zijn er dol op. Maar ook veel mannen kunnen een mooi boeket wel waarderen. Naast het gebruik van bloemen om de sfeer in huis te…</p></div></a></article>
           <article class="kaart"><a href="../avondwinkels-in-nijmegen/"><img src="../assets/uploads/2026/11/lange-hezelstraat-14-16.webp" alt="Avondwinkels in Nijmegen: &#x27;s avonds laat nog boodschappen doen" loading="lazy"><div class="kaart__tekst"><h3>Avondwinkels in Nijmegen: &#x27;s avonds laat nog boodschappen doen</h3><p>De supermarkt is dicht, maar je hebt nog melk, een fles wijn of een snack nodig. In Nijmegen kun je dan nog op een paar plekken terecht. De meeste zitten…</p></div></a></article>
           <article class="kaart"><a href="../bouwmarkten-in-nijmegen/"><img src="../assets/uploads/2026/11/loodgieter-nijmegen-gereedschap.webp" alt="Bouwmarkten in Nijmegen: Hornbach, Gamma, Bouwmaat en meer" loading="lazy"><div class="kaart__tekst"><h3>Bouwmarkten in Nijmegen: Hornbach, Gamma, Bouwmaat en meer</h3><p>Ga je klussen, verbouwen of de tuin opknappen? In Nijmegen heb je de keus uit een paar grote bouwmarkten, waaronder een van de grootste…</p></div></a></article>
-          <article class="kaart"><a href="../de-leukste-straten-van-nijmegen/"><img src="../assets/uploads/2026/11/ziekerstraat-nijmegen.webp" alt="De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat" loading="lazy"><div class="kaart__tekst"><h3>De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat</h3><p>Nijmegen leer je het best kennen door straat voor straat te lopen. Elke straat heeft zijn eigen karakter: hier de oudste winkelstraat van het land, daar…</p></div></a></article>
         </div>
       </section>
       <section class="blog-rubriek">
@@ -206,19 +212,15 @@
           <article class="kaart"><a href="../beek-ubbergen-dorp-tegen-nijmegen-aan/"><img src="../assets/uploads/2026/11/villa-margot-beek.webp" alt="Beek-Ubbergen: het groene dorp tegen Nijmegen aan" loading="lazy"><div class="kaart__tekst"><h3>Beek-Ubbergen: het groene dorp tegen Nijmegen aan</h3><p>Rij je vanuit Nijmegen-Oost de Rijksstraatweg op richting Duitsland, dan ben je binnen een paar minuten in Ubbergen en Beek. Twee dorpen tegen de stad…</p></div></a></article>
           <article class="kaart"><a href="../bloemenpark-appeltern-tuinen/"><img src="../assets/uploads/2026/11/appeltern-vanaf-de-tuut.webp" alt="Bloemenpark Appeltern: tweehonderd tuinen vol ideeën" loading="lazy"><div class="kaart__tekst"><h3>Bloemenpark Appeltern: tweehonderd tuinen vol ideeën</h3><p>Ben je op zoek naar ideeën voor je eigen tuin, of wil je gewoon een dag tussen de bloemen lopen? Dan is Bloemenpark Appeltern een goede keuze. Het park…</p></div></a></article>
           <article class="kaart"><a href="../cuijk-dagje-uit-aan-de-maas/"><img src="../assets/uploads/2026/11/cuijk-gezicht-vanaf-veerpont.webp" alt="Cuijk: een dagje uit aan de Maas, vlak bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Cuijk: een dagje uit aan de Maas, vlak bij Nijmegen</h3><p>Cuijk ligt aan de westoever van de Maas, hemelsbreed zo&#x27;n 13 kilometer ten zuiden van Nijmegen. Het is een levendig Brabants plaatsje met een lange…</p></div></a></article>
-          <article class="kaart"><a href="../druten-wat-te-doen-in-het-land-van-maas-en-waal/"><img src="../assets/uploads/2026/11/druten-waalbandijk.webp" alt="Druten: wat te doen in het hart van het Land van Maas en Waal" loading="lazy"><div class="kaart__tekst"><h3>Druten: wat te doen in het hart van het Land van Maas en Waal</h3><p>Druten ligt aan de Waal, in het hart van het Land van Maas en Waal, zo&#x27;n twintig kilometer ten westen van Nijmegen. Het is een gezellig dorp met een…</p></div></a></article>
-          <article class="kaart"><a href="../ewijk-en-recreatiegebied-de-groene-heuvels/"><img src="../assets/uploads/2026/11/den-uilenburg-ewijk.webp" alt="Ewijk en recreatiegebied De Groene Heuvels: zwemmen, duiken en de Waal" loading="lazy"><div class="kaart__tekst"><h3>Ewijk en recreatiegebied De Groene Heuvels: zwemmen, duiken en de Waal</h3><p>Ewijk is een dorp in de gemeente Beuningen, tussen de Waal en de A50, ongeveer tien kilometer ten westen van Nijmegen. De meeste mensen kennen het van…</p></div></a></article>
         </div>
       </section>
       <section class="blog-rubriek">
-        <div class="blog-rubriek__kop"><h2>Wonen, werken &amp; studeren</h2><a href="../category/wonen-werken-en-studeren/">Alle 71 artikelen</a></div>
+        <div class="blog-rubriek__kop"><h2>Wonen, werken &amp; studeren</h2><a href="../category/wonen-werken-en-studeren/">Alle 74 artikelen</a></div>
         <div class="raster">
           <article class="kaart"><a href="../op-zoek-naar-een-apotheek-in-nijmegen-hier-vind-je-ze/"><img src="../assets/uploads/2022/12/apotheek-nijmegen-533x400.webp" alt="Op zoek naar een apotheek in Nijmegen? Hier vind je ze!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Op zoek naar een apotheek in Nijmegen? Hier vind je ze!</h3><p>Met ruim 177.000 inwoners telt de stad Nijmegen zo’n 25 apotheken. Of je nu inwoner bent, een student of een toerist, er zal zich altijd een moment…</p></div></a></article>
           <article class="kaart"><a href="../een-verwenmoment-voor-je-voeten-luxe-pedicurebehandelingen-in-nijmegen/"><img src="../assets/uploads/2023/08/luxe-pedicurebehandelingen-bij-een-pedicure-in-nijmegen-533x400.webp" alt="Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen</h3><p>Toe aan een verwenmoment voor je voeten, of heb je last van eelt, een likdoorn of een ingegroeide nagel? Een goede pedicure helpt in beide gevallen. In…</p></div></a></article>
           <article class="kaart"><a href="../activiteiten-voor-ouderen-in-nijmegen/"><img src="../assets/uploads/2026/11/de-meiberg-meijhorst.webp" alt="Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp" loading="lazy"><div class="kaart__tekst"><h3>Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp</h3><p>Even de deur uit, samen eten, bewegen of iets nieuws leren: in Nijmegen is genoeg te doen voor ouderen. Maar waar begin je? De belangrijkste plek is het…</p></div></a></article>
           <article class="kaart"><a href="../bibliotheken-in-nijmegen/"><img src="../assets/uploads/2026/11/boekhandel-nijmegen-boekenkasten.webp" alt="Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden" loading="lazy"><div class="kaart__tekst"><h3>Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden</h3><p>Nijmegen heeft een grote centrale bibliotheek in de binnenstad en een handvol vestigingen in de wijken. Ze horen allemaal bij Bibliotheek Gelderland Zuid…</p></div></a></article>
-          <article class="kaart"><a href="../bijbaan-in-nijmegen-zo-vind-je-er-een/"><img src="../assets/uploads/2026/11/grote-markt-nijmegen-cafe-daen.webp" alt="Een bijbaan in Nijmegen: zo vind je er een als scholier of student" loading="lazy"><div class="kaart__tekst"><h3>Een bijbaan in Nijmegen: zo vind je er een als scholier of student</h3><p>Met meer dan 50.000 studenten en een binnenstad vol cafés en winkels is Nijmegen een goede stad om een bijbaan te vinden. Maar waar begin je? Hier lees je…</p></div></a></article>
-          <article class="kaart"><a href="../goedkoop-tanken-in-nijmegen-en-over-de-grens/"><img src="../assets/uploads/2026/11/tanken-argos-kranenburg.webp" alt="Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg" loading="lazy"><div class="kaart__tekst"><h3>Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg</h3><p>Wie in Nijmegen woont, heeft geluk: nergens in Nederland ligt de Duitse grens zo dichtbij. Maar ook in de stad zelf kun je flink besparen als je weet waar…</p></div></a></article>
         </div>
       </section>
       <section class="blog-rubriek">
@@ -296,7 +298,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

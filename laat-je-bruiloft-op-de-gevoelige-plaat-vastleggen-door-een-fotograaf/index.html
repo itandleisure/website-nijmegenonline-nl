@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -146,7 +154,7 @@
         <p class="bijgewerkt">Gepubliceerd op 31 maart 2023, bijgewerkt op 26 mei 2025</p>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/trouwen-in-nijmegen/">Trouwen in Nijmegen</a> en <a href="../thema/fotograaf-nijmegen-ontdek-de-mooiste-locaties-beste-fotografen/">Fotografie in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2023/03/bruiloft-fotograaf-nijmegen-533x400.webp" alt="Bruiloft- en Familie Fotografie in Nijmegen bruiloft fotograaf nijmegen" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="fotograaf"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p><strong>Als je gaat trouwen, wil je later nog na kunnen genieten. Daarom is het zo belangrijk om een goede fotograaf te vragen om de mooiste plaatjes te vangen. En je kiest dan natuurlijk niet de eerste de beste. We nemen je daarom graag mee in de wereld van de <a href="../thema/fotograaf-nijmegen-ontdek-de-mooiste-locaties-beste-fotografen/">bruiloftsfotografie</a>.</strong></p>
         <h2>Waarom is het belangrijk om een goede fotograaf in te huren op je bruiloft?</h2>
@@ -159,15 +167,12 @@
         <ol><li><strong> Jaap Baarends:</strong> Zoals hij zelf zegt: “De vraag die ik altijd krijg is: waarom bruidsfotograaf? Omdat ik het geweldig vind om mensen te fotograferen die iets met elkaar delen. En bovendien vind ik een bruiloft een heerlijk evenement om aan mee te werken. Van de voorbereidingen, naar de ceremonie tot aan het feest, een dag speciaal voor jullie. Het voelt voor mij als een eer om dat tot een succes te maken!”</li><li><strong>Dario Endara:</strong> Dario Endara is een ervaren bruidsfotograaf die gespecialiseerd is in bruidsfotografie in Nijmegen en omgeving. Als Amerikaanse fotograaf woont hij al een aantal jaren in Nederland en heeft hij meer dan 150 bruiloften gefotografeerd. Dario Endara plant altijd een vrijblijvend kennismakingsgesprek in waarin hij jullie wensen voor de bruiloft bespreekt. Hij kan jullie helpen met het meedenken over hoe jullie bruidsfoto’s extra bijzonder kunnen worden gemaakt. Door zijn jarenlange ervaring als bruidsfotograaf kan hij jullie ontzorgen als het gaat om bruidsfotografie en zorgen dat jullie tevreden zijn met de foto’s van jullie bruiloft. Hij is beschikbaar om bruiloften te fotograferen in heel Nederland en Europa.</li><li><strong>Jeroen Savelkouls:</strong> Deze man begon met het fotograferen van bruiloften in 2015 nadat hij deze klus toevallig op zijn pad kreeg. Hij werd meteen verliefd op het werk en vond het geweldig om mensen blij te maken met mooie foto’s van hun grote dag. Naast bruidsfotograaf is hij ook journalist en heeft hij geleerd om te observeren en aandacht te besteden aan de details die elk verhaal uniek maken. Hij neemt deze ervaring mee in zijn werk als trouwfotograaf om tot de kern te komen en niet alleen op de grote lijn te letten, maar ook op de kleine details die het verhaal compleet maken.</li></ol>
         <img alt="bruid fotograferen in nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/03/bruid-fotograferen-in-nijmegen.webp" width="640"/><h2>Wat kun je allemaal doen met jullie trouwfoto’s?</h2>
         <p>Heel goed dat je straks een berg foto’s hebt laten maken, maar wat ga je ermee doen? We hebben een lijstje met leuke ideeën voor je samengesteld.</p>
-        <ul>
-        <li><strong>Maak een album:</strong> Maak een fysiek album van je trouwfoto’s om te bewaren en regelmatig doorheen te bladeren. Het is een mooie manier om herinneringen aan je trouwdag levend te houden.</li><li><strong>Print en inlijsten:</strong> Kies enkele van je favoriete trouwfoto’s uit en laat deze afdrukken en inlijsten. Zo kun je ze op een prominente plaats in huis ophangen en er dagelijks van genieten.</li><li><strong>Maak een fotoboek:</strong> Maak een fotoboek van je trouwdag met behulp van online tools of software. Het is een mooie manier om je foto’s te presenteren en te delen met familie en vrienden.</li><li><strong>Maak een diavoorstelling:</strong> Maak een diavoorstelling van je trouwfoto’s en voeg muziek toe om een ​​persoonlijke touch te geven. Je kunt deze delen met vrienden en familie via sociale media of op een speciale bijeenkomst.</li><li><strong>Maak een canvasafdruk:</strong> Laat een canvasafdruk maken van een van je favoriete trouwfoto’s om als kunstwerk aan de muur te hangen.</li><li><strong>Gebruik ze voor dankkaarten:</strong> Gebruik je trouwfoto’s om persoonlijke dankkaarten te maken om naar gasten te sturen die op je bruiloft aanwezig waren.</li><li><strong>Gebruik ze voor sociale media:</strong> Deel je trouwfoto’s op sociale media om je herinneringen te delen met vrienden en familie die er niet bij konden zijn.</li>
-        </ul>
+        <ul><li><strong>Maak een album:</strong> Maak een fysiek album van je trouwfoto’s om te bewaren en regelmatig doorheen te bladeren. Het is een mooie manier om herinneringen aan je trouwdag levend te houden.</li><li><strong>Print en inlijsten:</strong> Kies enkele van je favoriete trouwfoto’s uit en laat deze afdrukken en inlijsten. Zo kun je ze op een prominente plaats in huis ophangen en er dagelijks van genieten.</li><li><strong>Maak een fotoboek:</strong> Maak een fotoboek van je trouwdag met behulp van online tools of software. Het is een mooie manier om je foto’s te presenteren en te delen met familie en vrienden.</li><li><strong>Maak een diavoorstelling:</strong> Maak een diavoorstelling van je trouwfoto’s en voeg muziek toe om een ​​persoonlijke touch te geven. Je kunt deze delen met vrienden en familie via sociale media of op een speciale bijeenkomst.</li><li><strong>Maak een canvasafdruk:</strong> Laat een canvasafdruk maken van een van je favoriete trouwfoto’s om als kunstwerk aan de muur te hangen.</li><li><strong>Gebruik ze voor dankkaarten:</strong> Gebruik je trouwfoto’s om persoonlijke dankkaarten te maken om naar gasten te sturen die op je bruiloft aanwezig waren.</li><li><strong>Gebruik ze voor sociale media:</strong> Deel je trouwfoto’s op sociale media om je herinneringen te delen met vrienden en familie die er niet bij konden zijn.</li></ul>
         <h3>DE ULTIEME TROUWGIDS VIND JE HIER</h3>
         <a href="../thema/trouwen-in-nijmegen/">
         BEKIJK
         </a>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Fotografen en videografen in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 59 fotografen in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/fotograaf/">Bekijk alle 59 fotografen in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een fotograaf? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -302,7 +307,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

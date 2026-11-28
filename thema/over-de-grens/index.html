@@ -65,14 +65,14 @@
         <li><a href="../../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../../" data-basis="../../"><img src="../../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../../">Home</a></li>
@@ -94,8 +94,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -127,7 +127,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -163,31 +171,23 @@
           <h2>Kleef</h2>
           <div class="inhoud-tekst"><p>De grootste stad net over de grens, met de Schwanenburg, de tuinen van Johan Maurits, de winkelstraten en in december de Klever Weihnachtsmarkt.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../bestemmingen/kleve/"><img src="../../assets/uploads/2023/08/kleve-kleef-duitsland-winkelstraat.webp" alt="Kleef (Kleve)" loading="lazy" width="640" height="427"><div class="kaart__tekst"><h3>Kleef (Kleve)</h3><p>Kleef (Kleve) ligt een klein halfuur van Nijmegen. Winkelen en openingstijden, de Schwanenburg, dierentuin en Sternbuschbad, en zo kom je er met auto,…</p></div></a></article>
-            <article class="kaart"><a href="../../7x-kleef-net-over-de-grens-bij-nijmegen/"><img src="../../assets/uploads/2022/10/2006.05.05_Hoymann.Rainer_Schwanenburg.Blick_.vom_.Dachreiter.Stiftskirche--533x400.webp" alt="7x Kleef net over de grens bij Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>7x Kleef net over de grens bij Nijmegen</h3><p>Een dagje Kleef (Kleve) vanuit Nijmegen? Dit zijn 7 leuke tips in het stadje net over de grens, van de Schwanenburg tot gezellig winkelen.</p></div></a></article>
-            <article class="kaart"><a href="../../kerstmarkt-kleve/"><img src="../../assets/uploads/2022/10/Haus-Koekkoek-Kleve-Kleef.webp" alt="Kerstmarkt Kleve 2026" loading="lazy" width="640" height="456"><div class="kaart__tekst"><h3>Kerstmarkt Kleve 2026</h3><p>De kerstmarkt in Kleve (Kleef) is van 27 november t/m 6 december 2026. Met openingstijden, parkeren, de bus vanuit Nijmegen en de koopzondag op 29…</p></div></a></article>
+            <article class="kaart"><a href="../../7x-kleef-net-over-de-grens-bij-nijmegen/"><img src="../../assets/uploads/2022/10/2006.05.05_Hoymann.Rainer_Schwanenburg.Blick_.vom_.Dachreiter.Stiftskirche--533x400.webp" alt="7x Kleef net over de grens bij Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>7x Kleef net over de grens bij Nijmegen</h3><p>Net over de grens, vlak bij Nijmegen ligt Kleef, of Kleve, zoals de Duitsers zeggen. Kleef is een leuk stadje om te bezoeken en een leuk uitje; het ligt…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="emmerik-goch-en-kranenburg">
           <h2>Emmerik, Goch en Kranenburg</h2>
           <div class="inhoud-tekst"><p>Emmerik aan de Rijn met de langste hangbrug van Duitsland, Goch met klooster Graefenthal en het grensdorp Kranenburg aan de voet van de stuwwal.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../bestemmingen/emmerich/"><img src="../../assets/uploads/2023/08/kleve-kleef-duitsland-winkelstraat.webp" alt="Emmerik (Emmerich am Rhein)" loading="lazy" width="640" height="427"><div class="kaart__tekst"><h3>Emmerik (Emmerich am Rhein)</h3><p>Emmerik, een half uur van Nijmegen: de Rijnpromenade, de langste hangbrug van Duitsland, kerken en musea, winkelen, de geschiedenis van Elten en hoe je…</p></div></a></article>
-            <article class="kaart"><a href="../../bestemmingen/goch/"><img src="../../assets/uploads/2023/08/goch-duitsland-nijmegen.webp" alt="Goch" loading="lazy" width="1000" height="667"><div class="kaart__tekst"><h3>Goch</h3><p>Goch ligt een half uur van Nijmegen, net over de Duitse grens. Historie, fietsen naar Klooster Graefenthal, winkelen en ontspannen bij GochNess.</p></div></a></article>
-            <article class="kaart"><a href="../../bestemmingen/kranenburg/"><img src="../../assets/uploads/2022/12/Kranenburg.webp" alt="Kranenburg" loading="lazy" width="1200" height="412"><div class="kaart__tekst"><h3>Kranenburg</h3><p>Kranenburg ligt net over de grens tussen Nijmegen en Kleef. Ontdek de oude stadswal, Museum Katharinenhof, de molentoren en Duitse lekkernijen.</p></div></a></article>
-            <article class="kaart"><a href="../../goedkoop-tanken-in-nijmegen-en-over-de-grens/"><img src="../../assets/uploads/2026/11/tanken-argos-kranenburg.webp" alt="Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg" loading="lazy" width="960" height="721"><div class="kaart__tekst"><h3>Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg</h3><p>Waar tank je goedkoop in Nijmegen? De voordelige onbemande stations per wijk, en wanneer tanken in Kranenburg of Kleef echt iets oplevert.</p></div></a></article>
+            <article class="kaart"><a href="../../goedkoop-tanken-in-nijmegen-en-over-de-grens/"><img src="../../assets/uploads/2026/11/tanken-argos-kranenburg.webp" alt="Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg" loading="lazy"><div class="kaart__tekst"><h3>Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg</h3><p>Wie in Nijmegen woont, heeft geluk: nergens in Nederland ligt de Duitse grens zo dichtbij. Maar ook in de stad zelf kun je flink besparen als je weet waar…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie" id="de-grensstreek">
           <h2>De grensstreek</h2>
           <div class="inhoud-tekst"><p>De Duivelsberg was tot 1949 Duits, de Ooijpolder loopt door tot aan de grens en verder weg lonken zee en stad.</p></div>
           <div class="raster">
-            <article class="kaart"><a href="../../duivelsberg/"><img src="../../assets/uploads/2023/11/wandelen-in-nijmegen.webp" alt="De Duivelsberg bij Berg en Dal" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>De Duivelsberg bij Berg en Dal</h3><p>De Duivelsberg bij Berg en Dal: 75,9 meter hoog, bos met tamme kastanjes, pannenkoekenrestaurant op de top, wandelroutes, parkeren en waarom de heuvel…</p></div></a></article>
-            <article class="kaart"><a href="../../ooijpolder/"><img src="../../assets/uploads/2022/09/Ooijpolder-in-nijmegen.webp" alt="Ooijpolder bij Nijmegen" loading="lazy" width="640" height="480"><div class="kaart__tekst"><h3>Ooijpolder bij Nijmegen</h3><p>Alles over de Ooijpolder bij Nijmegen: wandel- en fietsroutes, de Bisonbaai, de Duivelsberg, dieren, eten en drinken en waar je parkeert.</p></div></a></article>
-            <article class="kaart"><a href="../../zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-nijmegen/"><img src="../../assets/uploads/2025/11/Zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-Nijmegen-533x400.webp" alt="Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen</h3><p>Even de stad uit? Drie perfecte uitstapjes vanuit Nijmegen, naar zee, een bruisende stad of de natuur, voor een dag of een heel weekend.</p></div></a></article>
-            <article class="kaart"><a href="../../millingen-aan-de-rijn-en-de-millingerwaard/"><img src="../../assets/uploads/2026/11/galloways-millingerwaard.webp" alt="Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens</h3><p>Millingen aan de Rijn ligt waar de Rijn Nederland binnenkomt. De Millingerwaard met konikpaarden, bevers en rivierduinen, de Theetuin, de kerk met…</p></div></a></article>
-            <article class="kaart"><a href="../../reichswald-bos-net-over-de-grens/"><img src="../../assets/uploads/2026/11/im-reichswald.webp" alt="Het Reichswald: het grote bos net over de grens bij Nijmegen" loading="lazy" width="960" height="720"><div class="kaart__tekst"><h3>Het Reichswald: het grote bos net over de grens bij Nijmegen</h3><p>Het Reichswald is een bos van 5.100 hectare net over de grens tussen Kranenburg, Kleef en Goch. Lees wat je er ziet, van edelherten tot de…</p></div></a></article>
-            <article class="kaart"><a href="../../nimwegen-tipps-fuer-deutsche-besucher/"><img src="../../assets/uploads/2026/11/zonsondergang-waalbrug-nijmegen.webp" alt="Nimwegen: Tipps für deutsche Besucher" loading="lazy" width="960" height="531"><div class="kaart__tekst"><h3>Nimwegen: Tipps für deutsche Besucher</h3><p>Nimwegen besuchen? Tipps für deutsche Besucher: Sehenswürdigkeiten, Kneipen, Shopping am Sonntag, Parken, die Waal, Museen und die Natur direkt an der…</p></div></a></article>
+            <article class="kaart"><a href="../../zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-nijmegen/"><img src="../../assets/uploads/2025/11/Zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-Nijmegen-533x400.webp" alt="Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen</h3><p>Soms is het heerlijk om even de stad uit te gaan en een dag of weekend iets nieuws te ontdekken. Vanuit Nijmegen ben je in no time aan zee, in een…</p></div></a></article>
+            <article class="kaart"><a href="../../millingen-aan-de-rijn-en-de-millingerwaard/"><img src="../../assets/uploads/2026/11/galloways-millingerwaard.webp" alt="Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens" loading="lazy"><div class="kaart__tekst"><h3>Millingen aan de Rijn en de Millingerwaard: wilde natuur aan de grens</h3><p>Millingen aan de Rijn ligt in het oosten van de Ooijpolder, vlak bij de Duitse grens, precies op de plek waar de Rijn Nederland binnenkomt. Het dorp is de…</p></div></a></article>
+            <article class="kaart"><a href="../../reichswald-bos-net-over-de-grens/"><img src="../../assets/uploads/2026/11/im-reichswald.webp" alt="Het Reichswald: het grote bos net over de grens bij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Het Reichswald: het grote bos net over de grens bij Nijmegen</h3><p>Rij vanuit Nijmegen een kwartiertje richting Kleef en je zit in het grootste bos van de streek: het Reichswald. Ruim vijfduizend hectare bos, met heuvels…</p></div></a></article>
           </div>
         </section>
         <section class="gids-sectie"><h2>Andere gidsen: zien en doen</h2><ul class="gids-lijst">
@@ -328,7 +328,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

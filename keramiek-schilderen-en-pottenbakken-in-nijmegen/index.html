@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,20 +157,14 @@
         <p><strong>Even je telefoon weg en met je handen in de klei: keramiek is helemaal terug. In Nijmegen kun je op veel plekken een mok of bord beschilderen, een workshop handvormen doen of leren draaien op de draaischijf. Hier lees je waar je terechtkunt, voor een gezellig avondje uit of voor een echte cursus.</strong></p>
         <h2>Keramiek schilderen in Nijmegen</h2>
         <p>Bij keramiek schilderen kies je een kant-en-klaar stuk, zoals een mok, een schaal of een bord, en beschilder je dat met glazuur of verf. Je hebt geen ervaring nodig. Het atelier bakt je werk daarna in de oven. Meestal kun je het na ongeveer een week ophalen.</p>
-        <ul>
-        <li><strong><a href="../bedrijvengids/kala-food-atelier-yoga/">KALA</a></strong> aan de Bloemerstraat 95 combineert een café, een keramiekatelier en een yogastudio. In het Art Café beschilder je je eigen keramiek met een kop koffie of een wijntje erbij. Er zijn ook avonden als Sip &amp; Paint en een date night.</li><li><strong>SPOT. Atelier</strong> in de binnenstad heeft workshops keramiek schilderen waarbij je zelf je stuk uitkiest, vanaf ongeveer 15 euro per persoon.</li><li><strong>Form Keramiek</strong> aan de Winselingseweg 16, in het Honigcomplex, geeft workshops met porselein gietklei. Je maakt daar bijvoorbeeld een set van vier kopjes of drie vazen.</li>
-        </ul>
+        <ul><li><strong><a href="../bedrijvengids/kala-food-atelier-yoga/">KALA</a></strong> aan de Bloemerstraat 95 combineert een café, een keramiekatelier en een yogastudio. In het Art Café beschilder je je eigen keramiek met een kop koffie of een wijntje erbij. Er zijn ook avonden als Sip &amp; Paint en een date night.</li><li><strong>SPOT. Atelier</strong> in de binnenstad heeft workshops keramiek schilderen waarbij je zelf je stuk uitkiest, vanaf ongeveer 15 euro per persoon.</li><li><strong>Form Keramiek</strong> aan de Winselingseweg 16, in het Honigcomplex, geeft workshops met porselein gietklei. Je maakt daar bijvoorbeeld een set van vier kopjes of drie vazen.</li></ul>
         <figure><img alt="Iemand beschildert een vaas met een penseel" height="957" loading="lazy" src="../assets/uploads/2026/11/keramiek-beschilderen-vaas.webp" width="960"/><figcaption>Met een fijn penseel beschilder je je eigen keramiek. Foto: Porzellanmanufaktur Ludwigsburg GmbH, <a href="https://commons.wikimedia.org/wiki/File:Porzellanmanufaktur_Ludwigsburg_Rosentraummalen.jpg" rel="noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Pottenbakken in Nijmegen: workshops en cursussen</h2>
         <p>Wil je echt zelf iets maken van klei? Dan kun je kiezen tussen handvormen, waarbij je met je handen opbouwt, en draaien op de draaischijf. Een introductieles is een goede manier om te kijken of het je ligt. Daarna kun je een cursus van een aantal weken volgen.</p>
-        <ul>
-        <li><strong>Atelier Bak</strong> aan het Joris Ivensplein 3 is een pottenbakkersschool met workshops en cursussen in kleine groepjes, voor beginners en gevorderden.</li><li><strong>Keramiek atelier Nijmegen</strong> aan de Gorterplaats 30B is een collectief van vijf keramisten met allerlei cursussen en workshops.</li><li><strong>Nijmeegs Blauw</strong> aan de Tollensstraat 205 heeft workshops pottenbakken en boetseren, cursussen en zelfs pottenbakweekenden.</li><li><strong>Kleimegen</strong> aan de Broerdijk in Nijmegen-Oost geeft workshops en maakt keramiek met klei uit de Waal.</li><li><strong>KALA</strong> heeft naast het schilderen ook een atelier met introductielessen draaien, cursussen van meerdere weken en workshops handvormen.</li><li><strong>Studio Verslingerd</strong> en <strong>Keramiek by Liek</strong> zijn kleine ateliers met workshops en cursussen op de draaischijf. Bij Keramiek by Liek duurt een cursus zeven weken.</li><li><strong>Écht Marion</strong> geeft kleilessen, korte cursussen en workshops, ook als teamuitje.</li>
-        </ul>
+        <ul><li><strong>Atelier Bak</strong> aan het Joris Ivensplein 3 is een pottenbakkersschool met workshops en cursussen in kleine groepjes, voor beginners en gevorderden.</li><li><strong>Keramiek atelier Nijmegen</strong> aan de Gorterplaats 30B is een collectief van vijf keramisten met allerlei cursussen en workshops.</li><li><strong>Nijmeegs Blauw</strong> aan de Tollensstraat 205 heeft workshops pottenbakken en boetseren, cursussen en zelfs pottenbakweekenden.</li><li><strong>Kleimegen</strong> aan de Broerdijk in Nijmegen-Oost geeft workshops en maakt keramiek met klei uit de Waal.</li><li><strong>KALA</strong> heeft naast het schilderen ook een atelier met introductielessen draaien, cursussen van meerdere weken en workshops handvormen.</li><li><strong>Studio Verslingerd</strong> en <strong>Keramiek by Liek</strong> zijn kleine ateliers met workshops en cursussen op de draaischijf. Bij Keramiek by Liek duurt een cursus zeven weken.</li><li><strong>Écht Marion</strong> geeft kleilessen, korte cursussen en workshops, ook als teamuitje.</li></ul>
         <figure><img alt="Oude beschilderde keramieken borden en kannen" height="720" loading="lazy" src="../assets/uploads/2026/11/beschilderde-keramiek-borden.webp" width="960"/><figcaption>Beschilderde keramiek, ter inspiratie (Benaki Museum, Athene). Foto: Catlemur, <a href="https://commons.wikimedia.org/wiki/File:Spanish_Lustre-Painted_Ceramics_Benaki.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Tips voor je eerste keer</h2>
-        <ul>
-        <li><strong>Trek oude kleren aan.</strong> Klei en glazuur geven vlekken. De meeste ateliers hebben schorten, maar neem het zekere voor het onzekere.</li><li><strong>Reserveer op tijd.</strong> Workshops op vrijdagavond en in het weekend zitten snel vol, zeker rond de feestdagen.</li><li><strong>Verwacht geen meesterwerk.</strong> Draaien op de schijf is lastiger dan het lijkt. Je eerste kom wordt vaak een schaaltje, en dat is precies het leuke.</li><li><strong>Denk aan de ophaaltijd.</strong> Je werk moet nog drogen en gebakken worden. Vraag wanneer je het kunt ophalen.</li>
-        </ul>
+        <ul><li><strong>Trek oude kleren aan.</strong> Klei en glazuur geven vlekken. De meeste ateliers hebben schorten, maar neem het zekere voor het onzekere.</li><li><strong>Reserveer op tijd.</strong> Workshops op vrijdagavond en in het weekend zitten snel vol, zeker rond de feestdagen.</li><li><strong>Verwacht geen meesterwerk.</strong> Draaien op de schijf is lastiger dan het lijkt. Je eerste kom wordt vaak een schaaltje, en dat is precies het leuke.</li><li><strong>Denk aan de ophaaltijd.</strong> Je werk moet nog drogen en gebakken worden. Vraag wanneer je het kunt ophalen.</li></ul>
         <h2>Een creatief uitje met een groep</h2>
         <p>Keramiek is een leuk idee voor een vrijgezellenfeest, een verjaardag of een teamuitje. De meeste ateliers hebben groepsworkshops, soms ook op je eigen locatie. Zoek je meer ideeën? In onze gids <a href="../thema/uitjes-nijmegen/">uitjes en activiteiten in Nijmegen</a> en bij <a href="../nijmegen-bij-regen/">Nijmegen bij regen</a> vind je nog veel meer. Wil je zelf aan de slag met materialen? Verf, kwasten en tekenspullen vind je bij de <a href="../bedrijvengids-categorie/hobbywinkel/">hobbywinkels in Nijmegen</a>.</p>
         <h2>Veelgestelde vragen over keramiek in Nijmegen</h2>
@@ -307,7 +309,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
   <script src="../partners/slider.js?v=6" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vintage en tweedehands kleding in Nijmegen: de leukste winkels", "datePublished": "2026-11-28T12:00:00", "dateModified": "2026-11-28T12:00:00", "mainEntityOfPage": "https://www.nijmegenonline.nl/vintage-en-tweedehands-kleding-in-nijmegen/", "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": "https://www.nijmegenonline.nl/"}, "image": "https://www.nijmegenonline.nl/assets/uploads/2026/11/kledingwinkel-nijmegen-rekken.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vintage en tweedehands kleding in Nijmegen: de leukste winkels", "datePublished": "2026-11-28T12:00:00", "dateModified": "2026-11-28T12:00:00", "mainEntityOfPage": "https://www.nijmegenonline.nl/vintage-en-tweedehands-kleding-in-nijmegen/", "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": "https://www.nijmegenonline.nl/"}}</script>
   <!-- pwa -->
   <!-- App-gegevens (PWA): bezoekers kunnen de site op hun beginscherm zetten. Zie manifest.webmanifest en sw.js. -->
   <link rel="manifest" href="../manifest.webmanifest">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -160,18 +168,14 @@
         <p>Bonny's Vintage verkoopt vintage kleding en laat op Instagram zien welke nieuwe items er binnen zijn.</p>
         <figure><img alt="Kledingrekken in een winkel" height="900" loading="lazy" src="../assets/uploads/2026/11/kledingwinkel-nijmegen-rekken.webp" width="1200"/><figcaption>Snuffelen tussen de rekken: zo vind je vintage. Foto: archief NijmegenOnline</figcaption></figure>
         <h2>In de wijken</h2>
-        <ul>
-        <li><a href="../bedrijvengids/nani/">Naní</a> aan de Van Peltlaan in Hees heeft unieke tweedehands kleding.</li><li><a href="../bedrijvengids/secondhand-rose/">Secondhand Rose</a> aan het Wintersoord in Dukenburg verkoopt tweedehands jurken, kleding en merktassen.</li>
-        </ul>
+        <ul><li><a href="../bedrijvengids/nani/">Naní</a> aan de Van Peltlaan in Hees heeft unieke tweedehands kleding.</li><li><a href="../bedrijvengids/secondhand-rose/">Secondhand Rose</a> aan het Wintersoord in Dukenburg verkoopt tweedehands jurken, kleding en merktassen.</li></ul>
         <h2>Kringloopwinkels: zoeken loont</h2>
         <p>De grootste kans op een echte vondst heb je in de kringloopwinkels, waar elke dag nieuwe spullen binnenkomen. In Nijmegen zitten onder meer <a href="../bedrijvengids/het-goed/">Het Goed</a> aan de Industrieweg, <a href="../bedrijvengids/kringloopwinkel-marcel/">Kringloopwinkel Marcel</a> aan de Marie Curiestraat en <a href="../bedrijvengids/riesruimt/">Riesruimt</a> in Zwanenveld. Daar vind je niet alleen kleding, maar ook vintage lampen, meubels en servies. Meer adressen staan in <a href="../parels-vinden-in-nijmeegse-kringloopwinkels/">parels vinden in Nijmeegse kringloopwinkels</a>.</p>
         <h2>Vintage interieur</h2>
         <p>Ook voor je huis kun je in Nijmegen vintage shoppen. <a href="../bedrijvengids/tov/">TOV</a> aan het Sint Stevenskerkhof, vlak bij de Stevenskerk, heeft Franse vintage. Combineer het met een rondje door de Lange Hezelstraat, waar ook antiek- en curiosawinkels zitten.</p>
         <figure><img alt="Een historisch pand aan de Lange Hezelstraat in Nijmegen" height="1444" loading="lazy" src="../assets/uploads/2026/11/lange-hezelstraat-nijmegen.webp" width="960"/><figcaption>De Lange Hezelstraat, met antiek- en curiosawinkels. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Lange_Hezelstraat_17_Nijmegen_C._1650_Rijksmonument_Barok.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Tips voor vintage shoppen</h2>
-        <ul>
-        <li><strong>Ga vaak.</strong> Het aanbod wisselt steeds. Wie regelmatig langsgaat, vindt het meest.</li><li><strong>Kijk naar stof en naden.</strong> Wol, katoen en linnen gaan lang mee. Controleer knopen, ritsen en oksels.</li><li><strong>Pas alles.</strong> Maten van vroeger vallen vaak kleiner dan nu.</li><li><strong>Kilosales en markten.</strong> Een paar keer per jaar zijn er vintage kilosales en kledingmarkten in de stad. Die staan in de <a href="../nijmegen-evenementen-overzicht/">agenda</a>. Op maandag is er de Lusemert, de vlooienmarkt rond de Stevenskerk. Lees ook <a href="../markten-nijmegen/">markten in Nijmegen</a>.</li><li><strong>Zelf verkopen?</strong> Veel tweedehandswinkels nemen kleding in of werken met consignatie: je krijgt geld als je kledingstuk verkocht is.</li>
-        </ul>
+        <ul><li><strong>Ga vaak.</strong> Het aanbod wisselt steeds. Wie regelmatig langsgaat, vindt het meest.</li><li><strong>Kijk naar stof en naden.</strong> Wol, katoen en linnen gaan lang mee. Controleer knopen, ritsen en oksels.</li><li><strong>Pas alles.</strong> Maten van vroeger vallen vaak kleiner dan nu.</li><li><strong>Kilosales en markten.</strong> Een paar keer per jaar zijn er vintage kilosales en kledingmarkten in de stad. Die staan in de <a href="../nijmegen-evenementen-overzicht/">agenda</a>. Op maandag is er de Lusemert, de vlooienmarkt rond de Stevenskerk. Lees ook <a href="../markten-nijmegen/">markten in Nijmegen</a>.</li><li><strong>Zelf verkopen?</strong> Veel tweedehandswinkels nemen kleding in of werken met consignatie: je krijgt geld als je kledingstuk verkocht is.</li></ul>
         <p>Liever nieuw? Lees dan <a href="../kledingwinkels-nijmegen-per-stijl/">kledingwinkels in Nijmegen per stijl</a> of de gids <a href="../thema/winkelen-in-nijmegen/">winkelen in Nijmegen</a>.</p>
         <h2>Veelgestelde vragen over vintage in Nijmegen</h2>
         <h3>Waar vind je vintage kleding in Nijmegen?</h3>
@@ -245,7 +249,7 @@
           <article class="kaart"><a href="../parels-vinden-in-nijmeegse-kringloopwinkels/"><img src="../assets/uploads/2022/12/nijmegen-antiekwinkel-533x400.webp" alt="Parels vinden in Nijmeegse kringloopwinkels" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Parels vinden in Nijmeegse kringloopwinkels</h3><p>Het is een fenomeen dat steeds bekender is geworden in de afgelopen jaren, namelijk het shoppen in een kringloopwinkel. Dit is niet alleen goed voor de…</p></div></a></article>
           <article class="kaart"><a href="../bloemist-nijmegen-waar-kun-je-terecht/"><img src="../assets/uploads/2022/12/bloemen-kopen-bij-de-bloemist-533x400.webp" alt="Bloemist Nijmegen – Waar Kun je Terecht?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Bloemist Nijmegen – Waar Kun je Terecht?</h3><p>Bloemen, de meeste vrouwen zijn er dol op. Maar ook veel mannen kunnen een mooi boeket wel waarderen. Naast het gebruik van bloemen om de sfeer in huis te…</p></div></a></article>
           <article class="kaart"><a href="../de-leukste-straten-van-nijmegen/"><img src="../assets/uploads/2026/11/ziekerstraat-nijmegen.webp" alt="De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat" loading="lazy"><div class="kaart__tekst"><h3>De leukste straten van Nijmegen: winkelen, eten en uitgaan per straat</h3><p>Nijmegen leer je het best kennen door straat voor straat te lopen. Elke straat heeft zijn eigen karakter: hier de oudste winkelstraat van het land, daar…</p></div></a></article>
-          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><img src="../assets/uploads/2026/11/plein-1944-houtstraat-nijmegen.webp" alt="Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer" loading="lazy"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
+          <article class="kaart"><a href="../winkels-open-op-feestdagen-in-nijmegen/"><div class="kaart__tekst"><h3>Winkels open op feestdagen in Nijmegen: kerst, Pasen, Pinksteren en meer</h3><p>Even snel boodschappen doen op tweede paasdag, of shoppen op tweede kerstdag? In Nijmegen kan dat vaak, want de stad is ruim met openingstijden. Maar niet…</p></div></a></article>
         </div>
         <p class="gids-verder"><a href="../thema/winkelen-in-nijmegen/">Bekijk de hele gids Winkelen in Nijmegen</a></p>
       </section>
@@ -315,7 +319,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

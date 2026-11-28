@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -144,7 +152,7 @@
         <h1>Maak je huis in Nijmegen mooier met een lavasteen gietvloer</h1>
         <p class="bijgewerkt">Gepubliceerd op 17 juni 2025</p>
         <figure><img src="../assets/uploads/2025/06/lavasteen-gietvloer-in-nijmegen-kopen-533x400.webp" alt="Lavasteen gietvloer in nijmegen kopen" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="aannemersbedrijf"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p>Ben je op zoek naar een manier om jouw woning in Nijmegen een unieke en stijlvolle uitstraling te geven? Dan is een lavasteen <strong><a href="https://www.g-vloeren.nl/gietvloeren/" rel="noopener" target="_blank">gietvloer</a> </strong>een uitstekende keuze. Deze moderne vloeroplossing combineert natuurlijke schoonheid met strakke elegantie en past perfect in uiteenlopende interieurs, van industrieel tot Scandinavisch. In dit artikel lees je waarom een lavasteen gietvloer zo bijzonder is en hoe je deze het beste integreert in jouw interieur.</p>
         <img alt="Maak je huis in Nijmegen mooier met een lavasteen gietvloer" height="480" loading="lazy" src="../assets/uploads/2025/06/Maak-je-huis-in-Nijmegen-mooier-met-een-lavasteen-gietvloer.webp" width="640"/><h2>Wat is een lavasteen gietvloer?</h2>
@@ -156,7 +164,6 @@
         <ol><li>Combineer met warme houttinten: Omdat lavasteen van nature koel oogt, werkt het goed om warme elementen toe te voegen. Denk aan eikenhouten meubels, een notenhouten eettafel of houten wandplanken. Deze combinatie creëert balans en gezelligheid in je interieur.</li><li>Werk met natuurlijke materialen: Wol, linnen, leer en rotan doen het uitstekend op een lavasteen gietvloer. Ze versterken het natuurlijke karakter van de vloer en zorgen voor een huiselijke sfeer. Een wollen vloerkleed of linnen gordijnen verzachten de strakke lijnen van de vloer en maken het geheel warm en uitnodigend.</li><li>Speel met contrasten: Laat de donkere grijstinten van de lavasteen gietvloer contrasteren met lichte muren of meubels. Witte, zandkleurige of pasteltonen springen er echt uit tegen deze vloer. Dit geeft je interieur een frisse en moderne uitstraling.</li></ol>
         <p><strong>Vergeet verlichting niet:</strong> De textuur van de lavasteen gietvloer komt het mooist tot zijn recht met goede verlichting. Kies voor indirecte verlichting, zoals LED-strips langs de muur of spotjes in het plafond. Hiermee benadruk je de structuur en het unieke karakter van de vloer.</p>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Aannemers en verbouw in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 52 aannemers in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/aannemersbedrijf/">Bekijk alle 52 aannemers in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een aannemer? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -222,8 +229,6 @@
           <article class="kaart"><a href="../een-verwenmoment-voor-je-voeten-luxe-pedicurebehandelingen-in-nijmegen/"><img src="../assets/uploads/2023/08/luxe-pedicurebehandelingen-bij-een-pedicure-in-nijmegen-533x400.webp" alt="Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Een verwenmoment voor je voeten: Luxe pedicurebehandelingen in Nijmegen</h3><p>Toe aan een verwenmoment voor je voeten, of heb je last van eelt, een likdoorn of een ingegroeide nagel? Een goede pedicure helpt in beide gevallen. In…</p></div></a></article>
           <article class="kaart"><a href="../activiteiten-voor-ouderen-in-nijmegen/"><img src="../assets/uploads/2026/11/de-meiberg-meijhorst.webp" alt="Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp" loading="lazy"><div class="kaart__tekst"><h3>Activiteiten voor ouderen in Nijmegen: samen eten, bewegen en hulp</h3><p>Even de deur uit, samen eten, bewegen of iets nieuws leren: in Nijmegen is genoeg te doen voor ouderen. Maar waar begin je? De belangrijkste plek is het…</p></div></a></article>
           <article class="kaart"><a href="../bibliotheken-in-nijmegen/"><img src="../assets/uploads/2026/11/boekhandel-nijmegen-boekenkasten.webp" alt="Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden" loading="lazy"><div class="kaart__tekst"><h3>Bibliotheken in Nijmegen: alle vestigingen, studieplekken en openingstijden</h3><p>Nijmegen heeft een grote centrale bibliotheek in de binnenstad en een handvol vestigingen in de wijken. Ze horen allemaal bij Bibliotheek Gelderland Zuid…</p></div></a></article>
-          <article class="kaart"><a href="../bijbaan-in-nijmegen-zo-vind-je-er-een/"><img src="../assets/uploads/2026/11/grote-markt-nijmegen-cafe-daen.webp" alt="Een bijbaan in Nijmegen: zo vind je er een als scholier of student" loading="lazy"><div class="kaart__tekst"><h3>Een bijbaan in Nijmegen: zo vind je er een als scholier of student</h3><p>Met meer dan 50.000 studenten en een binnenstad vol cafés en winkels is Nijmegen een goede stad om een bijbaan te vinden. Maar waar begin je? Hier lees je…</p></div></a></article>
-          <article class="kaart"><a href="../goedkoop-tanken-in-nijmegen-en-over-de-grens/"><img src="../assets/uploads/2026/11/tanken-argos-kranenburg.webp" alt="Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg" loading="lazy"><div class="kaart__tekst"><h3>Goedkoop tanken in Nijmegen en net over de grens in Kleef en Kranenburg</h3><p>Wie in Nijmegen woont, heeft geluk: nergens in Nederland ligt de Duitse grens zo dichtbij. Maar ook in de stad zelf kun je flink besparen als je weet waar…</p></div></a></article>
         </div>
       </section>
     </div>
@@ -292,7 +297,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -149,9 +157,7 @@
         <p><strong>Gaat je kind naar de middelbare school? In Nijmegen is de keuze groot, van vmbo tot gymnasium. En aanmelden gaat hier op een vaste manier, in één centrale week. Hier vind je een overzicht van de scholen en hoe het aanmelden werkt.</strong></p>
         <h2>Aanmelden: de centrale aanmeldweek</h2>
         <p>In de regio Nijmegen meld je je kind voor het schooljaar 2027-2028 aan in de <strong>centrale aanmeldweek van 25 tot en met 31 maart 2027</strong>. Eerder aanmelden kan niet. Is een school vol, dan is er een loting op 5 april; de uitslag komt op 7 april.</p>
-        <ul>
-        <li>Je meldt je kind aan bij <strong>één school</strong>.</li><li>Alle informatie staat op schoolkeuzehulp.nl, de site van de scholen in de regio.</li><li>Een paar scholen buiten de stad doen niet mee aan deze procedure. Kijk dat na bij de school zelf.</li>
-        </ul>
+        <ul><li>Je meldt je kind aan bij <strong>één school</strong>.</li><li>Alle informatie staat op schoolkeuzehulp.nl, de site van de scholen in de regio.</li><li>Een paar scholen buiten de stad doen niet mee aan deze procedure. Kijk dat na bij de school zelf.</li></ul>
         <figure><img alt="Het gebouw van het Stedelijk Gymnasium Nijmegen" height="640" loading="lazy" src="../assets/uploads/2026/11/stedelijk-gymnasium-nijmegen.webp" width="960"/><figcaption>Het Stedelijk Gymnasium aan de Kronenburgersingel. Foto: Klipklap, <a href="https://commons.wikimedia.org/wiki/File:Stedelijk_gymnasium_nijmegen.JPG" rel="noopener" target="_blank">Publiek domein</a>, via Wikimedia Commons</figcaption></figure>
         <h2>De scholen</h2>
         <table>
@@ -205,9 +211,7 @@
         <p>Daarnaast zijn er scholen voor voortgezet speciaal onderwijs. Kijk voor het actuele aanbod, profielen en open dagen op de sites van de scholen en op schoolkeuzehulp.nl.</p>
         <figure><img alt="Een fietsenstalling in Nijmegen" height="721" loading="lazy" src="../assets/uploads/2026/11/fietsenstalling-station-goffert-nijmegen.webp" width="960"/><figcaption>In Nijmegen fietsen de meeste leerlingen naar school. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2019-02-15_Station_Nijmegen_Goffert_fietsenstalling_%281%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Tips bij het kiezen</h2>
-        <ul>
-        <li><strong>Ga naar open dagen</strong>, liefst samen met je kind. Die zijn meestal in januari en februari.</li><li><strong>Let op de reistijd</strong>. Fietsen is in Nijmegen normaal, maar een school aan de andere kant van de Waal of in de heuvels is een flinke rit.</li><li><strong>Vraag naar het profiel</strong>: sommige scholen hebben bijvoorbeeld tweetalig onderwijs, technasium of veel aandacht voor kunst of sport.</li><li><strong>Volg het advies</strong> van de basisschool als vertrekpunt.</li>
-        </ul>
+        <ul><li><strong>Ga naar open dagen</strong>, liefst samen met je kind. Die zijn meestal in januari en februari.</li><li><strong>Let op de reistijd</strong>. Fietsen is in Nijmegen normaal, maar een school aan de andere kant van de Waal of in de heuvels is een flinke rit.</li><li><strong>Vraag naar het profiel</strong>: sommige scholen hebben bijvoorbeeld tweetalig onderwijs, technasium of veel aandacht voor kunst of sport.</li><li><strong>Volg het advies</strong> van de basisschool als vertrekpunt.</li></ul>
         <p>De data van de schoolvakanties vind je bij <a href="../schoolvakanties-in-nijmegen-data-en-wat-te-doen/">schoolvakanties in Nijmegen</a>. Voor vervolgonderwijs zie <a href="../open-dagen-in-nijmegen-radboud-han-en-roc/">open dagen van Radboud, HAN en ROC</a>.</p>
         <h2>Veelgestelde vragen</h2>
         <h3>Wanneer meld je je kind aan voor de middelbare school in Nijmegen?</h3>
@@ -351,7 +355,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

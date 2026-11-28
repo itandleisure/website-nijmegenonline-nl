@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -145,25 +153,21 @@
         <p class="bijgewerkt">Gepubliceerd op 28 december 2022, bijgewerkt op 16 november 2023</p>
         <p class="gidslabel">Onderdeel van de gids <a href="../thema/cursus-nijmegen/">Cursussen in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2022/12/inburgerinscursus-nijmegen-533x400.webp" alt="inburgerinscursus nijmegen - cursus nederlands nijmegen" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="opleiding-en-training"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p><strong>Wanneer je vanuit het buitenland in Nederland komt wonen voor langere tijd, ben je verplicht om een inburgeringscursus te volgen. Hierbij leer je de Nederlandse taal en hoe de Nederlandse samenleving in elkaar zit. Hierdoor kun je beter meekomen in de Nederlandse samenleving. Je kunt bijvoorbeeld makkelijker een opleiding volgen of hebt meer kans op werk. De inburgeringscursus is een voorwaarde voor een sterker verblijfsrecht en je hebt 3 jaar de tijd om in te burgeren.</strong></p>
         <h2><strong>Naturaliseren</strong></h2>
         <p>Naturalisatie is het verkrijgen van de Nederlandse nationaliteit. Naturaliseren kan wanneer je 5 jaar wettig in Nederland woont. In sommige gevallen kan dit ook eerder, bijvoorbeeld als je in Nederland geboren bent. Naturalisatie tot Nederlander kun je aanvragen bij je eigen gemeente. Die stuurt je aanvraag door naar het IND en het IND neemt vervolgens de beslissing over de aanvraag. Deze beslissing duurt maximaal 12 maanden.</p>
         <img alt="Nederlandse cultuur in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/12/nederlandse-cultuur-in-nijmegen.webp" width="640"/><h2><strong>Voor wie is de inburgeringscursus?</strong></h2>
         <p>Vluchtelingen moeten een verplicht inburgeringstraject volgen, tenzij zij aan de volgende voorwaarden voldoen:</p>
-        <ul>
-        <li>Indien je jonger bent dan 18 jaar;</li><li>Indien je ouder bent dan de pensioengerechtigde leeftijd;</li><li>Indien je tijdens de leerplichtige leeftijd 8 jaar of langer in Nederland hebt gewoond;</li><li>Indien je tijdelijk naar Nederland komt voor werk of studie;</li><li>Indien je in het bezit ben van een paspoort van een land binnen de Europese Unie. Of een paspoort van Liechtenstein, Noorwegen, IJsland of Zwitserland.</li>
-        </ul>
+        <ul><li>Indien je jonger bent dan 18 jaar;</li><li>Indien je ouder bent dan de pensioengerechtigde leeftijd;</li><li>Indien je tijdens de leerplichtige leeftijd 8 jaar of langer in Nederland hebt gewoond;</li><li>Indien je tijdelijk naar Nederland komt voor werk of studie;</li><li>Indien je in het bezit ben van een paspoort van een land binnen de Europese Unie. Of een paspoort van Liechtenstein, Noorwegen, IJsland of Zwitserland.</li></ul>
         <p>Wanneer je verplicht bent om in te burgeren, krijg je een brief van DUO. In deze brief staat wanneer je moet inburgeren. Het is ook mogelijk dat je al moet inburgeren vóórdat je naar Nederland komt. Bijvoorbeeld wanneer je trouwt met een Nederlander. Dit geldt niet voor gezinsleden van vluchtelingen met een asielvergunning.</p>
         <p>Je kunt ook vrijwillig een inburgeringscursus volgen, wanneer je niet aan de voorwaarden voldoet. Bijvoorbeeld om de Nederlandse nationaliteit te kunnen verkrijgen of een sterkere verblijfsvergunning aan te vragen.</p>
         <h2><strong>Waaruit bestaat de inburgeringscursus?</strong></h2>
         <p>Vanaf januari 2022 wordt er voor de inburgering een toets afgenomen en een gesprek gevoerd, om te bepalen waar je niveau ligt. Dit is de leerbaarheidstoets (LBT). Na deze toets en het gesprek, wordt er een persoonlijk plan gemaakt (het Plan Inburgering en Participatie). Hierin staat welke cursus je moet volgen of het beste kunt volgen. Er bestaan 3 soorten cursussen, namelijk:</p>
         <ol><li>Cursus Nederlands als tweede taal (Nt2)</li><li>Inburgeringscursus</li><li>Alfabetiseringscursus</li></ol>
         <p>Tijdens de cursus Nederlands als tweede taal (Nt2), krijg je alleen Nederlandse taalles. De inburgeringscursus, gaat een stukje verder en bestaat uit:</p>
-        <ul>
-        <li>Taalles om Nederlandse taal te kunnen begrijpen en spreken;</li><li>Lessen om de Nederlandse Maatschappij te leren kennen;</li><li>Lessen over arbeidsparticipatie</li><li>Het Participatieverklaringstraject (PVT), waarbij je de Nederlandse kernwaarden leert kennen (vrijheid, gelijkwaardigheid, solidariteit en participatie) en verklaart deze te respecteren.</li><li>Lessen Participatie</li>
-        </ul>
+        <ul><li>Taalles om Nederlandse taal te kunnen begrijpen en spreken;</li><li>Lessen om de Nederlandse Maatschappij te leren kennen;</li><li>Lessen over arbeidsparticipatie</li><li>Het Participatieverklaringstraject (PVT), waarbij je de Nederlandse kernwaarden leert kennen (vrijheid, gelijkwaardigheid, solidariteit en participatie) en verklaart deze te respecteren.</li><li>Lessen Participatie</li></ul>
         <p>De alfabetiseringscursus is bedoeld voor mensen die niet goed kunnen lezen en schrijven. Je leert dan eerst lezen en schrijven. Daarnaast leer je Nederlands. Meestal moet je na afronding van de cursus nog een inburgeringscursus volgen.</p>
         <img alt="Nederlandse toets maken in nijmegen" height="334" loading="lazy" src="../assets/uploads/2022/12/nederlandse-toets-maken-in-nijmegen.webp" width="500"/><h2><strong>Waar kan ik een inburgeringscursus volgen?</strong></h2>
         <p>Wil je een inburgeringscursus volgen? Dan kun je het beste een school kiezen via <a href="http://www.zoekinburgerschool.nl" rel="noopener" target="_blank">www.zoekinburgerschool.nl</a>. De scholen die op deze site staan hebben het Blik op Werk-keurmerk. Wanneer een school dit keurmerk heeft, kun je geld lenen van DUO. Voor andere scholen kunt je geen geld lenen. Enkele goede inburgeringsscholen in Nijmegen met keurmerk zijn:</p>
@@ -173,11 +177,8 @@
         <p>Wanneer je asielstatushouder bent, dan betaalt de gemeente de cursus. Ook de eerste 2 pogingen voor alle examens worden vergoedt. Wanneer je geen asielstatushouder bent, moet je zelf de cursus en de examens betalen. Hiervoor kun je wel geld lenen van DUO, mits je cursusschool een Blik op Werk-keurmerk heeft. Hoeveel je kunt lenen, is afhankelijk van je inkomen. Met de rekenhulp kun je uitrekenen hoeveel je ongeveer kunt lenen, zie: <a href="https://www.inburgeren.nl/rekenhulp.jsp" rel="noopener" target="_blank">https://www.inburgeren.nl/rekenhulp.jsp</a></p>
         <p>Hoeveel de cursus kost, is afhankelijk van de school waar je de cursus volgt en hoeveel lesuren je nodig hebt. De gemiddelde inburgeraar heeft 500 lesuren nodig om alles te kunnen halen. Bij STEP bijvoorbeeld kost een lesuur 14,50. Als je dit vermenigvuldigd met 500 lesuren, zou je 7250 euro kwijt zijn. De examens kosten 50 euro per stuk. Je moet er 5 volgen, dus dat komt neer op 250 euro. De PVT is gratis. Om alle kosten goed op een rijtje te krijgen en te kunnen vergelijken tussen de inburgeringsscholen, kun je het beste bij de school zelf een offerte opvragen van de kosten.</p>
         <h2><strong>Bronnen:</strong></h2>
-        <ul>
-        <li><a href="https://www.nijmegen.nl/diensten/verhuizen/inburgeren/" rel="noopener" target="_blank">https://www.nijmegen.nl/diensten/verhuizen/inburgeren/</a></li><li><a href="https://www.inburgeren.nl/u-gaat-inburgeren/index.jsp" rel="noopener" target="_blank">https://www.inburgeren.nl/u-gaat-inburgeren/index.jsp</a></li><li><a href="https://www.rijksoverheid.nl/onderwerpen/immigratie-naar-nederland/vraag-en-antwoord/moet-ik-als-nieuwkomer-inburgeren#:~:text=Of%20u%20bij%20langdurig%20verblijf,de%20Nederlandse%20samenleving%20leren%20kennen" rel="noopener" target="_blank">https://www.rijksoverheid.nl/onderwerpen/immigratie-naar-nederland/vraag-en-antwoord/moet-ik-als-nieuwkomer-inburgeren#:~:text=Of%20u%20bij%20langdurig%20verblijf,de%20Nederlandse%20samenleving%20leren%20kennen</a>.</li><li><a href="https://www.vluchtelingenwerk.nl/nl/wat-wij-doen/begeleiding-bij-taal-en-inburgering/wat-inburgering" rel="noopener" target="_blank">https://www.vluchtelingenwerk.nl/nl/wat-wij-doen/begeleiding-bij-taal-en-inburgering/wat-inburgering</a></li><li><a href="https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/naturalisatie-tot-nederlander-aanvragen" rel="noopener" target="_blank">https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/naturalisatie-tot-nederlander-aanvragen</a></li><li><a href="https://www.inburgeren.nl/inburgeren-betalen/" rel="noopener" target="_blank">https://www.inburgeren.nl/inburgeren-betalen/</a></li>
-        </ul>
+        <ul><li><a href="https://www.nijmegen.nl/diensten/verhuizen/inburgeren/" rel="noopener" target="_blank">https://www.nijmegen.nl/diensten/verhuizen/inburgeren/</a></li><li><a href="https://www.inburgeren.nl/u-gaat-inburgeren/index.jsp" rel="noopener" target="_blank">https://www.inburgeren.nl/u-gaat-inburgeren/index.jsp</a></li><li><a href="https://www.rijksoverheid.nl/onderwerpen/immigratie-naar-nederland/vraag-en-antwoord/moet-ik-als-nieuwkomer-inburgeren#:~:text=Of%20u%20bij%20langdurig%20verblijf,de%20Nederlandse%20samenleving%20leren%20kennen" rel="noopener" target="_blank">https://www.rijksoverheid.nl/onderwerpen/immigratie-naar-nederland/vraag-en-antwoord/moet-ik-als-nieuwkomer-inburgeren#:~:text=Of%20u%20bij%20langdurig%20verblijf,de%20Nederlandse%20samenleving%20leren%20kennen</a>.</li><li><a href="https://www.vluchtelingenwerk.nl/nl/wat-wij-doen/begeleiding-bij-taal-en-inburgering/wat-inburgering" rel="noopener" target="_blank">https://www.vluchtelingenwerk.nl/nl/wat-wij-doen/begeleiding-bij-taal-en-inburgering/wat-inburgering</a></li><li><a href="https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/naturalisatie-tot-nederlander-aanvragen" rel="noopener" target="_blank">https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/naturalisatie-tot-nederlander-aanvragen</a></li><li><a href="https://www.inburgeren.nl/inburgeren-betalen/" rel="noopener" target="_blank">https://www.inburgeren.nl/inburgeren-betalen/</a></li></ul>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Opleiders uitgelicht</h2><div class="bedrijflijst bedrijflijst--uitgelicht"><a class="bedrijfkaart bedrijfkaart--uitgelicht" href="../bedrijvengids/de-opstap-het-cursuscentrum-in-nijmegen/" data-kenmerken="taalcursus|muziekles|creatieve cursus|volwassenen|proefles|particulieren|online of op afstand"><img src="../assets/uploads/2023/10/de-opstap-nijmegen-atelier.webp" alt="De Opstap - Het cursuscentrum in Nijmegen" loading="lazy"><span class="bedrijfkaart__tekst"><span class="bedrijfkaart__label">Uitgelicht</span><strong>De Opstap - Het cursuscentrum in Nijmegen</strong><span>Cipresstraat 154, 6523 HR Nijmegen</span><span class="bedrijfkaart__kenmerken"><span>taalcursus</span><span>muziekles</span><span>creatieve cursus</span><span>volwassenen</span></span><span class="bedrijfkaart__knop">Bekijk aanbod</span></span></a></div><p><a href="../bedrijvengids-categorie/opleiding-en-training/">Bekijk alle 82 opleiders in Nijmegen</a></p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -312,7 +313,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

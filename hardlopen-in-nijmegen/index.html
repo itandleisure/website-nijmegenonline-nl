@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,23 +156,17 @@
         <div class="inhoud-tekst">
         <p><strong>Nijmegen is een hardloopstad. Met heuvels aan de oostkant, de Waal aan de noordkant en twee grote lopen per jaar heb je hier alles. Waar koop je schoenen, bij welke club kun je trainen en welke wedstrijden mag je niet missen? Een overzicht.</strong></p>
         <h2>Hardloopwinkels</h2>
-        <ul>
-        <li><strong>Runnersworld Nijmegen</strong>, Klein Marienburg 3, in het centrum. Met een video-loopanalyse: die kost €25, maar is gratis als je iets koopt. Op donderdag tot 21.00 uur open, op zondagmiddag ook.</li><li><strong>Run2Day Nijmegen</strong>, Van Schevichavenstraat 1a. Ook hier kun je een loopanalyse laten doen.</li>
-        </ul>
+        <ul><li><strong>Runnersworld Nijmegen</strong>, Klein Marienburg 3, in het centrum. Met een video-loopanalyse: die kost €25, maar is gratis als je iets koopt. Op donderdag tot 21.00 uur open, op zondagmiddag ook.</li><li><strong>Run2Day Nijmegen</strong>, Van Schevichavenstraat 1a. Ook hier kun je een loopanalyse laten doen.</li></ul>
         <p>Kijk voor de actuele openingstijden altijd even op de site van de winkel.</p>
         <figure><img alt="Een sportpark met een atletiekbaan" height="900" loading="lazy" src="../assets/uploads/2026/11/sportvereniging-nijmegen-sportpark.webp" width="1200"/><figcaption>Trainen bij een club in Nijmegen. Foto: archief NijmegenOnline</figcaption></figure>
         <h2>Een club zoeken</h2>
         <p><strong>AV Cifla</strong> noemt zich 'dé club voor hardlopers' en heeft zo'n driehonderd leden. De club traint op de atletiekbaan Brakkenstein aan de Heemraadstraat 3, en loopt ook op de weg en in de bossen. Er is een jeugdafdeling. Cifla organiseert onder meer de Nieuwjaarsloop in <a href="../heumensoord/">Heumensoord</a>.</p>
         <p>Op dezelfde baan zit ook <strong>Nijmegen Atletiek</strong>, met onder meer atletiek voor kinderen. Meer clubs vind je bij <a href="../sportvereniging-nijmegen-per-sport/">sportverenigingen in Nijmegen</a>.</p>
         <h2>De grote lopen</h2>
-        <ul>
-        <li><strong><a href="../zevenheuvelenloop/">De Zevenheuvelenloop</a></strong>: 15 kilometer over de heuvels richting Groesbeek, altijd op de derde zondag van november. Tienduizenden deelnemers, en de wereldtop loopt hier records. Op zaterdag is er een 7 kilometer.</li><li><strong><a href="../stevensloop-nijmegen/">De Stevensloop</a></strong>: de stadsloop in het voorjaar, met 5, 10 en 21,1 kilometer. In 2027 op zondag 21 maart, met de start in het Kronenburgerpark. Op zaterdag 20 maart is de Stevens Stadscross.</li><li><strong>De Nieuwjaarsloop</strong> van Cifla in de bossen van Heumensoord, met 1,25, 5 en 10 kilometer.</li>
-        </ul>
+        <ul><li><strong><a href="../zevenheuvelenloop/">De Zevenheuvelenloop</a></strong>: 15 kilometer over de heuvels richting Groesbeek, altijd op de derde zondag van november. Tienduizenden deelnemers, en de wereldtop loopt hier records. Op zaterdag is er een 7 kilometer.</li><li><strong><a href="../stevensloop-nijmegen/">De Stevensloop</a></strong>: de stadsloop in het voorjaar, met 5, 10 en 21,1 kilometer. In 2027 op zondag 21 maart, met de start in het Kronenburgerpark. Op zaterdag 20 maart is de Stevens Stadscross.</li><li><strong>De Nieuwjaarsloop</strong> van Cifla in de bossen van Heumensoord, met 1,25, 5 en 10 kilometer.</li></ul>
         <figure><img alt="Bos en heide bij Heumensoord" height="721" loading="lazy" src="../assets/uploads/2026/11/malden-heumensoord.webp" width="960"/><figcaption>Bij Heumensoord, waar de Nieuwjaarsloop wordt gelopen. Foto: Adriaan Castermans, <a href="https://commons.wikimedia.org/wiki/File:6581_Malden%2C_Netherlands_-_panoramio.jpg" rel="noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Waar kun je goed lopen?</h2>
-        <ul>
-        <li><strong><a href="../goffertpark-nijmegen/">Het Goffertpark</a></strong>: rondjes over vlakke paden, midden in de stad.</li><li><strong>De <a href="../waalkade-nijmegen/">Waalkade</a> en de Spiegelwaal</strong>: langs de rivier, met een rondje over twee bruggen. Zie <a href="../de-bruggen-van-nijmegen/">de bruggen van Nijmegen</a>.</li><li><strong>De heuvels van Berg en Dal en de bossen van Heumensoord</strong>: voor wie hoogtemeters en onverharde paden zoekt. De <a href="../n70-natuurwandelroute-nijmegen/">N70-route</a> is ook een pittige looproute.</li>
-        </ul>
+        <ul><li><strong><a href="../goffertpark-nijmegen/">Het Goffertpark</a></strong>: rondjes over vlakke paden, midden in de stad.</li><li><strong>De <a href="../waalkade-nijmegen/">Waalkade</a> en de Spiegelwaal</strong>: langs de rivier, met een rondje over twee bruggen. Zie <a href="../de-bruggen-van-nijmegen/">de bruggen van Nijmegen</a>.</li><li><strong>De heuvels van Berg en Dal en de bossen van Heumensoord</strong>: voor wie hoogtemeters en onverharde paden zoekt. De <a href="../n70-natuurwandelroute-nijmegen/">N70-route</a> is ook een pittige looproute.</li></ul>
         <p>Liever binnen trainen? Kijk bij <a href="../de-10-beste-sportscholen-in-nijmegen/">de beste sportscholen in Nijmegen</a>.</p>
         <h2>Veelgestelde vragen over hardlopen in Nijmegen</h2>
         <h3>Waar kan ik een loopanalyse laten doen in Nijmegen?</h3>
@@ -308,7 +310,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

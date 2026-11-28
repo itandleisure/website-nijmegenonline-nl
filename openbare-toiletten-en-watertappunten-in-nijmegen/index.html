@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/openbare-toiletten-en-watertappunten-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2026/11/station-nijmegen.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=37">
+  <link rel="stylesheet" href="../assets/css/site.css?v=38">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,20 +156,14 @@
         <div class="inhoud-tekst">
         <p><strong>Hoge nood in de stad, of je waterfles is leeg? In de binnenstad van Nijmegen staan veel watertappunten, en er zijn een paar manieren om snel een toilet te vinden. Hier lees je waar.</strong></p>
         <h2>Openbare toiletten</h2>
-        <ul>
-        <li><strong>Station Nijmegen</strong>, Stationsplein 5. Op het station is een toilet van SANIFAIR. Je betaalt voor het gebruik.</li><li><strong>Horeca en winkels</strong>: in 2019 begonnen KHN en het Huis van de Binnenstad met een sticker voor horeca waar je gratis naar het toilet mag. Let op de sticker op de deur, of vraag het gewoon even.</li><li><strong>HogeNood-app</strong>: met deze app vind je het dichtstbijzijnde toilet, ook van winkels en horeca.</li>
-        </ul>
+        <ul><li><strong>Station Nijmegen</strong>, Stationsplein 5. Op het station is een toilet van SANIFAIR. Je betaalt voor het gebruik.</li><li><strong>Horeca en winkels</strong>: in 2019 begonnen KHN en het Huis van de Binnenstad met een sticker voor horeca waar je gratis naar het toilet mag. Let op de sticker op de deur, of vraag het gewoon even.</li><li><strong>HogeNood-app</strong>: met deze app vind je het dichtstbijzijnde toilet, ook van winkels en horeca.</li></ul>
         <figure><img alt="Station Nijmegen" height="640" loading="lazy" src="../assets/uploads/2026/11/station-nijmegen.webp" width="960"/><figcaption>Op Station Nijmegen is een betaald toilet. Foto: Sneeuwvlakte, <a href="https://commons.wikimedia.org/wiki/File:Station_Nijmegen_%282025%29-1.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Watertappunten in de binnenstad</h2>
         <p>Gratis water tappen kan op deze plekken van de gemeente:</p>
-        <ul>
-        <li>Station: aan het begin van de Van Schaeck Mathonsingel, bij de busbaan.</li><li>Quackplein, op de hoek met de Nassausingel.</li><li>Bisschop Hamerstraat, tegenover de Febo.</li><li>Kronenburgerpark, bij het Joris Ivensplein.</li><li>Waalkade, op het verhoogde deel bij het basketbalveld.</li><li>De kruising van de Lange Hezelstraat, Stikke Hezelstraat, Houtstraat en Ganzenheuvel.</li><li>Grote Markt, op de hoek richting de Lange Hezelstraat.</li><li>Plein 1944, bij de ingang van de fietsenstalling.</li><li>Burchtstraat, rechts van de H&amp;M.</li><li>Bij Arsenaal 1824.</li><li>Mariënburg, bij de fietsenstalling voor Tomi Sushi.</li><li>Mariënburgstraat.</li><li>Lindenberg, richting de trap naar de Waalkade.</li><li>Lindenberghaven, bij Velorama en De Bastei.</li>
-        </ul>
+        <ul><li>Station: aan het begin van de Van Schaeck Mathonsingel, bij de busbaan.</li><li>Quackplein, op de hoek met de Nassausingel.</li><li>Bisschop Hamerstraat, tegenover de Febo.</li><li>Kronenburgerpark, bij het Joris Ivensplein.</li><li>Waalkade, op het verhoogde deel bij het basketbalveld.</li><li>De kruising van de Lange Hezelstraat, Stikke Hezelstraat, Houtstraat en Ganzenheuvel.</li><li>Grote Markt, op de hoek richting de Lange Hezelstraat.</li><li>Plein 1944, bij de ingang van de fietsenstalling.</li><li>Burchtstraat, rechts van de H&amp;M.</li><li>Bij Arsenaal 1824.</li><li>Mariënburg, bij de fietsenstalling voor Tomi Sushi.</li><li>Mariënburgstraat.</li><li>Lindenberg, richting de trap naar de Waalkade.</li><li>Lindenberghaven, bij Velorama en De Bastei.</li></ul>
         <figure><img alt="Een watertappunt bij een station" height="720" loading="lazy" src="../assets/uploads/2026/11/watertappunt-station.webp" width="960"/><figcaption>Een watertappunt. In de binnenstad van Nijmegen staan er veel. Foto: Fantaglobe11, <a href="https://commons.wikimedia.org/wiki/File:2022-11-01_Station_Rheden_watertappunt_%281%29.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Tips</h2>
-        <ul>
-        <li><strong>Neem een navulbare fles mee</strong>, zeker op warme dagen en tijdens de Vierdaagse.</li><li><strong>Tijdens evenementen</strong> staan er vaak extra toiletten en waterpunten.</li><li><strong>Nieuw in de stad?</strong> Zie ook <a href="../avondwinkels-in-nijmegen/">avondwinkels</a> en <a href="../pakketpunten-en-pinautomaten-in-nijmegen/">pakketpunten en pinautomaten</a>.</li>
-        </ul>
+        <ul><li><strong>Neem een navulbare fles mee</strong>, zeker op warme dagen en tijdens de Vierdaagse.</li><li><strong>Tijdens evenementen</strong> staan er vaak extra toiletten en waterpunten.</li><li><strong>Nieuw in de stad?</strong> Zie ook <a href="../avondwinkels-in-nijmegen/">avondwinkels</a> en <a href="../pakketpunten-en-pinautomaten-in-nijmegen/">pakketpunten en pinautomaten</a>.</li></ul>
         <h2>Veelgestelde vragen over toiletten en water in Nijmegen</h2>
         <h3>Waar is een openbaar toilet in Nijmegen?</h3>
         <p>Op Station Nijmegen is een betaald toilet. In de stad kun je bij veel horeca terecht. Met de HogeNood-app vind je het dichtstbijzijnde toilet.</p>
@@ -304,7 +306,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

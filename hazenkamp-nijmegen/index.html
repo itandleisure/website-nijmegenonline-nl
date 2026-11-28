@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -150,17 +158,13 @@
         <h2>Waar ligt de Hazenkamp?</h2>
         <p>De wijk ligt tussen de Groenestraat, de Vossenlaan en de Wezenlaan, in het stadsdeel Nijmegen-Midden. De belangrijkste doorgaande wegen zijn de Wezenlaan, de Dobbelmannweg, de Hazenkampseweg en de Steenbokstraat. Aan de Steenbokstraat en de Groenestraat liggen twee winkelclusters, met onder meer drie supermarkten.</p>
         <h2>Hazenkamp in cijfers</h2>
-        <ul>
-        <li><strong>Inwoners:</strong> 5.190 (1 januari 2023)</li><li><strong>Woningen:</strong> 2.257</li><li><strong>Gemiddelde WOZ-waarde:</strong> €475.000 (2023)</li><li><strong>Oppervlakte:</strong> 0,89 km²</li><li><strong>Postcode:</strong> 6531</li>
-        </ul>
+        <ul><li><strong>Inwoners:</strong> 5.190 (1 januari 2023)</li><li><strong>Woningen:</strong> 2.257</li><li><strong>Gemiddelde WOZ-waarde:</strong> €475.000 (2023)</li><li><strong>Oppervlakte:</strong> 0,89 km²</li><li><strong>Postcode:</strong> 6531</li></ul>
         <figure><img alt="Huizen aan de Hazenkampseweg in Nijmegen" height="638" loading="lazy" src="../assets/uploads/2026/11/hazenkampseweg.webp" width="960"/><figcaption>De Hazenkampseweg. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Hazenkampseweg_Hazenkamp_Nijmegen.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Hoe ziet de wijk eruit?</h2>
         <p>De meeste straten zijn vernoemd naar dieren, zoals de Marterstraat en de Hindestraat. In het oosten van de wijk staan ruime woningen uit de jaren dertig. Het westelijke deel heeft vooral naoorlogse huizen en lage flats. In de noordwesthoek ligt het voormalige Smitterrein, een terrein van zeven hectare met fabriekspanden, waar in de toekomst woningen moeten komen.</p>
         <h2>De Sint Annamolen en de Groenestraatkerk</h2>
         <p>Twee gebouwen vallen meteen op:</p>
-        <ul>
-        <li><strong>De Sint Annamolen</strong> op de hoek van de St. Annastraat en de Hatertseweg. De molen is oorspronkelijk uit 1794 en werd in 1849 op deze plek herbouwd. Sinds de restauratie in 1978 maalt hij meel voor de winkel eronder.</li><li><strong>De Groenestraatkerk</strong>, officieel de Heilige Antonius van Padua-Sint Annakerk. Een neogotische kerk van architect Albert Margry, op de hoek van de Groenestraat en de Dobbelmannweg. Meer kerken vind je bij <a href="../wat-zijn-de-meest-bekende-kerken-in-nijmegen/">de bekendste kerken van Nijmegen</a>.</li>
-        </ul>
+        <ul><li><strong>De Sint Annamolen</strong> op de hoek van de St. Annastraat en de Hatertseweg. De molen is oorspronkelijk uit 1794 en werd in 1849 op deze plek herbouwd. Sinds de restauratie in 1978 maalt hij meel voor de winkel eronder.</li><li><strong>De Groenestraatkerk</strong>, officieel de Heilige Antonius van Padua-Sint Annakerk. Een neogotische kerk van architect Albert Margry, op de hoek van de Groenestraat en de Dobbelmannweg. Meer kerken vind je bij <a href="../wat-zijn-de-meest-bekende-kerken-in-nijmegen/">de bekendste kerken van Nijmegen</a>.</li></ul>
         <figure><img alt="Woningen aan de Marterstraat in de Hazenkamp" height="638" loading="lazy" src="../assets/uploads/2026/11/marterstraat-hazenkamp.webp" width="960"/><figcaption>De Marterstraat, een van de dierenstraten in de Hazenkamp. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Marterstraat%2C_Hazenkamp%2C_Nijmegen.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Een wijk vol sport</h2>
         <p>De Hazenkamp gaf zijn naam aan verschillende bekende clubs: turnvereniging <strong>GTV De Hazenkamp</strong>, waar onder anderen Suzanne Harmes en Verona van de Leur turnden, honk- en softbalclub <strong>HSV De Hazenkamp</strong> en korfbalvereniging <strong>KV De Hazenkamp</strong>. Ook N.E.C. heeft een band met de wijk: van 1923 tot 1945 lagen de velden van de club aan de Hazenkampseweg, voordat N.E.C. naar het <a href="../goffertstadion-nijmegen/">Goffertstadion</a> verhuisde. Meer clubs vind je bij <a href="../sportvereniging-nijmegen-per-sport/">sportverenigingen in Nijmegen</a>.</p>
@@ -307,7 +311,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

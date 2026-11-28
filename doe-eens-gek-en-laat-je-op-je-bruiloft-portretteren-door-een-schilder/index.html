@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -158,10 +166,8 @@
         <p>De kosten voor een schilder op je bruiloft kunnen variëren, afhankelijk van de schilder en de grootte van het schilderij. Het kan daarom verstandig zijn om van tevoren een budget te bepalen en verschillende opties te onderzoeken. Er zijn ook schilders die een live painting sessie aanbieden waarbij ze ter plekke een schilderij maken. Dit kan een leuke manier zijn om de gasten bij het proces te betrekken en kan voor een leuke ervaring zorgen.</p>
         <img alt="kunstschilder bruiloft" height="480" loading="lazy" src="../assets/uploads/2023/03/kunstschilder-bruiloft.webp" width="640"/><h2>Welke kunstenaars uit Nijmegen kun je inhuren voor jouw bruiloft?</h2>
         <p>We hebben een aantal goede opties van kunstschilders voor je op een rijtje gezet:</p>
-        <ul>
-        <li><p><strong>Rob Jacobs:</strong> Naast zijn ervaring als figuratief kunstschilder en zijn expertise in diverse schildertechnieken, biedt Rob Jacobs ook een unieke service aan voor bruiloften: live painting. Met live painting maakt Rob op een creatieve en interactieve manier een schilderij tijdens de bruiloft, waarbij de gasten kunnen meekijken naar het ontstaan van het kunstwerk. Rob is zeer flexibel en kan zich aanpassen aan de wensen van het bruidspaar en de locatie.</p>
-        </li><li><strong>Peggy van Gurp:</strong> Laat je trouwfeest tot leven komen in een werk van Peggy. Binnen vijf uur staat er een uniek werk voor je klaar, van jouw grote dag. Ze krijgt zeker 10 gasten herkenbaar op het doek, dus wie passen er het beste bij jouw perfecte plaatje?</li><li><strong>Susan Mertens:</strong> Susan Mertens is een getalenteerde kunstenaar die met haar Live Paints een bijzondere en unieke manier biedt om jullie trouwdag vast te leggen. Haar werk is realistisch tot licht impressionistisch en kenmerkt zich door frisse kleuren en levendigheid. Wat Susan Mertens’ aanpak onderscheidt, is dat jullie niet lang hoeven te poseren voor haar schilderijen. In plaats daarvan bespreekt ze vooraf jullie wensen en maakt ze tijdens de bruiloft foto’s om later een compositie op doek te schilderen.</li>
-        </ul>
+        <ul><li><p><strong>Rob Jacobs:</strong> Naast zijn ervaring als figuratief kunstschilder en zijn expertise in diverse schildertechnieken, biedt Rob Jacobs ook een unieke service aan voor bruiloften: live painting. Met live painting maakt Rob op een creatieve en interactieve manier een schilderij tijdens de bruiloft, waarbij de gasten kunnen meekijken naar het ontstaan van het kunstwerk. Rob is zeer flexibel en kan zich aanpassen aan de wensen van het bruidspaar en de locatie.</p>
+        </li><li><strong>Peggy van Gurp:</strong> Laat je trouwfeest tot leven komen in een werk van Peggy. Binnen vijf uur staat er een uniek werk voor je klaar, van jouw grote dag. Ze krijgt zeker 10 gasten herkenbaar op het doek, dus wie passen er het beste bij jouw perfecte plaatje?</li><li><strong>Susan Mertens:</strong> Susan Mertens is een getalenteerde kunstenaar die met haar Live Paints een bijzondere en unieke manier biedt om jullie trouwdag vast te leggen. Haar werk is realistisch tot licht impressionistisch en kenmerkt zich door frisse kleuren en levendigheid. Wat Susan Mertens’ aanpak onderscheidt, is dat jullie niet lang hoeven te poseren voor haar schilderijen. In plaats daarvan bespreekt ze vooraf jullie wensen en maakt ze tijdens de bruiloft foto’s om later een compositie op doek te schilderen.</li></ul>
         <p>Het is verstandig om van tevoren verschillende opties te onderzoeken en te kijken welke schilder het beste bij jouw wensen past. Het kan ook nuttig zijn om referenties en portfolio’s te bekijken om te zien welke stijl het beste past bij jouw smaak en de stijl van je bruiloft.</p>
         <h3>Conclusie:</h3>
         <p>Een schilder op je bruiloft kan een geweldige manier zijn om je dag vast te leggen en een uniek kunstwerk te hebben als aandenken. Het kan even wennen zijn om een schilder uit te nodigen op je bruiloft, maar het kan een prachtig resultaat opleveren en een extra dimensie toevoegen aan de herinneringen aan je bijzondere dag.</p>
@@ -304,7 +310,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

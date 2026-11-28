@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
   <script src="../partners/slider.js?v=6" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "7x Kleef net over de grens bij Nijmegen", "datePublished": "2022-10-26T20:17:18", "dateModified": "2026-11-09T12:00:00+01:00", "mainEntityOfPage": "https://www.nijmegenonline.nl/7x-kleef-net-over-de-grens-bij-nijmegen/", "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": "https://www.nijmegenonline.nl/"}, "image": "https://www.nijmegenonline.nl/assets/uploads/2022/10/2006.05.05_Hoymann.Rainer_Schwanenburg.Blick_.vom_.Dachreiter.Stiftskirche--533x400.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "7x Kleef net over de grens bij Nijmegen", "datePublished": "2022-10-26T20:17:18", "dateModified": "2024-10-29T12:10:32", "mainEntityOfPage": "https://www.nijmegenonline.nl/7x-kleef-net-over-de-grens-bij-nijmegen/", "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": "https://www.nijmegenonline.nl/"}, "image": "https://www.nijmegenonline.nl/assets/uploads/2022/10/2006.05.05_Hoymann.Rainer_Schwanenburg.Blick_.vom_.Dachreiter.Stiftskirche--533x400.webp"}</script>
   <!-- pwa -->
   <!-- App-gegevens (PWA): bezoekers kunnen de site op hun beginscherm zetten. Zie manifest.webmanifest en sw.js. -->
   <link rel="manifest" href="../manifest.webmanifest">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -142,7 +150,8 @@
       <article class="artikel">
         <div class="kruimelpad"><a href="../">Home</a> › <a href="../blog/">Inspiratie opdoen</a> › <a href="../category/regio-en-dagtrips/">Regio &amp; dagtrips</a></div>
         <h1>7x Kleef net over de grens bij Nijmegen</h1>
-        <p class="bijgewerkt">Gepubliceerd op 26 oktober 2022, bijgewerkt op 9 november 2026</p>
+        <p class="bijgewerkt">Gepubliceerd op 26 oktober 2022, bijgewerkt op 29 oktober 2024</p>
+        <p class="gidslabel">Onderdeel van de gids <a href="../thema/uitjes-nijmegen/">Uitjes en activiteiten in Nijmegen</a> en <a href="../thema/over-de-grens/">Over de grens: Kleef, Emmerik, Goch en Kranenburg</a></p>
         <figure><img src="../assets/uploads/2022/10/2006.05.05_Hoymann.Rainer_Schwanenburg.Blick_.vom_.Dachreiter.Stiftskirche--533x400.webp" alt="7x Kleef net over de grens bij Nijmegen" width="533" height="400"></figure>
         <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
@@ -151,10 +160,12 @@
         <p>Hier sta je aan de basis van Kleef. Kasteel Zwanenbrug, Schwanenburg in het Duits, stamt al uit de elfde eeuw. Vroeger werd het kasteel gewoon het slot van Kleef genoemd, de naam Zwanenburcht kreeg het pas in de negentiende eeuw. Door de eeuwen heen onderging het kasteel veel transformaties; niet alleen qua uiterlijk, maar ook het gebruiksdoel veranderde. Was het voorheen een klassiek kasteel, tegenwoordig is het meer een slot in barokstijl. Het kasteel is vandaag de dag in gebruik als rechtbank. Je kunt de Spiegeltoren van het slot bezoeken.</p>
         
         <img alt="7x Kleef net over de grens bij Nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/10/2010.12.17_Hoymann.Rainer_Schwanenburg.Blick_.von_.der_.Strasse.Bleichen.webp" width="640"/>
-        <h2>2 – Museum Kurhaus Kleef</h2>
+        <img alt="Monte_20Pertuso_20_28Positano_29_WV_20A_201926-4_20_28K_F6cke_2039_29_low_res" height="690" loading="lazy" src="../assets/uploads/2022/10/Monte_20Pertuso_20_28Positano_29_WV_20A_201926-4_20_28K_F6cke_2039_29_low_res.webp" width="975"/><h2>2 – Museum Kurhaus Kleef</h2>
         <p>Een prachtig monument om doorheen te dwalen. Zoals gezegd was Kleef voorheen een kuuroord en stond het bekend als Bad Kleve. Het was een van de belangrijkste Noord-Europese kuuroorden  in de jaren 1700 en 1800, dankzij de bron die in 1741 in de Springenberg gevonden werd. Dit Kurhaus is een ontwerp van Anton Weinhagen uit 1845 en was lange tijd het grootste badgebouwencomplex van Kleef. Eind vorige eeuw heeft het de bestemming museum gekregen. Je ziet er moderne kunst en architectuur in een verder barok interieur.</p>
-        <p>Benieuwd wat er binnenkort te doen is? Bekijk de <a href="../event-location/kleve/">evenementen in Kleve</a> in onze agenda.</p>
-        <h2>3 – Haus Koekkoek</h2>
+        <h3>Welke evenementen zijn er in KLeve?</h3>
+        <a href="../nijmegen-evenementen-overzicht/">
+        bekijk ze hier
+        </a><h2>3 – Haus Koekkoek</h2>
         <p>Het Barend Cornelis Koekkoek Haus is een populair kunstmuseum in Kleef. Het is het voormalige huis van de Nederlandse schilder B.C. Koekkoek, die vanuit Middelburg naar Kleef verhuisde. In de verzameling landschapsschilderijen van zijn hand is zijn Nederlandse geboortestad regelmatig terug te vinden. Zijn schilderijen ademen vooral de sfeer van de romantiek. Naast kunst van B.C. Koekkoek hangt er kunst van kunstenaars met vergelijkbaar werk. Ook de klassieke inrichting van het museumhuis is bezienswaardig.</p>
         <img alt="Haus Koekkoek Kleve Kleef" height="456" loading="lazy" src="../assets/uploads/2022/10/Haus-Koekkoek-Kleve-Kleef.webp" width="640"/><h2>4 – Kleefse tuinen</h2>
         <p>Houd je van tuinarchitectuur, dan zijn de Kleefse tuinen zeker een bezoekje waard! In het fraaie parklandschap met aantrekkelijke hoogteverschillen zie je prachtige perspectieven. Het park is halverwege 1600 in opdracht van de stadhouder aangelegd. In de tuinen valt vooral op dat er gelet is op hoe de lijnen zich met elkaar verhouden waardoor de tuin veel bijzondere doorkijkjes biedt. Vanaf het amfitheater heb je een fantastisch uitzicht over dit bijzondere en met oog voor detail aangelegde landschapspark.</p>
@@ -164,8 +175,10 @@
         <p>Een stuk geschiedenis om even stil van te worden. Deze indrukwekkende  militaire begraafplaats ligt net buiten de stad Kleef, maar is wel een van de mooiere in zijn soort in Europa, gelet op de inrichting en de omgeving. Het Reichswald Forest War Cemetery telt 7654 graven en is hiermee de grootste begraafplaats van het Britse Gemenebest in Duitsland. Een gedenkwaardige plek, met een verdrietige geschiedenis die niet vergeten mag worden.</p>
         <h2>7 – De Stiftskerk</h2>
         <p>Ook weer een gebouw met een rijke historie. De belangrijkste katholieke kerk van Kleef is gebouwd in de veertiende eeuw, maar werd in WO II compleet verwoest door bombardementen. Rond 1950 is aan de hand van historische modellen  begonnen met het opnieuw opbouwen van de Stiftskerk in Kleef, waarbij gotische elementen zoals waterspuwers zijn teruggeplaatst. In 1969 was de wederopbouw van de kerk voltooid.</p>
-        <h2>Praktische informatie over Kleef</h2>
-        <p>Hoe je van Nijmegen in Kleef komt, de openingstijden van de winkels, de dierentuin, het Sternbuschbad en de toeristeninformatie: dat lees je allemaal op onze pagina <a href="../bestemmingen/kleve/">Kleef (Kleve): winkelen, bezienswaardigheden en tips</a>. In december is er de <a href="../kerstmarkt-kleve/">kerstmarkt in Kleve</a>.</p>
+        <h3>ALGEMENE INFORMATIE KLEVE</h3>
+        <a href="../bestemmingen/kleve/">
+        BEKIJK
+        </a>
         </div>
       </article>
 
@@ -226,13 +239,14 @@
       </div>
 
       <section class="gerelateerd" aria-labelledby="meer-lezen">
-        <h2 id="meer-lezen">Meer over regio &amp; dagtrips</h2>
+        <h2 id="meer-lezen">Meer uit de gids Uitjes en activiteiten in Nijmegen</h2>
         <div class="raster">
-          <article class="kaart"><a href="../3x-een-leuke-bed-and-breakfast-in-wijchen/"><img src="../assets/uploads/2022/12/wijchen-heumen-natuurgebied-601x400.webp" alt="3x een leuke Bed and Breakfast in Wijchen" loading="lazy" width="601" height="400"><div class="kaart__tekst"><h3>3x een leuke Bed and Breakfast in Wijchen</h3><p>De meest opvallende oude bezienswaardigheid in Wijchen is het centraal gelegen Kasteel van Wijchen, dat voor het eerst genoemd wordt in archiefstukken uit…</p></div></a></article>
-          <article class="kaart"><a href="../op-vakantie-dichtbij-huis-drie-heerlijke-vakantieparken-vlakbij-nijmegen/"><img src="../assets/uploads/2023/01/vakantiepark-in-nijmegen.webp" alt="Op vakantie dichtbij huis: drie heerlijke vakantieparken vlakbij Nijmegen" loading="lazy"><div class="kaart__tekst"><h3>Op vakantie dichtbij huis: drie heerlijke vakantieparken vlakbij Nijmegen</h3><p>Blijf je tijdens de vakantie graag dichtbij huis, maar wil je wel het gevoel hebben dat je er heerlijk tussenuit bent geweest? In de omgeving van Nijmegen…</p></div></a></article>
-          <article class="kaart"><a href="../zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-nijmegen/"><img src="../assets/uploads/2025/11/Zin-in-zee-of-stad-3x-perfecte-uitstapjes-buiten-Nijmegen-533x400.webp" alt="Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Zin in zee of stad? 3x perfecte uitstapjes buiten Nijmegen</h3><p>Soms is het heerlijk om even de stad uit te gaan en een dag of weekend iets nieuws te ontdekken. Vanuit Nijmegen ben je in no time aan zee, in een…</p></div></a></article>
-          <article class="kaart"><a href="../ontspannen-bij-een-bb-in-groesbeek-hier-kan-je-dat-doen/"><img src="../assets/uploads/2022/12/ontbijten-bij-een-bb-nijmegen-450x800.webp" alt="Ontspannen bij een B&amp;B in Groesbeek? Hier kan je dat doen!" loading="lazy" width="450" height="800"><div class="kaart__tekst"><h3>Ontspannen bij een B&amp;B in Groesbeek? Hier kan je dat doen!</h3><p>Groesbeek is een dorp gelegen in Berg en dal, en staat bekend om zijn schilderachtige landschap. Het gebied omvat heuvels en dalen die gevormd zijn door…</p></div></a></article>
+          <article class="kaart"><a href="../bioscopen-in-nijmegen/"><img src="../assets/uploads/2022/12/bioscoop-nijmegen-533x400.webp" alt="Bioscopen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Bioscopen in Nijmegen</h3><p>Nijmegen telt drie bioscopen, waarvan twee in het centrum en één in Nijmegen-Noord. Een avondje uit naar een van deze gezellige filmzalen kan goed…</p></div></a></article>
+          <article class="kaart"><a href="../top-5-cursussen-edelsmeden-in-nijmegen-vind-jouw-creatieve-spark/"><img src="../assets/uploads/2023/12/cursus-edelsmeden-in-nijmegen-533x400.webp" alt="Top 5 Cursussen Edelsmeden in Nijmegen: Vind Jouw Creatieve Spark" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Top 5 Cursussen Edelsmeden in Nijmegen: Vind Jouw Creatieve Spark</h3><p>Ontdek de Kunst van Edelsmeden in Nijmegen Ben je gefascineerd door de wereld van edelsmeden en wil je je eigen sieraden maken? In Nijmegen vind je een…</p></div></a></article>
+          <article class="kaart"><a href="../happen-stappen-in-nijmegen-een-wereld-aan-mogelijkheden/"><img src="../assets/uploads/2023/03/uit-eten-in-nijmegen-533x400.webp" alt="Happen &amp; Stappen in Nijmegen – Een Wereld aan Mogelijkheden" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Happen &amp; Stappen in Nijmegen – Een Wereld aan Mogelijkheden</h3><p>Heerlijk eten bij de allerbeste restaurants, en daarnaast lekker sportief bezig zijn? Dat is het unieke concept van happen &amp; stappen. Zo kiezen veel…</p></div></a></article>
+          <article class="kaart"><a href="../over-het-water-nijmegen-verkennen-zo-doe-je-dat/"><img src="../assets/uploads/2022/12/suppen-in-nijmegen-533x400.webp" alt="Over het water Nijmegen verkennen? Zo doe je dat!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Over het water Nijmegen verkennen? Zo doe je dat!</h3><p>Of je nu met het gezin een dagje het water op gaat, een (bedrijfs)uitje zou willen organiseren of ermee op vakantie gaan. Er zijn diverse manieren om het…</p></div></a></article>
         </div>
+        <p class="gids-verder"><a href="../thema/uitjes-nijmegen/">Bekijk de hele gids Uitjes en activiteiten in Nijmegen</a></p>
       </section>
     </div>
   </main>
@@ -300,7 +314,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

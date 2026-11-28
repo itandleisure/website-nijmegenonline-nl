@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -145,21 +153,17 @@
         <p class="bijgewerkt">Gepubliceerd op 7 november 2023</p>
         <p class="gidslabel">Onderdeel van de gids <a href="../ondernemen-in-nijmegen/">Ondernemen in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2023/11/advocaat-nijmegen-juridisch-advies-533x400.webp" alt="advocaat nijmegen juridisch advies" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="advocatenkantoor"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p>Wanneer je met een juridisch probleem zit, is het belangrijk om de juiste juridische hulp te vinden. Een advocaat in Nijmegen kan je bijstaan in een breed scala aan zaken, zoals familierecht, arbeidsrecht, ondernemingsrecht en strafrecht.</p>
         <p>In dit artikel vertellen we je waarom het belangrijk is om een advocaat in Nijmegen in te schakelen, hoe je de juiste advocaat vindt en waarom Advocatenkantoren.nl jouw gids is naar de beste juridische hulp.</p>
         <h2>Waarom een advocaat in Nijmegen inschakelen?</h2>
         <p>Een advocaat in Nijmegen kan je op verschillende manieren helpen. Zo kan een advocaat:</p>
-        <ul>
-        <li>Je juridische rechten en plichten uitleggen</li><li>Je adviseren over de beste juridische strategie</li><li>Je vertegenwoordigen in een gerechtelijke procedure</li><li>Onderhandelen met de wederpartij</li>
-        </ul>
+        <ul><li>Je juridische rechten en plichten uitleggen</li><li>Je adviseren over de beste juridische strategie</li><li>Je vertegenwoordigen in een gerechtelijke procedure</li><li>Onderhandelen met de wederpartij</li></ul>
         <p>Een advocaat heeft de kennis en ervaring om je bij te staan in een juridische kwestie. Een advocaat kan je helpen om je rechten te beschermen en om tot een goede oplossing te komen.</p>
         <img alt="advocatenkantoor in nijmegen" height="480" loading="lazy" src="../assets/uploads/2023/11/advocatenkantoor-in-nijmegen.webp" width="640"/><h2>Hoe vind je de juiste advocaat in Nijmegen?</h2>
         <p>Er zijn veel advocatenkantoren in Nijmegen. Het kan daarom lastig zijn om de juiste advocaat te vinden. Hier zijn een aantal tips om je te helpen:</p>
-        <ul>
-        <li>Vraag aan vrienden, familie of collega’s om een aanbeveling.</li><li>Zoek op internet naar advocatenkantoren in Nijmegen.</li><li>Lees reviews van advocatenkantoren.</li><li>Vraag een offerte aan bij verschillende advocatenkantoren.</li><li>Zorg dat advocaten zijn aangesloten bij een specialisatievereniging</li>
-        </ul>
+        <ul><li>Vraag aan vrienden, familie of collega’s om een aanbeveling.</li><li>Zoek op internet naar advocatenkantoren in Nijmegen.</li><li>Lees reviews van advocatenkantoren.</li><li>Vraag een offerte aan bij verschillende advocatenkantoren.</li><li>Zorg dat advocaten zijn aangesloten bij een specialisatievereniging</li></ul>
         <h2>Jouw gids naar het beste juridische advies</h2>
         <p>Advocatenkantoren.nl is een website waarop je informatie kunt vinden over advocatenkantoren in Nijmegen. Op de website kun je zoeken op locatie, uurtarief specialisatie en andere criteria.</p>
         <p>Advocatenkantoren.nl biedt ook een aantal handige tools om je te helpen bij het vinden van de juiste advocaat. Zo kun je de profielen van advocaten in Nijmegen vergelijken.</p>
@@ -171,7 +175,6 @@
         BEKIJK
         </a>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Advocaten in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 43 advocatenkantoren in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/advocatenkantoor/">Bekijk alle 43 advocatenkantoren in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een advocatenkantoor? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -306,7 +309,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

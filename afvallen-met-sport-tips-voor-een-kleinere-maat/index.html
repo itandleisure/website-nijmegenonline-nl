@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -144,8 +152,9 @@
         <p class="partnerlabel">Partnerbijdrage</p>
         <h1>Afvallen met sport: tips voor een kleinere maat!</h1>
         <p class="bijgewerkt">Gepubliceerd op 18 november 2022, bijgewerkt op 20 februari 2024</p>
+        <p class="gidslabel">Onderdeel van de gids <a href="../thema/sporten-in-nijmegen/">Sporten en zwemmen in Nijmegen</a></p>
         <figure><img src="../assets/uploads/2022/11/sporten-in-nijmegen-533x400.webp" alt="sporten in nijmegen" width="533" height="400"></figure>
-        <div class="partner-slider" data-plaatsing="blog" data-onderwerp="sportschool"></div>
+        <div class="partner-slider" data-plaatsing="blog"></div>
         <div class="inhoud-tekst">
         <p><strong>Kun je afvallen door de sporten? Dat is de vraag die velen bezighoudt. Een platte buik hebben, iedereen droomt ervan! Er zijn veel verschillende manieren om te profiteren van een slanker silhouet en een opgeblazen lichaam te overwinnen. Alle adviezen om af te vallen en vet te verliezen vind je in dit artikel.</strong></p>
         <p>
@@ -154,9 +163,7 @@
         <p>Vet verliezen en daarmee afvallen is niet eenvoudig. Om je doel te bereiken moet je jezelf vooral inzetten en niet zomaar een sport gaan doen. Ten eerste raden we je aan om crosstraining te proberen. Het is speciaal ontworpen voor mensen die ervan houden om oefeningen te diversifiëren. Deze methode bestaat namelijk uit het uitvoeren van een veelheid aan bewegingen, zoals gewichtheffen, uithoudingstrainingen en cardio. Tijdens de sessie zal de beoefenaar coördinatie, flexibiliteit en behendigheid moeten gebruiken. Voordat je hieraan begint, moet je eerst nadenken over je fysieke capaciteiten, omdat je dit echt uit gaat putten.</p>
         <p>Cross-trainingssessies duren gemiddeld genomen dertig minuten. Voor beginners raden we aan om één of twee sessies per week te doen. Je kunt dit verhogen tot 3-4 trainingen als je eraan gewend bent. Deze discipline heeft een groot aantal voordelen voor het lichaam. Het helpt je om je figuur af te slanken en tegelijkertijd ook spieren op te bouwen in je benen, buikspieren, rug en billen. Het werkt ook op jouw cardiovasculaire systeem om bijvoorbeeld chronische ziekten, zoals cholesterol of diabetes, te voorkomen. Crosstraining is ook de ideale bondgenoot voor een gezondere levensstijl, omdat het gewichtsverlies en vetmassa bevordert.</p>
         <p>Crossfit kan je doen bij onder andere:</p>
-        <ul>
-        <li><a class="bedrijflink" href="../bedrijvengids/crossfit-nijmegen/">Crossfit Nijmegen</a></li><li>The Kettlebellclub</li><li>Crossfit Waalfront</li><li><a class="bedrijflink" href="../bedrijvengids/ultrasport/">Ultrasport</a> Nijmegen</li>
-        </ul>
+        <ul><li><a class="bedrijflink" href="../bedrijvengids/crossfit-nijmegen/">Crossfit Nijmegen</a></li><li>The Kettlebellclub</li><li>Crossfit Waalfront</li><li><a class="bedrijflink" href="../bedrijvengids/ultrasport/">Ultrasport</a> Nijmegen</li></ul>
         <p><img alt="Crossfit in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/11/crossfit-in-nijmegen.webp" width="640"/>
         <br></p>
         <h2>Afvallen met een springtouw</h2>
@@ -164,9 +171,7 @@
         <p>Voor de uitvoering van deze oefening om af te vallen en vet te verliezen volgen hier de verschillende stappen die je moet volgen. Om de armen te versterken moet je eerst het touw met slechts één arm oprollen, zonder te springen. Ben je bang voor rugpijn na het sporten? Voorkom dat je op je hielen landt. Het is beter om het gewicht op de voorkant van de voet te plaatsen. Je moet tijdens de sessie altijd goed recht vooruit kijken. Om van de voordelen van deze oefening te profiteren moet je niet vergeten om je buikspieren goed vast te houden tijdens de bewegingen en om je rug recht te houden. De sessie duurt meestal 10 minuten als je een beginner bent. Wil je een beter resultaat, zorg dan dat je 2 tot 3 keer per week in actie komt. Wanneer je eraan begint te wennen, kun je dit uitbreiden naar 20 minuten per sessie, en later zelfs naar 30 minuten, opwerkend naar een uur.</p>
         <p>Het leuke van touwtjespringen is dat je het echt overal en altijd kan doen. Koop voor een paar tientjes een goed springtouw en ga aan de slag! Heb je een stok achter de deur nodig kan je terecht bij één van de vele sportscholen die Nijmegen rijk is.</p>
         <p>Denk onder andere aan:</p>
-        <ul>
-        <li>Basic-Fit</li><li>Avalon Fitcentre</li><li>Sportcentrum Nijmegen 82</li><li>New age 22 Sportlounge</li><li>My Healthclub</li><li>Plaza Sport</li><li><a class="bedrijflink" href="../bedrijvengids/fit20/">Fit20</a></li>
-        </ul>
+        <ul><li>Basic-Fit</li><li>Avalon Fitcentre</li><li>Sportcentrum Nijmegen 82</li><li>New age 22 Sportlounge</li><li>My Healthclub</li><li>Plaza Sport</li><li><a class="bedrijflink" href="../bedrijvengids/fit20/">Fit20</a></li></ul>
         <p><img alt="touwtjespringen in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/11/touwtjespringen-in-nijmegen.webp" width="640"/>
         <br></p>
         <h2>Ga wandelen om af te vallen en vet te verbranden</h2>
@@ -181,9 +186,7 @@
         <p>Om de resultaten te vermenigvuldigen zullen de vlinderslag of een golfslag het werk perfect doen. De een gebruikt net als de ander de buikspieren en draagt ​​zo bij aan het verlies van calorieën. Om de tweede techniek goed uit te voeren moet je de armen strekken terwijl je op de buik ligt. Om golven te maken moet je met je voeten duwen. Je hebt de mogelijkheid om het spel nog een beetje leuker te maken door golvingen aan de zijkant te maken.</p>
         <p>De crawl is ook een zeer geschikte methode om meer vet te verliezen. Voor een optimaal resultaat moet je bij elke gemaakte beweging jouw armen goed strekken. Hoewel zwemmen heel goed werkt kan het een tijdje duren voordat je resultaat boekt. Vergeet niet om in jouw eigen tempo te zwemmen en de frequentie te verhogen als je eraan gewend bent.</p>
         <p>Zwemmen kan je onder andere bij de volgende zwembaden:</p>
-        <ul>
-        <li>Zwembad Sportfondsenbad Nijmegen</li><li><a class="bedrijflink" href="../bedrijvengids/zwembad-dukenburg/">Zwembad Dukenburg</a></li><li>Zwemschool Henricus</li><li><a class="bedrijflink" href="../bedrijvengids/erica-terpstra-sportfondsenbad/">Erica Terpstra Sportfondsenbad</a></li><li><a class="bedrijflink" href="../bedrijvengids/de-goffert/">Openluchtbad De Goffert</a></li><li>Zwembad Winkelsteeg</li><li>Zwembad De Plons</li><li>Buitenzwembad De Tuimelaar</li>
-        </ul>
+        <ul><li>Zwembad Sportfondsenbad Nijmegen</li><li><a class="bedrijflink" href="../bedrijvengids/zwembad-dukenburg/">Zwembad Dukenburg</a></li><li>Zwemschool Henricus</li><li><a class="bedrijflink" href="../bedrijvengids/erica-terpstra-sportfondsenbad/">Erica Terpstra Sportfondsenbad</a></li><li><a class="bedrijflink" href="../bedrijvengids/de-goffert/">Openluchtbad De Goffert</a></li><li>Zwembad Winkelsteeg</li><li>Zwembad De Plons</li><li>Buitenzwembad De Tuimelaar</li></ul>
         <p>Ben je trouwens op zoek naar een privé zwembad bij je huis kan je eens een bezoek brengen aan Sprenkels Zwembaden in Nijmegen. Hun ontwerpen en realiseren al je wensen en dromen in een prachtig design. Zo hoef je nooit meer je huis uit om lekker te zwemmen.</p>
         <p><img alt="Zwemmen in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/11/zwemmen-in-nijmegen.webp" width="640"/>
         <br></p>
@@ -202,20 +205,15 @@
         <p>Yoga is alles wat je nodig hebt. Het stelt je namelijk in staat om de juiste houding aan te nemen. De rustige oefeningen zorgen er ook voor dat je de spieren van je hele lichaam traint. Ook helpt het je om een ​​platte buik en een slank figuur te hebben. De yogatechniek is zeer eenvoudig. Het bestaat uit werken aan je balans en je uithoudingsvermogen. Daarbij vereist het de samentrekking van de buikspieren gedurende de hele sessie.</p>
         <p>Daarnaast is yoga een zeer populaire training, bekend bij jong en oud en het belangrijkste is dat dit voor de meeste mensen gemakkelijk om te doen is. Het leert je om je ademhaling en je lichaam te beheersen. Wat is dan een betere manier om je gemakkelijk te ontspannen? Het vermindert ook het snacken overdag en het verbetert je concentratie aanzienlijk. Om van deze voordelen te profiteren adviseren wij je om 2 sessies per week uit te voeren. Als je eenmaal begrijpt hoe het werkt, zal je gewichtsverliesproces versnellen.</p>
         <p>Ook zin in Yoga? Loop eens binnen bij één van de volgende yoga studio’s:</p>
-        <ul>
-        <li><a class="bedrijflink" href="../bedrijvengids/yoga-studio-harsa/">Yoga studio Harsa</a></li><li><a class="bedrijflink" href="../bedrijvengids/yoga-studio-susumna/">Yoga-studio Susumna</a></li><li>Centrum voor Yoga en Zwangerschapsbegeleiding Heleen Backus</li><li>Yogacentrum Oost</li><li>Yogastudio Soham Nijmegen</li><li>Yogastudio Loft</li><li>Studio Ganga</li><li>Yoga praktijk Anne Kanters</li><li><a class="bedrijflink" href="../bedrijvengids/yogaschool-ron-van-der-post/">Yogaschool Ron van der Post</a></li><li><a class="bedrijflink" href="../bedrijvengids/anahata-nijmegen/">Anahata Nijmegen</a></li><li>Yogapraktijk Gaia</li>
-        </ul>
+        <ul><li><a class="bedrijflink" href="../bedrijvengids/yoga-studio-harsa/">Yoga studio Harsa</a></li><li><a class="bedrijflink" href="../bedrijvengids/yoga-studio-susumna/">Yoga-studio Susumna</a></li><li>Centrum voor Yoga en Zwangerschapsbegeleiding Heleen Backus</li><li>Yogacentrum Oost</li><li>Yogastudio Soham Nijmegen</li><li>Yogastudio Loft</li><li>Studio Ganga</li><li>Yoga praktijk Anne Kanters</li><li><a class="bedrijflink" href="../bedrijvengids/yogaschool-ron-van-der-post/">Yogaschool Ron van der Post</a></li><li><a class="bedrijflink" href="../bedrijvengids/anahata-nijmegen/">Anahata Nijmegen</a></li><li>Yogapraktijk Gaia</li></ul>
         <p><img alt="Gezond eten in nijmegen" height="480" loading="lazy" src="../assets/uploads/2022/11/gezond-eten-in-nijmegen.webp" width="640"/></p>
         <h2>Moet je om af te vallen ook op dieet?</h2>
         <p>Naast sport is het beheren van je dieet een van de meest effectieve manieren om gewicht te verliezen. De eerste stap is daarom om jezelf ongeveer 30 minuten te geven om te eten. Deze techniek verbetert het verzadigingsgevoel aanzienlijk en vermindert het risico op obesitas of overgewicht. Voordat je aan fysieke oefeningen begint, moet je eerst jouw eetpatroon veranderen. Geef daarom de voorkeur aan de consumptie van peulvruchten, volle granen en groenten. Ga dan verder met pro-biotische voedingsmiddelen, zoals bijvoorbeeld zuurdesembrood of yoghurt. Deze producten bevorderen je spijsvertering, versterken ook je spijsverteringskanaal en ze kunnen een opgeblazen gevoel verminderen.</p>
         <h2>Groente is nodig</h2>
         <p>Voeg veel groenten toe aan je voeding. Ze bevatten niet alleen veel vezels, maar zitten ook boordevol water. Let wel op je zoutinname, want zout zorgt ervoor dat je water vasthoudt, dus is het beter om het gebruik ervan te beperken. Maak er altijd een gewoonte van om jouw maaltijd te proeven voordat je zout toevoegt. Hoewel vezels het transport door de darmen verbeteren, is het essentieel om de te consumeren hoeveelheden per dag in de gaten te houden. We raden aan om niet meer dan 30 gram vezels te gebruiken.</p>
         <p>We hopen dat je na het lezen van dit artikel voldoende mogelijkheden te hebben gezien hoe je op een eenvoudige manier een paar kilo lichter kan worden en je daarmee fitter kan voelen. Heb je een stok achter de deur nodig hebben kan je eens binnenlopen bij een Diëtist of voedingscoach. Deze kunnen je zeker verder helpen.</p>
-        <ul>
-        <li>Happy Mind Happy Body</li><li><a class="bedrijflink" href="../bedrijvengids/voedingswijs/">Voedingswijs</a> kinderdietist en eetcoach</li><li>Voeding- en beweegadvies Inzicht</li><li>Voedingspraktijk De Wijze Keuze</li>
-        </ul>
+        <ul><li>Happy Mind Happy Body</li><li><a class="bedrijflink" href="../bedrijvengids/voedingswijs/">Voedingswijs</a> kinderdietist en eetcoach</li><li>Voeding- en beweegadvies Inzicht</li><li>Voedingspraktijk De Wijze Keuze</li></ul>
         </div>
-        <!-- gidstip --><section class="gidstip"><h2>Sportscholen in Nijmegen</h2><p>Zin om te beginnen? In onze bedrijvengids vind je alle 31 sportscholen in Nijmegen, met openingstijden, kenmerken en een kaart.</p><p><a href="../bedrijvengids-categorie/sportschool/">Bekijk alle 31 sportscholen in Nijmegen</a></p><p class="gidstip__ondernemer">Heb je zelf een sportschool? <a href="../adverteren-bij-nijmegenonline/">Laat je hier uitlichten</a>.</p></section><!-- /gidstip -->
       </article>
 
       <!-- zijbalk -->
@@ -275,13 +273,14 @@
       </div>
 
       <section class="gerelateerd" aria-labelledby="meer-lezen">
-        <h2 id="meer-lezen">Meer over Nijmegen</h2>
+        <h2 id="meer-lezen">Meer uit de gids Sporten en zwemmen in Nijmegen</h2>
         <div class="raster">
-          <article class="kaart"><a href="../haarstyling-tips-schitter-met-een-unieke-look/"><img src="../assets/uploads/2023/08/haarstyling-of-hairstyling-specialisten-in-nijmegen-533x400.webp" alt="Haarstyling tips: Schitter met een unieke look!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Haarstyling tips: Schitter met een unieke look!</h3><p>Als er een speciale gelegenheid op de planning staat, wil je er natuurlijk op je allerbest uitzien. En laten we eerlijk zijn, je kapsel speelt een…</p></div></a></article>
-          <article class="kaart"><a href="../heel-vervelend-maar-hier-kan-jij-de-lekkerste-bruidstaarten-proeven/"><img src="../assets/uploads/2023/03/bruidstaart-nijmegen-533x400.webp" alt="Heel vervelend, maar hier kan jij de lekkerste bruidstaarten proeven!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Heel vervelend, maar hier kan jij de lekkerste bruidstaarten proeven!</h3><p>Een van de hoogtepunten van je bruiloft is het aansnijden van de bruidstaart. Maar hoe kies je de perfecte taart voor jullie speciale dag? Er zijn zoveel…</p></div></a></article>
-          <article class="kaart"><a href="../voor-een-goede-stukadoor-kan-de-muur-niet-glad-genoeg-zijn/"><img src="../assets/uploads/2023/05/muur-glad-maken-door-een-stukadoor-in-nijmegen-533x400.webp" alt="Voor een goede stukadoor kan de muur niet glad genoeg zijn" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Voor een goede stukadoor kan de muur niet glad genoeg zijn</h3><p>Stukadoors zijn onmisbaar voor elke muur en plafond. Het zijn echte ambachtslieden die zorgen voor het afwerken van de wanden en plafonds van huizen en…</p></div></a></article>
-          <article class="kaart"><a href="../oldtimer-of-sportauto-welke-trouwauto-kies-jij/"><img src="../assets/uploads/2023/03/trouwauto-huren-nijmegen-533x400.webp" alt="Oldtimer of sportauto: Welke trouwauto kies jij?" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Oldtimer of sportauto: Welke trouwauto kies jij?</h3><p>Het ophalen van jouw bruid op de grote dag is een belangrijk moment. Het moment waarop jullie elkaar voor het eerst zien en het begin van een bijzondere…</p></div></a></article>
+          <article class="kaart"><a href="../de-beste-dansscholen-in-nijmegen/"><img src="../assets/uploads/2022/12/beste-dansschool-nijmegen-533x400.webp" alt="De beste dansscholen in Nijmegen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>De beste dansscholen in Nijmegen</h3><p>Dansen is weer helemaal hip. Jongeren, dertigers, ouderen en koppels: steeds meer mensen gaan op dansles. Het is gezellig, uitdagend en ook nog eens…</p></div></a></article>
+          <article class="kaart"><a href="../over-het-water-nijmegen-verkennen-zo-doe-je-dat/"><img src="../assets/uploads/2022/12/suppen-in-nijmegen-533x400.webp" alt="Over het water Nijmegen verkennen? Zo doe je dat!" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>Over het water Nijmegen verkennen? Zo doe je dat!</h3><p>Of je nu met het gezin een dagje het water op gaat, een (bedrijfs)uitje zou willen organiseren of ermee op vakantie gaan. Er zijn diverse manieren om het…</p></div></a></article>
+          <article class="kaart"><a href="../7x-de-beste-warming-up-oefeningen/"><img src="../assets/uploads/2022/12/stretchen-in-nijmegen-533x400.webp" alt="7x De Beste Warming-Up Oefeningen" loading="lazy" width="533" height="400"><div class="kaart__tekst"><h3>7x De Beste Warming-Up Oefeningen</h3><p>Als je wilt gaan sporten dan kun je dit niet meteen doen met een niet opgewarmd lichaam met koude spieren. Warm eerst op en ga dan pas vol gas! Opwarmen…</p></div></a></article>
+          <article class="kaart"><a href="../blessures-voorkomen-tijdens-de-voorbereiding-op-de-nijmeegse-vierdaagse-7-slimme-tips/"><img src="../assets/uploads/2023/01/nijmegen-vierdaagse-feest.webp" alt="Blessures voorkomen tijdens de voorbereiding op de Nijmeegse Vierdaagse: 7 slimme tips" loading="lazy"><div class="kaart__tekst"><h3>Blessures voorkomen tijdens de voorbereiding op de Nijmeegse Vierdaagse: 7 slimme tips</h3><p>De Nijmeegse Vierdaagse is voor duizenden wandelaars hét hoogtepunt van het jaar. Vier dagen lang, tientallen kilometers per dag: het vraagt veel van je…</p></div></a></article>
         </div>
+        <p class="gids-verder"><a href="../thema/sporten-in-nijmegen/">Bekijk de hele gids Sporten en zwemmen in Nijmegen</a></p>
       </section>
     </div>
   </main>
@@ -349,7 +348,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/stomerijen-in-nijmegen/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/uploads/2026/11/stomerij-kledingrek.webp">
-  <link rel="stylesheet" href="../assets/css/site.css?v=37">
+  <link rel="stylesheet" href="../assets/css/site.css?v=38">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../partners/slider.css?v=5">
@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -148,21 +156,15 @@
         <div class="inhoud-tekst">
         <p><strong>Een pak voor een bruiloft, een winterjas of een vlek die er niet uit wil: daar is een stomerij voor. In Nijmegen zitten nog een aantal stomerijen en wasserijen, verspreid over de stad. Hier vind je ze, plus adressen voor kledingreparatie.</strong></p>
         <h2>Stomerijen en wasserijen</h2>
-        <ul>
-        <li><strong>Stomerij en wasserij Swagemakers / City Wash</strong>, Van Peltlaan 190.</li><li><strong>Quick</strong>, In de Betouwstraat 29 in de binnenstad.</li><li><strong>De Wit Wasserij</strong>, Hertogstraat 5.</li><li><strong>Karreman Wasserij</strong>, St. Jacobslaan 430.</li><li><strong>Stomerij-Wasserij de Waal</strong>, Oude Graafseweg 11A.</li><li><strong>Textielreiniging Top Clean</strong>, Binderskampweg 29.</li>
-        </ul>
+        <ul><li><strong>Stomerij en wasserij Swagemakers / City Wash</strong>, Van Peltlaan 190.</li><li><strong>Quick</strong>, In de Betouwstraat 29 in de binnenstad.</li><li><strong>De Wit Wasserij</strong>, Hertogstraat 5.</li><li><strong>Karreman Wasserij</strong>, St. Jacobslaan 430.</li><li><strong>Stomerij-Wasserij de Waal</strong>, Oude Graafseweg 11A.</li><li><strong>Textielreiniging Top Clean</strong>, Binderskampweg 29.</li></ul>
         <figure><img alt="Kleding in plastic hoezen aan een rek bij een stomerij" height="640" loading="lazy" src="../assets/uploads/2026/11/stomerij-kledingrek.webp" width="960"/><figcaption>Gestoomde kleding hangt in hoezen klaar om op te halen. Foto: Simon Law from Montréal, QC, Canada, <a href="https://commons.wikimedia.org/wiki/File:Dry_clean_rack.jpg" rel="noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Wat kun je laten stomen?</h2>
         <p>Bij een stomerij worden kleren gereinigd zonder water. Dat is goed voor stoffen die niet in de wasmachine kunnen, zoals:</p>
-        <ul>
-        <li>pakken, colberts en mantels;</li><li>wollen en zijden kleding;</li><li>trouwjurken en avondkleding;</li><li>gordijnen, dekbedden en kussens (vraag vooraf of dat kan).</li>
-        </ul>
+        <ul><li>pakken, colberts en mantels;</li><li>wollen en zijden kleding;</li><li>trouwjurken en avondkleding;</li><li>gordijnen, dekbedden en kussens (vraag vooraf of dat kan).</li></ul>
         <p>Kijk naar het label: een cirkel met een P of F betekent dat je het kledingstuk kunt laten stomen.</p>
         <h2>Kleding laten repareren</h2>
         <p>Een rits vervangen, een broek inkorten of een jas laten innemen? Dan kun je naar een kledingreparatie:</p>
-        <ul>
-        <li><strong>Pompo</strong>, Van Broeckhuysenstraat 8.</li><li><strong>Nijmegen Kledingreparatie</strong>, Plein 1944 29.</li>
-        </ul>
+        <ul><li><strong>Pompo</strong>, Van Broeckhuysenstraat 8.</li><li><strong>Nijmegen Kledingreparatie</strong>, Plein 1944 29.</li></ul>
         <figure><img alt="Gevels in de Hertogstraat in Nijmegen" height="723" loading="lazy" src="../assets/uploads/2026/11/hertogstraat-nijmegen-gevels.webp" width="960"/><figcaption>De Hertogstraat, waar De Wit Wasserij zit. Foto: ChevyVanDude, <a href="https://commons.wikimedia.org/wiki/File:Hertogstraat_Nijmegen_unness.JPG" rel="noopener" target="_blank">CC BY 3.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Strijken laten doen</h2>
         <p>Geen zin in strijken? Er zijn strijkservices die je was ophalen en gestreken terugbrengen, zoals Strijkservice-Online. Ook veel wasserijen strijken overhemden.</p>
@@ -309,7 +311,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");

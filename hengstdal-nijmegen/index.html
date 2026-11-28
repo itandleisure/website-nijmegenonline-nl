@@ -63,14 +63,14 @@
         <li><a href="../kom-in-contact/">Kom in contact</a></li>
         <li><a href="../adverteren-bij-nijmegenonline/">Adverteren</a></li>
         <li><a href="../vacatures/">Vacatures</a></li>
-        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de">DE</a></li>
+        <li class="bovenbalk__taal" aria-label="Taal / Language / Sprache"><a href="../" hreflang="nl" lang="nl" data-taal="nl">NL</a><a href="../en/" hreflang="en" lang="en" data-taal="en">EN</a><a href="../de/" hreflang="de" lang="de" data-taal="de">DE</a></li>
       </ul>
     </div>
   </div>
   <header class="sitekop">
     <div class="hoofdbalk">
       <div class="container kop">
-        <a class="logo" href="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
+        <a class="logo" href="../" data-basis="../"><img src="../assets/img/logo-nijmegenonline.svg" alt="NijmegenOnline" width="378" height="104"></a>
         <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
           <ul>
             <li class="hoofdmenu__home"><a href="../">Home</a></li>
@@ -92,8 +92,8 @@
           <button class="taalkeuze__knop" type="button" aria-expanded="false" aria-controls="taalmenu" aria-label="Taal kiezen / Choose language / Sprache wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="taalkeuze__code">NL</span></button>
           <ul class="taalkeuze__lijst" id="taalmenu" hidden>
             <li><a href="../" hreflang="nl" lang="nl" data-taal="nl"><b>NL</b> Nederlands</a></li>
-            <li><a href="../things-to-do-in-nijmegen/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
-            <li><a href="../nimwegen-tipps-fuer-deutsche-besucher/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
+            <li><a href="../en/" hreflang="en" lang="en" data-taal="en"><b>EN</b> English</a></li>
+            <li><a href="../de/" hreflang="de" lang="de" data-taal="de"><b>DE</b> Deutsch</a></li>
           </ul>
         </div>
         <button class="kop__knop kop__menuknop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="dicht" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -125,7 +125,15 @@
       });
       document.addEventListener("click", function (e) { if (!taallijst.hidden && !taallijst.contains(e.target)) taalmenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !taallijst.hidden) { taalmenu(false); taalknop.focus(); } });
-      var basis = new URL(document.querySelector(".logo").href).pathname;
+      var logo = document.querySelector(".logo"), basisUrl = new URL(logo.getAttribute("data-basis") || logo.href, location.href).href;
+      var basis = new URL(basisUrl).pathname;
+      /* Taalkeuze: heeft de pagina een vertaling (link rel="alternate" hreflang), dan wijst NL/EN/DE daarheen, anders naar /, /en/ of /de/ */
+      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+        var t = l.getAttribute("hreflang");
+        if (!/^(nl|en|de)$/.test(t)) return;
+        var doel = basisUrl + new URL(l.href).pathname.replace(/^\//, "");
+        document.querySelectorAll('.taalkeuze a[data-taal="' + t + '"], .bovenbalk__taal a[data-taal="' + t + '"]').forEach(function (a) { a.href = doel; });
+      });
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       menu.querySelectorAll("a").forEach(function (a) {
         var paden = (a.getAttribute("data-paden") || "").split(" ").filter(Boolean);
@@ -150,22 +158,16 @@
         <h2>Waar ligt Hengstdal?</h2>
         <p>Hengstdal grenst in het westen aan de Groesbeekseweg, met aan de overkant de Indische Buurt. In het zuiden vormt de Postweg de grens met Kwakkenberg. In het noorden liggen Altrade en Hunnerberg, gescheiden door de Koolemans Beynenstraat, de Van 't Santstraat en de Hengstdalseweg. In het oosten grenst de wijk aan het vroegere Ubbergen. Lees meer over het hele stadsdeel bij <a href="../nijmegen-oost/">Nijmegen-Oost</a>.</p>
         <h2>Hengstdal in cijfers</h2>
-        <ul>
-        <li><strong>Inwoners:</strong> 6.710 (1 januari 2023)</li><li><strong>Woningen:</strong> 3.582</li><li><strong>Gemiddelde WOZ-waarde:</strong> €394.000 (2023)</li><li><strong>Postcode:</strong> 6523</li>
-        </ul>
+        <ul><li><strong>Inwoners:</strong> 6.710 (1 januari 2023)</li><li><strong>Woningen:</strong> 3.582</li><li><strong>Gemiddelde WOZ-waarde:</strong> €394.000 (2023)</li><li><strong>Postcode:</strong> 6523</li></ul>
         <figure><img alt="Het Limospark in Hengstdal met de Koningstoren" height="638" loading="lazy" src="../assets/uploads/2026/11/limospark-koningstoren.webp" width="960"/><figcaption>Het Limospark, met de Koningstoren op de achtergrond. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Limospark%2C_Limoslaan%2C_Hengstdal%2C_Nijmegen_met_de_Koningstoren_op_de_achtergrond.jpg" rel="noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Geschiedenis</h2>
         <p>De wijk werd vooral gebouwd tussen de jaren twintig en vijftig. Waar de naam vandaan komt, weet niemand zeker. Lang werd gedacht aan een familie Hengst, maar namen als Hinsdael en Hynxtberch kwamen al in de vijftiende eeuw voor.</p>
         <p>Veel ouder is wat er onder de grond zit. In de Romeinse tijd lag in het hart van het huidige Rode Dorp het forum van de stad: een marktplein van 166 bij 137 meter. Op het plein stond een keizerzuil. Een nieuwe versie daarvan staat sinds 2011 weer op de oorspronkelijke plek, in de Eikstraat.</p>
         <h2>De vijf buurten</h2>
-        <ul>
-        <li><strong>Het noordwestelijke deel</strong>: gevarieerd, met veel bedrijvigheid en veel (oud-)studenten.</li><li><strong>Het Rode Dorp</strong>: een oude volksbuurt, genoemd naar de rode dakpannen. In de jaren negentig werd de buurt grotendeels gesloopt en opnieuw gebouwd, waarbij de oude pannen zoveel mogelijk zijn hergebruikt. De Bergansiusstraat heeft het oudste woningcomplex van de wijk.</li><li><strong>De Spoorbuurt</strong>: kleine straatjes en kleine huurwoningen, ten zuiden van de Van 't Santstraat.</li><li><strong>De Bomenbuurt</strong>: in het zuidoosten, een mix van flats en laagbouw.</li><li><strong>Limos</strong>: rond 2000 gebouwd op de plek van de Krayenhoffkazerne, de Snijderskazerne en de Prins Hendrikkazerne, met 311 woningen en het Limospark.</li>
-        </ul>
+        <ul><li><strong>Het noordwestelijke deel</strong>: gevarieerd, met veel bedrijvigheid en veel (oud-)studenten.</li><li><strong>Het Rode Dorp</strong>: een oude volksbuurt, genoemd naar de rode dakpannen. In de jaren negentig werd de buurt grotendeels gesloopt en opnieuw gebouwd, waarbij de oude pannen zoveel mogelijk zijn hergebruikt. De Bergansiusstraat heeft het oudste woningcomplex van de wijk.</li><li><strong>De Spoorbuurt</strong>: kleine straatjes en kleine huurwoningen, ten zuiden van de Van 't Santstraat.</li><li><strong>De Bomenbuurt</strong>: in het zuidoosten, een mix van flats en laagbouw.</li><li><strong>Limos</strong>: rond 2000 gebouwd op de plek van de Krayenhoffkazerne, de Snijderskazerne en de Prins Hendrikkazerne, met 311 woningen en het Limospark.</li></ul>
         <figure><img alt="Huizen met art-nouveau-details aan de Bergansiusstraat" height="638" loading="lazy" src="../assets/uploads/2026/11/bergansiusstraat-hengstdal.webp" width="960"/><figcaption>Woningen uit 1909 aan de Bergansiusstraat, het oudste complex van Hengstdal. Foto: Roger Veringmeier, <a href="https://commons.wikimedia.org/wiki/File:Bergansiusstraat._Woningen_met_Art_Nouveau_elementen_uit_1909._Nijmegen._Hengstdal.jpg" rel="noopener" target="_blank">CC BY 3.0</a>, via Wikimedia Commons</figcaption></figure>
         <h2>Wat je er ziet</h2>
-        <ul>
-        <li><strong>Pegasus</strong>: een beeld van het gevleugelde paard, in 1965 gemaakt door Ed van Teeseling, op de hoek van de Berg en Dalseweg en de Hengstdalseweg. Een knipoog naar de naam van de wijk.</li><li><strong>De Koningstoren</strong>: de toren van de Christus Koningkerk (1933-1993). Bij de sloop van de kerk bleef de toren staan en kreeg hij een nieuwe spits.</li><li><strong>De Joodse begraafplaats</strong> uit 1915, aan de Postweg en de Kwakkenbergweg. De aula en de beheerderswoning zijn uit 1921 en ontworpen door Oscar Leeuw.</li><li><strong>De keizerzuil</strong> in de Eikstraat.</li>
-        </ul>
+        <ul><li><strong>Pegasus</strong>: een beeld van het gevleugelde paard, in 1965 gemaakt door Ed van Teeseling, op de hoek van de Berg en Dalseweg en de Hengstdalseweg. Een knipoog naar de naam van de wijk.</li><li><strong>De Koningstoren</strong>: de toren van de Christus Koningkerk (1933-1993). Bij de sloop van de kerk bleef de toren staan en kreeg hij een nieuwe spits.</li><li><strong>De Joodse begraafplaats</strong> uit 1915, aan de Postweg en de Kwakkenbergweg. De aula en de beheerderswoning zijn uit 1921 en ontworpen door Oscar Leeuw.</li><li><strong>De keizerzuil</strong> in de Eikstraat.</li></ul>
         <h2>Veelgestelde vragen over Hengstdal</h2>
         <h3>Bij welk stadsdeel hoort Hengstdal?</h3>
         <p>Bij Nijmegen-Oost.</p>
@@ -309,7 +311,7 @@
   <script>
     /* Onderbalk: knop van het onderdeel waar je bent oplichten. Service worker (sw.js) aanmelden: sneller laden en offline lezen. */
     (function () {
-      var logo = document.querySelector(".logo"), basis = new URL(logo ? logo.href : "../", location.href).pathname;
+      var logo = document.querySelector(".logo"), basis = new URL(logo ? (logo.getAttribute("data-basis") || logo.href) : "../", location.href).pathname;
       var pad = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : "";
       document.querySelectorAll(".onderbalk a").forEach(function (a) {
         var paden = a.getAttribute("data-paden").split(" ");
