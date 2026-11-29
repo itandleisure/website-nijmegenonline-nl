@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       alleen:
-        description: "Alleen deze onderdelen meten: gsc, zoekwoorden, ai, bing, clarity (leeg = alles)"
+        description: "Alleen deze onderdelen meten: gsc, zoekwoorden, ai, bing, clarity, apparaten (leeg = alles)"
         type: string
         default: ""
 

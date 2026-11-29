@@ -15,13 +15,17 @@ Elke run (wekelijks, zie .github/workflows/statistiek.yml) voegt een meetpunt to
 5. Microsoft Clarity: per dag het aantal sessies (echte bezoekers en bots apart), scrolldiepte, actieve tijd,
    dead/rage clicks en de meest bezochte pagina's. Clarity geeft maar 1 tot 3 dagen terug per opvraging, dus dit
    draait dagelijks (.github/workflows/clarity.yml). Overgeslagen als CLARITY_API_TOKEN ontbreekt.
+6. Google Analytics (GA4): bezoek per apparaat (mobiel, desktop, tablet). Per week de sessies (16 weken terug)
+   en over de laatste 28 dagen per apparaat: sessies, betrokkenheid, tijd, pagina's per bezoek, kliks naar
+   bedrijven en partners, en de meest bezochte pagina's. Met het serviceaccount uit GA_SERVICE_ACCOUNT_JSON of
+   GSC_SERVICE_ACCOUNT_JSON (rol Lezer op de property, net als voor tools/klantrapport.py).
 
 Alles staat in statistiek/data.json, versleuteld met AES-GCM (sleutel via PBKDF2 uit STATISTIEK_WACHTWOORD).
 De repo is openbaar, dus zonder wachtwoord is er niets te lezen; de pagina ontsleutelt in de browser.
 
 Omgeving: STATISTIEK_WACHTWOORD (verplicht), DATAFORSEO_LOGIN + DATAFORSEO_PASSWORD, GSC_SERVICE_ACCOUNT_JSON,
 BING_WEBMASTER_API_KEY, CLARITY_API_TOKEN.
-Gebruik: python tools/statistiek.py [--alleen gsc,zoekwoorden,ai,bing,clarity] [--ai-forceren]
+Gebruik: python tools/statistiek.py [--alleen gsc,zoekwoorden,ai,bing,clarity,apparaten] [--ai-forceren]
 """
 import base64
 import collections
@@ -412,6 +416,79 @@ def clarity_meten():
     return meting
 
 
+# ---------- Google Analytics: apparaten ----------
+
+GA4_PROPERTY = os.environ.get("GA4_PROPERTY_ID", "337370292")
+BEDRIJF_EVENTS = ["bedrijf_klik"]  # website, telefoon, route enz. op een bedrijfspagina (zie klantrapport.py)
+
+
+def apparaten_meten():
+    info = os.environ.get("GA_SERVICE_ACCOUNT_JSON") or os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
+    if not info:
+        print("Apparaten overgeslagen: GA_SERVICE_ACCOUNT_JSON ontbreekt")
+        return None
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    if "{" not in info:
+        try:
+            info = base64.b64decode(info.strip()).decode()
+        except ValueError:
+            pass
+    cred = service_account.Credentials.from_service_account_info(
+        json.loads(info[info.find("{"):info.rfind("}") + 1]),
+        scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+    cred.refresh(Request())
+    api = "https://analyticsdata.googleapis.com/v1beta/properties/%s:runReport" % GA4_PROPERTY
+
+    def vraag(van, tot, dimensies, metrieken, filter=None, limiet=10000, sorteer=None):
+        body = {"dateRanges": [{"startDate": van.isoformat(), "endDate": tot.isoformat()}],
+                "dimensions": [{"name": d} for d in dimensies], "metrics": [{"name": m} for m in metrieken],
+                "limit": limiet}
+        if filter:
+            body["dimensionFilter"] = filter
+        if sorteer:
+            body["orderBys"] = [{"metric": {"metricName": sorteer}, "desc": True}]
+        r = requests.post(api, headers={"Authorization": "Bearer " + cred.token}, json=body, timeout=120)
+        r.raise_for_status()
+        return [([v["value"] for v in rij["dimensionValues"]], [float(v["value"]) for v in rij["metricValues"]])
+                for rij in r.json().get("rows", [])]
+
+    gisteren = VANDAAG - datetime.timedelta(days=1)
+    # Per week (maandag als begin), 16 volle weken terug
+    begin = gisteren - datetime.timedelta(days=gisteren.weekday() + 7 * 15)
+    weken = collections.OrderedDict()
+    for (dag, apparaat), (sessies,) in sorted(vraag(begin, gisteren, ["date", "deviceCategory"], ["sessions"])):
+        d = datetime.date(int(dag[:4]), int(dag[4:6]), int(dag[6:]))
+        maandag = (d - datetime.timedelta(days=d.weekday())).isoformat()
+        w = weken.setdefault(maandag, {"week": maandag})
+        w[apparaat] = w.get(apparaat, 0) + int(sessies)
+
+    # Laatste 28 dagen: wie doet wat
+    van = gisteren - datetime.timedelta(days=27)
+    per = {}
+    for (apparaat,), m in vraag(van, gisteren, ["deviceCategory"], [
+            "sessions", "totalUsers", "engagementRate", "averageSessionDuration", "screenPageViewsPerSession"]):
+        per[apparaat] = {"sessies": int(m[0]), "gebruikers": int(m[1]), "betrokken": round(m[2] * 100, 1),
+                         "duur": round(m[3]), "paginas_per_sessie": round(m[4], 2)}
+    events = {"partner_vertoning": "partner_vertoningen", "partner_klik": "partner_kliks"}
+    events.update({e: "bedrijf_kliks" for e in BEDRIJF_EVENTS})
+    for (apparaat, naam), (aantal,) in vraag(van, gisteren, ["deviceCategory", "eventName"], ["eventCount"], filter={
+            "filter": {"fieldName": "eventName", "inListFilter": {"values": list(events)}}}):
+        if apparaat in per:
+            sleutel = events[naam]
+            per[apparaat][sleutel] = per[apparaat].get(sleutel, 0) + int(aantal)
+    for apparaat in per:
+        top = vraag(van, gisteren, ["pagePath"], ["screenPageViews"], limiet=10, sorteer="screenPageViews",
+                    filter={"filter": {"fieldName": "deviceCategory", "stringFilter": {"value": apparaat}}})
+        per[apparaat]["paginas"] = [{"naam": d[0], "weergaven": int(m[0])} for d, m in top]
+
+    totaal = sum(a["sessies"] for a in per.values()) or 1
+    print("Apparaten (28 dagen): " + ", ".join("%s %d%%" % (a, round(100 * v["sessies"] / totaal))
+                                                for a, v in sorted(per.items(), key=lambda x: -x[1]["sessies"])))
+    return {"bijgewerkt": VANDAAG.isoformat(), "van": van.isoformat(), "tot": gisteren.isoformat(),
+            "weken": list(weken.values()), "per_apparaat": per}
+
+
 # ---------- Search Console ----------
 
 def gsc_meten():
@@ -478,7 +555,7 @@ def main():
     wachtwoord = os.environ.get("STATISTIEK_WACHTWOORD")
     if not wachtwoord:
         sys.exit("STATISTIEK_WACHTWOORD ontbreekt")
-    alleen = set(sys.argv[sys.argv.index("--alleen") + 1].split(",")) if "--alleen" in sys.argv else {"gsc", "zoekwoorden", "ai", "bing", "clarity"}
+    alleen = set(sys.argv[sys.argv.index("--alleen") + 1].split(",")) if "--alleen" in sys.argv else {"gsc", "zoekwoorden", "ai", "bing", "clarity", "apparaten"}
     gegevens = openen(wachtwoord)
 
     if "gsc" in alleen:
@@ -496,6 +573,14 @@ def main():
                 gegevens["bing"] = bing
         except Exception as e:
             print("Bing mislukt: %s" % e, file=sys.stderr)
+
+    if "apparaten" in alleen:
+        try:
+            apparaten = apparaten_meten()
+            if apparaten:
+                gegevens["apparaten"] = apparaten
+        except Exception as e:
+            print("Apparaten (Google Analytics) mislukt: %s" % e, file=sys.stderr)
 
     if "clarity" in alleen:
         try:
