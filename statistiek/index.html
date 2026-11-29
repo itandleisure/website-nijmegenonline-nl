@@ -103,6 +103,10 @@
     <p class="uitleg">Uit Bing Webmaster Tools: vertoningen en klikken in Bing per week. Bing is ook de zoekmachine achter Copilot en ChatGPT-zoeken, dus deze cijfers zeggen iets over de zichtbaarheid daar.</p>
     <div id="bing"></div>
 
+    <h2>Mobiel, desktop of tablet</h2>
+    <p class="uitleg">Uit Google Analytics, elke maandag bijgewerkt: op welk apparaat bezoekers kijken en wat ze daar doen, over de laatste 28 dagen. "Betrokken" is het deel van de bezoeken dat langer dan 10 seconden duurde, meer dan één pagina bekeek of iets deed. Kliks naar bedrijven zijn kliks op website, telefoon, route en dergelijke op een bedrijfspagina. Daaronder dezelfde verdeling uit Clarity, als controle.</p>
+    <div id="apparaten"></div>
+
     <h2>Hoe bezoekers de site gebruiken</h2>
     <p class="uitleg">Uit Microsoft Clarity, elke nacht bijgewerkt: hoeveel echte bezoekers er per dag waren (bots tellen apart), hoe ver ze scrollen, hoe lang ze actief lezen en op welke pagina's ze komen. "Dead clicks" zijn klikken op iets dat niet reageert; "rage clicks" zijn snelle herhaalde klikken uit frustratie.</p>
     <div id="clarity"></div>
@@ -319,6 +323,7 @@
       $("tegels").innerHTML = t;
       tekenGsc(weken);
       tekenBing();
+      tekenApparaten();
       tekenClarity();
       tekenZoekwoorden(zw);
       tekenAi(ai);
@@ -373,6 +378,62 @@
       };
       tabel($("t-bq"), kol("Zoekwoord"), D.bing.zoekwoorden);
       tabel($("t-bp"), kol("Pagina", true), D.bing.paginas);
+    }
+
+    var APPARAAT = { mobile: "Mobiel", desktop: "Desktop", tablet: "Tablet", "smart tv": "Smart-tv",
+                     Mobile: "Mobiel", PC: "Desktop", Tablet: "Tablet", Other: "Overig" };
+    function apparaatNaam(k) { return APPARAAT[k] || k; }
+    function pct(n, tot) { return tot ? Math.round(1000 * n / tot) / 10 : 0; }
+
+    function tekenApparaten() {
+      var el = $("apparaten"), A = D.apparaten, h = "";
+      // Clarity: som van de dagelijkse metingen over de laatste 28 dagen
+      var cl = (D.clarity || []).slice(-28), csom = {};
+      cl.forEach(function (m) { Object.keys(m.apparaten || {}).forEach(function (k) { var n = apparaatNaam(k); csom[n] = (csom[n] || 0) + m.apparaten[k]; }); });
+      var ctot = Object.keys(csom).reduce(function (s, k) { return s + csom[k]; }, 0);
+      var clarityRegel = ctot ? '<p class="uitleg">Clarity, ' + cl.length + " dagen tot " + datumFmt.format(d(cl[cl.length - 1].datum)) + ": " +
+        Object.keys(csom).sort(function (a, b) { return csom[b] - csom[a]; }).map(function (k) { return esc(k) + " " + fmt.format(pct(csom[k], ctot)) + "% (" + fmt.format(csom[k]) + ")"; }).join(", ") + ".</p>" : "";
+
+      if (!A || !A.per_apparaat) {
+        el.innerHTML = '<div class="melding">De verdeling uit Google Analytics verschijnt na de eerstvolgende maandagmeting.</div>' + clarityRegel;
+        return;
+      }
+      var per = A.per_apparaat, sleutels = Object.keys(per).sort(function (a, b) { return per[b].sessies - per[a].sessies; });
+      var tot = sleutels.reduce(function (s, k) { return s + per[k].sessies; }, 0);
+      h += '<div class="tegels">' + sleutels.map(function (k) {
+        return tegel(apparaatNaam(k), fmt.format(pct(per[k].sessies, tot)) + "%", fmt.format(per[k].sessies) + " bezoeken, " + datumFmt.format(d(A.van)) + " – " + datumFmt.format(d(A.tot)));
+      }).join("") + "</div>";
+      h += '<div class="rij2"><div class="kaart"><h3>Aandeel mobiel per week</h3><div class="grafiek" id="g-mobiel"></div></div>' +
+           '<div class="kaart"><h3>Bezoeken per week op desktop</h3><div class="grafiek" id="g-desktop"></div></div></div>';
+      h += '<div class="kaart"><h3>Wie doet wat, laatste 28 dagen</h3><div id="t-app"></div></div>';
+      h += '<div class="rij2">' + sleutels.slice(0, 2).map(function (k) { return '<div class="kaart"><h3>Meest bekeken op ' + esc(apparaatNaam(k).toLowerCase()) + '</h3><div id="t-app-' + k.replace(/\W/g, "") + '"></div></div>'; }).join("") + "</div>";
+      el.innerHTML = h + clarityRegel;
+
+      var weken = (A.weken || []).filter(function (w, i, a) { return i < a.length - 1 || (d(A.tot) - d(w.week)) / 864e5 >= 6; });
+      var som = function (w) { return Object.keys(w).reduce(function (s, k) { return k === "week" ? s : s + w[k]; }, 0); };
+      var lab = function (p) { return "week van " + kortFmt.format(d(p.x)); };
+      grafiek($("g-mobiel"), weken.map(function (w) { return { x: w.week, y: pct(w.mobile || 0, som(w)) }; }), { min: 0, label: lab, titel: "Aandeel mobiel per week", waarde: function (v) { return fmt.format(v) + "%"; } });
+      grafiek($("g-desktop"), weken.map(function (w) { return { x: w.week, y: w.desktop || 0 }; }), { min: 0, label: lab, titel: "Bezoeken per week op desktop" });
+
+      var rijen = sleutels.map(function (k) { return Object.assign({ naam: apparaatNaam(k), aandeel: pct(per[k].sessies, tot) }, per[k]); });
+      var getal = function (v) { return v != null ? fmt.format(v) : "–"; };
+      tabel($("t-app"), [
+        { kop: "Apparaat", veld: "naam" },
+        { kop: "Bezoeken", veld: "sessies", n: true, html: function (r) { return getal(r.sessies); } },
+        { kop: "Aandeel", veld: "aandeel", n: true, html: function (r) { return fmt.format(r.aandeel) + "%"; } },
+        { kop: "Betrokken", veld: "betrokken", n: true, html: function (r) { return getal(r.betrokken) + "%"; } },
+        { kop: "Gem. duur", veld: "duur", n: true, html: function (r) { return getal(r.duur) + " s"; } },
+        { kop: "Pagina's per bezoek", veld: "paginas_per_sessie", n: true, html: function (r) { return getal(r.paginas_per_sessie); } },
+        { kop: "Partnervertoningen", veld: "partner_vertoningen", n: true, html: function (r) { return getal(r.partner_vertoningen || 0); } },
+        { kop: "Partnerkliks", veld: "partner_kliks", n: true, html: function (r) { return getal(r.partner_kliks || 0); } },
+        { kop: "Kliks naar bedrijven", veld: "bedrijf_kliks", n: true, html: function (r) { return getal(r.bedrijf_kliks || 0); } },
+      ], rijen);
+      sleutels.slice(0, 2).forEach(function (k) {
+        tabel($("t-app-" + k.replace(/\W/g, "")), [
+          { kop: "Pagina", veld: "naam", html: function (r) { return '<a href="https://www.nijmegenonline.nl' + esc(r.naam) + '" target="_blank" rel="noopener">' + esc(r.naam.length > 50 ? r.naam.slice(0, 48) + "…" : r.naam) + "</a>"; } },
+          { kop: "Weergaven", veld: "weergaven", n: true, html: function (r) { return fmt.format(r.weergaven); } },
+        ], per[k].paginas || []);
+      });
     }
 
     function tekenClarity() {
