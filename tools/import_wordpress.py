@@ -859,6 +859,7 @@ def main(bron):
             "rubriek": rub, "img": featured(p), "samenvatting": samenvatting(p["content"]["rendered"]),
             "verkeer": int(r["verkeer"]) if r and r["verkeer"] else 0, "cats": p["categories"],
             "taal": p.get("taal", "nl"),
+            "foto_achteraan": bool(p.get("foto_achteraan")),
         }
         a["html"] = schoon(p["content"]["rendered"], slugs, "../", rub == "partnerbijdragen", a["titel"])
         eigen = ROOT / "data" / "samengevoegd" / ("%s.html" % p["slug"])
@@ -890,7 +891,8 @@ def main(bron):
             pad, alt = EIGEN_FOTO[a["slug"]]
             a["img"] = {"src": SITE + pad, "w": 1400, "h": 350, "alt": alt}
     gebruikt = set()
-    for a in sorted(artikelen, key=lambda a: -a["verkeer"]):
+    # "foto_achteraan" (data/nieuwe-artikelen): dit artikel kiest als laatste, zodat het geen foto van een ander artikel afpakt.
+    for a in sorted(artikelen, key=lambda a: (a["foto_achteraan"], -a["verkeer"])):
         if a["img"] and a["img"]["src"] not in gebruikt:
             gebruikt.add(a["img"]["src"])
             continue
