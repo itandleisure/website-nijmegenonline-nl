@@ -187,8 +187,9 @@ Claude herschrijft het net als een mail, daarna gaat het verder vanaf stap 3 hie
 1. De redactie stuurt een ingezonden mail door naar **nieuws@nijmegenonline.nl** (Vimexx).
 2. Elke 15 minuten haalt GitHub die mails op (`.github/workflows/nieuws-ophalen.yml`, `tools/nieuws_ophalen.py`):
    tekst (ook uit pdf- en Word-bijlagen) en foto's gaan naar het Google Apps Script.
-3. Het script zet het bericht in het tabblad Nieuws, laat Claude het in eigen woorden schrijven (titel, intro,
-   samenvatting, fotobijschrift) en mailt de redactie de knop "Bekijken en beoordelen".
+3. Het script zet het bericht in het tabblad Nieuws, laat Claude het in eigen woorden schrijven (titel, SEO-titel, intro,
+   samenvatting, fotobijschrift) en zet het meteen op Akkoord als het door de automatische controle komt (zie
+   Automatisch plaatsen). Anders mailt het de redactie de knop "Bekijken en beoordelen".
 4. Na "Opslaan en publiceren" zet de uurlijkse taak (`tools/aanmeldingen.py`) het op de site en krijgt de inzender
    een mail met de link.
 
@@ -246,6 +247,32 @@ Eenmalig instellen:
 2. Kies de functie `installeer` en klik Uitvoeren (toestemming geven).
 3. Implementeren > Nieuwe implementatie > Web-app, uitvoeren als: ik, toegang: iedereen.
 4. Zet de /exec-URL in `GOOGLE_FORM_URL` in `tools/paginas.py`, draai `python tools/paginas.py && python tools/build.py`, commit en push.
+
+### Automatisch plaatsen (nieuws en evenementen)
+
+Besluit Frans (29-11-2026): persberichten en evenementen komen zonder redacteur online. Dat geldt voor `/nieuws-insturen/`,
+`/evenement-aanmelden/` en mails aan nieuws@ (ook "Agenda: …"). Claude schrijft de tekst (nieuws ook een SEO-titel van
+hooguit 60 tekens, evenementen uit een mail ook de rubriek, toegang en prijs) en zegt meteen of het zonder redacteur mag
+(`KEURING` in `Code.gs`). Daar komen vaste regels overheen (`regelcontrole`): genoeg tekst, een geldige datum binnen een jaar
+en niet voorbij, een locatie, geen titel in hoofdletters, niet te veel links, niet al eerder ingestuurd (60 dagen) en hooguit
+3 automatische plaatsingen per e-mailadres per etmaal.
+
+- **Alles in orde**: de status wordt meteen Akkoord, dus het staat binnen het uur op de site en de inzender krijgt de mail
+  met de link. Past de foto niet (alleen een logo, een flyer vol tekst), dan komt er een archieffoto en staat de foto in
+  de kolom Controle.
+- **Twijfel** (reclame, embargo, buiten de regio, datum voorbij, dubbel, Claude onbereikbaar): de redactie krijgt de
+  gewone mail "Goedkeuren: …" met de reden bovenaan.
+- **Duidelijke spam** via een formulier: status Spam, geen mail. Doorgestuurde mails van de redactie worden nooit spam.
+- **Dagoverzicht** om 18 uur (alleen als er iets was): wat automatisch is geplaatst, met per regel **Offline halen**, en
+  wat als spam is herkend, met **Toch bekijken**. Offline halen zet de status op "Offline halen"; het uurlijkse
+  `tools/aanmeldingen.py` haalt de pagina weg (evenement naar `data/evenementen-verwijderd.txt`, nieuws naar
+  `data/nieuws-verwijderd.json`, met een 301 naar het overzicht) en meldt het terug als "Offline".
+- Een evenement met dezelfde titel op dezelfde dag dat al in de agenda staat, plaatst `tools/aanmeldingen.py` niet nog eens.
+- **Uitzetten** zonder nieuwe code: scripteigenschap `AUTOMATISCH_PLAATSEN` = `uit` (of `nieuws` of `evenement` voor
+  alleen die stroom). Bedrijven en vacatures blijven altijd langs de redactie gaan (pakketten en betalingen).
+
+Na het plakken van de nieuwe `Code.gs`: voer `installeer` één keer uit (zet de taak voor het dagoverzicht aan) en maak een
+nieuwe versie van de implementatie.
 
 ### Aanmeldingen goedkeuren (evenementen en bedrijven)
 
