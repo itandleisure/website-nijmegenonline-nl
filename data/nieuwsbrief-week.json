@@ -1,0 +1,319 @@
+{
+ "week": "2026-49",
+ "weeknummer": 49,
+ "verzenddag": "2026-12-03",
+ "gemaakt": "2026-11-29T11:58+01:00",
+ "weekend": [
+  "2026-12-04",
+  "2026-12-06"
+ ],
+ "volgende_week": [
+  "2026-12-07",
+  "2026-12-13"
+ ],
+ "foto_basis": "https://www.nijmegenonline.nl/",
+ "uitgelicht": [
+  {
+   "titel": "Lotte Walda bij de Brauerij",
+   "url": "https://www.nijmegenonline.nl/events/lotte-walda/",
+   "datumregel": "Zo 6 dec · 15.00 uur · De Brauerij Kranenburg",
+   "start": "2026-12-06T15:00",
+   "eind": "2026-12-06T17:00",
+   "locatie": "De Brauerij Kranenburg",
+   "plaats": "",
+   "toegang": "",
+   "prijs": "",
+   "soort": "Muziek",
+   "aanbieder": "de-brauerij",
+   "tekst": "Een concertmiddag vol pure en liefdevolle energie, maar ook met een diepere laag. De Limburgse singer/songwriter Lotte Walda is op tour met liedjes van haar nieuwe album Dandelion. De tracklist is een eerbetoon aan Angelo Bombrini — Lotte’s zielsvader, producer en beste vriend. Met een warm hart voor artiesten als Joni Mitchell en Melanie Safka wil Walda haar medemens raken, troosten en…",
+   "foto": "assets/nieuwsbrief/2026-49/u1.jpg"
+  },
+  {
+   "titel": "Highlight Tours in het Vrijheidsmuseum",
+   "url": "https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-2/",
+   "datumregel": "Zo 27 dec · 14.00 uur · Vrijheidsmuseum Groesbeek",
+   "start": "2026-12-27T14:00",
+   "eind": "2026-12-27T15:30",
+   "locatie": "Vrijheidsmuseum Groesbeek",
+   "plaats": "",
+   "toegang": "betaald",
+   "prijs": "5",
+   "soort": "Lezing en rondleiding",
+   "aanbieder": "vrijheidsmuseum",
+   "tekst": "Iedere laatste zondag van de maand zijn er Highlight Tours door het museum. Deze 1,5 uur durende rondleiding brengt u langs de hoogtepunten van het Vrijheidsmuseum onder leiding van een deskundige gids. Een rondleiding kost €5 (excl. Museumentree) en wordt gehouden in het Nederlands. In het Vrijheidsmuseum beleven jong en oud het verhaal van de Tweede Wereldoorlog en de bevrijding, in samenhang…",
+   "foto": "assets/nieuwsbrief/2026-49/u2.jpg"
+  }
+ ],
+ "dit_weekend": [
+  {
+   "titel": "Kerstmarkt Klooster Graefenthal",
+   "url": "https://www.nijmegenonline.nl/events/kerstmarkt-klooster-graefenthal-twee-weekenden/",
+   "datumregel": "Vr 27 nov t/m zo 6 dec · Kloster Graefenthal Goch",
+   "start": "2026-11-27T16:00",
+   "eind": "2026-12-06T19:00",
+   "locatie": "Kloster Graefenthal Goch",
+   "plaats": "",
+   "toegang": "",
+   "prijs": "",
+   "soort": "Markt",
+   "aanbieder": "kloster-graefenthal",
+   "tekst": "Na het grote succes van vorig jaar vindt de sfeervolle kerstmarkt in Kloster Graefenthal in 2026 zelfs twee weekenden plaats! Bezoekers kunnen zich verheugen op nog meer feestelijke momenten in de unieke ambiance van dit historische klooster. Ook dit jaar verandert het prachtige terrein van Kloster Graefenthal weer in een betoverende kerstwereld voor jong en oud. Zodra u door het indrukwekkende…",
+   "foto": "assets/nieuwsbrief/2026-49/z1.jpg"
+  },
+  {
+   "titel": "Sinterklaas komt over het water",
+   "url": "https://www.nijmegenonline.nl/events/sinterklaas-komt-over-het-water/",
+   "datumregel": "Vr 4 dec · 15.15 uur · Kleve",
+   "start": "2026-12-04T15:15",
+   "eind": "2026-12-04T17:15",
+   "locatie": "Kleve",
+   "plaats": "",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Feest en festival",
+   "aanbieder": "kleve",
+   "tekst": "Op de eerste vrijdag van december is het in Kleve weer zover: „Sinterklaas komt over het water”. Alle grote en kleine bezoekers zijn van harte uitgenodigd voor dit sfeervolle, traditionele evenement, dat sinds 1992 tot de mooiste momenten in de aanloop naar Kerstmis in de Zwanenstad behoort. Onder begeleiding van de feestelijk versierde boten van de kano- en roeivereniging verschijnt Sinterklaas…",
+   "foto": "assets/nieuwsbrief/2026-49/z2.jpg"
+  },
+  {
+   "titel": "Expositie fusion 5 en 6 december kerkje van Persingen",
+   "url": "https://www.nijmegenonline.nl/events/expositie-fusion-5-en-6-december-kerkje-van-persingen/",
+   "datumregel": "Za 5 en zo 6 dec · Het Kerkje van Persingen",
+   "start": "2026-12-05T11:00",
+   "eind": "2026-12-06T17:00",
+   "locatie": "Het Kerkje van Persingen",
+   "plaats": "Berg en Dal",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Expositie",
+   "aanbieder": "het-kerkje-van-persingen",
+   "tekst": "**Expositie Fusion in het kerkje van Persingen** Op zaterdag 5 en zondag 6 december exposeren Marion Groenenberg, Elin Bennaars en Sientje Menheere hun recente werk in het kerkje van Persingen. Marion maakt beelden van onder meer wit en champagnekleurig albast. Het transparante materiaal vangt het licht en geeft haar werk een speels karakter. Ook creëert zij objecten en kandelaars van vintage…",
+   "foto": "assets/nieuwsbrief/2026-49/z3.jpg"
+  },
+  {
+   "titel": "Opening fototentoonstelling ‘In de omarming van kracht’",
+   "url": "https://www.nijmegenonline.nl/events/opening-fototentoonstelling-in-de-omarming-van-kracht/",
+   "datumregel": "Za 5 dec · 14.00 uur · Stevenskerk Nijmegen",
+   "start": "2026-12-05T14:00",
+   "eind": "2026-12-05T15:00",
+   "locatie": "Stevenskerk Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Expositie",
+   "aanbieder": "stevenskerk",
+   "tekst": "Op zaterdag 5 december om 14.00 uur wordt in de Stevenskerk de fototentoonstelling ‘In de omarming van kracht’ feestelijk geopend. Tijdens de opening is er een dansoptreden van Oekraïense kinderen van Volya UA. Ook spreken Olena Schmidt, vicevoorzitter van stichting Citizen, en Karel Burger Dirven, 1e ereconsul van Oekraïne in Nederland. De toegang is gratis. Centraal in de tentoonstelling staan…",
+   "foto": "assets/nieuwsbrief/2026-49/z4.jpg"
+  },
+  {
+   "titel": "Swinging Christmas - Kerstconcert met twee jeugdkoren",
+   "url": "https://www.nijmegenonline.nl/events/swinging-christmas-kerstconcert-met-twee-jeugdkoren/",
+   "datumregel": "Za 5 dec · 20.00 uur · Kleve",
+   "start": "2026-12-05T20:00",
+   "eind": "2026-12-05T22:00",
+   "locatie": "Kleve",
+   "plaats": "Kleve (Duitsland)",
+   "toegang": "betaald",
+   "prijs": "18",
+   "soort": "Muziek",
+   "aanbieder": "kleve",
+   "tekst": "Landesjugendchor NRW Konzertchor Westfalica der Chorakademie Dortmund JugendJazzOrchester NRW Dirigent: Nicolas Fink Programma: Benjamin Britten (1913⎼1976) A Hymn to the Virgin Georg Friedrich Händel (1685⎼1759) Joy to the world Charles Villiers Stanford (1852⎼1924) Magnificat The Rescues All that I want for Christmas Irving Berlin (1888⎼1989) White Christmas Mel Tormé (1925⎼1999) The Christmas…",
+   "foto": "assets/nieuwsbrief/2026-49/z5.jpg"
+  },
+  {
+   "titel": "Erwin’s Gospel",
+   "url": "https://www.nijmegenonline.nl/events/erwins-gospel/",
+   "datumregel": "Zo 6 dec · 15.00 uur · Lindenberg Cultuurhuis Nijmegen",
+   "start": "2026-12-06T15:00",
+   "eind": "2026-12-06T17:00",
+   "locatie": "Lindenberg Cultuurhuis Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "15,50",
+   "soort": "Muziek",
+   "aanbieder": "lindenberg-cultuurhuis",
+   "tekst": "Op zondagmiddag 6 december staat Lindenberg Cultuurhuis in het teken van pop, soul en gospel. Het kleurrijke koor Erwin’s Gospel – diepgeworteld in Heilig Landstichting – verzorgt er een liveconcert vol prachtige harmonieën, aanstekelijke ritmes en muziek die recht uit het hart komt. Het koor werd in mei 2024 opgericht en bestaat inmiddels uit ruim dertig enthousiaste zangers en zangeressen van…",
+   "foto": "assets/nieuwsbrief/2026-49/z6.jpg"
+  }
+ ],
+ "volgende_week_lijst": [
+  {
+   "titel": "Pokémon Trade-Night bij Pop Culture Arcade Nijmege",
+   "url": "https://www.nijmegenonline.nl/events/pokemon-trade-night-bij-pop-culture-arcade-nijmege/",
+   "datumregel": "Ma 7 dec · 16.00 uur · Pop Culture Arcade Nijmegen",
+   "start": "2026-12-07T16:00",
+   "eind": "2026-12-07T20:00",
+   "locatie": "Pop Culture Arcade Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Overig",
+   "aanbieder": "pop-culture-arcade",
+   "tekst": "Pokémon-fans opgelet! Tijd om je kaarten uit de kast te halen en naar Pop Culture Arcade te komen! Tijdens onze Pokémon Trade & Play Night draait alles om ruilen, spelen en gezelligheid! 🃏 Ruil je Pokémon-kaarten met andere verzamelaars 🎮 Speel potjes tegen andere trainers 🔥 Ontmoet andere Pokémon-fans en breid je collectie uit! Of je nu een ervaren trainer bent of net begint met verzamelen…",
+   "foto": "assets/nieuwsbrief/2026-49/v1.jpg"
+  },
+  {
+   "titel": "Free Future College",
+   "url": "https://www.nijmegenonline.nl/events/free-future-college/",
+   "datumregel": "Ma 7 dec t/m do 10 dec · Lindenberg Cultuurhuis Nijmegen",
+   "start": "2026-12-07T19:30",
+   "eind": "2026-12-10T21:00",
+   "locatie": "Lindenberg Cultuurhuis Nijmegen",
+   "plaats": "Rosmalen",
+   "toegang": "betaald",
+   "prijs": "5",
+   "soort": "Theater en dans",
+   "aanbieder": "lindenberg-cultuurhuis",
+   "tekst": "Hoe vrij zijn we eigenlijk? En wat als onze vrijheid onder druk komt te staan? Van 7 tot en met 10 december duiken journalisten, onderzoekers en theatermakers tijdens Free Future College in actuele vraagstukken over vrijheid en onvrijheid. Oorlog in Oekraïne, digitale spionage, de invloed van taal op ons beeld van oorlog en de doorwerking van het koloniale verleden. Vrijheid is niet…",
+   "foto": "assets/nieuwsbrief/2026-49/v2.jpg"
+  },
+  {
+   "titel": "Thema-avond Amerika: Internationale Wereldorde",
+   "url": "https://www.nijmegenonline.nl/events/thema-avond-amerika-internationale-wereldorde/",
+   "datumregel": "Di 8 dec · 17.30 uur · Infocentrum WO2 Nijmegen",
+   "start": "2026-12-08T17:30",
+   "eind": "2026-12-08T19:30",
+   "locatie": "Infocentrum WO2 Nijmegen",
+   "plaats": "",
+   "toegang": "betaald",
+   "prijs": "9",
+   "soort": "Lezing en rondleiding",
+   "aanbieder": "infocentrum-wo2-nijmegen",
+   "tekst": "Op 8 december organiseert het Infocentrum WO2 Nijmegen een lezing met het thema de 'Internationale Wereldorde'. Hoe moet Europa zich verhouden tot de Verenigde Staten nu onze 'bondgenoot' de internationale rechtsorde aan zijn laars lapt, de NAVO in twijfel trekt en hele regio’s destabiliseert? Moeten we pragmatisch zijn of handelen vanuit principes en mensenrechten? Historicus Christ Klep…",
+   "foto": "assets/nieuwsbrief/2026-49/v3.jpg"
+  },
+  {
+   "titel": "KerstMert!",
+   "url": "https://www.nijmegenonline.nl/events/kerstmert/",
+   "datumregel": "Za 12 en zo 13 dec · Plan_A Nijmegen",
+   "start": "2026-12-12T11:00",
+   "eind": "2026-12-13T17:00",
+   "locatie": "Plan_A Nijmegen",
+   "plaats": "",
+   "toegang": "",
+   "prijs": "",
+   "soort": "Feest en festival",
+   "aanbieder": "plan-a",
+   "tekst": "Op 12 en 13 december tovert Plan_A zich weer om tot kerstdorp! ✨ Wat kun je verwachten? Een mix van handgemaakte concepten van creatieve ondernemers, tweedehands curiosa en kleding, glühwein, lekker eten, kindervertier én live muziek. Struin over de Mert met een glühwein of warme choco ☕, scoor de leukste cadeautjes voor de feestdagen of ontdek een uniek pareltje voor jezelf. En neem vooral je…",
+   "foto": "assets/nieuwsbrief/2026-49/v4.jpg"
+  },
+  {
+   "titel": "Dromen als Messiaen, unieke audiovisuele orgelbeleving in de Eusebiuskerk",
+   "url": "https://www.nijmegenonline.nl/events/dromen-als-messiaen-unieke-audiovisuele-orgelbeleving-in-de-eusebiuskerk/",
+   "datumregel": "Za 12 dec · 20.15 uur · Eusebiuskerk Arnhem",
+   "start": "2026-12-12T20:15",
+   "eind": "2026-12-12T22:00",
+   "locatie": "Eusebiuskerk Arnhem",
+   "plaats": "Arnhem",
+   "toegang": "betaald",
+   "prijs": "12,50",
+   "soort": "Muziek",
+   "aanbieder": "eusebiuskerk",
+   "tekst": "zaterdag 12 december vormt de Eusebiuskerk het decor voor een bijzondere samensmelting van muziek, beeldende kunst en architectuur. Tijdens Dromen als Messiaen wordt de monumentale orgelcyclus La Nativité du Seigneur van de Franse componist Olivier Messiaen uitgevoerd door organist Johan Luijmes, terwijl audiovisueel kunstenaar Marcel Wierckx live gegenereerde kleurprojecties op het orgel en in…",
+   "foto": "assets/nieuwsbrief/2026-49/v5.jpg"
+  },
+  {
+   "titel": "Workshop Visual Thinking (zakelijk tekenen)",
+   "url": "https://www.nijmegenonline.nl/events/workshop-visual-thinking-zakelijk-tekenen/",
+   "datumregel": "Zo 13 dec · 10.00 uur · TINT Teken- en schilderschool Nijmegen",
+   "start": "2026-12-13T10:00",
+   "eind": "2026-12-13T16:00",
+   "locatie": "TINT Teken- en schilderschool Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "85",
+   "soort": "Workshop en cursus",
+   "aanbieder": "tint-teken-en-schilderschool-nijmegen",
+   "tekst": "Veel mensen zijn beelddenkers. Tijdens deze dagworkshop wordt tekenen ingezet als visueel communicatiemiddel. Het gaat niet om een ‘mooi’ plaatje, maar om een duidelijke boodschap. De tools die je krijgt aangereikt kun je toepassen in je werk, bij het maken van (visuele) notities en meer. Ideaal om op een creatieve manier informatie te structureren. Alle niveau's zijn welkom. Het uitgangspunt van…",
+   "foto": "assets/nieuwsbrief/2026-49/v6.jpg"
+  }
+ ],
+ "meer_in_agenda": 3,
+ "nieuws": [
+  {
+   "titel": "Stevenstent op Grote Markt wordt centrale plek voor carnaval",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/stevenstent-op-grote-markt-wordt-centrale-plek-voor-carnaval/",
+   "datum": "2026-11-27",
+   "tekst": "Van 5 tot en met 9 februari 2027 staat De Stevenstent op de Grote Markt in Nijmegen. De tent wordt de nieuwe centrale plek van het openbare carnaval.",
+   "foto": "assets/nieuwsbrief/2026-49/n1.jpg"
+  }
+ ],
+ "nieuwe_artikelen": [
+  {
+   "titel": "Bloed prikken in Nijmegen: prikposten, afspraak en wat je meeneemt",
+   "url": "https://www.nijmegenonline.nl/bloed-prikken-in-nijmegen/",
+   "datum": "2026-11-29",
+   "tekst": "Moet je bloed laten prikken in Nijmegen? Dan ga je bijna altijd naar een prikpost van Dicoon. Die doet de bloedafname voor de huisartsen in de regio en voor het CWZ. Hier lees je hoe je een afspraak maakt, welke prikposten er in de stad zijn en wat je meeneemt. Je kunt in Nijmegen niet zomaar…",
+   "foto": "assets/nieuwsbrief/2026-49/a1.jpg"
+  },
+  {
+   "titel": "Het bombardement op Nijmegen van 22 februari 1944",
+   "url": "https://www.nijmegenonline.nl/bombardement-nijmegen-22-februari-1944/",
+   "datum": "2026-11-29",
+   "tekst": "Op dinsdag 22 februari 1944, rond half twee 's middags, vielen Amerikaanse bommen op het centrum van Nijmegen. Officieel kwamen 773 mensen om het leven, vrijwel allemaal burgers. Het is een van de zwaarste dagen uit de geschiedenis van de stad. Lang heette het een vergissing; volgens historici was…",
+   "foto": "assets/nieuwsbrief/2026-49/a2.jpg"
+  },
+  {
+   "titel": "Busje, auto of aanhanger huren in Nijmegen",
+   "url": "https://www.nijmegenonline.nl/busje-auto-of-aanhanger-huren-in-nijmegen/",
+   "datum": "2026-11-29",
+   "tekst": "Ga je verhuizen, een bank ophalen of een dagje weg zonder eigen auto? In Nijmegen kun je een auto of busje huren bij een verhuurbedrijf, bij een deelautoclub of bij een particulier. Hier lees je waar je terecht kunt en met welk rijbewijs je wat mag rijden. Avis heeft een vestiging aan de Energieweg…",
+   "foto": "assets/nieuwsbrief/2026-49/a3.jpg"
+  }
+ ],
+ "vacatures": [
+  {
+   "functie": "Bestuur - Penningsmeester",
+   "werkgever": "Stichting De Streek op Tafel",
+   "url": "https://www.nijmegenonline.nl/vacatures/bestuur-penningsmeester-stichting-de-streek-op-tafel/",
+   "uitgelicht": false,
+   "kenmerken": "Nijmegen · 1 tot 24 uur per week · Vast",
+   "tekst": "Stichting De Streek op Tafel zoekt een nieuwe penningmeester. Bouw mee aan een gezond voedsellandschap. Stichting De Streek op Tafel verbindt boeren, voedselmakers, inwoners, horeca, onderwijs, maatschappelijke organisaties en overheden in het Rijk…"
+  },
+  {
+   "functie": "Bestuur - Secretaris",
+   "werkgever": "Stichting De Streek op Tafel",
+   "url": "https://www.nijmegenonline.nl/vacatures/bestuur-secretaris-stichting-de-streek-op-tafel/",
+   "uitgelicht": false,
+   "kenmerken": "Nijmegen · 1 tot 5 uur per week · Vast",
+   "tekst": "Stichting De Streek op Tafel zoekt een nieuwe secretaris. Bouw mee aan een gezond voedsellandschap. Stichting De Streek op Tafel verbindt boeren, voedselmakers, inwoners, horeca, onderwijs, maatschappelijke organisaties en overheden in het Rijk van…"
+  },
+  {
+   "functie": "Spelleider Escape Game The Hunt - Flexibele bijbaan in Nijmegen",
+   "werkgever": "Badass Games",
+   "url": "https://www.nijmegenonline.nl/vacatures/spelleider-escape-game-the-hunt-flexibele-bijbaan-in-nijmegen-badass-games/",
+   "uitgelicht": false,
+   "kenmerken": "Nijmegen · 0 tot 15 uur per week · Bijbaan",
+   "tekst": "Ben jij spontaan, enthousiast en niet bang om voor een groep te staan? Houd je van actie en vind je het leuk om mensen uit te dagen? Dan zoeken wij jou! Bij Badass Games zoeken we enthousiaste spelleiders, oftewel Hunters, die onze Escape Game The…"
+  },
+  {
+   "functie": "Partner gezocht (commercieel)",
+   "werkgever": "NijmegenOnline",
+   "url": "https://www.nijmegenonline.nl/vacatures/partner-nijmegenonline/",
+   "uitgelicht": false,
+   "kenmerken": "Nijmegen · Freelance",
+   "tekst": "We zoeken een ondernemer die in NijmegenOnline gelooft, de commerciële kant oppakt en het platform als partner samen met ons groot wil maken."
+  },
+  {
+   "functie": "Redacteur (stage)",
+   "werkgever": "NijmegenOnline",
+   "url": "https://www.nijmegenonline.nl/vacatures/vacature-redacteur/",
+   "uitgelicht": false,
+   "kenmerken": "Nijmegen · Stage",
+   "tekst": "Voor NijmegenOnline zoeken we toppers die hun schrijfervaring willen uitbreiden. Als redacteur ga je veel op pad in Nijmegen en ben je het visitekaartje van onze organisatie."
+  }
+ ],
+ "partner": {
+  "id": "haantje",
+  "naam": "Cafe 't Haantje",
+  "website": "http://www.haantje-nijmegen.nl/",
+  "profiel": "https://www.nijmegenonline.nl/bedrijvengids/cafe-t-haantje/",
+  "komende_evenementen": [],
+  "recent_nieuws": [],
+  "vorige_spotlights": [
+   "de-bruijn",
+   "phion"
+  ],
+  "foto": "assets/nieuwsbrief/2026-49/p1.jpg"
+ }
+}

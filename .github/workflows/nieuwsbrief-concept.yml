@@ -1,0 +1,32 @@
+# Zet elke woensdag de inhoud en foto's voor de nieuwsbrief van donderdag klaar (data/nieuwsbrief-week.json en
+# assets/nieuwsbrief/<jaar>-<week>/). Claude bouwt daar 's middags het concept in MailerLite van. Zie tools/nieuwsbrief_concept.py.
+name: Nieuwsbrief klaarzetten
+
+on:
+  schedule:
+    - cron: "40 5 * * 3"   # woensdag 06.40 of 07.40 uur Nederlandse tijd, na de nachtelijke agenda
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bouwen
+  cancel-in-progress: false
+
+jobs:
+  nieuwsbrief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4 pillow
+      - run: python tools/nieuwsbrief_concept.py
+      - name: Wijzigingen opslaan
+        run: |
+          git config user.name "agenda-bot"
+          git config user.email "agenda-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Nieuwsbrief klaargezet voor $(date +%F)" && git pull --rebase && git push)

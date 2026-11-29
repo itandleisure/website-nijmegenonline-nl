@@ -1,0 +1,5 @@
+{
+ "_uitleg": "Instellingen voor tools/nieuwsbrief_concept.py. niet_in_uitgelicht: slugs van evenementen die niet bij Uitgelicht komen (ze kunnen dan wel in de gewone lijstjes). Wojtek en Guy Verlinde: besluit Frans, 26-11-2026.",
+ "niet_in_uitgelicht": ["wojtek-de-beer-die-soldaat-werd", "guy-verlinde"],
+ "niet_in_nieuwsbrief": []
+}
