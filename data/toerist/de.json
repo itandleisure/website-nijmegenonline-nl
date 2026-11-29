@@ -8,7 +8,7 @@
   "intro": "Nijmegen, auf Deutsch auch Nimwegen, ist die älteste Stadt der Niederlande und liegt nur wenige Kilometer hinter der Grenze bei Kleve. Die Altstadt an der Waal lädt zum Bummeln und Shoppen ein, die Geschäfte haben jeden Sonntag geöffnet, und rund um die Stadt warten Wälder, Hügel und Badeseen. Hier finden Sie alles für einen Tagesausflug oder ein Wochenende.",
   "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen", "tekst": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen."},
   "groepen": [
-   {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand", "mookerplas-plasmolen"]},
+   {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand", "mookerplas-plasmolen", "groesbeek", "berg-en-dal-duivelsberg", "museumpark-orientalis", "fort-pannerden-burg-doornenburg", "gaerten-von-appeltern"]},
    {"id": "einkaufen", "naam": "Einkaufen", "intro": "Shopping am Sonntag und der Wochenmarkt.", "paginas": ["nijmegen-shopping", "nijmegen-markt"]},
    {"id": "planen", "naam": "Ihren Besuch planen", "intro": "Anreise, parken, essen, übernachten und campen.", "paginas": ["anreise-nach-nijmegen", "nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels", "camping-nijmegen"]},
    {"id": "veranstaltungen", "naam": "Veranstaltungen", "intro": "Die zwei Höhepunkte des Jahres.", "paginas": ["nijmegen-weihnachtsmarkt", "vierdaagse-nijmegen"]},
@@ -454,6 +454,109 @@
     ["Wo fährt die Pannenkoekenboot ab?", "An der Waalkade gegenüber dem Holland Casino in Nijmegen. Seien Sie 15 Minuten vorher an Bord."],
     ["Wie lange dauert die Fahrt?", "75 Minuten."],
     ["Fährt die Pannenkoekenboot auch bei Regen?", "Ja, die Fahrten finden grundsätzlich bei jedem Wetter statt; nur bei extremem Wetter werden die Gäste rechtzeitig informiert."]
+   ]
+  },
+  {
+   "slug": "groesbeek",
+   "titel": "Groesbeek: Vrijheidsmuseum, kanadischer Friedhof und Weinhügel",
+   "seo_titel": "Groesbeek: Vrijheidsmuseum, Soldatenfriedhof und Wein",
+   "omschrijving": "Groesbeek bei Nijmegen, direkt an der Grenze bei Kranenburg: das Vrijheidsmuseum, der kanadische Soldatenfriedhof, Weingüter, Wandern, die Draisine nach Kranenburg und Anreise.",
+   "kaarttitel": "Groesbeek",
+   "kort": "Das Vrijheidsmuseum, der kanadische Soldatenfriedhof und Weingüter in den Hügeln an der Grenze.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "groesbeek-heuvels", "alt": "Die Hügel rund um Groesbeek", "tekst": "Die Hügel rund um Groesbeek."},
+   "fotos": [
+    {"id": "vrijheidsmuseum", "alt": "Das Vrijheidsmuseum in Groesbeek", "tekst": "Das Vrijheidsmuseum in Groesbeek."},
+    {"id": "canadese-begraafplaats", "alt": "Grabsteine auf dem kanadischen Soldatenfriedhof in Groesbeek", "tekst": "Der Groesbeek Canadian War Cemetery."},
+    {"id": "groesbeek-wijn", "alt": "Ein Weinberg in Groesbeek", "tekst": "Weinberge an den Hängen von Groesbeek."}
+   ],
+   "vertalingen": {"en": "groesbeek-netherlands", "nl": "/bestemmingen/groesbeek/"},
+   "verder": ["berg-en-dal-duivelsberg", "museumpark-orientalis", "ausfluege-rund-um-nijmegen", "nijmegen-museen"],
+   "faq": [
+    ["Wo liegt Groesbeek?", "Zehn Kilometer südöstlich von Nijmegen, direkt an der deutschen Grenze bei Kranenburg und Wyler."],
+    ["Was kostet das Vrijheidsmuseum?", "Erwachsene zahlen 18,50 Euro, Kinder von 7 bis 17 Jahren 9 Euro, Kinder bis 6 Jahre sind frei. Bezahlt wird nur mit Karte."],
+    ["Wie viele Soldaten liegen auf dem kanadischen Friedhof in Groesbeek?", "Rund 2.600 Soldaten des Commonwealth, die meisten Kanadier. Der Friedhof ist täglich frei zugänglich."],
+    ["Kann man in Groesbeek Wein probieren?", "Ja. Mehrere Weingüter an den Hängen von Groesbeek bieten Führungen und Weinproben an."]
+   ]
+  },
+  {
+   "slug": "berg-en-dal-duivelsberg",
+   "titel": "Berg en Dal und der Duivelsberg: Wandern in den Hügeln bei Nijmegen",
+   "seo_titel": "Berg en Dal und Duivelsberg: Wandern bei Nijmegen",
+   "omschrijving": "Berg en Dal und der Duivelsberg (Wylerberg) bei Nijmegen: Wanderwege und die N70, das Pfannkuchenrestaurant auf dem Hügel, die Geschichte bis 1949, Parken und Anreise mit Bus 8.",
+   "kaarttitel": "Berg en Dal und Duivelsberg",
+   "kort": "Steile Wälder, ein Pfannkuchenrestaurant mit Aussicht und ein Hügel, der bis 1949 deutsch war.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "duivelsberg", "alt": "Der Wald auf dem Duivelsberg bei Berg en Dal", "tekst": "Das Naturgebiet Duivelsberg bei Berg en Dal."},
+   "fotos": [
+    {"id": "berg-en-dal-kerk", "alt": "Die Kirche von Berg en Dal", "tekst": "Berg en Dal, in den Hügeln bei Nijmegen."},
+    {"id": "ooijpolder", "alt": "Der Ooijpolder bei Nijmegen", "tekst": "Der Ooijpolder am Fuß der Hügel."}
+   ],
+   "vertalingen": {"nl": "/duivelsberg/"},
+   "verder": ["groesbeek", "museumpark-orientalis", "ausfluege-rund-um-nijmegen", "mookerplas-plasmolen"],
+   "faq": [
+    ["Wie hoch ist der Duivelsberg?", "75,9 Meter. Er ist einer der höchsten Punkte der Hügel bei Nijmegen."],
+    ["Warum war der Duivelsberg deutsch?", "Er gehörte zum Dorf Wyler. Am 23. April 1949 annektierten die Niederlande das Gebiet als Reparation, und anders als Elten und Tüddern kam es 1963 nicht zurück."],
+    ["Wie komme ich nach Berg en Dal?", "Mit dem Bus 8 ab Bahnhof Nijmegen in etwa 20 Minuten, oder mit dem Auto von Kleve über Wyler."],
+    ["Gibt es auf dem Duivelsberg ein Restaurant?", "Ja, das Pfannkuchenrestaurant De Duivelsberg oben auf dem Hügel, mit Blick über die Düffel."]
+   ]
+  },
+  {
+   "slug": "museumpark-orientalis",
+   "titel": "Museumpark Orientalis: Freilichtmuseum bei Nijmegen",
+   "seo_titel": "Museumpark Orientalis: Öffnungszeiten, Preise, Anreise",
+   "omschrijving": "Museumpark Orientalis bei Nijmegen: Freilichtmuseum über Judentum, Christentum und Islam. Öffnungszeiten 2026, Eintrittspreise, das Feest van Licht im Winter und Anreise.",
+   "kaarttitel": "Museumpark Orientalis",
+   "kort": "Ein Freilichtmuseum mit römischer Straße, Beduinenlager, Synagoge und Moschee in den Wäldern.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "orientalis", "alt": "Im Museumpark Orientalis bei Nijmegen", "tekst": "Im Museumpark Orientalis."},
+   "vertalingen": {"nl": "/museumpark-orientalis/"},
+   "verder": ["nijmegen-museen", "berg-en-dal-duivelsberg", "groesbeek", "nijmegen-weihnachtsmarkt"],
+   "faq": [
+    ["Wann hat das Museumpark Orientalis geöffnet?", "2026 vom 1. März bis 2. November, Dienstag bis Sonntag von 11 bis 17 Uhr. Im Winter gibt es das Feest van Licht."],
+    ["Was kostet der Eintritt?", "Erwachsene 16 Euro, Kinder von 4 bis 15 Jahren 8 Euro, Familienkarte 40 Euro. Mit der Museumkaart ist der Eintritt frei."],
+    ["Wo liegt das Museumpark Orientalis?", "Profetenlaan 2 in Heilig Landstichting, Gemeinde Berg en Dal, zwischen Nijmegen und Groesbeek."]
+   ]
+  },
+  {
+   "slug": "fort-pannerden-burg-doornenburg",
+   "titel": "Fort Pannerden und Burg Doornenburg: Festung und Burg am Fluss",
+   "seo_titel": "Fort Pannerden und Kasteel Doornenburg bei Nijmegen",
+   "omschrijving": "Fort Pannerden und Burg Doornenburg (Kasteel Doornenburg) östlich von Nijmegen: Geschichte, was Sie sehen, Führungen, Anreise mit Fahrrad oder Auto und Tipps für einen Tag im Flussland.",
+   "kaarttitel": "Fort Pannerden und Doornenburg",
+   "kort": "Eine Festung auf der Spitze zwischen zwei Flüssen und eine der größten Burgen der Niederlande.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "fort-pannerden", "alt": "Fort Pannerden bei Doornenburg", "tekst": "Fort Pannerden bei Doornenburg."},
+   "fotos": [
+    {"id": "fort-pannerden-2", "alt": "Die Mauern von Fort Pannerden", "tekst": "Fort Pannerden, seit 1969 ein Denkmal."},
+    {"id": "kasteel-doornenburg-1945", "alt": "Burg Doornenburg nach dem Bombardement 1945", "tekst": "Burg Doornenburg 1945 nach dem Bombardement; von 1947 bis 1968 wurde sie wieder aufgebaut."}
+   ],
+   "vertalingen": {"nl": "/fort-pannerden-en-de-forten-rond-nijmegen/"},
+   "verder": ["ausfluege-rund-um-nijmegen", "nijmegen-museen", "nijmegen-sehenswuerdigkeiten", "anreise-nach-nijmegen"],
+   "faq": [
+    ["Wo liegt Fort Pannerden?", "In der Klompenwaard bei Doornenburg, Gemeinde Lingewaard, auf der Spitze zwischen Waal und Pannerdensch Kanaal, etwa 15 Kilometer östlich von Nijmegen."],
+    ["Kann man Fort Pannerden besichtigen?", "Ja, das Fort ist restauriert und für Besucher geöffnet, mit Führungen und Veranstaltungen. Die Öffnungszeiten stehen auf der Website des Forts."],
+    ["Ist Burg Doornenburg original?", "Die Burg wurde im März 1945 fast vollständig zerstört und zwischen 1947 und 1968 wieder aufgebaut."]
+   ]
+  },
+  {
+   "slug": "gaerten-von-appeltern",
+   "titel": "Die Gärten von Appeltern: Bloemenpark Appeltern bei Nijmegen",
+   "seo_titel": "Gärten von Appeltern (Bloemenpark): 200 Mustergärten",
+   "omschrijving": "Die Gärten von Appeltern, heute Bloemenpark Appeltern: rund 200 Mustergärten auf 22 Hektar im Land van Maas en Waal, eine halbe Stunde von Nijmegen. Was Sie sehen, beste Zeit und Anreise.",
+   "kaarttitel": "Gärten von Appeltern",
+   "kort": "Rund 200 Mustergärten voller Ideen für den eigenen Garten, eine halbe Stunde von Nijmegen.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "appeltern-tuinen", "alt": "Ein Mustergarten der Gärten von Appeltern", "tekst": "Ein Garten von De Tuinen van Appeltern, hier auf der Floriade 2012."},
+   "fotos": [
+    {"id": "appeltern-dorp", "alt": "Das Dorf Appeltern vom Pumpwerk De Tuut aus gesehen", "tekst": "Das Dorf Appeltern, vom Dampfpumpwerk De Tuut aus gesehen."}
+   ],
+   "vertalingen": {"nl": "/bloemenpark-appeltern-tuinen/"},
+   "verder": ["ausfluege-rund-um-nijmegen", "nijmegen-altstadt", "mookerplas-plasmolen", "nijmegen-restaurants"],
+   "faq": [
+    ["Gibt es die Gärten von Appeltern noch?", "Ja, unter neuem Namen: Seit 2024 heißt der Park Bloemenpark Appeltern."],
+    ["Wie viele Gärten gibt es in Appeltern?", "Rund 200 Mustergärten auf 22 Hektar, mit etwa 1.660 Pflanzenarten."],
+    ["Wie weit ist Appeltern von Nijmegen?", "Mit dem Auto etwa eine halbe Stunde, über die A73 und A50 oder über Wijchen und Druten."]
    ]
   }
  ]

@@ -9,9 +9,9 @@
   "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen at sunset, seen from the Waalbrug bridge", "tekst": "Nijmegen at sunset, seen from the Waalbrug."},
   "groepen": [
    {"id": "see-and-do", "naam": "See and do", "intro": "The sights, the stories and the museums.", "paginas": ["things-to-do-in-nijmegen", "oldest-city-in-the-netherlands", "museums-in-nijmegen", "day-trips-from-nijmegen", "kleve-germany-day-trip"]},
-   {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen", "arnhem-bridge-and-airborne-museum"]},
+   {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen", "arnhem-bridge-and-airborne-museum", "groesbeek-netherlands"]},
    {"id": "events", "naam": "Events", "intro": "The two moments in the year when Nijmegen is at its busiest.", "paginas": ["four-days-marches-nijmegen", "christmas-market-nijmegen", "nijmegen-march-medal-and-military-walkers"]},
-   {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen"]},
+   {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen", "studying-in-nijmegen"]},
    {"id": "sport-music-spa", "naam": "Football, concerts and spa", "intro": "A match at De Goffert, a gig at Doornroosje or a day at the thermal baths.", "paginas": ["nec-nijmegen-football", "doornroosje-nijmegen", "sanadome-nijmegen"]}
   ],
   "praktisch": {
@@ -413,6 +413,50 @@
     ["How do you get the Nijmegen March medal?", "Complete all four days at your regulation distance. The first time you receive the bronze Cross for the Four Day Marches; later completions earn a crown, numbers, and silver and gold versions."],
     ["When is the 2027 Nijmegen March?", "From Tuesday 20 to Friday 23 July 2027. Registration had not opened yet in November 2026."],
     ["Can US soldiers wear the Four Days Cross?", "Certain US forces are authorized under Army Regulation 600-8-22 or DAFMAN 36-2806, but the individual needs the right approval first. Check with your unit."]
+   ]
+  },
+  {
+   "slug": "groesbeek-netherlands",
+   "titel": "Groesbeek: the Freedom Museum, the Canadian War Cemetery and the wine hills",
+   "seo_titel": "Groesbeek, Netherlands: Freedom Museum, war cemetery and wine",
+   "omschrijving": "Groesbeek near Nijmegen: where the 82nd Airborne landed in 1944, the Vrijheidsmuseum (Freedom Museum), the Groesbeek Canadian War Cemetery, vineyards, walks and how to get there.",
+   "kaarttitel": "Groesbeek",
+   "kort": "Where the 82nd Airborne landed in 1944: the Freedom Museum, the Canadian War Cemetery and vineyards in the hills.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "groesbeek-heuvels", "alt": "The hills around Groesbeek", "tekst": "The hills around Groesbeek."},
+   "fotos": [
+    {"id": "vrijheidsmuseum", "alt": "The Vrijheidsmuseum (Freedom Museum) in Groesbeek", "tekst": "The Vrijheidsmuseum in Groesbeek."},
+    {"id": "canadese-begraafplaats", "alt": "Headstones at the Groesbeek Canadian War Cemetery", "tekst": "The Groesbeek Canadian War Cemetery."},
+    {"id": "groesbeek-wijn", "alt": "A vineyard in Groesbeek", "tekst": "Vineyards on the slopes of Groesbeek."}
+   ],
+   "vertalingen": {"de": "groesbeek", "nl": "/bestemmingen/groesbeek/"},
+   "verder": ["war-cemeteries-near-nijmegen", "nijmegen-bridge-ww2", "arnhem-bridge-and-airborne-museum", "day-trips-from-nijmegen"],
+   "faq": [
+    ["How far is Groesbeek from Nijmegen?", "About ten kilometres, fifteen minutes by car or bus 5 from Nijmegen station."],
+    ["What happened in Groesbeek in 1944?", "On 17 September 1944, the first day of Operation Market Garden, paratroopers of the US 82nd Airborne Division landed in the fields around Groesbeek."],
+    ["How many soldiers are buried at the Groesbeek Canadian War Cemetery?", "About 2,600 Commonwealth soldiers, most of them Canadians. The Groesbeek Memorial lists more than a thousand soldiers with no known grave."],
+    ["What does the Freedom Museum in Groesbeek cost?", "Adults pay €18.50, children aged 7 to 17 pay €9 and children under 7 go free. The museum only accepts card payments."]
+   ]
+  },
+  {
+   "slug": "studying-in-nijmegen",
+   "titel": "Studying in Nijmegen: Radboud University, HAN and student life",
+   "seo_titel": "Studying in Nijmegen: Radboud University, HAN, housing",
+   "omschrijving": "A guide for international students: Radboud University and HAN University of Applied Sciences in Nijmegen, the Heyendaal campus, programmes in English, housing and student life.",
+   "kaarttitel": "Studying in Nijmegen",
+   "kort": "Radboud University and HAN, the green campus at Heyendaal, finding a room and student life.",
+   "datum": "2026-11-29T14:00:00",
+   "foto": {"id": "radboud-erasmus", "alt": "The Erasmus building of Radboud University in Nijmegen", "tekst": "The Erasmus building, the tallest building on the Radboud campus."},
+   "fotos": [
+    {"id": "alma-mater", "alt": "The Alma Mater statue on the Comeniuslaan in Nijmegen", "tekst": "The Alma Mater statue by Nic Jonk on the campus."}
+   ],
+   "vertalingen": {"nl": "/campus-radboud-universiteit-nijmegen/"},
+   "verder": ["getting-to-nijmegen", "things-to-do-in-nijmegen", "doornroosje-nijmegen", "nec-nijmegen-football"],
+   "faq": [
+    ["Is Radboud University a good university?", "Radboud is usually ranked among the world's top 150 to 300 universities, depending on the ranking. It has more than 24,000 students."],
+    ["Does Radboud University teach in English?", "Most bachelor's programmes are in Dutch, but several bachelor's programmes and dozens of master's programmes are taught entirely in English."],
+    ["Where is Radboud University?", "On the Heyendaal campus in the south of Nijmegen, with its own railway station, Nijmegen Heyendaal."],
+    ["What is the difference between Radboud and HAN?", "Radboud is a research university. HAN is a university of applied sciences with practical, career-oriented degrees; it has campuses in Nijmegen and Arnhem."]
    ]
   }
  ]

@@ -5,15 +5,31 @@
   "nl": "/",
   "x-default": "/"
  },
+ "/bestemmingen/groesbeek/": {
+  "de": "/de/groesbeek/",
+  "en": "/en/groesbeek-netherlands/",
+  "nl": "/bestemmingen/groesbeek/",
+  "x-default": "/bestemmingen/groesbeek/"
+ },
  "/bestemmingen/kleve/": {
   "en": "/en/kleve-germany-day-trip/",
   "nl": "/bestemmingen/kleve/",
   "x-default": "/bestemmingen/kleve/"
  },
+ "/bloemenpark-appeltern-tuinen/": {
+  "de": "/de/gaerten-von-appeltern/",
+  "nl": "/bloemenpark-appeltern-tuinen/",
+  "x-default": "/bloemenpark-appeltern-tuinen/"
+ },
  "/campings-rond-nijmegen/": {
   "de": "/de/camping-nijmegen/",
   "nl": "/campings-rond-nijmegen/",
   "x-default": "/campings-rond-nijmegen/"
+ },
+ "/campus-radboud-universiteit-nijmegen/": {
+  "en": "/en/studying-in-nijmegen/",
+  "nl": "/campus-radboud-universiteit-nijmegen/",
+  "x-default": "/campus-radboud-universiteit-nijmegen/"
  },
  "/de-10-beste-restaurants-in-nijmegen-centrum/": {
   "de": "/de/nijmegen-restaurants/",
@@ -37,6 +53,11 @@
   "en": "/en/day-trips-from-nijmegen/",
   "x-default": "/en/day-trips-from-nijmegen/"
  },
+ "/de/berg-en-dal-duivelsberg/": {
+  "de": "/de/berg-en-dal-duivelsberg/",
+  "nl": "/duivelsberg/",
+  "x-default": "/duivelsberg/"
+ },
  "/de/camping-nijmegen/": {
   "de": "/de/camping-nijmegen/",
   "nl": "/campings-rond-nijmegen/",
@@ -48,10 +69,31 @@
   "nl": "/doornroosje-nijmegen/",
   "x-default": "/doornroosje-nijmegen/"
  },
+ "/de/fort-pannerden-burg-doornenburg/": {
+  "de": "/de/fort-pannerden-burg-doornenburg/",
+  "nl": "/fort-pannerden-en-de-forten-rond-nijmegen/",
+  "x-default": "/fort-pannerden-en-de-forten-rond-nijmegen/"
+ },
+ "/de/gaerten-von-appeltern/": {
+  "de": "/de/gaerten-von-appeltern/",
+  "nl": "/bloemenpark-appeltern-tuinen/",
+  "x-default": "/bloemenpark-appeltern-tuinen/"
+ },
+ "/de/groesbeek/": {
+  "de": "/de/groesbeek/",
+  "en": "/en/groesbeek-netherlands/",
+  "nl": "/bestemmingen/groesbeek/",
+  "x-default": "/bestemmingen/groesbeek/"
+ },
  "/de/mookerplas-plasmolen/": {
   "de": "/de/mookerplas-plasmolen/",
   "nl": "/plasmolen-en-de-mookerplas/",
   "x-default": "/plasmolen-en-de-mookerplas/"
+ },
+ "/de/museumpark-orientalis/": {
+  "de": "/de/museumpark-orientalis/",
+  "nl": "/museumpark-orientalis/",
+  "x-default": "/museumpark-orientalis/"
  },
  "/de/nec-nijmegen/": {
   "de": "/de/nec-nijmegen/",
@@ -128,6 +170,11 @@
   "nl": "/doornroosje-nijmegen/",
   "x-default": "/doornroosje-nijmegen/"
  },
+ "/duivelsberg/": {
+  "de": "/de/berg-en-dal-duivelsberg/",
+  "nl": "/duivelsberg/",
+  "x-default": "/duivelsberg/"
+ },
  "/en/": {
   "de": "/de/",
   "en": "/en/",
@@ -161,6 +208,12 @@
   "de": "/de/anreise-nach-nijmegen/",
   "en": "/en/getting-to-nijmegen/",
   "x-default": "/en/getting-to-nijmegen/"
+ },
+ "/en/groesbeek-netherlands/": {
+  "de": "/de/groesbeek/",
+  "en": "/en/groesbeek-netherlands/",
+  "nl": "/bestemmingen/groesbeek/",
+  "x-default": "/bestemmingen/groesbeek/"
  },
  "/en/hotels-in-nijmegen/": {
   "de": "/de/nijmegen-hotels/",
@@ -213,11 +266,21 @@
   "nl": "/openingstijden-centrum-nijmegen/",
   "x-default": "/openingstijden-centrum-nijmegen/"
  },
+ "/en/studying-in-nijmegen/": {
+  "en": "/en/studying-in-nijmegen/",
+  "nl": "/campus-radboud-universiteit-nijmegen/",
+  "x-default": "/campus-radboud-universiteit-nijmegen/"
+ },
  "/en/things-to-do-in-nijmegen/": {
   "de": "/de/nijmegen-sehenswuerdigkeiten/",
   "en": "/en/things-to-do-in-nijmegen/",
   "nl": "/wat-te-doen-in-nijmegen/",
   "x-default": "/wat-te-doen-in-nijmegen/"
+ },
+ "/fort-pannerden-en-de-forten-rond-nijmegen/": {
+  "de": "/de/fort-pannerden-burg-doornenburg/",
+  "nl": "/fort-pannerden-en-de-forten-rond-nijmegen/",
+  "x-default": "/fort-pannerden-en-de-forten-rond-nijmegen/"
  },
  "/goffertstadion-nijmegen/": {
   "de": "/de/nec-nijmegen/",
@@ -247,6 +310,11 @@
   "en": "/en/museums-in-nijmegen/",
   "nl": "/musea-in-nijmegen-welk-museum-past-bij-jou/",
   "x-default": "/musea-in-nijmegen-welk-museum-past-bij-jou/"
+ },
+ "/museumpark-orientalis/": {
+  "de": "/de/museumpark-orientalis/",
+  "nl": "/museumpark-orientalis/",
+  "x-default": "/museumpark-orientalis/"
  },
  "/nijmegen-de-oudste-stad-van-nederland/": {
   "en": "/en/oldest-city-in-the-netherlands/",
