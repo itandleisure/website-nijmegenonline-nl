@@ -502,9 +502,9 @@
       "pad": "/zien-en-doen/",
       "naam": "Zien en doen"
     },
-    "titel": "Weekend Nijmegen: wat te doen dit weekend en tips voor twee dagen",
-    "omschrijving": "Wat te doen in Nijmegen dit weekend? De evenementen van zaterdag en zondag, de markt, uitgaan en een plan voor twee dagen stad, rivier en natuur, met tips om te overnachten.",
-    "kop": "Weekend in Nijmegen: wat te doen dit weekend",
+    "titel": "Weekend in Nijmegen: plan voor twee dagen stad, rivier en natuur",
+    "omschrijving": "Een weekend in Nijmegen: zaterdag de binnenstad en de Waal, zondag de Ooijpolder of de heuvels van Groesbeek, met tips om te overnachten en wat er dit weekend te doen is.",
+    "kop": "Een weekend in Nijmegen: plan voor twee dagen",
     "intro": "In een weekend zie je niet alleen de stad, maar ook het groene land eromheen. Op zaterdag de binnenstad en de Waal, op zondag de polder of de heuvels.",
     "groepen": [
       {
@@ -529,12 +529,12 @@
         "id": "dit-weekend",
         "naam": "Wat te doen dit weekend",
         "tekst": [
-          "Benieuwd wat er dit weekend in Nijmegen te doen is? In onze agenda staan per dag de concerten, voorstellingen, markten, festivals en sportevenementen. Met het filter Dit weekend zie je meteen wat er vrijdagavond, zaterdag en zondag op het programma staat.",
+          "Wat er dit weekend precies te doen is, zie je op onze pagina Wat te doen in Nijmegen dit weekend. Die gaat elke week over het komende weekend, met onze tips en alle evenementen per dag.",
           "Op zaterdag is er de grote weekmarkt rond de Grote Markt, met op het Kelfkensbos de boerenmarkt en op het Mariënburgplein de boekenmarkt. Op zondag zijn de meeste winkels in de binnenstad open van 12.00 tot 17.00 uur. En 's avonds zit je in de kroegen op de Waalkade, rond de Grote Markt en in de Molenstraat goed."
         ],
         "kaarten": [
           {
-            "pad": "/nijmegen-evenementen-overzicht/?wanneer=weekend"
+            "pad": "/dit-weekend/"
           },
           {
             "pad": "/wat-te-doen-in-nijmegen/"

@@ -255,8 +255,10 @@ def carrousel(soort, van, tot, vandaag, log, url):
               "weekend": ("Dit weekend in Nijmegen", "%d t/m %d %s" % (van.day, tot.day, MAANDEN[tot.month - 1])),
               "vandaag": ("Vandaag in Nijmegen", "%s %d %s" % (DAGEN[van.weekday()], van.day, MAANDEN[van.month - 1]))}
     titel, periode = koppen[soort]
+    # het weekend heeft een eigen pagina met dezelfde tips (tools/dit_weekend.py)
+    link = "%s/dit-weekend/" % url if soort == "weekend" else "%s/nijmegen-evenementen-overzicht/" % url
     return {"soort": soort, "betaald": False, "sleutels": ["evenement:" + e["slug"] for e in gekozen], "titel": titel,
-            "periode": periode, "link": "%s/nijmegen-evenementen-overzicht/" % url, "label": "AGENDA",
+            "periode": periode, "link": link, "label": "AGENDA",
             "items": [{"titel": e["titel"], "sub": "%s · %s" % (kort(e, vandaag), e["locatie"]), "foto": eigen_foto(e["afbeelding"]),
                        "uitgelicht": bool(e.get("uitgelicht"))} for e in gekozen],
             "feiten": ["• %s (%s, %s)" % (e["titel"], kort(e, vandaag), e["locatie"]) for e in gekozen],
