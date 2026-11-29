@@ -29,3 +29,10 @@
 .partner-slider--verticaal .partner-slider__item { flex: 0 0 var(--item-hoogte); height: var(--item-hoogte); padding: 0 0 10px; }
 .partner-slider--verticaal .partner-slider__item a { height: 100%; min-height: 0; }
 .partner-slider--verticaal .partner-slider__item img { max-height: 100%; }
+
+/* Herhaling verderop in het artikel (alleen mobiel en tablet, zie slider.js): weinig extra witruimte */
+.partner-slider--herhaling { margin: 16px 0; }
+@media (max-width: 640px) { .artikel-wrap > .container > .partner-slider--herhaling { padding: 0 16px; margin-top: 24px; } }
+.partner-slider--herhaling .partner-slider__item a { min-height: 96px; }
+.partner-slider--herhaling .partner-slider__stippen { margin-top: 6px; }
+@media (min-width: 1024px) { .partner-slider--herhaling { display: none; } }

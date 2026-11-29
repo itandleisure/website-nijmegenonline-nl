@@ -1,0 +1,542 @@
+{
+ "uitleg": "Welke seizoensartikelen wanneer worden bijgewerkt. Elke ronde heeft een datum (maand-dag) en een soort: 'voorbereiden' = de tekst naar dit jaar zetten met de nieuwe data, 'controle' = vlak voor het seizoen nakijken of programma, tijden en prijzen nog kloppen, 'na afloop' = verleden tijd eruit en vooruitkijken naar volgend jaar. De geplande taak draait op de 1e en 15e van elke maand; tools/seizoenskalender.py zegt welke rondes aan de beurt zijn. 'bronnen' zijn startpunten; de officiële site van de organisator of de gemeente gaat altijd voor.",
+ "onderwerpen": [
+  {
+   "id": "kerst",
+   "naam": "Kerst en kerstmarkten",
+   "wanneer": "december (Winterburg en kerstmarkten vanaf eind november)",
+   "paginas": [
+    "/kerstmarkten-in-nijmegen/",
+    "/kerst-in-nijmegen/",
+    "/kerstbrunch-in-nijmegen/",
+    "/uit-eten-met-kerst-in-nijmegen/",
+    "/kerstmarkt-kleve/",
+    "/en/christmas-market-nijmegen/",
+    "/de/nijmegen-weihnachtsmarkt/"
+   ],
+   "bronnen": [
+    "https://www.winterburg.nl/",
+    "https://www.nijmegen.nl/",
+    "https://kleverweihnachtsmarkt.de/",
+    "https://www.kloster-graefenthal.de/",
+    "https://www.stevenskerk.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "10-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "11-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "01-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "oud-en-nieuw",
+   "naam": "Oud en nieuw",
+   "wanneer": "31 december en 1 januari",
+   "paginas": [
+    "/oud-en-nieuw-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.nijmegen.nl/",
+    "https://www.rijksoverheid.nl/onderwerpen/vuurwerk",
+    "https://lokaleregelgeving.overheid.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "11-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "12-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "01-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "feestdagen-winkels",
+   "naam": "Winkels open op feestdagen",
+   "wanneer": "alle feestdagen van het jaar",
+   "paginas": [
+    "/winkels-open-op-feestdagen-in-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.rijksoverheid.nl/onderwerpen/winkeltijden",
+    "https://www.nijmegen.nl/",
+    "https://www.centrumnijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "11-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "03-01",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "schaatsen",
+   "naam": "Schaatsen (Triavium)",
+   "wanneer": "schaatsseizoen oktober tot maart",
+   "paginas": [
+    "/schaatsen-in-nijmegen/",
+    "/de/eislaufen-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.triavium.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "09-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "10-15",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "valentijn",
+   "naam": "Valentijnsdag",
+   "wanneer": "14 februari",
+   "paginas": [
+    "/valentijnsdag-in-nijmegen-ideeen-voor-een-date/"
+   ],
+   "bronnen": [],
+   "rondes": [
+    {
+     "datum": "01-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "02-01",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "carnaval",
+   "naam": "Carnaval (Knotsenburg)",
+   "wanneer": "februari of maart, het weekend voor Aswoensdag",
+   "paginas": [
+    "/carnaval-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.knotsenburg.nl/",
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "12-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "01-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "03-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "stevensloop",
+   "naam": "Stevensloop",
+   "wanneer": "maart",
+   "paginas": [
+    "/stevensloop-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.alfalavalstevensloop.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "01-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "03-01",
+     "soort": "controle"
+    },
+    {
+     "datum": "04-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "pasen",
+   "naam": "Pasen",
+   "wanneer": "maart of april",
+   "paginas": [
+    "/pasen-in-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.rijksoverheid.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "01-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "03-01",
+     "soort": "controle"
+    },
+    {
+     "datum": "05-01",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "koningsdag",
+   "naam": "Koningsdag",
+   "wanneer": "27 april (26 april als de 27e op zondag valt)",
+   "paginas": [
+    "/koningsdag-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.nijmegen.nl/",
+    "https://doornroosje.nl/festival/code-oranje/",
+    "https://www.koninklijkhuis.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "02-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "04-01",
+     "soort": "controle"
+    },
+    {
+     "datum": "05-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "4-en-5-mei",
+   "naam": "4 en 5 mei en het Bevrijdingsfestival",
+   "wanneer": "4 en 5 mei",
+   "paginas": [
+    "/4-en-5-mei-in-nijmegen/",
+    "/bevrijdingsfestival-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.4en5mei.nl/",
+    "https://doornroosje.nl/",
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "03-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "04-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "05-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "hemelvaart-pinksteren",
+   "naam": "Hemelvaart en Pinksteren",
+   "wanneer": "mei of juni",
+   "paginas": [
+    "/hemelvaart-en-pinksteren-in-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.rijksoverheid.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "03-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "04-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "06-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "trek",
+   "naam": "TREK foodtruckfestival",
+   "wanneer": "mei",
+   "paginas": [
+    "/trek-foodtruckfestival-nijmegen/"
+   ],
+   "bronnen": [],
+   "rondes": [
+    {
+     "datum": "03-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "06-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "avondvierdaagse",
+   "naam": "Avondvierdaagse",
+   "wanneer": "begin juni",
+   "paginas": [
+    "/avondvierdaagse-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.avondvierdaagse.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "03-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "05-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "07-01",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "kermis",
+   "naam": "Kermis (zomer en najaar)",
+   "wanneer": "juni en oktober",
+   "paginas": [
+    "/kermis-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "04-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "05-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "09-01",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "vierdaagse",
+   "naam": "Nijmeegse Vierdaagse",
+   "wanneer": "derde week van juli (dinsdag t/m vrijdag)",
+   "paginas": [
+    "/vierdaagse-2027/",
+    "/faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/",
+    "/vierdaagsecamping-nijmegen-welke-kies-je/",
+    "/blessures-voorkomen-tijdens-de-voorbereiding-op-de-nijmeegse-vierdaagse-7-slimme-tips/",
+    "/jaarlijkse-evenementen/nijmeegse-vierdaagse/",
+    "/sunset-march-nijmegen/",
+    "/en/four-days-marches-nijmegen/",
+    "/en/nijmegen-march-medal-and-military-walkers/",
+    "/de/vierdaagse-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.4daagse.nl/",
+    "https://www.nijmegen.nl/"
+   ],
+   "let_op": "De hoofdpagina heeft het jaartal in de URL (/vierdaagse-2027/). Na afloop van de Vierdaagse 2027: een nieuwe /vierdaagse-2028/ maken, een 301 van de oude naar de nieuwe in _redirects zetten, interne links omzetten en 'paginas' hier aanpassen.",
+   "rondes": [
+    {
+     "datum": "12-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "04-01",
+     "soort": "controle"
+    },
+    {
+     "datum": "06-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "08-01",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "vierdaagsefeesten",
+   "naam": "Vierdaagsefeesten (Zomerfeesten)",
+   "wanneer": "juli, de week van de Vierdaagse",
+   "paginas": [
+    "/vierdaagsefeesten-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.vierdaagsefeesten.nl/",
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "04-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "06-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "08-01",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "festivals",
+   "naam": "Festivals in Nijmegen",
+   "wanneer": "het hele jaar, vooral voorjaar en zomer",
+   "paginas": [
+    "/festivals-nijmegen/",
+    "/drift-festival-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.valkhoffestival.nl/",
+    "https://www.musicmeeting.nl/",
+    "https://goshort.nl/",
+    "https://insciencefestival.nl/",
+    "https://downtherabbithole.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "02-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "05-01",
+     "soort": "controle"
+    },
+    {
+     "datum": "09-15",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "open-monumentendag",
+   "naam": "Open Monumentendag",
+   "wanneer": "tweede weekend van september",
+   "paginas": [
+    "/open-monumentendag-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.openmonumentendag.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "07-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "08-15",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "open-dagen",
+   "naam": "Open dagen Radboud, HAN en ROC",
+   "wanneer": "oktober tot maart",
+   "paginas": [
+    "/open-dagen-in-nijmegen-radboud-han-en-roc/"
+   ],
+   "bronnen": [
+    "https://www.ru.nl/",
+    "https://www.han.nl/",
+    "https://www.roc-nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "08-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "01-15",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "schoolvakanties",
+   "naam": "Schoolvakanties",
+   "wanneer": "het hele schooljaar",
+   "paginas": [
+    "/schoolvakanties-in-nijmegen-data-en-wat-te-doen/"
+   ],
+   "bronnen": [
+    "https://www.rijksoverheid.nl/onderwerpen/schoolvakanties"
+   ],
+   "rondes": [
+    {
+     "datum": "08-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "01-15",
+     "soort": "controle"
+    }
+   ]
+  },
+  {
+   "id": "sint-maarten-sinterklaas",
+   "naam": "Sint Maarten en de intocht van Sinterklaas",
+   "wanneer": "11 november en half november",
+   "paginas": [
+    "/sint-maarten-nijmegen/",
+    "/intocht-van-sinterklaas-in-nijmegen/"
+   ],
+   "bronnen": [
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "09-15",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "10-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "12-01",
+     "soort": "na afloop"
+    }
+   ]
+  }
+ ]
+}
