@@ -212,7 +212,8 @@
    "datum": "2026-11-28T12:00:00",
    "foto": {"id": "restaurant", "alt": "Dinner in a restaurant in the centre of Nijmegen", "tekst": "Dinner in the old town (illustration)."},
    "fotos": [
-    {"id": "grote-markt", "alt": "Cafés and terraces on the Grote Markt in Nijmegen", "tekst": "Terraces on the Grote Markt."}
+    {"id": "grote-markt", "alt": "Cafés and terraces on the Grote Markt in Nijmegen", "tekst": "Terraces on the Grote Markt."},
+    {"id": "de-bruijn", "alt": "De Bruijn Lunchen op de Markt on the Grote Markt in Nijmegen", "tekst": "Lunch on the Grote Markt."}
    ],
    "vertalingen": {"de": "nijmegen-restaurants", "nl": "/de-10-beste-restaurants-in-nijmegen-centrum/"},
    "verder": ["hotels-in-nijmegen", "shopping-in-nijmegen", "things-to-do-in-nijmegen", "day-trips-from-nijmegen"],
