@@ -1,28 +1,4 @@
 {
- "2026-11-14": {
-  "datum": "2026-11-14",
-  "soort": "partner",
-  "betaald": true,
-  "sleutels": [
-   "bedrijf:de-bruijn-lunchen-op-de-markt"
-  ],
-  "titel": "De Bruijn Lunchen op de Markt",
-  "link": "https://www.nijmegenonline.nl/bedrijvengids/de-bruijn-lunchen-op-de-markt/",
-  "beelden": [
-   "assets/social/2026-11-14-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Advertentie\n\nOntbijten of lunchen met de St. Stevenstoren boven je hoofd? Bij lunchcafé De Bruijn op de Grote Markt draait het volgens het café om kwaliteit en sfeer. Je vindt er koffie, een uitgebreide lunch en een zorgvuldig gekozen assortiment bieren en wijnen. ☕\n\n📍 Grote Markt 21, Nijmegen\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/de-bruijn-lunchen-op-de-markt/",
-  "instagram": "Advertentie\n\nOntbijten of lunchen met de St. Stevenstoren boven je hoofd? Bij lunchcafé De Bruijn op de Grote Markt draait het volgens het café om kwaliteit en sfeer. Je vindt er koffie, een uitgebreide lunch en een zorgvuldig gekozen assortiment bieren en wijnen. ☕\n\n📍 Grote Markt 21, Nijmegen\n\n📸 @debruijn_nijmegen\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #lunch #grotemarkt #koffie",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-14T04:04+01:00",
-  "issue": 140,
-  "facebook_id": "101515831757744_1792514316216970",
-  "instagram_id": "18151009255603371",
-  "instagram_link": "https://www.instagram.com/p/Dft-BdHl1yP/",
-  "fouten": []
- },
  "2026-11-15": {
   "datum": "2026-11-15",
   "soort": "partner",
@@ -381,5 +357,25 @@
   "instagram_link": "https://www.instagram.com/p/DgSA8OlABQf/",
   "story_id": "17881563954567385",
   "fouten": []
+ },
+ "2026-11-29": {
+  "datum": "2026-11-29",
+  "soort": "partner",
+  "betaald": true,
+  "sleutels": [
+   "bedrijf:phion-orkest-van-gelderland-overijssel"
+  ],
+  "titel": "Phion - Orkest van Gelderland & Overijssel",
+  "link": "https://www.nijmegenonline.nl/bedrijvengids/phion-orkest-van-gelderland-overijssel/",
+  "beelden": [
+   "assets/social/2026-11-29-1.jpg"
+  ],
+  "story": "assets/social/2026-11-29-story.jpg",
+  "facebook": "Advertentie\n\nWanneer hoorde je voor het laatst een compleet symfonieorkest live? Phion, het Orkest van Gelderland & Overijssel uit Arnhem, wil klassieke muziek voor zoveel mogelijk mensen van betekenis maken, in de concertzaal én daarbuiten, zoals op festivals, in parken of op kastelen. Vertrouwde en nieuwe geluiden komen langs. 🎻\n\n📍 Velperplein 19, Arnhem\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/phion-orkest-van-gelderland-overijssel/",
+  "instagram": "Advertentie\n\nWanneer hoorde je voor het laatst een compleet symfonieorkest live? Phion, het Orkest van Gelderland & Overijssel uit Arnhem, wil klassieke muziek voor zoveel mogelijk mensen van betekenis maken, in de concertzaal én daarbuiten, zoals op festivals, in parken of op kastelen. Vertrouwde en nieuwe geluiden komen langs. 🎻\n\n📍 Velperplein 19, Arnhem\n\n📸 @phionorkest\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #klassiekemuziek #symfonieorkest #livemuziek",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-11-29T01:29+01:00",
+  "story_sleutel": "story:stadfeest-koopzondag-klever-winterzauber"
  }
 }
