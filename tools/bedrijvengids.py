@@ -3023,6 +3023,15 @@ def kaartfoto(foto, root):
     return foto_url(foto, root)
 
 
+def oude_fotos_weg(bedrijven):
+    """De oude WordPress-site bestaat niet meer: een foto op wp-content/uploads zonder eigen webp-kopie in
+    assets/uploads/ zou een kapot plaatje geven (gevonden door tools/seo_bewaking.py). Dan liever geen foto."""
+    for b in bedrijven:
+        m = re.match(r"https?://(?:www\.)?nijmegenonline\.nl/wp-content/uploads/(.+?)\.(?:png|jpe?g|gif|webp)$", b.get("foto") or "", re.I)
+        if m and not (ROOT / "assets" / "uploads" / (m.group(1) + ".webp")).is_file():
+            b["foto"] = ""
+
+
 def foto_url(foto, root):
     """Foto's van aanmeldingen staan in de repo (assets/uploads/...); die krijgen het pad naar de root ervoor."""
     return foto if not foto or re.match(r"https?://", foto) else root + foto
@@ -3361,6 +3370,7 @@ def main(bron):
         emails_toepassen(gids + overig, ROOT / "data" / "bedrijvengids-emails.json")
         wijzigingen_toepassen(gids + overig, ROOT / "data" / "bedrijvengids-wijzigingen.json")
         pakketten_toepassen(gids + overig, ROOT / "data" / "bedrijvengids-pakketten.json", datetime.date.today())
+        oude_fotos_weg(gids + overig)
         # Zonder werkende website geen vermelding (afgesproken met Frans, 23-10-2026): het bedrijf bestaat dan
         # waarschijnlijk niet meer. Behalve als het betaalt of zelf zijn gegevens heeft aangevuld.
         # Door de redactie of automatisch verwijderd (gestopt, site niet te lezen): status "verwijderd" in de scan.

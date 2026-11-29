@@ -71,6 +71,9 @@ def punten(root):
             for b in gids.get(cat, {}).get("gids", []) + gids.get(cat, {}).get("overig", []):
                 if not b.get("lat") or b["slug"] in gezien:
                     continue
+                # Alleen bedrijven die in de gids staan (tools/bedrijvengids.py laat er een deel weg)
+                if not (ROOT / "bedrijvengids" / b["slug"] / "index.html").is_file():
+                    continue
                 lat, lon = round(float(b["lat"]), 6), round(float(b["lon"]), 6)
                 if not (51.74 < lat < 51.90 and 5.70 < lon < 6.00):   # alleen Nijmegen en de directe omgeving
                     continue
