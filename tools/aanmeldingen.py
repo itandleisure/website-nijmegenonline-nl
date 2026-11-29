@@ -153,7 +153,8 @@ def nieuwsbericht(a, berichten):
     return {
         "slug": s,
         "titel": titel,
-        "seo_titel": titel,
+        # Titel voor Google (Code.gs laat Claude hem schrijven, hooguit 60 tekens); anders de gewone titel
+        "seo_titel": (a.get("seotitel") or "").strip()[:70] or titel,
         "beschrijving": (a.get("samenvatting") or "").strip(),
         "datum": nu,
         "gewijzigd": nu,
@@ -431,6 +432,47 @@ def evenement(a, evenementen, aanbieders):
     return e
 
 
+def dubbel_evenement(a, evenementen):
+    """Een evenement dat al in de agenda staat: dezelfde titel (los van leestekens en hoofdletters) op dezelfde dag.
+    Komt voor als zowel de organisator als de locatie het aanmeldt; dan niet nog een keer plaatsen."""
+    sleutel, dag_ = naam_sleutel(a.get("titel") or ""), (a.get("datum") or "")[:10]
+    if len(sleutel) < 4 or not dag_:
+        return None
+    return next((e for e in evenementen if e["start"][:10] == dag_ and naam_sleutel(e["titel"]) == sleutel), None)
+
+
+def offline_halen(lijst, evenementen, berichten, nieuw, terugmelden):
+    """Berichten en evenementen waarvoor de redactie "Offline halen" koos (dagoverzicht in Code.gs): uit de data, en de
+    oude URL verwijst door (evenementen naar de agenda via data/evenementen-verwijderd.txt, nieuws naar het
+    nieuwsoverzicht via data/nieuws-verwijderd.json). Geeft True als er nieuws is weggehaald."""
+    nieuws_weg = False
+    for o in lijst.get("offline", []):
+        if o.get("type") == "evenement":
+            weg = [e for e in evenementen if e.get("aanmelding") == o.get("id")]
+            if weg:
+                pad = ROOT / "data" / "evenementen-verwijderd.txt"
+                regels = [r for r in pad.read_text(encoding="utf-8").split() if r]
+                pad.write_text("\n".join(regels + [e["slug"] for e in weg if e["slug"] not in regels]) + "\n", encoding="utf-8")
+                evenementen[:] = [e for e in evenementen if e not in weg]
+                nieuw.extend("offline evenement %s" % e["slug"] for e in weg)
+        elif o.get("type") == "nieuws":
+            weg = [b for b in berichten if b.get("aanmelding") == o.get("id")]
+            if weg:
+                verwijderd = nieuws.laad_verwijderd()
+                for b in weg:
+                    verwijderd[b["slug"]] = {"titel": b["titel"], "datum": b["datum"][:10], "naar": "/nieuwsberichten/"}
+                nieuws.VERWIJDERD.write_text(json.dumps(dict(sorted(verwijderd.items())), ensure_ascii=False, indent=1) + "\n",
+                                             encoding="utf-8")
+                berichten[:] = [b for b in berichten if b not in weg]
+                nieuw.extend("offline nieuws %s" % b["slug"] for b in weg)
+                nieuws_weg = True
+        else:
+            continue
+        if o.get("klaar"):
+            terugmelden.append(o["klaar"])
+    return nieuws_weg
+
+
 def main(test=None):
     if not GOOGLE_FORM_URL:
         print("GOOGLE_FORM_URL is leeg, niets op te halen")
@@ -460,6 +502,14 @@ def main(test=None):
             b["lat"], b["lon"] = ligging(b)
             nieuw.append("ligging bedrijf %s" % b.get("bedrijf"))
     for a in lijst.get("evenement", []):
+        dubbel = dubbel_evenement(a, evenementen) if a["id"] not in verwerkt else None
+        if dubbel:
+            print("Evenement %s staat al in de agenda als %s" % (a["id"], dubbel["slug"]))
+            nieuw.append("evenement %s dubbel, niet opnieuw geplaatst" % dubbel["slug"])
+            verwerkt.add(a["id"])
+            if a.get("gepubliceerd"):
+                terugmelden.append(a["gepubliceerd"] + "&url=" + urllib.parse.quote("%s/events/%s/" % (SITE, dubbel["slug"]), safe=""))
+            continue
         if a["id"] not in verwerkt:
             try:
                 e = evenement(a, evenementen, aanbieders)
@@ -513,7 +563,7 @@ def main(test=None):
         nieuwe_vacatures = True
     if nieuwe_vacatures:
         vacaturebank.bewaar(vacatures)
-    nieuwe_berichten = False
+    nieuwe_berichten = offline_halen(lijst, evenementen, berichten, nieuw, terugmelden)
     for a in lijst.get("nieuws", []):
         if a["id"] not in verwerkt:
             try:

@@ -322,8 +322,8 @@ def kop(titel, beschrijving, canonical, root, afbeelding=None, extra="", taal="n
   <link rel="stylesheet" href="{root}assets/css/site.css?v=37">
   <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="{root}partners/slider.css?v=5">
-  <script src="{root}partners/slider.js?v=6" defer></script>{extra}
+  <link rel="stylesheet" href="{root}partners/slider.css?v=6">
+  <script src="{root}partners/slider.js?v=7" defer></script>{extra}
 </head>
 <body>
   <div class="testbalk">Dit is een testomgeving. De echte pagina staat op <a href="{canonical}">www.nijmegenonline.nl</a>.</div>

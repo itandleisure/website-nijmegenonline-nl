@@ -29,6 +29,9 @@ Wat er per dag komt (zie kies()):
      (carrousel), vr gids of artikel (seizoen eerst), za vandaag in Nijmegen (carrousel), zo nieuws. Lukt een soort
      niet (te weinig evenementen, geen vers nieuws), dan de volgende.
   In de carrousels staan uitgelichte evenementen vooraan.
+  Daartussen de vaste oproepen uit data/social-oproepen.json (soort 'oproep', afgesproken met Frans 29-11-2026):
+  op hun datum in plaats van de gewone post, met een vaste tekst. Alleen een betaalde post die vandaag zijn laatste
+  kans heeft gaat voor; dan schuift de oproep hoogstens 3 dagen door, niet naar een carrouseldag.
 """
 import datetime
 import html
@@ -255,8 +258,10 @@ def carrousel(soort, van, tot, vandaag, log, url):
               "weekend": ("Dit weekend in Nijmegen", "%d t/m %d %s" % (van.day, tot.day, MAANDEN[tot.month - 1])),
               "vandaag": ("Vandaag in Nijmegen", "%s %d %s" % (DAGEN[van.weekday()], van.day, MAANDEN[van.month - 1]))}
     titel, periode = koppen[soort]
+    # het weekend heeft een eigen pagina met dezelfde tips (tools/dit_weekend.py)
+    link = "%s/dit-weekend/" % url if soort == "weekend" else "%s/nijmegen-evenementen-overzicht/" % url
     return {"soort": soort, "betaald": False, "sleutels": ["evenement:" + e["slug"] for e in gekozen], "titel": titel,
-            "periode": periode, "link": "%s/nijmegen-evenementen-overzicht/" % url, "label": "AGENDA",
+            "periode": periode, "link": link, "label": "AGENDA",
             "items": [{"titel": e["titel"], "sub": "%s · %s" % (kort(e, vandaag), e["locatie"]), "foto": eigen_foto(e["afbeelding"]),
                        "uitgelicht": bool(e.get("uitgelicht"))} for e in gekozen],
             "feiten": ["• %s (%s, %s)" % (e["titel"], kort(e, vandaag), e["locatie"]) for e in gekozen],
@@ -304,11 +309,40 @@ def gids_kandidaat(vandaag, log, inst, url):
     return None
 
 
+OPROEP_DOORSCHUIVEN = 3   # dagen dat een oproep mag doorschuiven als een betaalde post zijn dag nodig had
+
+
+def oproep_kandidaat(vandaag, log, url):
+    """Een vaste oproep (evenement, nieuws, vacature of bedrijf aanmelden) die vandaag aan de beurt is."""
+    for o in sorted(lees(DATA / "social-oproepen.json", {}).get("oproepen", []), key=lambda o: o["datum"]):
+        datum = datetime.date.fromisoformat(o["datum"])
+        if datum > vandaag or (vandaag - datum).days > OPROEP_DOORSCHUIVEN:
+            continue
+        if datum < vandaag and vandaag.weekday() in CARROUSEL_DAGEN:
+            continue
+        if laatst_geplaatst(log, "oproep:" + o["sleutel"]) or not (ROOT / o["foto"]).is_file():
+            continue
+        link = url + o["pad"]
+        return {"soort": "oproep", "betaald": False, "sleutels": ["oproep:" + o["sleutel"]], "titel": o["titel"],
+                "link": link, "label": "GRATIS AANMELDEN",
+                "items": [{"titel": o["titel"], "sub": link.split("://", 1)[-1].replace("www.", ""), "foto": o["foto"]}],
+                "feiten": o.get("feiten", []), "vaste_tekst": o["tekst"], "hashtags": o.get("hashtags", []),
+                "bron": {"titel": o["titel"], "tekst": o["tekst"]}}
+    return None
+
+
 def kies(vandaag, log, inst, url):
-    """De post van vandaag: betaald eerst (met grenzen), anders het weekschema."""
+    """De post van vandaag: betaald eerst (met grenzen), dan een vaste oproep, anders het weekschema."""
     week_geleden = (vandaag - datetime.timedelta(days=6)).isoformat()
     betaald_deze_week = sum(1 for p in log if p.get("status") == "geplaatst" and p.get("betaald") and p["datum"] >= week_geleden)
-    for laatste, k in betaalde_kandidaten(vandaag, log, inst, url):
+    betaald = betaalde_kandidaten(vandaag, log, inst, url)
+    for laatste, k in betaald:
+        if laatste <= vandaag:   # laatste kans: gaat ook voor een oproep
+            return k
+    k = oproep_kandidaat(vandaag, log, url)
+    if k:
+        return k
+    for laatste, k in betaald:
         moet = laatste <= vandaag
         if not moet and (betaald_deze_week >= inst.get("betaald_per_week", 3) or vandaag.weekday() in CARROUSEL_DAGEN):
             continue
@@ -492,6 +526,8 @@ def sjabloon(k):
 
 def schrijf_tekst(k):
     """(tekst, hashtags, door) met Claude, of met een vaste tekst als Claude er niet is of de controle faalt."""
+    if k.get("vaste_tekst"):   # oproepen: de tekst staat vast in data/social-oproepen.json
+        return k["vaste_tekst"], k.get("hashtags", [])[:3], "vast"
     sleutel = os.environ.get("ANTHROPIC_API_KEY")
     if sleutel:
         import anthropic

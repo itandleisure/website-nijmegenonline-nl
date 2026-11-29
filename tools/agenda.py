@@ -442,6 +442,7 @@ def overzicht(komend, vandaag):
     out.append('      <div class="kruimelpad"><a href="../">Home</a> › Agenda</div>')
     out.append('      <header class="rubriek-kop">\n        <h1>Agenda: evenementen in Nijmegen</h1>\n'
                '        <p>Concerten, exposities, rondleidingen en markten in Nijmegen en de regio, ook net over de grens. '
+               'Zoek je iets voor de komende dagen? Bekijk <a href="../dit-weekend/">wat te doen dit weekend</a>. '
                'Organiseer je zelf iets? <a href="%s">Meld je evenement aan</a>.</p>\n      </header>' % AANMELDEN)
     if not komend:
         out.append("      <p>Er staan op dit moment geen evenementen in de agenda.</p>")
@@ -660,7 +661,8 @@ def main(vandaag):
     boven = [e for e in eerst if e["uitgelicht"]][:3]
     home = ["        " + r for r in uitgelicht_blok(eerst, vandaag, "./", 3, "h3")]
     home += ['        <div class="eventlijst">'] + ["          " + eventkaart(e, vandaag, "./") for e in [x for x in eerst if x not in boven][:6]]
-    home += ["        </div>", '        <p class="gids-verder"><a href="%s">Bekijk de hele agenda</a></p>' % agenda_url]
+    home += ["        </div>", '        <p class="gids-verder"><a href="%s">Bekijk de hele agenda</a> · <a href="%s/dit-weekend/">Wat te doen dit weekend</a></p>'
+             % (agenda_url, SITE)]
     vervang_blok(ROOT / "index.html", "agenda", "\n".join(home))
     zij = ['      <li><span class="zijbalk__datum">%s</span><a href="%s/events/%s/">%s</a></li>'
            % (esc(kort_wanneer(e, vandaag)), SITE, e["slug"], esc(e["titel"])) for e in eerst[:3]]

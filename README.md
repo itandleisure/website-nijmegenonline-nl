@@ -25,6 +25,7 @@ tools/build.py        zet de onderdelen uit partials/ in alle pagina's
 tools/genoemd.py      bedrijfspagina's linken terug naar de lijstartikelen waarin ze staan (ook in bedrijvengids.py)
 tools/bedrijflinks.py  bedrijfsnamen in artikelen en gidsen linken naar de bedrijvengids (data/artikel-bedrijflinks.json,
                       build.py zet ze; --voorstellen geeft nieuwe namen om na te kijken)
+dit-weekend/          "Wat te doen in Nijmegen dit weekend", elke nacht door tools/dit_weekend.py (donderdag nieuwe inleiding)
 zien-en-doen/, plan-je-bezoek/  bezoekersrubrieken, gemaakt door tools/bezoekers.py uit data/bezoekers.json
 en/, de/              Engelse en Duitse pagina's voor toeristen, gemaakt door tools/toerist.py (zie hieronder)
 zoeken/               zoekpagina (Pagefind), het zoekveld in de zijbalk stuurt hierheen
@@ -55,7 +56,7 @@ livegang naar deze repo of een opslagdienst.
 Pas `partials/zijbalk.html` (of header/footer) aan en draai `python tools/build.py`. Dat zet de nieuwe zijbalk in elke
 pagina die `<!-- zijbalk --><!-- /zijbalk -->` bevat. Op desktop staat de zijbalk naast de tekst en
 blijven de partners onderaan in beeld tijdens het scrollen; op mobiel komt hij onder het artikel,
-zonder partners (die staan daar al in de tekst).
+zonder partners (die staan daar al in de tekst, en in lange artikelen nog eens halverwege en onderaan, zie partners/README.md).
 
 Zie [LIVEGANG.md](LIVEGANG.md) voor de stappen naar www.nijmegenonline.nl.
 
@@ -187,8 +188,9 @@ Claude herschrijft het net als een mail, daarna gaat het verder vanaf stap 3 hie
 1. De redactie stuurt een ingezonden mail door naar **nieuws@nijmegenonline.nl** (Vimexx).
 2. Elke 15 minuten haalt GitHub die mails op (`.github/workflows/nieuws-ophalen.yml`, `tools/nieuws_ophalen.py`):
    tekst (ook uit pdf- en Word-bijlagen) en foto's gaan naar het Google Apps Script.
-3. Het script zet het bericht in het tabblad Nieuws, laat Claude het in eigen woorden schrijven (titel, intro,
-   samenvatting, fotobijschrift) en mailt de redactie de knop "Bekijken en beoordelen".
+3. Het script zet het bericht in het tabblad Nieuws, laat Claude het in eigen woorden schrijven (titel, SEO-titel, intro,
+   samenvatting, fotobijschrift) en zet het meteen op Akkoord als het door de automatische controle komt (zie
+   Automatisch plaatsen). Anders mailt het de redactie de knop "Bekijken en beoordelen".
 4. Na "Opslaan en publiceren" zet de uurlijkse taak (`tools/aanmeldingen.py`) het op de site en krijgt de inzender
    een mail met de link.
 
@@ -246,6 +248,32 @@ Eenmalig instellen:
 2. Kies de functie `installeer` en klik Uitvoeren (toestemming geven).
 3. Implementeren > Nieuwe implementatie > Web-app, uitvoeren als: ik, toegang: iedereen.
 4. Zet de /exec-URL in `GOOGLE_FORM_URL` in `tools/paginas.py`, draai `python tools/paginas.py && python tools/build.py`, commit en push.
+
+### Automatisch plaatsen (nieuws en evenementen)
+
+Besluit Frans (29-11-2026): persberichten en evenementen komen zonder redacteur online. Dat geldt voor `/nieuws-insturen/`,
+`/evenement-aanmelden/` en mails aan nieuws@ (ook "Agenda: …"). Claude schrijft de tekst (nieuws ook een SEO-titel van
+hooguit 60 tekens, evenementen uit een mail ook de rubriek, toegang en prijs) en zegt meteen of het zonder redacteur mag
+(`KEURING` in `Code.gs`). Daar komen vaste regels overheen (`regelcontrole`): genoeg tekst, een geldige datum binnen een jaar
+en niet voorbij, een locatie, geen titel in hoofdletters, niet te veel links, niet al eerder ingestuurd (60 dagen) en hooguit
+3 automatische plaatsingen per e-mailadres per etmaal.
+
+- **Alles in orde**: de status wordt meteen Akkoord, dus het staat binnen het uur op de site en de inzender krijgt de mail
+  met de link. Past de foto niet (alleen een logo, een flyer vol tekst), dan komt er een archieffoto en staat de foto in
+  de kolom Controle.
+- **Twijfel** (reclame, embargo, buiten de regio, datum voorbij, dubbel, Claude onbereikbaar): de redactie krijgt de
+  gewone mail "Goedkeuren: …" met de reden bovenaan.
+- **Duidelijke spam** via een formulier: status Spam, geen mail. Doorgestuurde mails van de redactie worden nooit spam.
+- **Dagoverzicht** om 18 uur (alleen als er iets was): wat automatisch is geplaatst, met per regel **Offline halen**, en
+  wat als spam is herkend, met **Toch bekijken**. Offline halen zet de status op "Offline halen"; het uurlijkse
+  `tools/aanmeldingen.py` haalt de pagina weg (evenement naar `data/evenementen-verwijderd.txt`, nieuws naar
+  `data/nieuws-verwijderd.json`, met een 301 naar het overzicht) en meldt het terug als "Offline".
+- Een evenement met dezelfde titel op dezelfde dag dat al in de agenda staat, plaatst `tools/aanmeldingen.py` niet nog eens.
+- **Uitzetten** zonder nieuwe code: scripteigenschap `AUTOMATISCH_PLAATSEN` = `uit` (of `nieuws` of `evenement` voor
+  alleen die stroom). Bedrijven en vacatures blijven altijd langs de redactie gaan (pakketten en betalingen).
+
+Na het plakken van de nieuwe `Code.gs`: voer `installeer` één keer uit (zet de taak voor het dagoverzicht aan) en maak een
+nieuwe versie van de implementatie.
 
 ### Aanmeldingen goedkeuren (evenementen en bedrijven)
 
@@ -364,3 +392,33 @@ Foto's komen uit `data/toerist/fotos.json`; `<!-- foto 1 -->` in de tekst wordt 
   Nederlandse. De taalkeuze in de kop springt dan naar de vertaling, anders naar /en/ of /de/.
 - Kop en voet (`partials/header-en.html` enz.) maakt toerist.py uit de Nederlandse; pas die niet met de hand aan.
 - De zoekwoorden staan in `advies/seo/zoekwoorden-toeristen-en-de.md` in de projectmap.
+
+## Seizoensartikelen
+
+Artikelen over terugkerende momenten (kerst, oud en nieuw, carnaval, Koningsdag, de Vierdaagse en de Vierdaagsefeesten,
+schoolvakanties enzovoort) worden op vaste momenten bijgewerkt naar de data en feiten van dat jaar. De kalender staat in
+`data/seizoenskalender.json`: per onderwerp de pagina's (Nederlands, Engels, Duits), de officiële bronnen en de rondes
+(`voorbereiden` ruim voor het seizoen, `controle` vlak ervoor, `na afloop` om de verleden tijd eruit te halen).
+Een geplande taak draait op de 1e en 15e van elke maand. Wat er gedaan is, staat in `data/seizoenskalender-log.json`.
+
+```bash
+python3 tools/seizoenskalender.py              # welke rondes nu aan de beurt zijn
+python3 tools/seizoenskalender.py --kalender   # de hele kalender per datum
+python3 tools/seizoenskalender.py --controleer # bestaan alle pagina's nog?
+python3 tools/seizoenskalender.py --klaar kerst 11-15 "data Winterburg en kerstmarkten 2027 nagekeken (PR #123)"
+```
+
+Werkwijze per ronde:
+
+1. **Feiten alleen uit officiële bronnen**: de site van de organisator, de gemeente (nijmegen.nl, lokaleregelgeving.overheid.nl)
+   of de Rijksoverheid. Nieuwssites gelden alleen als aanvulling. Is een datum nog niet bekend gemaakt, schrijf dan
+   "de data worden meestal in <maand> bekend" en laat het oude jaar niet staan als nieuwe datum. Niets verzinnen.
+2. **Waar de tekst staat**: heeft het artikel een `data/nieuwe-artikelen/<slug>.json`, pas dan dat bestand aan en draai
+   `python3 tools/import_wordpress.py && python3 tools/build.py`. Engelse en Duitse pagina's staan in
+   `data/toerist/<taal>/<slug>.html` (titel en omschrijving in `data/toerist/<taal>.json`): draai daarna
+   `python3 tools/toerist.py && python3 tools/build.py`. De overige artikelen zijn met de hand gemaakt: pas
+   `<slug>/index.html` aan (de tekst in `<article>`, plus titel, meta description, Open Graph en structured data) en draai
+   `python3 tools/build.py`.
+3. **Ook elders**: zoek het oude jaar en de oude data ook in `data/seo-artikelen.csv`, `data/gidsen.json`,
+   `data/bezoekers.json` en de andere pagina's van hetzelfde onderwerp, en zet de veelgestelde vragen bij.
+4. **Afmelden** met `--klaar`, zodat de ronde niet nog een keer komt. Een gemiste ronde blijft 45 dagen aan de beurt.
