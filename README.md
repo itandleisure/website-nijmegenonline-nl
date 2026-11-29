@@ -25,6 +25,7 @@ tools/build.py        zet de onderdelen uit partials/ in alle pagina's
 tools/genoemd.py      bedrijfspagina's linken terug naar de lijstartikelen waarin ze staan (ook in bedrijvengids.py)
 tools/bedrijflinks.py  bedrijfsnamen in artikelen en gidsen linken naar de bedrijvengids (data/artikel-bedrijflinks.json,
                       build.py zet ze; --voorstellen geeft nieuwe namen om na te kijken)
+dit-weekend/          "Wat te doen in Nijmegen dit weekend", elke nacht door tools/dit_weekend.py (donderdag nieuwe inleiding)
 zien-en-doen/, plan-je-bezoek/  bezoekersrubrieken, gemaakt door tools/bezoekers.py uit data/bezoekers.json
 en/, de/              Engelse en Duitse pagina's voor toeristen, gemaakt door tools/toerist.py (zie hieronder)
 zoeken/               zoekpagina (Pagefind), het zoekveld in de zijbalk stuurt hierheen

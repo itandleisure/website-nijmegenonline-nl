@@ -420,9 +420,9 @@ def bijschrift(info, inst, platform):
         return ("%s\n\n%s\n\nAlle tijden en meer tips via de link in onze bio.\n\n%s"
                 % (s["intro"], lijst, " ".join("#" + t for t in tags)))[:2200]
     if platform == "facebook":
-        return "%s\n\n%s\n\n👉 %s/nijmegen-evenementen-overzicht/" % (s["intro"], lijst, social.SITE)
+        return "%s\n\n%s\n\n👉 %s/dit-weekend/" % (s["intro"], lijst, social.SITE)
     # YouTube: titel apart, hier de beschrijving
-    return ("%s\n\n%s\n\nAlle tijden en meer tips: %s/nijmegen-evenementen-overzicht/\n\n%s"
+    return ("%s\n\n%s\n\nAlle tijden en meer tips: %s/dit-weekend/\n\n%s"
             % (s["intro"], lijst, social.SITE, " ".join("#" + t for t in tags + ["shorts"])))[:4900]
 
 

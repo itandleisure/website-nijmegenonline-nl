@@ -62,7 +62,7 @@ MAIN = re.compile(r"<main\b(?![^>]*data-pagefind-body)([^>]*)>")
 SOORTEN = {
     "bedrijvengids": "Bedrijvengids", "bedrijvengids-categorie": "Bedrijvengids", "overzicht": "Bedrijvengids",
     "events": "Agenda", "event-location": "Agenda", "jaarlijkse-evenementen": "Agenda", "agenda": "Agenda",
-    "nijmegen-evenementen-overzicht": "Agenda", "nieuwsoverzicht": "Nieuws", "vacatures": "Vacatures",
+    "nijmegen-evenementen-overzicht": "Agenda", "dit-weekend": "Agenda", "nieuwsoverzicht": "Nieuws", "vacatures": "Vacatures",
     "thema": "Gidsen",
 }
 KAART = re.compile(r'(<a\b[^>]*>)(.*?)</a>')

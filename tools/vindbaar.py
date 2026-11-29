@@ -168,7 +168,7 @@ def toerist_regels():
 # Pagina's met een kort, feitelijk antwoord op de vragen die mensen het vaakst aan AI-assistenten stellen over Nijmegen
 # (onderzoek AI-zoekvolume november 2026). Titel en omschrijving komen uit de pagina zelf.
 PRAKTISCH = ["/openingstijden-centrum-nijmegen/", "/markten-nijmegen/", "/parkeren-in-nijmegen/", "/nijmegen-in-cijfers/",
-             "/weekend-nijmegen/", "/wat-te-doen-in-nijmegen/", "/vierdaagse-2027/", "/faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/",
+             "/dit-weekend/", "/weekend-nijmegen/", "/wat-te-doen-in-nijmegen/", "/vierdaagse-2027/", "/faq-over-de-nijmeegse-vierdaagse-alle-antwoorden/",
              "/zwembaden-nijmegen/", "/nijmegen-met-kinderen/", "/winkels-open-op-feestdagen-in-nijmegen/"]
 
 
