@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://www.nijmegenonline.nl/bedrijvengids/house-of-billiards/">
   <meta property="og:site_name" content="NijmegenOnline">
   <meta property="og:image" content="https://www.nijmegenonline.nl/assets/img/logo-nijmegenonline.png">
-  <link rel="stylesheet" href="../../assets/css/site.css?v=38">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=39">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../partners/slider.css?v=5">
@@ -20,9 +20,13 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "@id": "https://www.nijmegenonline.nl/bedrijvengids/house-of-billiards/#bedrijf", "name": "House of Billiards", "url": "https://www.nijmegenonline.nl/bedrijvengids/house-of-billiards/", "description": "House of Billiards in Nijmegen (café), Graafseweg 39. Zin om een avond lekker te ballen zonder dat je eerst een vereniging hoeft te zoeken? Aan de Graafseweg…", "address": {"@type": "PostalAddress", "streetAddress": "Graafseweg 39", "postalCode": "6512 BR", "addressLocality": "Nijmegen", "addressCountry": "NL"}, "telephone": "+31 24 360 5710", "sameAs": ["https://hobnijmegen.nl"], "geo": {"@type": "GeoCoordinates", "latitude": 51.840398, "longitude": 5.85623}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nijmegenonline.nl/"}, {"@type": "ListItem", "position": 2, "name": "Cafés en kroegen in Nijmegen", "item": "https://www.nijmegenonline.nl/bedrijvengids-categorie/cafe/"}, {"@type": "ListItem", "position": 3, "name": "House of Billiards", "item": "https://www.nijmegenonline.nl/bedrijvengids/house-of-billiards/"}]}</script>
   <!-- pwa -->
-  <!-- App-gegevens (PWA): bezoekers kunnen de site op hun beginscherm zetten. Zie manifest.webmanifest en sw.js. -->
+  <!-- App-gegevens (PWA): bezoekers kunnen de site op hun beginscherm zetten. Zie manifest.webmanifest, sw.js en /nijmegenonline-app/. -->
   <link rel="manifest" href="../../manifest.webmanifest">
   <meta name="theme-color" content="#408fc6">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="NijmegenOnline">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="preload" href="../../assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- /pwa -->
   <!-- analytics -->
@@ -264,6 +268,7 @@
           <li><a href="../../thema/">Gidsen</a></li>
           <li><a href="../../bestemmingen/">Bestemmingen</a></li>
           <li><a href="../../zoeken/">Zoeken</a></li>
+          <li><a href="../../nijmegenonline-app/">App op je telefoon</a></li>
         </ul>
       </nav>
       <nav aria-label="Voor ondernemers">
@@ -311,6 +316,62 @@
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
         window.addEventListener("load", function () { navigator.serviceWorker.register("../../sw.js").catch(function () {}); });
       }
+    })();
+  </script>
+  <script>
+    /* Op je telefoon zetten (PWA, zie /nijmegenonline-app/ en tools/app_pagina.py).
+       - Knoppen met data-installeer verschijnen alleen als de browser zelf kan installeren (Chrome/Edge op Android).
+       - Tip onderaan op telefoons, vanaf de tweede bekeken pagina, nooit in de app zelf. "Nu niet" verbergt hem 60 dagen;
+         wie de app installeert of de uitleg opent, ziet hem niet meer. */
+    (function () {
+      var root = "../../", prompt = null, tip = null;
+      function lees(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function zet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function knoppen() {
+        document.querySelectorAll("[data-installeer]").forEach(function (k) { k.hidden = !prompt; });
+        if (tip) tip.querySelector(".installtip__ja").textContent = prompt ? "Installeren" : "Zo werkt het";
+      }
+      function weg(dagen) {
+        zet("no-apptip", String(Date.now() + dagen * 864e5));
+        if (tip) { tip.classList.remove("installtip--zichtbaar"); setTimeout(function () { tip && tip.remove(); tip = null; }, 300); }
+      }
+      function installeer() {
+        if (!prompt) return false;
+        prompt.prompt();
+        prompt.userChoice.then(function (keuze) {
+          if (keuze.outcome === "accepted") weg(3650);
+          if (window.gtag) window.gtag("event", "app_installeren", { keuze: keuze.outcome });
+        });
+        prompt = null; knoppen();
+        return true;
+      }
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); prompt = e; knoppen(); });
+      window.addEventListener("appinstalled", function () { prompt = null; knoppen(); weg(3650); });
+      document.addEventListener("click", function (e) { if (e.target.closest("[data-installeer]")) installeer(); });
+
+      var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      if (app || !matchMedia("(max-width: 1100px) and (pointer: coarse)").matches) return;
+      if (location.pathname.indexOf("/nijmegenonline-app/") !== -1) { weg(3650); return; }
+      if (Number(lees("no-apptip")) > Date.now()) return;
+      var bezoeken = Number(lees("no-bezoeken") || 0) + 1;
+      zet("no-bezoeken", String(bezoeken));
+      if (bezoeken < 2) return;
+      setTimeout(function () {
+        tip = document.createElement("aside");
+        tip.className = "installtip";
+        tip.setAttribute("aria-label", "NijmegenOnline op je telefoon");
+        tip.innerHTML = '<img src="' + root + 'assets/img/icoon-192.png" alt="" width="44" height="44">' +
+          '<p><strong>Zet NijmegenOnline op je telefoon</strong>Agenda en nieuws met één tik, zonder appwinkel.</p>' +
+          '<a class="installtip__ja" href="' + root + 'nijmegenonline-app/">Zo werkt het</a>' +
+          '<button type="button" class="installtip__nee" aria-label="Nu niet">&times;</button>';
+        document.body.appendChild(tip);
+        knoppen();
+        tip.querySelector(".installtip__ja").addEventListener("click", function (e) {
+          if (installeer()) e.preventDefault(); else weg(3650);
+        });
+        tip.querySelector(".installtip__nee").addEventListener("click", function () { weg(60); });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { tip && tip.classList.add("installtip--zichtbaar"); }); });
+      }, 2500);
     })();
   </script>
   <!-- Meting voor het klantrapport (tools/klantrapport.py): elke uitgelichte bedrijfskaart die echt in beeld komt (de helft
