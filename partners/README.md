@@ -42,3 +42,12 @@ dezelfde partners willen tonen.
 Pas `../` aan aan de diepte van de pagina. Links krijgen automatisch `rel="sponsored"`.
 Als Google Analytics (gtag) op de pagina staat, gaan vertoningen en kliks als events
 `partner_vertoning` en `partner_klik` naar Analytics, met de partner erbij.
+
+## Herhaling op mobiel
+
+Op mobiel en tablet (smaller dan 1024 px) zet `slider.js` in lange artikelen zelf extra sliders neer, zodat wie
+doorscrolt de partners nog eens ziet: één halverwege de tekst (boven een tussenkop, als het artikel langer is dan
+drie schermen) en één onderaan, vlak boven de footer (als er meer dan twee schermen onder de eerste slider zitten).
+Op de pagina's zelf hoeft niets te veranderen. Deze herhalingen tellen pas als vertoning als ze echt in beeld komen,
+met `partner_positie` = `midden` of `onder` bij het Analytics-event. Op desktop staan de partners al in de
+meescrollende zijbalk en komen er geen herhalingen.
