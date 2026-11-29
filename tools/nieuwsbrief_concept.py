@@ -200,6 +200,14 @@ def main(verzenddag, droog):
         for i, x in enumerate(uit[sleutel], 1):
             x["foto"] = foto(x.pop("_bron"), map_, "%s%d" % (letter, i), maat, droog)
 
+    # Spotlight: de hoofdfoto van het profiel van de partner op de site, breed
+    pagina = ROOT / PARTNERPROFIEL[uit["partner"]["id"]].strip("/") / "index.html"
+    bron = None
+    if pagina.is_file():
+        m = re.search(r'(assets/uploads/[^"\']+\.(?:webp|jpg|png))', pagina.read_text(encoding="utf-8"))
+        bron = m.group(1) if m else None
+    uit["partner"]["foto"] = foto(bron, map_, "p1", (1120, 560), droog)
+
     if not droog:
         UIT.write_text(json.dumps(uit, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         geschiedenis.append({"week": week, "verzenddag": verzenddag.isoformat(), "partner": uit["partner"]["id"]})
