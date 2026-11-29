@@ -1787,13 +1787,22 @@ function stuurPlaatsingsmail(type, id, url) {
   });
 }
 
-// Tip in de mail aan een bedrijf dat in de gids staat: een compleet profiel staat hoger in de lijst van de categorie
-// (tools/bedrijvengids.py, actief_score), en de badge voor de eigen website (/link-naar-ons/).
+// Tip in de mail aan een bedrijf dat in de gids staat: het stappenplan "compleet profiel" (besluit Frans 29-11-2026).
+// Zelfde zeven stappen als STAPPEN in tools/bedrijvengids.py; hoe meer stappen, hoe hoger in de lijst van de categorie.
+// De badge is de laatste stap, maar staat er niet als ruil voor een hogere plek (dan blijft het een vrijwillige link).
 function badgeTip(url) {
   var m = /\/bedrijvengids\/([a-z0-9-]+)\//.exec(url || '');
-  return '\n\nTip: hoe completer je profiel, hoe hoger je in de lijst van je categorie staat. Een foto, openingstijden en een ' +
-    'goede omschrijving helpen daarbij. Laat ook op je eigen website zien dat je op NijmegenOnline staat, met onze badge: ' +
-    SITE + '/link-naar-ons/' + (m ? '?bedrijf=' + m[1] : '');
+  var badge = SITE + '/link-naar-ons/' + (m ? '?bedrijf=' + m[1] : '');
+  if (!m) return '\n\nTip: laat ook op je eigen website zien dat je op NijmegenOnline staat, met onze badge: ' + badge;
+  return '\n\nZet je bedrijf in de spotlight in 7 stappen. Hoe meer stappen je zet, hoe hoger je staat in de lijst van je categorie:\n' +
+    '1. Claim je vermelding (gedaan!)\n' +
+    '2. Controleer je contactgegevens: adres, telefoon en website of mail\n' +
+    '3. Vul je openingstijden in\n' +
+    '4. Schrijf een goede omschrijving van een paar alinea\'s\n' +
+    '5. Voeg een foto toe van je zaak, je team of je aanbod\n' +
+    '6. Plaats gratis een evenement, nieuwsbericht of vacature: ' + SITE + '/aanmelden/\n' +
+    '7. De kers op de taart: zet onze badge op je website. Je kiest uit verschillende badges: ' + badge +
+    '\n\nOp je bedrijfspagina zie je hoeveel stappen je al hebt gezet: ' + url;
 }
 
 // Mail aan een inzender. Staat redactie@nijmegenonline.nl in Gmail als "Verzenden als"-adres

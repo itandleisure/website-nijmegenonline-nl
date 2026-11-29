@@ -888,3 +888,17 @@ input, select, textarea { font-size: max(16px, 1em); }
 .toerist-praktisch h2 { margin-top: 0; }
 .toerist-praktisch h3 { font-size: 1.05rem; margin: 20px 0 6px; }
 .toerist-praktisch ul { padding-left: 1.2em; }
+
+/* Stappenplan compleet profiel (tools/bedrijvengids.py STAPPEN, assets/js/formulier.js): groene vinkjes voor gezette stappen */
+.stappen { margin: 6px 0 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--rand); border-radius: 10px; }
+.stappen p { margin: 0 0 8px; }
+.stappen__balk { height: 10px; background: #eceef1; border-radius: 5px; overflow: hidden; margin: 0 0 10px; }
+.stappen__balk span { display: block; height: 100%; background: var(--groen); border-radius: 5px; }
+.stappen ol { list-style: none; margin: 0; padding: 0; }
+.stappen li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-top: 1px solid #eef0f2; line-height: 1.35; }
+.stappen li small { display: block; color: #666; font-size: 0.88em; }
+.stappen__nr { flex: 0 0 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.stappen .klaar .stappen__nr { background: var(--groen); color: #fff; }
+.stappen .open .stappen__nr { border: 2px solid #cfd3d8; color: #888; }
+.stappen .laatste .stappen__nr { border-color: #e3a400; color: #e3a400; }
+.stappen .klaar { color: #555; }
