@@ -510,6 +510,10 @@
    "kort": "Ein Freilichtmuseum mit römischer Straße, Beduinenlager, Synagoge und Moschee in den Wäldern.",
    "datum": "2026-11-29T14:00:00",
    "foto": {"id": "orientalis", "alt": "Im Museumpark Orientalis bei Nijmegen", "tekst": "Im Museumpark Orientalis."},
+   "fotos": [
+    {"id": "orientalis-romeinse-straat", "alt": "Die Römische Straße im Museumpark Orientalis", "tekst": "Die Römische Straße im Museumpark Orientalis."},
+    {"id": "orientalis-arabisch-dorp", "alt": "Das arabische Dorf im Museumpark Orientalis", "tekst": "Das arabische Dorf Bait al-Islam."}
+   ],
    "vertalingen": {"nl": "/museumpark-orientalis/"},
    "verder": ["nijmegen-museen", "berg-en-dal-duivelsberg", "groesbeek", "nijmegen-weihnachtsmarkt"],
    "faq": [

@@ -392,5 +392,17 @@
  "schaatsen": {
   "src": "assets/uploads/nieuwsnijmegen/2022/09/IJsbaan-Triavium-gaat-eerder-open.webp",
   "maker": "archief"
+ },
+ "orientalis-romeinse-straat": {
+  "src": "assets/uploads/2026/11/orientalis-romeinse-straat.webp",
+  "maker": "FakirNL",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Museumpark_Orientalis,_Heilig_Landstichting_-_Romeinse_straat.jpg"
+ },
+ "orientalis-arabisch-dorp": {
+  "src": "assets/uploads/2026/11/orientalis-arabisch-dorp.webp",
+  "maker": "FakirNL",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Museumpark_Orientalis,_Heilig_Landstichting_-_Arabisch_dorp.jpg"
  }
 }
