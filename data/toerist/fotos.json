@@ -324,5 +324,51 @@
  "pannenkoeken": {
   "src": "assets/uploads/2023/02/pannenkoeken-eten-in-nijmegen.webp",
   "maker": "archief"
+ },
+ "fort-pannerden": {
+  "src": "assets/uploads/2026/11/fort-pannerden-1.webp",
+  "maker": "Havang(nl)",
+  "licentie": "CC0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Doornenburg_Rijksmonoment_8943_Fort_Pannerden_(1).JPG"
+ },
+ "fort-pannerden-2": {
+  "src": "assets/uploads/2026/11/fort-pannerden-4.webp",
+  "maker": "Havang(nl)",
+  "licentie": "CC0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Doornenburg_Rijksmonoment_8943_Fort_Pannerden_(4).JPG"
+ },
+ "kasteel-doornenburg-1945": {
+  "src": "assets/uploads/2026/11/kasteel-doornenburg-1945.webp",
+  "maker": "Anefo",
+  "licentie": "CC0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Kasteel_Doornenburg,_Bestanddeelnr_900-8217.jpg"
+ },
+ "appeltern-tuinen": {
+  "src": "assets/uploads/2026/11/tuinen-van-appeltern-floriade.webp",
+  "maker": "nikontino",
+  "licentie": "CC BY 2.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:De_Tuinen_van_Appeltern_(Appeltern_Adventure_Gardens)_at_Floriade_2012_Venlo.jpg"
+ },
+ "appeltern-dorp": {
+  "src": "assets/uploads/2026/11/appeltern-vanaf-de-tuut.webp",
+  "maker": "Rasbak",
+  "licentie": "CC BY-SA 3.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Appeltern_vanaf_stoomgemaal_De_Tuut.jpg"
+ },
+ "radboud-erasmus": {
+  "src": "assets/uploads/2026/11/radboud-erasmusgebouw-nijmegen.webp",
+  "maker": "Roger Veringmeier",
+  "licentie": "CC BY 3.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Erasmusgebouw_Erasmusplein_1_Radboud_Universiteit_Nijmegen.jpg"
+ },
+ "alma-mater": {
+  "src": "assets/uploads/2026/11/alma-mater-comeniuslaan.webp",
+  "maker": "FakirNL",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Alma_Mater_door_Nic_Jonk,_Comeniuslaan,_Nijmegen.jpg"
+ },
+ "berg-en-dal-kerk": {
+  "src": "assets/uploads/2023/08/berg-en-dal-kerk-nabij-nijmegen.webp",
+  "maker": "archief"
  }
 }
