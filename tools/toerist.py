@@ -158,8 +158,8 @@ def kop(taal, titel, beschrijving, canonical, root, foto, ld):
   <link rel="stylesheet" href="{root}assets/css/site.css?v=37">
   <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="{root}partners/slider.css?v=5">
-  <script src="{root}partners/slider.js?v=6" defer></script>{scripts}
+  <link rel="stylesheet" href="{root}partners/slider.css?v=6">
+  <script src="{root}partners/slider.js?v=7" defer></script>{scripts}
 </head>
 <body>
   <div class="testbalk">{testbalk} <a href="{canonical}">www.nijmegenonline.nl</a>.</div>

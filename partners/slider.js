@@ -6,6 +6,8 @@
  *   <script src="…/partners/slider.js" defer></script>
  * Voor de zijbalk: <div class="partner-slider" data-plaatsing="zijbalk" data-weergave="verticaal"></div>
  * De partners komen uit partners.json naast dit script.
+ * Op mobiel en tablet (smaller dan 1024 px) zet het script in lange artikelen zelf nog een slider halverwege de
+ * tekst en een onderaan, vlak boven de footer, zodat wie doorscrolt de partners nog eens ziet.
  */
 (function () {
   var script = document.currentScript;
@@ -48,9 +50,11 @@
     return el.offsetParent !== null;
   }
 
-  function meld(actie, p) {
+  function meld(actie, p, positie) {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', actie, { partner: p.id, partner_naam: p.naam });
+      var gegevens = { partner: p.id, partner_naam: p.naam };
+      if (positie) gegevens.partner_positie = positie;
+      window.gtag('event', actie, gegevens);
     }
   }
 
@@ -153,20 +157,90 @@
 
     teken();
     start();
-    if (isZichtbaar(el)) lijst.forEach(function (p) { meld('partner_vertoning', p); });
+    var positie = el.getAttribute('data-herhaling');
+    if (!positie) {
+      if (isZichtbaar(el)) lijst.forEach(function (p) { meld('partner_vertoning', p); });
+    } else if ('IntersectionObserver' in window) {
+      // Een herhaling staat verderop: pas als vertoning tellen als hij echt in beeld komt
+      var kijker = new IntersectionObserver(function (items) {
+        if (!items[0].isIntersecting) return;
+        kijker.disconnect();
+        lijst.forEach(function (p) { meld('partner_vertoning', p, positie); });
+      }, { threshold: 0.5 });
+      kijker.observe(el);
+    }
+  }
+
+  // ---------- Herhalingen op mobiel ----------
+  var MOBIEL = '(max-width: 1023px)';
+
+  function topVan(el) {
+    return el.getBoundingClientRect().top + window.pageYOffset;
+  }
+
+  function maakHerhaling(bron, positie) {
+    var el = document.createElement('div');
+    el.className = 'partner-slider partner-slider--herhaling';
+    el.setAttribute('data-plaatsing', (bron && bron.getAttribute('data-plaatsing')) || 'blog');
+    if (bron && bron.getAttribute('data-onderwerp')) el.setAttribute('data-onderwerp', bron.getAttribute('data-onderwerp'));
+    el.setAttribute('data-herhaling', positie);
+    return el;
+  }
+
+  // Alleen in artikelen, alleen op mobiel, en alleen als de pagina lang genoeg is om er een tweede of derde slider
+  // te verdragen. Halverwege komt hij boven een tussenkop, nooit midden in een alinea, samenvatting of FAQ.
+  function zetHerhalingen() {
+    if (!window.matchMedia(MOBIEL).matches) return;
+    var artikel = document.querySelector('article.artikel');
+    var main = artikel && artikel.closest('main');
+    if (!main) return;
+    var scherm = window.innerHeight || 700;
+    var bron = artikel.querySelector('.partner-slider[data-plaatsing="blog"]');
+    var vanaf = bron ? topVan(bron) : topVan(artikel);
+    var eindArtikel = topVan(artikel) + artikel.offsetHeight;
+
+    if (eindArtikel - vanaf > 3 * scherm) {
+      var midden = (vanaf + eindArtikel) / 2;
+      var beste = null, afstand = Infinity;
+      Array.prototype.forEach.call(artikel.querySelectorAll('h2'), function (h) {
+        if (h.closest('aside, section, .samenvatting, .gidstip')) return;
+        var y = topVan(h);
+        if (y - vanaf < 1.5 * scherm || eindArtikel - y < scherm) return;
+        if (Math.abs(y - midden) < afstand) { afstand = Math.abs(y - midden); beste = h; }
+      });
+      if (beste) beste.parentNode.insertBefore(maakHerhaling(bron, 'midden'), beste);
+    }
+
+    var eindMain = topVan(main) + main.offsetHeight;
+    if (eindMain - vanaf > 2 * scherm) {
+      var onder = maakHerhaling(bron, 'onder');
+      // Als laatste blok in de pagina, dus na de zijbalk en 'Meer lezen' en vlak boven de footer
+      var houder = main.querySelector(':scope > .container') || main;
+      houder.appendChild(onder);
+    }
   }
 
   function init() {
-    var sliders = Array.prototype.slice.call(document.querySelectorAll('.partner-slider'));
-    if (!sliders.length) return;
+    try { zetHerhalingen(); } catch (e) { /* zonder herhalingen werkt de rest gewoon */ }
+    var alle = Array.prototype.slice.call(document.querySelectorAll('.partner-slider'));
+    if (!alle.length) return;
+    var sliders = alle.filter(function (el) { return !el.hasAttribute('data-herhaling'); });
+    var herhalingen = alle.filter(function (el) { return el.hasAttribute('data-herhaling'); });
     fetch(new URL('partners.json', basis), { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        var lijsten = verdeel(sliders, data.partners || []);
+        var partners = data.partners || [];
+        var lijsten = verdeel(sliders, partners);
         sliders.forEach(function (el, i) { bouw(el, lijsten[i]); });
+        // Herhalingen krijgen alle partners, opnieuw gehusseld, zodat ze met een andere partner beginnen
+        herhalingen.forEach(function (el) {
+          bouw(el, hussel(partners).filter(function (p) {
+            return isActief(p, el.getAttribute('data-plaatsing') || 'alle', el.getAttribute('data-onderwerp'));
+          }));
+        });
       })
       .catch(function () {
-        sliders.forEach(function (el) { el.hidden = true; });
+        alle.forEach(function (el) { el.hidden = true; });
       });
   }
 

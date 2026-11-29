@@ -55,7 +55,7 @@ livegang naar deze repo of een opslagdienst.
 Pas `partials/zijbalk.html` (of header/footer) aan en draai `python tools/build.py`. Dat zet de nieuwe zijbalk in elke
 pagina die `<!-- zijbalk --><!-- /zijbalk -->` bevat. Op desktop staat de zijbalk naast de tekst en
 blijven de partners onderaan in beeld tijdens het scrollen; op mobiel komt hij onder het artikel,
-zonder partners (die staan daar al in de tekst).
+zonder partners (die staan daar al in de tekst, en in lange artikelen nog eens halverwege en onderaan, zie partners/README.md).
 
 Zie [LIVEGANG.md](LIVEGANG.md) voor de stappen naar www.nijmegenonline.nl.
 
