@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dansavond-met-jan-kersten-4@nijmegenonline.nl
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261208T193000
+DTEND;TZID=Europe/Amsterdam:20261208T220000
+SUMMARY:Dansavond met Jan Kersten
+URL:https://www.nijmegenonline.nl/events/dansavond-met-jan-kersten-4/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/dansavond-met-jan-kersten-4/
+LOCATION:OBG Nijmegen\, Prof. Cornelissenstraat 2\, 6524 PJ Nijmegen
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:the-best-in-the-world-nijmeegse-pioniers-tijdens-de-beginjaren-van-de-bioscoop@nijmegenonline.nl
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261215T200000
+DTEND;TZID=Europe/Amsterdam:20261215T210000
+SUMMARY:The Best in the World: Nijmeegse pioniers tijdens de beginjaren van de bioscoop
+URL:https://www.nijmegenonline.nl/events/the-best-in-the-world-nijmeegse-pioniers-tijdens-de-beginjaren-van-de-bioscoop/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/the-best-in-the-world-nijmeegse-pioniers-tijdens-de-beginjaren-van-de-bioscoop/
+LOCATION:Huis van de Nijmeegse Geschiedenis\, Mariënburg 26\, 6511 PS Nijmegen
+END:VEVENT
+END:VCALENDAR
