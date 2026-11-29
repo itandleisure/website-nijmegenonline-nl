@@ -8,9 +8,9 @@
   "intro": "Nijmegen is the oldest city in the Netherlands: a Roman frontier town on the river Waal, home of the famous 1944 bridge and every July of the world's biggest walking event. It is a lively student city with a compact centre, and it sits right on the German border with green hills on the doorstep. These pages, written in English, cover what you need for a day, a weekend or a week.",
   "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen at sunset, seen from the Waalbrug bridge", "tekst": "Nijmegen at sunset, seen from the Waalbrug."},
   "groepen": [
-   {"id": "see-and-do", "naam": "See and do", "intro": "The sights, the stories and the museums.", "paginas": ["things-to-do-in-nijmegen", "oldest-city-in-the-netherlands", "museums-in-nijmegen", "day-trips-from-nijmegen"]},
-   {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen"]},
-   {"id": "events", "naam": "Events", "intro": "The two moments in the year when Nijmegen is at its busiest.", "paginas": ["four-days-marches-nijmegen", "christmas-market-nijmegen"]},
+   {"id": "see-and-do", "naam": "See and do", "intro": "The sights, the stories and the museums.", "paginas": ["things-to-do-in-nijmegen", "oldest-city-in-the-netherlands", "museums-in-nijmegen", "day-trips-from-nijmegen", "kleve-germany-day-trip"]},
+   {"id": "history", "naam": "The Second World War", "intro": "Nijmegen was liberated in September 1944 during Operation Market Garden. Many visitors come for that story.", "paginas": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen", "arnhem-bridge-and-airborne-museum"]},
+   {"id": "events", "naam": "Events", "intro": "The two moments in the year when Nijmegen is at its busiest.", "paginas": ["four-days-marches-nijmegen", "christmas-market-nijmegen", "nijmegen-march-medal-and-military-walkers"]},
    {"id": "plan", "naam": "Plan your visit", "intro": "Getting here, sleeping, eating and shopping.", "paginas": ["getting-to-nijmegen", "hotels-in-nijmegen", "restaurants-in-nijmegen", "shopping-in-nijmegen"]},
    {"id": "sport-music-spa", "naam": "Football, concerts and spa", "intro": "A match at De Goffert, a gig at Doornroosje or a day at the thermal baths.", "paginas": ["nec-nijmegen-football", "doornroosje-nijmegen", "sanadome-nijmegen"]}
   ],
@@ -350,6 +350,69 @@
     ["Do you need swimwear at Sanadome?", "Yes. Swimwear and bath slippers are required in the thermal baths, and booking online is required too."],
     ["Can children go to Sanadome?", "Children are welcome from the age of 8; under 18 they must be accompanied."],
     ["Is there a sauna without swimwear near Nijmegen?", "Yes. Thermen Berendonck in Wijchen, about 15 minutes by car, is a textile-free sauna resort, with occasional swimwear days."]
+   ]
+  },
+  {
+   "slug": "arnhem-bridge-and-airborne-museum",
+   "titel": "Arnhem bridge and the Airborne Museum: a day trip from Nijmegen",
+   "seo_titel": "Arnhem bridge and Airborne Museum: day trip from Nijmegen",
+   "omschrijving": "Visit the John Frost Bridge in Arnhem and the Airborne Museum in Oosterbeek from Nijmegen: the story of 'A Bridge Too Far', opening hours, tickets, the Airborne Cemetery and how to get there.",
+   "kaarttitel": "Arnhem bridge and Airborne Museum",
+   "kort": "The 'bridge too far' and the museum of the Battle of Arnhem, fifteen minutes by train from Nijmegen.",
+   "datum": "2026-11-29T12:00:00",
+   "foto": {"id": "john-frostbrug", "alt": "The John Frost Bridge over the Rhine in Arnhem", "tekst": "The John Frost Bridge in Arnhem."},
+   "fotos": [
+    {"id": "airborne-museum", "alt": "The Airborne Museum Hartenstein in Oosterbeek", "tekst": "The Airborne Museum in villa Hartenstein, Oosterbeek."}
+   ],
+   "verder": ["nijmegen-bridge-ww2", "war-cemeteries-near-nijmegen", "day-trips-from-nijmegen", "getting-to-nijmegen"],
+   "faq": [
+    ["How far is Arnhem from Nijmegen?", "About 18 kilometres. The train from Nijmegen to Arnhem Centraal takes about fifteen minutes."],
+    ["What are the opening hours of the Airborne Museum?", "The Airborne Museum in Oosterbeek is open daily from 10:00 to 17:00. Book tickets online; adults pay €16."],
+    ["Why is it called the John Frost Bridge?", "It is named after Lieutenant-Colonel John Frost, whose paratroopers held the northern end of the Arnhem road bridge in September 1944. It was renamed in 1977."],
+    ["Was A Bridge Too Far filmed in Arnhem?", "No. The 1977 film is about the Arnhem bridge, but the bridge scenes were filmed at the IJssel bridge in Deventer."]
+   ]
+  },
+  {
+   "slug": "kleve-germany-day-trip",
+   "titel": "Kleve, Germany: a day trip from Nijmegen",
+   "seo_titel": "Kleve Germany: day trip from Nijmegen across the border",
+   "omschrijving": "Kleve (Cleves) in Germany is half an hour from Nijmegen: the Schwanenburg castle, the Baroque gardens, Museum Kurhaus, shopping, the Christmas market and how to get there by bus 58.",
+   "kaarttitel": "Kleve, Germany",
+   "kort": "A castle with a swan legend, Baroque gardens and a shopping street, half an hour across the border.",
+   "datum": "2026-11-29T12:00:00",
+   "foto": {"id": "kleve-schwanenburg", "alt": "The Schwanenburg castle in Kleve, Germany", "tekst": "The Schwanenburg in Kleve, with the Schwanenturm."},
+   "fotos": [
+    {"id": "kleve-stiftskirche", "alt": "The Stiftskirche in Kleve", "tekst": "The Stiftskirche, rebuilt after the war."}
+   ],
+   "vertalingen": {"nl": "/bestemmingen/kleve/"},
+   "verder": ["day-trips-from-nijmegen", "war-cemeteries-near-nijmegen", "christmas-market-nijmegen", "getting-to-nijmegen"],
+   "faq": [
+    ["How do I get from Nijmegen to Kleve?", "Take bus 58 from the bus station at Nijmegen station; the ride takes about 45 minutes. By car it is about 25 kilometres, half an hour."],
+    ["Are shops in Kleve open on Sunday?", "No. Shops in Germany are closed on Sundays, except on a few special shopping Sundays a year. In Nijmegen the shops are open every Sunday afternoon."],
+    ["What is Kleve known for?", "The Schwanenburg castle and the legend of the Knight of the Swan (Lohengrin), Anne of Cleves, the Baroque gardens and Museum Kurhaus Kleve."],
+    ["When is the Christmas market in Kleve?", "In 2026 from 27 November to 6 December."]
+   ]
+  },
+  {
+   "slug": "nijmegen-march-medal-and-military-walkers",
+   "titel": "The Nijmegen March medal and military walkers",
+   "seo_titel": "Nijmegen March medal and military participation explained",
+   "omschrijving": "Walking the Four Days Marches (Nijmegen March) as a soldier: 40 km a day with a 10 kg pack, Camp Heumensoord, the Cross for the Four Day Marches and its versions, and who may wear it.",
+   "kaarttitel": "The Nijmegen March medal",
+   "kort": "40 kilometres a day with a 10 kg pack: military walkers, Camp Heumensoord and the famous Four Days Cross.",
+   "datum": "2026-11-29T12:00:00",
+   "foto": {"id": "vierdaagse-finish", "alt": "Military and civilian walkers near the finish of the Four Days Marches", "tekst": "Military and civilian walkers on their way to the finish."},
+   "fotos": [
+    {"id": "vierdaagse-lopers", "alt": "Walkers in the Four Days Marches in Nijmegen", "tekst": "Walkers in the Four Days Marches."},
+    {"id": "vierdaagse", "alt": "Spectators cheering walkers of the Four Days Marches", "tekst": "Spectators along the route."}
+   ],
+   "vertalingen": {},
+   "verder": ["four-days-marches-nijmegen", "hotels-in-nijmegen", "nijmegen-bridge-ww2", "getting-to-nijmegen"],
+   "faq": [
+    ["How far do military walkers walk in the Nijmegen March?", "40 kilometres a day for four days, and men walking the military regulation distance carry at least 10 kilograms of kit."],
+    ["How do you get the Nijmegen March medal?", "Complete all four days at your regulation distance. The first time you receive the bronze Cross for the Four Day Marches; later completions earn a crown, numbers, and silver and gold versions."],
+    ["When is the 2027 Nijmegen March?", "From Tuesday 20 to Friday 23 July 2027. Registration had not opened yet in November 2026."],
+    ["Can US soldiers wear the Four Days Cross?", "Certain US forces are authorized under Army Regulation 600-8-22 or DAFMAN 36-2806, but the individual needs the right approval first. Check with your unit."]
    ]
   }
  ]
