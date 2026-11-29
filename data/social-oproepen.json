@@ -1,0 +1,105 @@
+{
+ "_uitleg": "Vaste oproepposts voor Facebook en Instagram (tools/social.py, soort 'oproep'): mensen vragen om gratis evenementen, nieuws en persberichten, vacatures en hun bedrijf aan te melden. Afgesproken met Frans 29-11-2026: we zijn terug, aanmelden is gratis (niet 'voorlopig gratis' noemen). Elke oproep gaat op zijn datum online in plaats van de gewone post, behalve als een betaalde post die dag zijn laatste kans heeft; dan schuift hij hoogstens 3 dagen door (niet naar maandag of donderdag, de agenda-carrousels). De tekst staat hier vast en wordt niet door Claude geschreven. Een oproep die al geplaatst is (sleutel oproep:<sleutel> in social-geplaatst.json) komt niet nog een keer. Nieuwe oproepen toevoegen kan gewoon onderaan.",
+ "oproepen": [
+  {
+   "datum": "2026-12-01",
+   "sleutel": "terug-alles-gratis",
+   "titel": "We zijn terug! Zet jouw nieuws gratis op NijmegenOnline",
+   "foto": "assets/img/standaard/nijmegen-skyline-waalkade.webp",
+   "pad": "/aanmelden/",
+   "tekst": "We zijn terug! NijmegenOnline is helemaal vernieuwd en we laten weer zien wat er allemaal gebeurt in Nijmegen en omgeving. Organiseer je iets, heb je nieuws, zoek je personeel of heb je een bedrijf? Meld het gratis bij ons aan.",
+   "feiten": ["✅ Evenementen in de agenda", "✅ Nieuws en persberichten", "✅ Vacatures", "✅ Je bedrijf in de bedrijvengids"],
+   "hashtags": ["lokaalnieuws", "agenda", "ondernemen"]
+  },
+  {
+   "datum": "2026-12-04",
+   "sleutel": "evenement-aanmelden",
+   "titel": "Organiseer je iets? Zet het gratis in onze agenda",
+   "foto": "assets/uploads/2026/11/waag-grote-markt-nijmegen.webp",
+   "pad": "/evenement-aanmelden/",
+   "tekst": "Een concert, markt, workshop, voorstelling of buurtfeest in Nijmegen of de regio? Zet het gratis in de agenda van NijmegenOnline, dan vinden mensen die iets leuks zoeken jouw evenement. Vul het formulier in en voeg een foto toe, de redactie doet de rest.",
+   "feiten": ["✅ Gratis in de agenda", "📸 Met foto, website en contactgegevens", "✉️ Je krijgt een mail zodra het online staat"],
+   "hashtags": ["agenda", "evenementen", "uitgaan"]
+  },
+  {
+   "datum": "2026-12-08",
+   "sleutel": "bedrijf-aanmelden",
+   "titel": "Heb je een bedrijf in Nijmegen? Zet het gratis in de gids",
+   "foto": "assets/uploads/2026/11/lange-hezelstraat-nijmegen.webp",
+   "pad": "/bedrijf-aanmelden/",
+   "tekst": "Winkel, praktijk, horecazaak, zzp'er of vereniging? Zet je bedrijf gratis in de bedrijvengids van NijmegenOnline, zodat mensen uit Nijmegen en omgeving je makkelijk vinden. Vul het formulier in, dan maken wij je vermelding aan.",
+   "feiten": ["✅ Gratis vermelding in de bedrijvengids", "🕒 Met openingstijden, foto's en je website", "📍 Gevonden door mensen uit de buurt"],
+   "hashtags": ["ondernemen", "lokaalondernemen", "bedrijvengids"]
+  },
+  {
+   "datum": "2026-12-11",
+   "sleutel": "nieuws-insturen",
+   "titel": "Nieuws uit Nijmegen? Stuur je persbericht gratis in",
+   "foto": "assets/uploads/2026/11/waalbrug.webp",
+   "pad": "/nieuws-insturen/",
+   "tekst": "Een opening, een jubileum, een mijlpaal van je vereniging of een tip voor de redactie? Stuur je nieuws of persbericht in via onze site, plakken mag gewoon. De redactie maakt er een nieuwsbericht van en je krijgt een mail met de link zodra het online staat.",
+   "feiten": ["✅ Gratis insturen", "📰 Persbericht erin plakken mag", "📸 Met een foto valt je bericht meer op"],
+   "hashtags": ["lokaalnieuws", "persbericht", "nieuws"]
+  },
+  {
+   "datum": "2026-12-15",
+   "sleutel": "vacature-plaatsen",
+   "titel": "Zoek je personeel in Nijmegen? Plaats je vacature gratis",
+   "foto": "assets/img/standaard/nijmegen-skyline-stevenskerk.webp",
+   "pad": "/vacature-plaatsen/",
+   "tekst": "Op zoek naar een nieuwe collega uit de buurt? Werkgevers uit Nijmegen en omgeving plaatsen hun vacature gratis op NijmegenOnline. Staat je bedrijf in onze gids, dan komt de vacature ook op je bedrijfspagina.",
+   "feiten": ["✅ Gratis voor lokale werkgevers", "🔎 Ook zichtbaar in Google for Jobs", "📅 45 dagen online"],
+   "hashtags": ["vacature", "werken", "personeel"]
+  },
+  {
+   "datum": "2026-12-18",
+   "sleutel": "evenement-aanmelden-2027",
+   "titel": "Plannen voor 2027? Zet ze nu al in de agenda",
+   "foto": "assets/uploads/2026/11/zonsondergang-waalbrug-nijmegen.webp",
+   "pad": "/evenement-aanmelden/",
+   "tekst": "Staat jouw evenement voor volgend jaar al vast? Hoe eerder het in de agenda staat, hoe meer mensen het zien. Meld het gratis aan bij NijmegenOnline, van een kleine workshop tot een groot festival.",
+   "feiten": ["✅ Gratis in de agenda", "📅 Ook evenementen die pas over maanden zijn", "✉️ Je krijgt een mail zodra het online staat"],
+   "hashtags": ["agenda", "evenementen", "uitgaan"]
+  },
+  {
+   "datum": "2026-12-22",
+   "sleutel": "bedrijf-aanmelden-nieuwjaar",
+   "titel": "Nog niet in onze bedrijvengids? Aanmelden is gratis",
+   "foto": "assets/uploads/2026/11/grote-markt-nijmegen-cafe-daen.webp",
+   "pad": "/bedrijf-aanmelden/",
+   "tekst": "Begin je in het nieuwe jaar een eigen zaak, of sta je nog niet in onze bedrijvengids? Zet je bedrijf, winkel of praktijk er gratis in. Zo vinden mensen uit Nijmegen en omgeving je meteen.",
+   "feiten": ["✅ Gratis vermelding in de bedrijvengids", "🕒 Met openingstijden, foto's en je website", "📍 Gevonden door mensen uit de buurt"],
+   "hashtags": ["ondernemen", "lokaalondernemen", "bedrijvengids"]
+  },
+  {
+   "datum": "2027-01-05",
+   "sleutel": "vacature-plaatsen-nieuwjaar",
+   "titel": "Nieuw jaar, nieuwe collega? Plaats je vacature gratis",
+   "foto": "assets/img/standaard/nijmegen-waal-zonsondergang.webp",
+   "pad": "/vacature-plaatsen/",
+   "tekst": "Begint het nieuwe jaar met een open plek in je team? Plaats je vacature gratis op NijmegenOnline en bereik mensen die in Nijmegen en omgeving willen werken. De redactie bekijkt hem en je krijgt een mail zodra hij online staat.",
+   "feiten": ["✅ Gratis voor lokale werkgevers", "🔎 Ook zichtbaar in Google for Jobs", "📅 45 dagen online"],
+   "hashtags": ["vacature", "werken", "personeel"]
+  },
+  {
+   "datum": "2027-01-08",
+   "sleutel": "nieuws-insturen-club",
+   "titel": "Nieuws van je club, buurt of zaak? Stuur het ons",
+   "foto": "assets/uploads/2026/11/sportvereniging-nijmegen-sportpark.webp",
+   "pad": "/nieuws-insturen/",
+   "tekst": "Een nieuwe trainer bij je club, een buurtactie, een verbouwing of een mooie mijlpaal? Wij delen graag nieuws uit Nijmegen en omgeving. Stuur je bericht of persbericht gratis in, de redactie maakt er een nieuwsbericht van.",
+   "feiten": ["✅ Gratis insturen", "📰 Persbericht erin plakken mag", "📸 Met een foto valt je bericht meer op"],
+   "hashtags": ["lokaalnieuws", "persbericht", "nieuws"]
+  },
+  {
+   "datum": "2027-01-12",
+   "sleutel": "alles-gratis-aanmelden",
+   "titel": "Agenda, nieuws, vacatures en bedrijven: gratis aanmelden",
+   "foto": "assets/img/standaard/nijmegen-skyline-waalkade.webp",
+   "pad": "/aanmelden/",
+   "tekst": "Iets te melden in Nijmegen of de regio? Via één pagina zet je een evenement in de agenda, stuur je nieuws in, plaats je een vacature of zet je je bedrijf in de gids. Aanmelden is gratis en de redactie bekijkt elke aanmelding.",
+   "feiten": ["✅ Evenementen in de agenda", "✅ Nieuws en persberichten", "✅ Vacatures", "✅ Je bedrijf in de bedrijvengids"],
+   "hashtags": ["lokaalnieuws", "agenda", "ondernemen"]
+  }
+ ]
+}
