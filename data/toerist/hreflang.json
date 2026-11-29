@@ -16,6 +16,11 @@
   "nl": "/bestemmingen/kleve/",
   "x-default": "/bestemmingen/kleve/"
  },
+ "/bestemmingen/wijchen/": {
+  "de": "/de/wijchen/",
+  "nl": "/bestemmingen/wijchen/",
+  "x-default": "/bestemmingen/wijchen/"
+ },
  "/bloemenpark-appeltern-tuinen/": {
   "de": "/de/gaerten-von-appeltern/",
   "nl": "/bloemenpark-appeltern-tuinen/",
@@ -69,6 +74,11 @@
   "nl": "/doornroosje-nijmegen/",
   "x-default": "/doornroosje-nijmegen/"
  },
+ "/de/eislaufen-nijmegen/": {
+  "de": "/de/eislaufen-nijmegen/",
+  "nl": "/schaatsen-in-nijmegen/",
+  "x-default": "/schaatsen-in-nijmegen/"
+ },
  "/de/fort-pannerden-burg-doornenburg/": {
   "de": "/de/fort-pannerden-burg-doornenburg/",
   "nl": "/fort-pannerden-en-de-forten-rond-nijmegen/",
@@ -84,6 +94,11 @@
   "en": "/en/groesbeek-netherlands/",
   "nl": "/bestemmingen/groesbeek/",
   "x-default": "/bestemmingen/groesbeek/"
+ },
+ "/de/mookerheide/": {
+  "de": "/de/mookerheide/",
+  "nl": "/mookerheide/",
+  "x-default": "/mookerheide/"
  },
  "/de/mookerplas-plasmolen/": {
   "de": "/de/mookerplas-plasmolen/",
@@ -147,6 +162,11 @@
   "nl": "/kerstmarkten-in-nijmegen/",
   "x-default": "/kerstmarkten-in-nijmegen/"
  },
+ "/de/ooijpolder/": {
+  "de": "/de/ooijpolder/",
+  "nl": "/ooijpolder/",
+  "x-default": "/ooijpolder/"
+ },
  "/de/pfannkuchenboot-nijmegen/": {
   "de": "/de/pfannkuchenboot-nijmegen/",
   "nl": "/pannenkoekenboot-nijmegen/",
@@ -163,6 +183,11 @@
   "en": "/en/four-days-marches-nijmegen/",
   "nl": "/vierdaagse-2027/",
   "x-default": "/vierdaagse-2027/"
+ },
+ "/de/wijchen/": {
+  "de": "/de/wijchen/",
+  "nl": "/bestemmingen/wijchen/",
+  "x-default": "/bestemmingen/wijchen/"
  },
  "/doornroosje-nijmegen/": {
   "de": "/de/doornroosje-nijmegen/",
@@ -305,6 +330,11 @@
   "nl": "/markten-nijmegen/",
   "x-default": "/markten-nijmegen/"
  },
+ "/mookerheide/": {
+  "de": "/de/mookerheide/",
+  "nl": "/mookerheide/",
+  "x-default": "/mookerheide/"
+ },
  "/musea-in-nijmegen-welk-museum-past-bij-jou/": {
   "de": "/de/nijmegen-museen/",
   "en": "/en/museums-in-nijmegen/",
@@ -320,6 +350,11 @@
   "en": "/en/oldest-city-in-the-netherlands/",
   "nl": "/nijmegen-de-oudste-stad-van-nederland/",
   "x-default": "/nijmegen-de-oudste-stad-van-nederland/"
+ },
+ "/ooijpolder/": {
+  "de": "/de/ooijpolder/",
+  "nl": "/ooijpolder/",
+  "x-default": "/ooijpolder/"
  },
  "/openingstijden-centrum-nijmegen/": {
   "de": "/de/nijmegen-shopping/",
@@ -347,6 +382,11 @@
   "en": "/en/sanadome-nijmegen/",
   "nl": "/sauna-nijmegen/",
   "x-default": "/sauna-nijmegen/"
+ },
+ "/schaatsen-in-nijmegen/": {
+  "de": "/de/eislaufen-nijmegen/",
+  "nl": "/schaatsen-in-nijmegen/",
+  "x-default": "/schaatsen-in-nijmegen/"
  },
  "/vierdaagse-2027/": {
   "de": "/de/vierdaagse-nijmegen/",

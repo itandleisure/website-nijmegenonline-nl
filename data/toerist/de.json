@@ -8,11 +8,11 @@
   "intro": "Nijmegen, auf Deutsch auch Nimwegen, ist die älteste Stadt der Niederlande und liegt nur wenige Kilometer hinter der Grenze bei Kleve. Die Altstadt an der Waal lädt zum Bummeln und Shoppen ein, die Geschäfte haben jeden Sonntag geöffnet, und rund um die Stadt warten Wälder, Hügel und Badeseen. Hier finden Sie alles für einen Tagesausflug oder ein Wochenende.",
   "foto": {"id": "zonsondergang-waalbrug", "alt": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen", "tekst": "Nijmegen bei Sonnenuntergang, von der Waalbrücke aus gesehen."},
   "groepen": [
-   {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand", "mookerplas-plasmolen", "groesbeek", "berg-en-dal-duivelsberg", "museumpark-orientalis", "fort-pannerden-burg-doornenburg", "gaerten-von-appeltern"]},
+   {"id": "sehen", "naam": "Sehen und erleben", "intro": "Die Altstadt, die Museen und die schönsten Ausflüge.", "paginas": ["nijmegen-sehenswuerdigkeiten", "nijmegen-altstadt", "nijmegen-museen", "ausfluege-rund-um-nijmegen", "nijmegen-strand", "mookerplas-plasmolen", "groesbeek", "berg-en-dal-duivelsberg", "museumpark-orientalis", "fort-pannerden-burg-doornenburg", "gaerten-von-appeltern", "mookerheide", "ooijpolder", "wijchen"]},
    {"id": "einkaufen", "naam": "Einkaufen", "intro": "Shopping am Sonntag und der Wochenmarkt.", "paginas": ["nijmegen-shopping", "nijmegen-markt"]},
    {"id": "planen", "naam": "Ihren Besuch planen", "intro": "Anreise, parken, essen, übernachten und campen.", "paginas": ["anreise-nach-nijmegen", "nijmegen-parken", "nijmegen-restaurants", "nijmegen-hotels", "camping-nijmegen"]},
    {"id": "veranstaltungen", "naam": "Veranstaltungen", "intro": "Die zwei Höhepunkte des Jahres.", "paginas": ["nijmegen-weihnachtsmarkt", "vierdaagse-nijmegen"]},
-   {"id": "freizeit", "naam": "Fußball, Konzerte, Wellness und Pfannkuchen", "intro": "Ein Spiel im Goffertstadion, ein Konzert bei Doornroosje, ein Tag in der Therme oder Pfannkuchen auf der Waal.", "paginas": ["nec-nijmegen", "doornroosje-nijmegen", "sanadome-nijmegen", "thermen-berendonck", "pfannkuchenboot-nijmegen"]}
+   {"id": "freizeit", "naam": "Fußball, Konzerte, Wellness und Pfannkuchen", "intro": "Ein Spiel im Goffertstadion, ein Konzert bei Doornroosje, ein Tag in der Therme oder Pfannkuchen auf der Waal.", "paginas": ["nec-nijmegen", "doornroosje-nijmegen", "sanadome-nijmegen", "thermen-berendonck", "pfannkuchenboot-nijmegen", "eislaufen-nijmegen"]}
   ],
   "praktisch": {
    "id": "praktisch",
@@ -557,6 +557,86 @@
     ["Gibt es die Gärten von Appeltern noch?", "Ja, unter neuem Namen: Seit 2024 heißt der Park Bloemenpark Appeltern."],
     ["Wie viele Gärten gibt es in Appeltern?", "Rund 200 Mustergärten auf 22 Hektar, mit etwa 1.660 Pflanzenarten."],
     ["Wie weit ist Appeltern von Nijmegen?", "Mit dem Auto etwa eine halbe Stunde, über die A73 und A50 oder über Wijchen und Druten."]
+   ]
+  },
+  {
+   "slug": "mookerheide",
+   "titel": "Mookerheide und Jachtslot: Heide und Jagdschloss bei Nijmegen",
+   "seo_titel": "Mookerheide und Jachtslot de Mookerheide: Wandern",
+   "omschrijving": "Die Mookerheide südlich von Nijmegen: blühende Heide im August, das Jachtslot de Mookerheide von 1904, Wanderwege von 3 bis 17 km, Parken, Anreise mit dem Zug und Geschichte.",
+   "kaarttitel": "Mookerheide",
+   "kort": "Lila Heide im August, ein Jugendstil-Jagdschloss und Wanderwege über die Hügel.",
+   "datum": "2026-11-29T16:00:00",
+   "foto": {"id": "mookerheide", "alt": "Die Mookerheide mit Blick Richtung Cuijk", "tekst": "Die Mookerheide, mit Blick Richtung Cuijk."},
+   "fotos": [
+    {"id": "heumensoord", "alt": "Heide und Wald südlich von Nijmegen", "tekst": "Heide und Wald südlich von Nijmegen."},
+    {"id": "jachtslot-mookerheide", "alt": "Das Jachtslot de Mookerheide in Molenhoek", "tekst": "Das Jachtslot de Mookerheide von 1904."}
+   ],
+   "vertalingen": {"nl": "/mookerheide/"},
+   "verder": ["mookerplas-plasmolen", "berg-en-dal-duivelsberg", "groesbeek", "ausfluege-rund-um-nijmegen"],
+   "faq": [
+    ["Wann blüht die Heide auf der Mookerheide?", "Im August, dann färbt sich die Heide lila."],
+    ["Wo parkt man an der Mookerheide?", "Kostenlos am Parkplatz von Natuurmonumenten an der Papenbergseweg in Mook oder am Jachtslot de Mookerheide, Heumensebaan 2 in Molenhoek."],
+    ["Kann man das Jachtslot de Mookerheide besichtigen?", "Ja. Es gibt regelmäßig Führungen, siehe Agenda von Natuurmonumenten, und ein Restaurant."],
+    ["Sind Hunde erlaubt?", "Ja, an der Leine. Halten Sie Abstand zu den Hochlandrindern."]
+   ]
+  },
+  {
+   "slug": "ooijpolder",
+   "titel": "Ooijpolder: Radfahren und Wandern im Flussland bei Nijmegen",
+   "seo_titel": "Ooijpolder: Radtouren, Wandern und Wildpferde bei Nijmegen",
+   "omschrijving": "Der Ooijpolder zwischen Nijmegen und der deutschen Grenze: Radrouten, Wanderwege, Konikpferde, Biber und Gänse, Baden in der Bisonbaai, Einkehren und Anreise.",
+   "kaarttitel": "Ooijpolder",
+   "kort": "Deiche, Auen und Konikpferde zwischen Nijmegen und der Grenze, ideal zum Radfahren.",
+   "datum": "2026-11-29T16:00:00",
+   "foto": {"id": "ooijpolder", "alt": "Der Ooijpolder bei Nijmegen", "tekst": "Der Ooijpolder bei Nijmegen."},
+   "fotos": [
+    {"id": "bisonbaai", "alt": "Die Bisonbaai im Ooijpolder", "tekst": "Die Bisonbaai an der Erlecomsedam."},
+    {"id": "ooijpolder-archief", "alt": "Weiden und Deiche im Ooijpolder", "tekst": "Weiden und Deiche im Ooijpolder."}
+   ],
+   "vertalingen": {"nl": "/ooijpolder/"},
+   "verder": ["berg-en-dal-duivelsberg", "nijmegen-strand", "ausfluege-rund-um-nijmegen", "groesbeek"],
+   "faq": [
+    ["Wo liegt der Ooijpolder?", "Direkt östlich von Nijmegen, zwischen der Waal und den Hügeln von Berg en Dal, bis an die deutsche Grenze."],
+    ["Kann man im Ooijpolder baden?", "In der Bisonbaai wird viel geschwommen, aber ohne Aufsicht. Schwimmen Sie nie in der Waal selbst."],
+    ["Welche Tiere sieht man im Ooijpolder?", "Konikpferde, Galloway-Rinder, Biber und im Winter Zehntausende Gänse."]
+   ]
+  },
+  {
+   "slug": "eislaufen-nijmegen",
+   "titel": "Eislaufen in Nijmegen: das Triavium",
+   "seo_titel": "Eislaufen Nijmegen: Triavium, Preise und Zeiten 2026-2027",
+   "omschrijving": "Schlittschuhlaufen im Triavium in Nijmegen-Dukenburg: drei überdachte Bahnen, Preise der Saison 2026-2027, Schlittschuhverleih, Laufen mit Kindern und Anreise.",
+   "kaarttitel": "Eislaufen im Triavium",
+   "kort": "Drei überdachte Eisbahnen in Dukenburg, unabhängig vom Frost.",
+   "datum": "2026-11-29T16:00:00",
+   "foto": {"id": "schaatsen", "alt": "Ein Kind lernt Schlittschuhlaufen", "tekst": "Schlittschuhlaufen lernen (Illustration)."},
+   "vertalingen": {"nl": "/schaatsen-in-nijmegen/"},
+   "verder": ["nijmegen-weihnachtsmarkt", "nijmegen-shopping", "anreise-nach-nijmegen", "nijmegen-sehenswuerdigkeiten"],
+   "faq": [
+    ["Was kostet Eislaufen im Triavium?", "Erwachsene 11,35 Euro, Kinder von 4 bis 17 Jahren und Studierende 8,15 Euro, bis 3 Jahre frei (Saison 2026-2027)."],
+    ["Kann man im Triavium Schlittschuhe leihen?", "Ja, für 7,50 Euro, Noren für 8,50 Euro. Als Pfand hinterlassen Sie eine Kopie Ihres Ausweises."],
+    ["Wo liegt das Triavium?", "Van Rosenburgweg 2 in Nijmegen-Dukenburg, fünf Minuten vom Bahnhof Dukenburg und direkt an der A73."]
+   ]
+  },
+  {
+   "slug": "wijchen",
+   "titel": "Wijchen: Schloss, See und Thermen bei Nijmegen",
+   "seo_titel": "Wijchen (Niederlande): Kasteel Wijchen, Wijchens Meer, Berendonck",
+   "omschrijving": "Wijchen bei Nijmegen: das Schloss mit Museum, das Wijchens Meer, das Erholungsgebiet De Berendonck mit den Thermen, Kasteel Hernen und Anreise.",
+   "kaarttitel": "Wijchen",
+   "kort": "Ein Schloss mit Museum, ein alter Maasarm und das Erholungsgebiet De Berendonck.",
+   "datum": "2026-11-29T16:00:00",
+   "foto": {"id": "kasteel-wijchen", "alt": "Kasteel Wijchen", "tekst": "Kasteel Wijchen."},
+   "fotos": [
+    {"id": "berendonck", "alt": "Der See im Erholungsgebiet De Berendonck", "tekst": "Das Erholungsgebiet De Berendonck."}
+   ],
+   "vertalingen": {"nl": "/bestemmingen/wijchen/"},
+   "verder": ["thermen-berendonck", "gaerten-von-appeltern", "nijmegen-strand", "ausfluege-rund-um-nijmegen"],
+   "faq": [
+    ["Wo liegt Wijchen?", "Direkt westlich von Nijmegen, mit dem Zug wenige Minuten entfernt."],
+    ["Was kann man in Wijchen machen?", "Das Schloss mit Museum besuchen, um das Wijchens Meer spazieren, im Erholungsgebiet De Berendonck baden oder in die Thermen Berendonck gehen."],
+    ["Kann man Kasteel Hernen besichtigen?", "Ja, ein Teil der Burg ist zu besichtigen. Die Öffnungszeiten stehen bei den Geldersche Kasteelen."]
    ]
   }
  ]

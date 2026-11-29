@@ -370,5 +370,27 @@
  "berg-en-dal-kerk": {
   "src": "assets/uploads/2023/08/berg-en-dal-kerk-nabij-nijmegen.webp",
   "maker": "archief"
+ },
+ "jachtslot-mookerheide": {
+  "src": "assets/uploads/2026/11/jachtslot-mookerheide.webp",
+  "maker": "Ymblanter",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Molenhoek_Jachtslot_Mookerheide_seen_from_the_east.jpg"
+ },
+ "kasteel-wijchen": {
+  "src": "assets/uploads/2026/11/kasteel-wijchen.webp",
+  "maker": "Michielverbeek",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Wijchen,_kasteel_Wijchen_RM39629_foto7_2016-04-20_10.08a.jpg"
+ },
+ "bisonbaai": {
+  "src": "assets/uploads/2026/11/bisonbaai-ooij.webp",
+  "maker": "Pieter Delicaat",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Elecomsedam,_Bisonbaai,_Ooij_PM22-01.jpg"
+ },
+ "schaatsen": {
+  "src": "assets/uploads/nieuwsnijmegen/2022/09/IJsbaan-Triavium-gaat-eerder-open.webp",
+  "maker": "archief"
  }
 }
