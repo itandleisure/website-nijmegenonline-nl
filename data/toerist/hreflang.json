@@ -5,6 +5,16 @@
   "nl": "/",
   "x-default": "/"
  },
+ "/bestemmingen/kleve/": {
+  "en": "/en/kleve-germany-day-trip/",
+  "nl": "/bestemmingen/kleve/",
+  "x-default": "/bestemmingen/kleve/"
+ },
+ "/campings-rond-nijmegen/": {
+  "de": "/de/camping-nijmegen/",
+  "nl": "/campings-rond-nijmegen/",
+  "x-default": "/campings-rond-nijmegen/"
+ },
  "/de-10-beste-restaurants-in-nijmegen-centrum/": {
   "de": "/de/nijmegen-restaurants/",
   "en": "/en/restaurants-in-nijmegen/",
@@ -27,11 +37,21 @@
   "en": "/en/day-trips-from-nijmegen/",
   "x-default": "/en/day-trips-from-nijmegen/"
  },
+ "/de/camping-nijmegen/": {
+  "de": "/de/camping-nijmegen/",
+  "nl": "/campings-rond-nijmegen/",
+  "x-default": "/campings-rond-nijmegen/"
+ },
  "/de/doornroosje-nijmegen/": {
   "de": "/de/doornroosje-nijmegen/",
   "en": "/en/doornroosje-nijmegen/",
   "nl": "/doornroosje-nijmegen/",
   "x-default": "/doornroosje-nijmegen/"
+ },
+ "/de/mookerplas-plasmolen/": {
+  "de": "/de/mookerplas-plasmolen/",
+  "nl": "/plasmolen-en-de-mookerplas/",
+  "x-default": "/plasmolen-en-de-mookerplas/"
  },
  "/de/nec-nijmegen/": {
   "de": "/de/nec-nijmegen/",
@@ -84,6 +104,11 @@
   "en": "/en/christmas-market-nijmegen/",
   "nl": "/kerstmarkten-in-nijmegen/",
   "x-default": "/kerstmarkten-in-nijmegen/"
+ },
+ "/de/pfannkuchenboot-nijmegen/": {
+  "de": "/de/pfannkuchenboot-nijmegen/",
+  "nl": "/pannenkoekenboot-nijmegen/",
+  "x-default": "/pannenkoekenboot-nijmegen/"
  },
  "/de/sanadome-nijmegen/": {
   "de": "/de/sanadome-nijmegen/",
@@ -142,6 +167,11 @@
   "en": "/en/hotels-in-nijmegen/",
   "nl": "/hotel-in-nijmegen-waar-slaap-je-het-best/",
   "x-default": "/hotel-in-nijmegen-waar-slaap-je-het-best/"
+ },
+ "/en/kleve-germany-day-trip/": {
+  "en": "/en/kleve-germany-day-trip/",
+  "nl": "/bestemmingen/kleve/",
+  "x-default": "/bestemmingen/kleve/"
  },
  "/en/museums-in-nijmegen/": {
   "de": "/de/nijmegen-museen/",
@@ -229,10 +259,20 @@
   "nl": "/openingstijden-centrum-nijmegen/",
   "x-default": "/openingstijden-centrum-nijmegen/"
  },
+ "/pannenkoekenboot-nijmegen/": {
+  "de": "/de/pfannkuchenboot-nijmegen/",
+  "nl": "/pannenkoekenboot-nijmegen/",
+  "x-default": "/pannenkoekenboot-nijmegen/"
+ },
  "/parkeren-in-nijmegen/": {
   "de": "/de/nijmegen-parken/",
   "nl": "/parkeren-in-nijmegen/",
   "x-default": "/parkeren-in-nijmegen/"
+ },
+ "/plasmolen-en-de-mookerplas/": {
+  "de": "/de/mookerplas-plasmolen/",
+  "nl": "/plasmolen-en-de-mookerplas/",
+  "x-default": "/plasmolen-en-de-mookerplas/"
  },
  "/sauna-nijmegen/": {
   "de": "/de/sanadome-nijmegen/",

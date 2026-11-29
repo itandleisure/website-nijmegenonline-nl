@@ -282,5 +282,47 @@
  "de-bruijn": {
   "src": "assets/uploads/2023/10/lunchen-op-de-markt.webp",
   "maker": "De Bruijn Lunchen op de Markt"
+ },
+ "john-frostbrug": {
+  "src": "assets/uploads/2026/11/john-frostbrug-arnhem.webp",
+  "maker": "Michielverbeek",
+  "licentie": "CC BY 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Arnhem,_de_John_Frostbrug_RM529907_IMG_3795_2024-07-15_13.06.jpg"
+ },
+ "airborne-museum": {
+  "src": "assets/uploads/2026/11/airborne-museum-hartenstein.webp",
+  "maker": "Paul Hermans",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Airborne_Museum_Hartenstein_Oosterbeek_23-04-2019_9-38-10.jpg"
+ },
+ "bovenste-plasmolen": {
+  "src": "assets/uploads/2026/11/bovenste-plasmolen.webp",
+  "maker": "FakirNL",
+  "licentie": "CC BY-SA 4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File:Bovenste_Plasmolen_(januari_2025),_Sint_Maartensweg_1,_Plasmolen.jpg"
+ },
+ "kleve-schwanenburg": {
+  "src": "assets/uploads/2023/08/kleve-schwanenburg-kasteel-kleef.webp",
+  "maker": "archief"
+ },
+ "kleve-stiftskirche": {
+  "src": "assets/uploads/2024/03/Stiftskirche-Kleve.webp",
+  "maker": "archief"
+ },
+ "berendonck": {
+  "src": "assets/uploads/2023/07/De-Berendonck-wijchen.webp",
+  "maker": "archief"
+ },
+ "camping-waalstrand": {
+  "src": "assets/uploads/2023/01/Camping-waalstrand-Nijmegen-Camping-met-Camper.webp",
+  "maker": "archief"
+ },
+ "pannenkoekenboot": {
+  "src": "assets/uploads/2023/11/nijmegen-pannenkoekboot.webp",
+  "maker": "archief"
+ },
+ "pannenkoeken": {
+  "src": "assets/uploads/2023/02/pannenkoeken-eten-in-nijmegen.webp",
+  "maker": "archief"
  }
 }
