@@ -2432,6 +2432,7 @@ def adresregel(b):
 
 
 MAX_BEDRIJFSTITEL = 60  # wat Google ongeveer laat zien
+DUBBELE_NAMEN = set()  # naam + plaats die bij meer dan één bedrijf voorkomt; main() vult dit
 
 
 def plaatsnaam(b):
@@ -2450,6 +2451,10 @@ def bedrijf_titel(b):
     """<title> van een bedrijfspagina: naam + plaats vooraan (zo zoeken mensen: "tante koosje nijmegen"), daarna wat
     ze zoeken en wat op de pagina staat. Alleen "openingstijden" als die er ook echt staan."""
     basis = naam_en_plaats(b)
+    # Meer vestigingen met dezelfde naam (Bruna, Hans Anders): de straat erbij, anders krijgen ze dezelfde titel
+    straat = re.sub(r"\s*\d.*$", "", re.sub(r"\s+", " ", b.get("adres") or "")).strip()
+    if basis.lower() in DUBBELE_NAMEN and straat and not straat.lower().startswith("postbus"):
+        basis = "%s, %s" % (basis, straat)
     tijden = bool(b.get("openingstijden") or b.get("tijden_site"))
     for staart in (["openingstijden, adres en contact", "openingstijden en adres"] if tijden else ["adres en contact"]):
         if len(basis) + 2 + len(staart) <= MAX_BEDRIJFSTITEL:
@@ -3421,6 +3426,11 @@ def main(bron):
                     key=lambda e: (max(agenda.dag(e, "start"), vandaag), e["start"], e["slug"])):
         if e["_bedrijf"] and agenda.dag(e, "eind") >= vandaag:
             evenementen_per.setdefault(e["_bedrijf"], []).append(e)
+    tel = {}
+    for _, g, o in gebouwd:
+        for b in g + o:
+            tel[naam_en_plaats(b).lower()] = tel.get(naam_en_plaats(b).lower(), 0) + 1
+    DUBBELE_NAMEN.update(n for n, k in tel.items() if k > 1)
     for cat, gids, overig in gebouwd:
         extra = [b for c, g, o in gebouwd if c is not cat for b in g + o if cat["slug"] in b.get("ook_in", [])]
         artikelen = [(s_, titel_van(s_)) for s_ in cat["artikelen"] if titel_van(s_)]

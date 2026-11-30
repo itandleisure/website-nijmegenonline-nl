@@ -324,7 +324,13 @@ def main():
     for s, lijst in sorted(per_bedrijf.items()):
         for b in lijst:
             bij.setdefault(b["slug"], []).append((s, vermeldingen[s]["bedrijf"]))
+    # Twee berichten met dezelfde titel (vaak uit het oude archief): de datum erbij in de <title>
+    tel = {}
+    for b in berichten:
+        tel[b["seo_titel"].lower()] = tel.get(b["seo_titel"].lower(), 0) + 1
     for n, b in enumerate(berichten):
+        if tel[b["seo_titel"].lower()] > 1:
+            b = dict(b, seo_titel="%s (%s)" % (b["seo_titel"].removesuffix(" | NijmegenOnline"), datum_nl(b["datum"])))
         d = ROOT / "nieuwsoverzicht" / b["slug"]
         d.mkdir(parents=True, exist_ok=True)
         nieuwer = berichten[n - 1] if n > 0 else None
