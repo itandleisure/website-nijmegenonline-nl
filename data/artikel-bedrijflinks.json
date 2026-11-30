@@ -152,7 +152,8 @@
  "droom-je-van-een-high-wine-in-nijmegen-dit-zijn-de-5-mooiste-locaties": {
   "Nostra": "nostra",
   "Ultimo": "ultimo",
-  "Wijnbar Lebowski": "lebowski"
+  "Buskens": "buskens-nijmegen",
+  "Olivier": "olivier-wijnbar"
  },
  "een-frisse-start-begint-in-je-eigen-badkamer": {
   "Brugman": ""
@@ -213,8 +214,11 @@
   "Strik patisserie": ""
  },
  "heerlijke-turkse-specialiteiten-in-nijmegen": {
+  "Mira": "mira",
+  "Ziyafet": "ziyafet",
   "Serif Baba": "serif-baba",
-  "Ziyafet": "ziyafet"
+  "Eethuis Sultan": "eethuissultan",
+  "Saray Lounge & Restaurant": "saray"
  },
  "help-mijn-douche-overstroomt-waar-vind-ik-een-loodgieter-in-nijmegen": {
   "Lekdetec": "lekdetec"
@@ -268,8 +272,12 @@
   "Stijl": ""
  },
  "laat-je-culinair-verrassen-in-chinese-sfeer-de-beste-restaurants-in-nijmegen": {
+  "Restaurant Peking": "peking",
   "China Delight": "china-delight",
-  "Orient Plaza": "orient-plaza"
+  "Orient Plaza": "orient-plaza",
+  "De Roos": "chinees-indisch-restaurant-de-roos",
+  "Chinees-Indisch Restaurant Lotus": "chinees-indisch-restaurant-lotus",
+  "Wereldkeuken Triavium": "wereldkeuken-triavium"
  },
  "lang-huren-in-nijmegen-tips-voor-de-perfecte-plek": {
   "wonen": ""
@@ -288,8 +296,9 @@
  },
  "mexicaans-genieten-in-nijmegen-dit-zijn-de-beste-adresjes": {
   "Don Pablo": "don-pablo",
+  "Clamato": "taqueria-clamato",
   "Chidóz": "chidoz",
-  "Bodega Zarzuela": "bodega-zarzuela"
+  "Taco Mundo": "taco-mundo"
  },
  "museums-in-nijmegen-wat-ga-jij-ontdekken": {
   "Binnenvaartmuseum Nijmegen": "binnenvaartmuseum-nijmegen",
@@ -344,8 +353,10 @@
  },
  "parels-vinden-in-nijmeegse-kringloopwinkels": {
   "Het Goed": "het-goed",
-  "Kringloopwinkel Marcel": "kringloopwinkel-marcel",
-  "Habbekrats": "habbekrats"
+  "Kringloopwinkel MARCEL": "kringloopwinkel-marcel",
+  "Habbekrats": "habbekrats",
+  "Basta": "basta",
+  "Terre des Hommes": "terre-des-hommes-shop"
  },
  "parkeergarage-keizer-karel-nijmegen": {
   "Concertgebouw de Vereeniging": "concertgebouw-de-vereeniging"
@@ -493,5 +504,11 @@
  "zorg-voor-je-voeten-het-belang-van-pedicure-voor-diabetici-in-nijmegen": {
   "Pedicurepraktijk Ezgi": "pedicurepraktijk-ezgi-medisch-pedicure",
   "De Voetsalon": "de-voetsalon"
+ },
+ "de-leukste-vakantieparken-in-nijmegen-vind-je-hier": {
+  "De Oude Molen": "vakantiepark-de-oude-molen"
+ },
+ "de-5-leukste-camperplaatsen-in-nijmegen": {
+  "De Oude Molen": "vakantiepark-de-oude-molen"
  }
 }
