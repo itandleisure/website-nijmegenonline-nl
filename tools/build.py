@@ -55,7 +55,7 @@ SITE = "https://www.nijmegenonline.nl"
 UPLOAD = re.compile(r'(src="|srcset=")?https?://(?:www\.)?nijmegenonline\.nl/wp-content/uploads/([^"\'\s)]+?)\.(?:png|jpe?g|gif|webp)', re.I)
 # Versie van site.css: verhoog dit getal na een wijziging in de opmaak. build.py zet het in elke pagina en in sw.js,
 # zodat telefoons de nieuwe opmaak meteen ophalen (en de service worker zijn cache vernieuwt).
-CSS_VERSIE = "site.css?v=41"
+CSS_VERSIE = "site.css?v=42"
 CSS = re.compile(r"site\.css\?v=\d+")
 MAIN = re.compile(r"<main\b(?![^>]*data-pagefind-body)([^>]*)>")
 # soort per eerste deel van het pad, voor het filter op de zoekpagina; de rest is "Artikelen"
