@@ -270,6 +270,11 @@ def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
     soort = e.get("soort") if e.get("soort") not in (None, "", "Overig") else "Evenement"
     out.append('        <p class="gidslabel">%s</p>' % ("Uitgelicht evenement" if e["uitgelicht"] else esc(soort)))
     out.append("        <h1>%s</h1>" % esc(e["titel"]))
+    # Schrijver (besluit Frans 30-11-2026): via het formulier ingezonden door de organisator; oudere evenementen
+    # (WordPress) noemen alleen de organisator, want we weten niet zeker wie ze instuurde
+    wie = (aanbieders.get(e.get("aanbieder")) or {}).get("naam") or e.get("locatie")
+    if wie:
+        out.append('        <p class="bijgewerkt">%s %s</p>' % ("Ingezonden door" if e.get("aanmelding") else "Organisator:", esc(wie)))
     regels = ['<li><span class="evenement-info__kop">Wanneer</span>%s</li>' % esc(wanneer(e))]
     if e["locatie"] or e["adres"]:
         adres = " ".join(x for x in (e["locatie"], e["adres"]) if x)
