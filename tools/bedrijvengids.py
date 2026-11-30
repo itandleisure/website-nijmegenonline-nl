@@ -2636,10 +2636,12 @@ def mijn_bedrijf(b, cat, root):
                   "wil je meer opvallen, dan kun je hem laten uitlichten.")
     return ('        <aside class="mijnbedrijf">\n          <p><strong>Is %s jouw bedrijf?</strong> %s</p>\n'
             '          <p><a class="knop" href="%s">Dit is mijn bedrijf</a></p>\n'
+            '%s'
             '          <p>Organiseer je een evenement? <a href="%sevenement-aanmelden/?bedrijf=%s">Zet het gratis in de agenda</a>, '
             'dan staat het ook op deze pagina. Personeel nodig? <a href="%svacature-plaatsen/?bedrijf=%s">Plaats gratis een vacature</a>.</p>\n'
             '          <p>Laat op je eigen website zien dat je hier staat: <a href="%slink-naar-ons/?bedrijf=%s">haal je badge</a>.</p>\n'
-            '        </aside>' % (esc(b["naam"]), esc(uitleg), esc(link), root, b["slug"], root, b["slug"], root, b["slug"]))
+            '        </aside>' % (esc(b["naam"]), esc(uitleg), esc(link), "" if b.get("uitgelicht") else stappen_blok(b, root, link),
+                             root, b["slug"], root, b["slug"], root, b["slug"]))
 
 
 def datum_nl(iso):
@@ -2795,26 +2797,61 @@ def _json(naam):
 
 GECLAIMD = set(_json("bedrijvengids-wijzigingen.json"))
 TERUGLINKS = {s for s, v in _json("bedrijvengids-teruglinks.json").items() if isinstance(v, dict) and v.get("link")}
-ACTIEF_VANAF = 3
+# Stappenplan "compleet profiel" (besluit Frans 29-11-2026): zeven stappen, elk even zwaar. Op de categoriepagina's staan
+# bedrijven met meer gezette stappen hoger (Uitgelicht staat daar weer boven). De badge is één van de stappen, de
+# laatste, maar we noemen hem nergens als ruil voor een hogere plek: dan blijft het een vrijwillige link (geen linkruil).
+# Dezelfde volgorde en teksten staan in assets/js/formulier.js (STAPPEN) en in Code.gs (stappenplanTekst).
+STAPPEN = [
+    ("Claim je vermelding", "Via Dit is mijn bedrijf. Dan weten bezoekers dat de gegevens van jou komen."),
+    ("Controleer je contactgegevens", "Adres, telefoon en website of mail kloppen."),
+    ("Vul je openingstijden in", "Het eerste waar mensen naar kijken."),
+    ("Schrijf een goede omschrijving", "Minstens een paar alinea's: wat je doet, voor wie en wat je bijzonder maakt."),
+    ("Voeg een foto toe", "Van je zaak, je team of je aanbod. Vermeldingen met een foto vallen het meest op."),
+    ("Plaats een evenement, nieuwsbericht of vacature", "Gratis via aanmelden. Dan sta je ook in de agenda, het nieuws of bij de vacatures."),
+    ("Zet onze badge op je website", "De kers op de taart: laat je klanten zien dat je op NijmegenOnline staat."),
+]
+
+
+def profiel_stappen(b):
+    """Welke van de zeven STAPPEN een vermelding heeft gezet, als lijst van True/False. Stap 6 ("_platform") zet main()
+    als er nieuws, een komend evenement of een vacature aan het bedrijf hangt; de link (stap 7) meet tools/teruglinks.py
+    elke maandag (data/bedrijvengids-teruglinks.json)."""
+    tekst = re.sub(r"<[^>]+>", "", b.get("tekst") or "")
+    return [b["slug"] in GECLAIMD,
+            bool((b.get("adres") or "").strip() and b.get("telefoon") and (b.get("website") or b.get("email"))),
+            any(t for t in (b.get("openingstijden") or []) if t) or bool(b.get("tijden_site")),
+            len(tekst) >= 400,
+            bool(b.get("foto")),
+            bool(b.get("_platform")),
+            b["slug"] in TERUGLINKS]
 
 
 def actief_score(b):
-    """Hoe compleet en actief een gratis vermelding is (besluit Frans 21-11-2026). Op de categoriepagina's staan
-    actieve bedrijven (score >= ACTIEF_VANAF) boven de rest, elk deel op alfabet; Uitgelicht staat daar weer boven.
-    Punten: foto 1, eigen tekst van 400+ tekens 1, openingstijden 1, geclaimd via Dit is mijn bedrijf 2, en een link
-    naar ons op de eigen website 1 (data/bedrijvengids-teruglinks.json, elke maandag gemeten door tools/teruglinks.py).
-    Alleen de categoriepagina's; de redactionele gidsen en top-lijsten kiezen zelf."""
-    tekst = re.sub(r"<[^>]+>", "", b.get("tekst") or "")
-    return (bool(b.get("foto")) + (len(tekst) >= 400) + any(t for t in (b.get("openingstijden") or []) if t)
-            + 2 * (b["slug"] in GECLAIMD) + (b["slug"] in TERUGLINKS))
+    """Aantal gezette stappen (0 tot 7), zie STAPPEN. Alleen voor de categoriepagina's; de redactionele gidsen en
+    top-lijsten kiezen zelf."""
+    return sum(profiel_stappen(b))
+
+
+def stappen_blok(b, root, claimlink):
+    """Voortgang op de eigen bedrijfspagina, in het blok "Is dit jouw bedrijf?": x van 7 stappen, met groene vinkjes."""
+    gezet = profiel_stappen(b)
+    links = [claimlink] * 5 + [
+        "%saanmelden/" % root, "%slink-naar-ons/?bedrijf=%s" % (root, b["slug"])]
+    regels = "".join('<li class="%s"><span class="stappen__nr">%s</span>%s</li>' % (
+        "klaar" if ok else ("open laatste" if n == len(STAPPEN) - 1 else "open"), "&#10003;" if ok else n + 1,
+        esc(STAPPEN[n][0]) if ok else '<a href="%s">%s</a>' % (esc(links[n]), esc(STAPPEN[n][0])))
+        for n, ok in enumerate(gezet))
+    return ('          <div class="stappen"><p><strong>Profiel: %d van %d stappen</strong> &middot; hoe meer stappen, hoe hoger je in je categorie staat.</p>'
+            '<div class="stappen__balk"><span style="width:%d%%"></span></div><ol>%s</ol></div>\n'
+            % (sum(gezet), len(STAPPEN), round(100 * sum(gezet) / len(STAPPEN)), regels))
 
 
 def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     """Indeling oktober 2026: alle gratis vermeldingen gelijk en zonder foto; alleen Uitgelicht valt op, lege plekken
     zijn advertentie, en onderaan staat wat Uitgelicht en Partner opleveren. Sinds 21-11-2026 staan actieve
-    bedrijven (zie actief_score) in de lijst boven de rest."""
+    bedrijven (zie actief_score) in de lijst boven de rest; sinds 29-11-2026 op aantal gezette stappen."""
     canonical = "%s/bedrijvengids-categorie/%s/" % (SITE, cat["slug"])
-    alle = sorted(gids + overig, key=lambda b: (actief_score(b) < ACTIEF_VANAF, b["naam"].lower()))
+    alle = sorted(gids + overig, key=lambda b: (-actief_score(b), b["naam"].lower()))
     lijst = {"@context": "https://schema.org", "@type": "ItemList", "name": cat["naam"], "itemListElement": [
         {"@type": "ListItem", "position": n + 1, "name": b["naam"],
          "url": "%s/bedrijvengids/%s/" % (SITE, b["slug"])} for n, b in enumerate(alle)]}
@@ -3428,10 +3465,29 @@ def main(bron):
         for b in g + o:
             tel[naam_en_plaats(b).lower()] = tel.get(naam_en_plaats(b).lower(), 0) + 1
     DUBBELE_NAMEN.update(n for n, k in tel.items() if k > 1)
+    # Voor mail 3 en 4 van de bedrijvenmailing (advies/teruglinks/mailing.gs, besluit Frans 30-11-2026): per categorie
+    # de vrije plekken voor Uitgelicht, en per bedrijf of het een pakket heeft en of het zelf iets deed (geclaimd of
+    # nieuws, evenement of vacature). Alleen die "actieve" bedrijven krijgen het aanbod (Telecommunicatiewet art. 11.7).
+    aanbod = {"_uitleg": "Gemaakt door tools/bedrijvengids.py voor de bedrijvenmailing (mail 3 en 4).",
+              "categorieen": {}, "bedrijven": {}}
+    for _, g, o in gebouwd:
+        for b in g + o:
+            b["_platform"] = bool(per_bedrijf.get(b["slug"]) or evenementen_per.get(b["slug"]) or vacatures_per.get(b["slug"]))
+            if b["slug"] in alle_vermeldingen:
+                alle_vermeldingen[b["slug"]]["stappen"] = "".join("1" if x else "0" for x in profiel_stappen(b))
     for cat, gids, overig in gebouwd:
         extra = [b for c, g, o in gebouwd if c is not cat for b in g + o if cat["slug"] in b.get("ook_in", [])]
         artikelen = [(s_, titel_van(s_)) for s_ in cat["artikelen"] if titel_van(s_)]
         schrijf("bedrijvengids-categorie/%s" % cat["slug"], categorie_pagina(cat, gids, overig + extra, artikelen))
+        alle_cat = gids + overig + extra
+        bezet = len([b for b in alle_cat if b.get("uitgelicht")][:MAX_UITGELICHT])
+        aanbod["categorieen"][cat["slug"]] = {
+            "meervoud": cat["meervoud"], "aantal": len(alle_cat), "blogonderwerp": cat["blogonderwerp"],
+            "aanmeldcategorie": cat.get("ouder", cat["slug"]),
+            "vrij": 0 if cat.get("zonder_verkoop") else max(MAX_UITGELICHT - bezet, 0)}
+        for b in gids + overig:
+            aanbod["bedrijven"][b["slug"]] = {"categorie": cat["slug"], "pakket": bool(b.get("uitgelicht")),
+                                              "actief": bool(b["slug"] in GECLAIMD or b.get("_platform"))}
         for b in gids + overig:
             schrijf("bedrijvengids/%s" % b["slug"], bedrijf_pagina(b, cat, berichten=per_bedrijf.get(b["slug"], ()),
                                                                      evenementen=evenementen_per.get(b["slug"], ()),
@@ -3458,6 +3514,8 @@ def main(bron):
     (ROOT / "data" / "bedrijvengids-vermeldingen.json").write_text(
         json.dumps(alle_vermeldingen, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     koppeling.schrijf_zoeklijst(alle_vermeldingen)
+    (ROOT / "data" / "bedrijvengids-aanbod.json").write_text(
+        json.dumps(aanbod, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     schrijf("bedrijvengids", start_pagina(list(groepen.items())))
     homepage_bijwerken(list(groepen.items()))
     thema_blokken(gebouwd)

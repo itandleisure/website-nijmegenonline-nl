@@ -305,6 +305,7 @@ function huidigeVermelding(form, tijden) {
     .then(function (alle) {
       var v = alle[slug];
       if (!v) return;
+      if (v.stappen) toonStappen(form, v, slug);
       var oms = form.querySelector('[name="omschrijving"]');
       if (oms && !oms.value.trim() && v.omschrijving) oms.value = v.omschrijving;
       var mail = form.querySelector('[name="bedrijfsmail"]');
@@ -321,6 +322,36 @@ function huidigeVermelding(form, tijden) {
       }
     })
     .catch(function () {});
+}
+
+// Stappenplan compleet profiel boven het formulier: x van 7 stappen, groene vinkjes voor wat al gezet is
+// (v.stappen = "1011000", zelfde volgorde als STAPPEN in tools/bedrijvengids.py)
+var STAPPEN = [
+  ["Claim je vermelding", "Dat doe je nu, met dit formulier.", "#formulier"],
+  ["Controleer je contactgegevens", "Adres, telefoon en website of mail kloppen.", "#formulier"],
+  ["Vul je openingstijden in", "Het eerste waar mensen naar kijken.", "#formulier"],
+  ["Schrijf een goede omschrijving", "Minstens een paar alinea's: wat je doet, voor wie en wat je bijzonder maakt.", "#formulier"],
+  ["Voeg een foto toe", "Van je zaak, je team of je aanbod. Vermeldingen met een foto vallen het meest op.", "#formulier"],
+  ["Plaats een evenement, nieuwsbericht of vacature", "Gratis, dan sta je ook in de agenda, het nieuws of bij de vacatures.", "../aanmelden/"],
+  ["Zet onze badge op je website", "De kers op de taart: laat je klanten zien dat je op NijmegenOnline staat. Kies uit verschillende badges.", "../link-naar-ons/?bedrijf="]
+];
+function toonStappen(form, v, slug) {
+  var gezet = String(v.stappen).split("").map(function (x) { return x === "1"; });
+  var aantal = gezet.filter(Boolean).length;
+  var blok = document.createElement("div");
+  blok.className = "stappen";
+  var html = '<p><strong>' + v.bedrijf.replace(/</g, "&lt;") + ': ' + aantal + ' van ' + STAPPEN.length + ' stappen</strong><br>' +
+    'Hoe meer stappen je zet, hoe hoger je staat in de lijst van je categorie.</p>' +
+    '<div class="stappen__balk"><span style="width:' + Math.round(100 * aantal / STAPPEN.length) + '%"></span></div><ol>';
+  STAPPEN.forEach(function (s, i) {
+    var link = s[2] + (s[2].slice(-1) === "=" ? encodeURIComponent(slug) : "");
+    var titel = gezet[i] ? s[0] : '<a href="' + link + '">' + s[0] + '</a>';
+    html += '<li class="' + (gezet[i] ? "klaar" : i === STAPPEN.length - 1 ? "open laatste" : "open") + '"><span class="stappen__nr">' +
+      (gezet[i] ? "&#10003;" : i + 1) + '</span><span>' + titel + (gezet[i] ? "" : "<small>" + s[1] + "</small>") + '</span></li>';
+  });
+  blok.innerHTML = html + "</ol>";
+  if (!form.id) form.id = "formulier";
+  form.parentNode.insertBefore(blok, form);
 }
 
 // "Zoek je bedrijf": kies het bedrijf uit de bedrijvengids, zodat een evenement (en straks een vacature) eraan
