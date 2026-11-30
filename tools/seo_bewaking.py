@@ -30,6 +30,7 @@ import random
 import re
 import socket
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -169,10 +170,13 @@ def live_controleren(locs, steekproef):
 
 def extern_controleren(extern):
     def een(url):
-        status, info = ophalen(url)
-        if status in (404, 410) or status is None:
-            return url, status, info
-        return None
+        # Sommige sites (zoals rijksoverheid.nl) geven bots af en toe een 404: pas kapot na drie keer op rij
+        for poging in range(3):
+            status, info = ophalen(url)
+            if not (status in (404, 410) or status is None):
+                return None
+            time.sleep(3)
+        return url, status, info
     with concurrent.futures.ThreadPoolExecutor(16) as pool:
         return [r for r in pool.map(een, list(extern)) if r]
 
