@@ -252,7 +252,8 @@
   "EnjoyVR": "enjoyvr"
  },
  "houtbewerking-meesteren-cursussen-in-nijmegen": {
-  "Xyleem Meubelmakerij": "xyleem-meubelmakerij"
+  "Xyleem Meubelmakerij": "xyleem-meubelmakerij",
+  "Meubelmakerij Kopshout": "meubelmakerij-kopshout"
  },
  "hypotheekwereld-laat-een-hypotheekadviseur-je-begeleiden": {
   "Het Financieel Advies": "het-financieel-advies-nl",
@@ -345,8 +346,7 @@
  "op-zoek-naar-de-beste-high-tea-locaties-in-nijmegen-5-tips-waar-je-meteen-enthousiast-van-wordt": {
   "De Hemel": "restaurant-de-hemel",
   "De Fabriek": "de-fabriek",
-  "Arsenaal 1824": "arsenaal-1824",
-  "Sfeerhuys bij de Looimolen": "t-sfeerhuys-bij-de-looimolen"
+  "'t Sfeerhuys bij de Looimolen": "t-sfeerhuys-bij-de-looimolen"
  },
  "op-zoek-naar-een-nieuwe-culinaire-belevenis-probeer-libanees-eten-in-nijmegen": {
   "Lila": "lila"
@@ -392,8 +392,9 @@
   "Care Line": "care-line"
  },
  "taalles-nijmegen-alle-ins-and-outs": {
-  "In’to Languages": "in-to-languages",
-  "Radboud": ""
+  "De Opstap": "de-opstap-het-cursuscentrum-in-nijmegen",
+  "Radboud in'to Languages": "in-to-languages",
+  "LTC": "language-training-centre"
  },
  "tapas-eten-in-nijmegen-hier-kan-je-dat-doen": {
   "’t Zusje": "t-zusje",
@@ -446,7 +447,9 @@
   "Jansen en van Ralen": "jansen-en-van-ralen-bv"
  },
  "vind-uw-cursus-engels-in-nijmegen-taal-succes": {
-  "Language Training Centre": "language-training-centre"
+  "De Opstap": "de-opstap-het-cursuscentrum-in-nijmegen",
+  "Radboud in'to Languages": "in-to-languages",
+  "LTC": "language-training-centre"
  },
  "voor-een-goede-stukadoor-kan-de-muur-niet-glad-genoeg-zijn": {
   "Peters": ""
@@ -475,18 +478,20 @@
   "in’to Languages": "in-to-languages"
  },
  "wat-zijn-de-mooiste-hotels-in-nijmegen-onze-top-5": {
+  "Sanadome Hotel &amp; Spa": "sanadome",
+  "Hotel Blue": "hotel-blue",
   "Hotel Credible": "hotel-credible",
-  "Hotel Oranjestaete": "oranjestaete",
-  "Sanadome": "sanadome",
-  "Hotel Nimma": ""
+  "Hotel Courage": "hotel-courage",
+  "Apparthotel Oranjestaete": "oranjestaete"
  },
  "water-hotspot-buiten-nijmegen-ontdek-dushi": {
   "Dushi 2.0": "strandpaviljoen-dushi"
  },
  "weekendje-nijmegen-hier-kun-je-leuk-overnachten": {
-  "Opoe Sientje": "opoe-sientje",
-  "Hotel Oranjestaete": "oranjestaete",
-  "Sanadome": "sanadome"
+  "Sanadome Hotel &amp; Spa": "sanadome",
+  "Hotel Blue": "hotel-blue",
+  "Apparthotel Oranjestaete": "oranjestaete",
+  "Opoe Sientje": "opoe-sientje"
  },
  "welke-nieuwe-vaardigheden-ga-jij-leren-dit-jaar": {
   "Jungiaans Instituut": "jungiaans-instituut"
@@ -530,5 +535,10 @@
  },
  "top-5-cursussen-edelsmeden-in-nijmegen-vind-jouw-creatieve-spark": {
   "Cultuurhuis De Lindenberg": "lindenberg-cultuurhuis"
+ },
+ "laat-je-verleiden-door-de-geuren-uit-de-parfumerieen-van-nijmegen": {
+  "Douglas": "parfumerie-douglas",
+  "ICI PARIS XL": "ici-paris-xl-broerstraat",
+  "Rituals": "rituals"
  }
 }
