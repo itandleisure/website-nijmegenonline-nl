@@ -1255,7 +1255,7 @@
   "zoekwoord": "wandelen nijmegen",
   "seo_titel": "Natuur, parken en wandelen rond Nijmegen: polder, heuvels en bos",
   "beschrijving": "Gids voor natuur rond Nijmegen: de Ooijpolder, de heuvels van Berg en Dal en de Duivelsberg, de Mookerheide en Sint-Jansberg, de bossen van Heumensoord en de parken in de stad, met wandelroutes.",
-  "intro": "<p>Weinig steden hebben zoveel verschillende natuur binnen fietsafstand als Nijmegen. Aan de noordkant ligt de Ooijpolder met de Waal, de Bisonbaai en grazende runderen. Aan de oostkant en zuidkant klimt de stuwwal op tot bijna tachtig meter, met de Duivelsberg, de Mookerheide en de Sint-Jansberg. Daartussen liggen de bossen van Heumensoord en Heilig Landstichting, en in de stad zelf het Kronenburgerpark, het Goffertpark en het Valkhof.</p><p>In deze gids staan alle natuurgebieden en parken bij elkaar, met per gebied de routes, waar je parkeert en wat je er ziet.</p>",
+  "intro": "<p>Weinig steden hebben zoveel verschillende natuur binnen fietsafstand als Nijmegen. Aan de noordkant ligt de Ooijpolder met de Waal, de Bisonbaai en grazende runderen. Aan de oostkant en zuidkant klimt de stuwwal op tot bijna tachtig meter, met de Duivelsberg, de Mookerheide en de Sint-Jansberg. Daartussen liggen de bossen van Heumensoord en Heilig Landstichting, en in de stad zelf het <a href=\"../../kronenburgerpark-nijmegen/\">Kronenburgerpark</a>, het Goffertpark en het Valkhof.</p><p>In deze gids staan alle natuurgebieden en parken bij elkaar, met per gebied de routes, waar je parkeert en wat je er ziet.</p>",
   "secties": [
    {
     "kop": "Wandelen",
@@ -1332,7 +1332,7 @@
   ],
   "bedrijvengids": "",
   "kort": "Ooijpolder, Duivelsberg, Mookerheide, Sint-Jansberg, Heumensoord en de stadsparken.",
-  "samenvatting": "Rond Nijmegen liggen de Ooijpolder aan de Waal, de stuwwal met de Duivelsberg, de Mookerheide en de Sint-Jansberg, en de bossen van Heumensoord en Heilig Landstichting. In de stad zijn het Kronenburgerpark, het Goffertpark en het Valkhof. Deze gids geeft per gebied de routes, waar je parkeert en wat je er ziet."
+  "samenvatting": "Rond Nijmegen liggen de Ooijpolder aan de Waal, de stuwwal met de Duivelsberg, de Mookerheide en de Sint-Jansberg, en de bossen van Heumensoord en Heilig Landstichting. In de stad zijn het <a href=\"../../kronenburgerpark-nijmegen/\">Kronenburgerpark</a>, het Goffertpark en het Valkhof. Deze gids geeft per gebied de routes, waar je parkeert en wat je er ziet."
  },
  {
   "url": "/thema/evenementen-nijmegen/",
@@ -1346,7 +1346,7 @@
   "secties": [
    {
     "kop": "Winter en voorjaar",
-    "tekst": "<p>Carnaval 2027 is van zaterdag 6 tot en met dinsdag 9 februari, met de stadsoptocht op zondag vanaf Plein 1944. Op zondag 21 maart 2027 is de Stevensloop, met start in het Kronenburgerpark en finish bij de Grote Markt. Koningsdag valt op dinsdag 27 april 2027, met de vrijmarkt in het Goffertpark, en op 5 mei is het Bevrijdingsfestival in het Hunnerpark.</p>",
+    "tekst": "<p>Carnaval 2027 is van zaterdag 6 tot en met dinsdag 9 februari, met de stadsoptocht op zondag vanaf Plein 1944. Op zondag 21 maart 2027 is de Stevensloop, met start in het <a href=\"../../kronenburgerpark-nijmegen/\">Kronenburgerpark</a> en finish bij de Grote Markt. Koningsdag valt op dinsdag 27 april 2027, met de vrijmarkt in het Goffertpark, en op 5 mei is het Bevrijdingsfestival in het Hunnerpark.</p>",
     "artikelen": [
      "carnaval-nijmegen",
      "stevensloop-nijmegen",
