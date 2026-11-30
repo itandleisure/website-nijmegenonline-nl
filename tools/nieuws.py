@@ -191,6 +191,18 @@ def beschrijvingen(berichten):
     return uit
 
 
+def schrijver(b, root):
+    """Wie het bericht schreef (besluit Frans 30-11-2026): een aanmelding via het formulier is ingezonden, de rest is
+    van de redactie (ook het archief van nieuwsnijmegen.nl)."""
+    if b.get("aanmelding"):
+        site = (b.get("contact") or {}).get("site") if isinstance(b.get("contact"), dict) else None
+        if site and "//" in site:
+            domein = re.sub(r"^www\.", "", site.split("/")[2])
+            return 'Ingezonden door <a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (esc(site), esc(domein))
+        return "Ingezonden bericht"
+    return 'Door de <a href="%sover-ons/">redactie van NijmegenOnline</a>' % root
+
+
 def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijving=None, indexeren=True):
     """bedrijven: (sleutel, naam) uit de gids waar het bericht over gaat; die krijgen een kaartje "Over <bedrijf>"."""
     root = "../../"
@@ -199,6 +211,8 @@ def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijv
     beschrijving = beschrijving or b["beschrijving"] or samenvatting(tekst)
     ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": b["titel"], "url": canonical,
            "datePublished": b["datum"], "dateModified": b["gewijzigd"], "description": beschrijving,
+           **({} if b.get("aanmelding") else {"author": {"@type": "Organization", "name": "Redactie NijmegenOnline",
+                                                          "url": SITE + "/over-ons/"}}),
            "publisher": {"@type": "Organization", "name": "NijmegenOnline", "url": SITE + "/"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -218,6 +232,7 @@ def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijv
                % (root, SITE, OVERZICHT, esc(b["titel"])))
     out.append('        <p class="gidslabel">Nieuws · <time datetime="%s">%s</time></p>' % (b["datum"][:10], datum_nl(b["datum"])))
     out.append("        <h1>%s</h1>" % esc(b["titel"]))
+    out.append('        <p class="bijgewerkt">%s</p>' % schrijver(b, root))
     if b["foto"]:
         bijschrift = "<figcaption>%s</figcaption>" % esc(b["bijschrift"]) if b.get("bijschrift") else ""
         out.append('        <figure><img src="%s" alt="%s">%s</figure>'

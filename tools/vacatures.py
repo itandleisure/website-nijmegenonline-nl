@@ -324,6 +324,8 @@ def vacature_pagina(v, vandaag, open_, vermeldingen):
     label = "Uitgelichte vacature" if v.get("uitgelicht") else "Vacature"
     out.append('        <p class="gidslabel">%s%s</p>' % (label, " · via een uitzend-, wervings- of selectiebureau" if v.get("bureau") else ""))
     out.append("        <h1>%s</h1>" % esc(v["functie"]))
+    if v["werkgever"] != "NijmegenOnline":   # schrijver: ingezonden door de werkgever (besluit Frans 30-11-2026)
+        out.append('        <p class="bijgewerkt">Ingezonden door %s</p>' % esc(v["werkgever"]))
     werkgever = ('<a href="%sbedrijvengids/%s/">%s</a>' % (root, bedrijf, esc(v["werkgever"])) if bedrijf else esc(v["werkgever"]))
     regels = ['<li><span class="evenement-info__kop">Werkgever</span>%s</li>' % werkgever]
     plek = ", ".join(x for x in (v.get("adres", ""), " ".join(x for x in (v.get("postcode", ""), v.get("plaats", "")) if x)) if x) or plaats_van(v)
