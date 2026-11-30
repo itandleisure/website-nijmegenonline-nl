@@ -525,6 +525,12 @@ h1, h2, h3 { hyphens: auto; overflow-wrap: break-word; }
 .adverteren-hero h1 { color: var(--wit); margin: 4px 0 8px; }
 .adverteren-hero .gidslabel { color: var(--wit); opacity: .85; }
 .adverteren-hero .knop { background: var(--wit); color: var(--groen); }
+.bereik { list-style: none; padding: 0; margin: 8px 0 8px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .bereik { grid-template-columns: repeat(3, 1fr); } }
+.bereik li { border: 2px solid var(--groen); border-radius: var(--radius); padding: 16px; }
+.bereik strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--groen); }
+.bereik span { display: block; margin-top: 4px; }
+.bereik-regel { margin: 8px 0 14px; }
 .pakketten { overflow-x: auto; margin: 16px 0 24px; }
 .pakketten table { width: 100%; border-collapse: collapse; min-width: 520px; }
 .pakketten th, .pakketten td { padding: 12px; border-bottom: 1px solid var(--rand); text-align: center; }
@@ -888,6 +894,62 @@ input, select, textarea { font-size: max(16px, 1em); }
 .toerist-praktisch h2 { margin-top: 0; }
 .toerist-praktisch h3 { font-size: 1.05rem; margin: 20px 0 6px; }
 .toerist-praktisch ul { padding-left: 1.2em; }
+
+/* Homepage: vaste tekst "Nijmegen in het kort", kaartje met cijfers en vragen */
+.over-nijmegen-raster { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 900px) { .over-nijmegen-raster { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; } }
+.over-nijmegen { max-width: 760px; }
+.over-nijmegen h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+.over-nijmegen h3:first-child { margin-top: 0; }
+.over-nijmegen p { margin: 0 0 10px; line-height: 1.65; }
+.over-nijmegen a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(64, 143, 198, 0.45); }
+.over-nijmegen a:hover { text-decoration-color: currentColor; }
+.stadskaartje { background: var(--licht); border-radius: 16px; overflow: hidden; }
+@media (min-width: 900px) { .stadskaartje { position: sticky; top: 100px; } }
+.stadskaartje figure { margin: 0; position: relative; }
+.stadskaartje img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.stadskaartje figcaption { position: absolute; right: 8px; bottom: 6px; font-size: 0.7rem; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.stadskaartje figcaption a { color: inherit; }
+.stadskaartje dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin: 0; padding: 20px 20px 4px; }
+.stadskaartje dt { font-size: 1.45rem; font-weight: 700; color: var(--donkerblauw); line-height: 1.1; }
+.stadskaartje dd { margin: 2px 0 0; font-size: 0.85rem; color: var(--grijs); }
+.stadskaartje .gids-verder { padding: 12px 20px 20px; margin: 0; }
+.faq.over-nijmegen { margin-top: 36px; }
+.faq.over-nijmegen details { background: var(--licht); border: 0; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.faq.over-nijmegen summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq.over-nijmegen summary::-webkit-details-marker { display: none; }
+.faq.over-nijmegen summary::after { content: "+"; font-size: 22px; font-weight: 400; line-height: 1; color: var(--blauw); }
+.faq.over-nijmegen details[open] summary::after { content: "\2212"; }
+
+/* Homepage: tegel "Jouw evenement hier?" naast de uitgelichte evenementen */
+.uitgelicht--oproep { border: 2px dashed var(--groen); background: rgba(255, 255, 255, 0.6); box-shadow: none; justify-content: center; }
+.uitgelicht--oproep .uitgelicht__tekst { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.uitgelicht--oproep strong { font-size: 1.15rem; color: var(--kop); }
+.uitgelicht--oproep span span { font-size: 0.92rem; color: var(--grijs); }
+.uitgelicht--oproep .knop { align-self: flex-start; padding: 9px 16px; font-size: 0.92rem; }
+.uitgelicht--oproep a:not(.knop) { font-size: 0.9rem; font-weight: 600; }
+
+/* Homepage op de telefoon: links onder de kop in plaats van ernaast, en compactere tegels zodat de pagina korter wordt */
+.home > section > .container > h2 { hyphens: manual; }
+@media (max-width: 640px) {
+  .home > section { padding: 32px 0; }
+  .home > section > .container > h2 { margin-bottom: 4px; }
+  .home > section > .container > .gids-verder { grid-column: 1 / -1; grid-row: 2; margin: 0 0 16px; font-size: 0.9rem; white-space: normal; }
+  .home > section > .container > .gids-verder a { white-space: normal; }
+  #gidsen .raster, #bedrijvengids .raster { grid-template-columns: 1fr 1fr; gap: 12px; }
+  #gidsen .kaart__tekst, #bedrijvengids .kaart__tekst { padding: 10px 10px 12px; }
+  #gidsen .kaart__tekst h3, #bedrijvengids .kaart__tekst h3 { font-size: 0.92rem; margin: 0; }
+  #gidsen .kaart__tekst p, #bedrijvengids .kaart__tekst p { display: none; }
+  #bedrijvengids .kaart .label { font-size: 0.65rem; }
+  #nieuws .raster { gap: 12px; }
+  #nieuws .kaart a { display: grid; grid-template-columns: 110px 1fr; }
+  #nieuws .kaart img { height: 100%; aspect-ratio: auto; }
+  #nieuws .kaart__tekst { padding: 10px 12px; }
+  #nieuws .kaart__tekst h3 { font-size: 0.92rem; }
+  .bestemmingen-raster { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bestemmingkaart { aspect-ratio: 1 / 1; border-radius: 12px; }
+  .bestemmingkaart span { left: 8px; bottom: 8px; padding: 6px 12px; font-size: 0.9rem; }
+}
 
 /* Stappenplan compleet profiel (tools/bedrijvengids.py STAPPEN, assets/js/formulier.js): groene vinkjes voor gezette stappen */
 .stappen { margin: 6px 0 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--rand); border-radius: 10px; }

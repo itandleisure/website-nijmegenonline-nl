@@ -7,7 +7,10 @@
    ook als dateModified in de CollectionPage-gegevens, zodat sitemap.xml hem als lastmod meeneemt.
 2. Homepage: gegevens over NijmegenOnline zelf (schema.org Organization en WebSite met zoekfunctie) tussen
    <!-- organisatie --> en <!-- /organisatie --> in de <head>.
-3. llms.txt in de hoofdmap: een korte beschrijving van de site met de belangrijkste pagina's en alle gidsen, voor
+3. Schrijver (besluit Frans 30-11-2026): eigen artikelen en gidsen krijgen "Door de redactie van NijmegenOnline" met
+   een link naar /over-ons/, en in de Article-gegevens author = REDACTIE. Partnerbijdragen niet (die zijn van de partner).
+   Ingezonden nieuws, evenementen en vacatures krijgen "Ingezonden door ..." in tools/nieuws.py, agenda.py en vacatures.py.
+4. llms.txt in de hoofdmap: een korte beschrijving van de site met de belangrijkste pagina's en alle gidsen, voor
    AI-zoekmachines (zie llmstxt.org).
 
 Gebruik: via tools/build.py, of los: python tools/vindbaar.py
@@ -46,6 +49,10 @@ ORGANISATIE = {
     "sameAs": ["https://www.facebook.com/nijmegenonline.nl", "https://www.instagram.com/nijmegenonline.nl"],
     "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": "82473897"},
 }
+REDACTIE = {"@type": "Organization", "name": "Redactie NijmegenOnline", "url": SITE + "/over-ons/",
+            "parentOrganization": {"@id": SITE + "/#organisatie"}}
+DOOR = '<span class="auteur">Door de <a href="%sover-ons/">redactie van NijmegenOnline</a></span>'
+
 WEBSITE = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -110,9 +117,11 @@ def gidsen():
             staat[g["url"]] = {"vinger": vinger, "datum": vandaag}
         datum = datetime.date.fromisoformat(staat[g["url"]]["datum"])
         blok = ('        <!-- gidskort -->\n'
-                '        <p class="gids-bijgewerkt">Bijgewerkt op <time datetime="%s">%s</time></p>\n'
+                '        <p class="gids-bijgewerkt">Bijgewerkt op <time datetime="%s">%s</time> door de '
+                '<a href="%sover-ons/">redactie van NijmegenOnline</a></p>\n'
                 '        <div class="gids-kort"><p><strong>In het kort:</strong> %s</p></div>\n'
-                '        <!-- /gidskort -->') % (datum.isoformat(), nl_datum(datum), html.escape(g["samenvatting"], quote=False))
+                '        <!-- /gidskort -->') % (datum.isoformat(), nl_datum(datum), "../" * g["url"].strip("/").count("/") + "../",
+                                         html.escape(g["samenvatting"], quote=False))
         if "<!-- gidskort -->" in s:
             nieuw = re.sub(r"[ \t]*<!-- gidskort -->.*?<!-- /gidskort -->", lambda m: blok, s, count=1, flags=re.S)
         else:
@@ -128,6 +137,7 @@ def gidsen():
             data["dateModified"] = datum.isoformat()
             data["abstract"] = g["samenvatting"]
             data["publisher"] = {"@id": SITE + "/#organisatie"}
+            data["author"] = REDACTIE
             return m.group(1) + json.dumps(data, ensure_ascii=False) + m.group(3)
 
         nieuw = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, nieuw)
@@ -228,11 +238,41 @@ def llms_txt(alle):
     (ROOT / "llms.txt").write_text("\n".join(regels), encoding="utf-8")
 
 
+def schrijvers():
+    """Eigen artikelen (Article-gegevens, Nederlands, geen partnerbijdrage): auteur in de gegevens en een regel
+    "Door de redactie van NijmegenOnline" vooraan in <p class="bijgewerkt">. Elke keer opnieuw te draaien."""
+    aantal = 0
+    for pad in ROOT.glob("*/index.html"):
+        s = pad.read_text(encoding="utf-8")
+        if '"@type": "Article"' not in s or '<html lang="nl"' not in s or 'class="partnerlabel"' in s:
+            continue
+
+        def ld(m):
+            try:
+                data = json.loads(m.group(2))
+            except ValueError:
+                return m.group(0)
+            if data.get("@type") != "Article" or data.get("author") == REDACTIE:
+                return m.group(0)
+            data["author"] = REDACTIE
+            return m.group(1) + json.dumps(data, ensure_ascii=False) + m.group(3)
+
+        nieuw = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, s)
+        if 'class="auteur"' not in nieuw:
+            nieuw = nieuw.replace('<p class="bijgewerkt">', '<p class="bijgewerkt">%s &middot; ' % (DOOR % "../"), 1)
+        if nieuw != s:
+            pad.write_text(nieuw, encoding="utf-8")
+            aantal += 1
+    return aantal
+
+
 def main():
     alle, aantal = gidsen()
+    artikelen = schrijvers()
     organisatie()
     llms_txt(alle)
-    print("Vindbaar: %d gidsen bijgewerkt, organisatiegegevens op de homepage, llms.txt" % aantal)
+    print("Vindbaar: %d gidsen bijgewerkt, schrijver bij %d artikelen, organisatiegegevens op de homepage, llms.txt"
+          % (aantal, artikelen))
 
 
 if __name__ == "__main__":

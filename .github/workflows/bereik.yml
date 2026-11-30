@@ -1,0 +1,36 @@
+# Meet op de 1e van elke maand het bereik van de hele site (tools/bereik.py): bezoekers per maand en per jaar
+# (Google Analytics) en vertoningen in Google (Search Console), en zet die op de adverteerpagina. De gidspagina's
+# krijgen het nieuwe cijfer bij de nachtelijke herbouw. Geheim: GSC_SERVICE_ACCOUNT_JSON (Lezer op GA4 en Search Console).
+name: Bereik bijwerken
+
+on:
+  schedule:
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bouwen
+  cancel-in-progress: false
+
+jobs:
+  meten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests google-auth
+      - name: Meten
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: python tools/bereik.py
+      - name: Opslaan
+        run: |
+          git config user.name "agenda-bot"
+          git config user.email "agenda-bot@users.noreply.github.com"
+          git add data/bereik.json adverteren-bij-nijmegenonline/index.html
+          git diff --cached --quiet || (git commit -m "Bereik bijwerken" && git pull --rebase && git push)

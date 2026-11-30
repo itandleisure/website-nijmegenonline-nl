@@ -2688,10 +2688,12 @@
   "naam": "Airco Nijmegen",
   "openingstijden": "ma-zo 07:00-22:00",
   "opmerkingen": "De site claimt 24/7 beschikbaarheid, maar noemt op de contactpagina openingstijden ma-zo 7:00-22:00. De site is erg algemeen van opzet (generieke teksten, vreemde sociale-medialinks) en noemt geen namen, KvK-nummer of certificeringen; het kan een leadgeneratiesite zijn. Het adres Jonkerbosplein 52 kan een woon- of postadres zijn, daarom niet in de tekst genoemd. Graag controleren.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Wordt het in je huis of kantoor in de zomer niet meer te harden, of blaast je airco ineens muffe lucht? Airco Nijmegen richt zich volledig op airconditioning: nieuwe units plaatsen, onderhoud, reinigen, bijvullen, een geurbehandeling of een reparatie als het systeem het laat afweten.\n\nDenk je aan een nieuwe installatie, dan begint het met een gratis consult. Ze bekijken de indeling van je woning, adviseren welke units passen en waar ze het best kunnen hangen, en noemen ook energiezuinige opties. Behalve bij particulieren komen ze ook bij kantoren en winkels.\n\nVoor storingen kun je volgens de site ook buiten kantoortijd terecht met een spoedservice. Vraag via de website een vrijblijvende offerte aan of bel even om je situatie te bespreken.",
   "website": "https://airconijmegen.com",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "airco-nijmegen-jonkerbosplein",
+  "reden": "redactie: dubbel, zelfde adres en website als airco-nijmegen-jonkerbosplein (dubbele paginatitels, 30-11-2026)"
  },
  "akhi-s": {
   "adres_op_site": "Malvert 7023, 6538 DP Nijmegen",
@@ -11711,10 +11713,12 @@
   "naam": "Beautysalon La Perla",
   "openingstijden": "op afspraak",
   "opmerkingen": "Adres bij ons (Dennenstraat 106) komt niet voor op de site. Site noemt Wintersoord 12 (centrum) als hoofdadres en daarnaast Kerkstraat 66, 6543 KL Nijmegen; adres in gids controleren. Telefoonnummer verschilt op contactpagina (+31 6 19 59 63 88) t.o.v. elders (+31 6 19 58 63 88). Menu noemt ook 'Thuis behandeling'; onduidelijk of dit om behandelingen aan huis gaat.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zin in verzorgde nagels, sprekende wenkbrauwen of volle wimpers, en dat allemaal onder één dak? Midden in het centrum, aan Wintersoord, vind je deze salon met een vleugje Italiaanse sfeer, waar Rosemarie sinds 2019 klanten ontvangt.\n\nJe kunt er terecht voor nagels (onder meer BIAB), wimpers, wenkbrauwen, pedicure en permanente make-up. Sinds 2023 kun je er ook je haar laten knippen of kleuren, want Rosemarie behaalde haar kappersdiploma en volgde extra trainingen in kleurbehandelingen. Daarnaast staan er lichaamsbehandelingen op het menu, zoals bioslimming en cryolipolyse.\n\nWerken gebeurt hier op afspraak. Je boekt eenvoudig online of stuurt even een berichtje via WhatsApp of telefoon, en dan plan je jouw moment van verwennerij.",
   "website": "http://www.beautysalonlaperla.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "beautysalon-la-perla-kerkstraat",
+  "reden": "redactie: dubbel, zelfde adres en website als beautysalon-la-perla-kerkstraat (dubbele paginatitels, 30-11-2026)"
  },
  "beautysalon-la-perla-kerkstraat": {
   "adres_op_site": "Wintersoord 12, 6511 RR Nijmegen",
@@ -13822,11 +13826,13 @@
   "naam": "Bijlesnetwerk",
   "openingstijden": "",
   "opmerkingen": "Landelijk bemiddelingsbureau voor bijles zonder vermeld adres of vestiging in Nijmegen. Het adres Archipelstraat 292 staat niet op de site en kan een thuisadres (bijv. van een begeleider) zijn; de UTM-link noemt 'nijmegen-hertogstraat'. Overweeg of een gidsvermelding met dit adres passend is. 'Avond of weekend' gebaseerd op 'Spreek af in de ochtend, middag of avond'.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Loopt je kind vast op wiskunde, Frans of scheikunde? Via Bijlesnetwerk vind je een begeleider die bij je kind thuis aan de keukentafel komt zitten, of die online via de webcam meekijkt. Het landelijke bemiddelingsbureau werkt met studenten die het zelf selecteert en test, en bijles aan huis kan in universiteitssteden zoals Nijmegen en de plaatsen eromheen.\n\nJe kunt terecht voor bijna elk vak en elk niveau, van rekenen en taal op de basisschool tot het mbo, hbo en de universiteit. Daarnaast zijn er huiswerkbegeleiding, examentraining en training voor de doorstroomtoets in groep 8. Klikt het niet, dan zoeken ze een andere begeleider.\n\nMeld je vrijblijvend aan via de site; je wordt binnen een dag teruggebeld om de wensen door te spreken, waarna ze een match proberen te regelen.",
   "website": "https://www.bijlesnetwerk.nl/?utm_source=GMB&utm_medium=nijmegen-hertogstraat&utm_campaign=local",
   "website_bereikbaar": true,
-  "zelf_gelezen": true
+  "zelf_gelezen": true,
+  "dubbel_van": "bijlesnetwerk-hertogstraat",
+  "reden": "redactie: dubbel, zelfde adres en website als bijlesnetwerk-hertogstraat (dubbele paginatitels, 30-11-2026)"
  },
  "bijlesnetwerk-hertogstraat": {
   "adres_op_site": "",
@@ -14060,10 +14066,12 @@
   "naam": "Bikework",
   "openingstijden": "ma-vr 9:00-16:30",
   "opmerkingen": "Adres op de site (Ambachtsweg 41, 6541 DA) wijkt af van ons adres (Regulierstraat 29); controleren of verhuisd. Naam is 'Bikewerk', niet 'Bikework'. Copyright 2022.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Lekke band, haperende accu of gewoon toe aan een andere fiets? Op de Ambachtsweg 41 in Nijmegen vind je een winkel met werkplaats waar ze je fiets weer rijklaar maken, terwijl jij naar je werk of de stad in gaat. Geen tijd om hem te brengen? Dan halen ze hem op en zetten ze hem na de reparatie weer bij je thuis neer.\n\nJe kunt er ook terecht voor een nieuwe, tweedehands of elektrische fiets, van merken als Batavus, Sparta, Van Raam en Roetz. Ook voor bedrijven regelen ze fietsplannen en onderhoud. Mooi om te weten: Bikewerk hoort bij Pluryn, en mensen voor wie werk niet vanzelfsprekend is, leren hier het fietsvak.\n\nLoop doordeweeks overdag eens binnen en vraag wat ze voor je kunnen doen.",
   "website": "http://www.bikewerk.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "bikework-ambachtsweg",
+  "reden": "redactie: dubbel, zelfde adres en website als bikework-ambachtsweg (dubbele paginatitels, 30-11-2026)"
  },
  "bikeyard": {
   "adres_op_site": "De Houtwerf, Hatertseweg 23, 6533 AB Nijmegen",
@@ -16109,10 +16117,12 @@
   "naam": "Boeketterie Meijhorst",
   "openingstijden": "ma-vr 09:00-18:00, za 09:00-17:00, zo gesloten",
   "opmerkingen": "Adres wijkt af: bij ons 'Meyhorst 15de straat, 6537 JN', op de site 'Meyhorst 15, 6537 JX' (footer) en 'Meijhorst 1500, 6537JX' (contactpagina). Postcode en huisnummer controleren. Naam wordt zowel Meijhorst als Meyhorst gespeld.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Een boeket nodig dat precies past bij de gelegenheid en je budget? In de wijk Meijhorst in Dukenburg zit sinds 1972 een bloemenwinkel waar ze graag op maat werken. Je loopt binnen voor een vers boeket, een plant of wat toebehoren, en kunt er terecht met een persoonlijke wens.\n\nOok voor de grote momenten ben je hier aan het goede adres. Ze maken bruidsboeketten en bloemen voor de aankleding van je trouwdag, en staan je bij met persoonlijk rouwwerk bij het afscheid van een dierbare. Wil je wekelijks verse bloemen thuis of op kantoor, dan kun je een abonnement nemen.\n\nKom langs in de winkel of bestel via de webshop; ze bezorgen in de regio Nijmegen en via een landelijk netwerk ook verder weg.",
   "website": "http://www.boeketteriemeyhorst.com/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "boeketterie-meijhorst-meijhorst",
+  "reden": "redactie: dubbel, zelfde adres en website als boeketterie-meijhorst-meijhorst (dubbele paginatitels, 30-11-2026)"
  },
  "boekhandel-antiquariaat-o-m-van-hoorn": {
   "adres_op_site": "",
@@ -16738,10 +16748,12 @@
   "niet_in": {},
   "openingstijden": "",
   "opmerkingen": "Adres op de site (Berg en Dalseweg 172) wijkt af van ons adres (Sint Annastraat 282). Geen sauna of wellness: het is een cosmetische kliniek met artsen (botox, fillers), dus de categorie wellness klopt niet. Schoonheidssalon is de dichtstbijzijnde categorie; mogelijk past een medische categorie beter. Op de homepage staan nog placeholder-reviews (lorem ipsum). E-mailadres gebruikt het domein boost-clinic.nl, de website boostclinic.nl. Er staan geen openingstijden op de site.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Wil je er frisser uitzien zonder dat iemand ziet dat je iets hebt laten doen? Aan de Berg en Dalseweg zit een kleine cosmetische kliniek waar artsen botox, fillers en huidverbeterende behandelingen uitvoeren, met een natuurlijk resultaat als uitgangspunt.\n\nHet team bestaat uit BIG-geregistreerde artsen met een achtergrond in onder meer het hoofd-halsgebied, de chirurgie en de acute zorg in het ziekenhuis. Ze vertellen je eerlijk wat een behandeling kan opleveren, en ook wanneer je beter niets kunt laten doen. Denk aan het verzachten van fronsrimpels of kraaienpootjes, of wat extra volume voor lippen en jukbeenderen.\n\nTwijfel je nog? Je begint met een gratis en vrijblijvend adviesgesprek, waarin jullie samen bekijken wat bij je gezicht past. Bellen, mailen of het contactformulier invullen kan allemaal.",
   "website": "http://www.boostclinic.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "boost-clinic-berg-en-dalseweg",
+  "reden": "redactie: dubbel, zelfde adres en website als boost-clinic-berg-en-dalseweg (dubbele paginatitels, 30-11-2026)"
  },
  "boosterpup-tcg": {
   "adres_op_site": "",
@@ -28678,11 +28690,13 @@
   "naam": "Dashed",
   "openingstijden": "",
   "opmerkingen": "Adres op de site (Bijsterhuizen 4019-022, Wijchen) wijkt af van ons adres (Kerkenbos 1103C, Nijmegen); mogelijk verhuisd. Controleren. Daarom geen adres in de tekst genoemd.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Loop je met je onderneming tegen de grenzen van je huidige website aan, of wil je eindelijk die webshop starten? Dan kun je eens aankloppen bij Dashed, een development bureau uit de regio Nijmegen met een speelse, gameachtige uitstraling en een team van developers, een designer en een marketeer.\n\nZe bouwen websites, webshops en webapplicaties op maat, met Laravel, Statamic, WordPress of Shopify, en hebben daarnaast een eigen CMS met onder meer webshopbeheer, meertaligheid, formulieren en een kassakoppeling. Ook voor SEO, social media en branding kun je er terecht. Elk project volgt een vast stappenplan, van kennismakingsgesprek en creatieve sessie tot design, bouw en livegang.\n\nBenieuwd waar jouw site beter kan? Vraag de gratis webscan aan of plan een vrijblijvend gesprek; ze komen ook graag bij je langs.",
   "website": "https://dashed.nl/",
   "website_bereikbaar": true,
-  "zelf_gelezen": true
+  "zelf_gelezen": true,
+  "dubbel_van": "dashed-kerkenbos",
+  "reden": "redactie: dubbel, zelfde adres en website als dashed-kerkenbos (dubbele paginatitels, 30-11-2026)"
  },
  "david-ski-schilderwerk-latexspuiten": {
   "adres_op_site": "",
@@ -28927,10 +28941,12 @@
   "naam": "De 4 Heeren",
   "openingstijden": "ma-vr vanaf 12:00, za vanaf 16:00, zo gesloten",
   "opmerkingen": "De site noemt geen specifieke keuken. 'Internationaal' is een inschatting op basis van de seizoenskaart met vis, vlees en vegetarische gerechten. De menukaarten (pdf's) heb ik niet gelezen. Op de site staat ook een kerstmenu voor 2025.",
-  "status": "goedgekeurd",
+  "status": "verwijderd",
   "tekst": "Zin om uit eten te gaan zonder ver het centrum in te hoeven? Op de hoek van de Sint Annastraat en de Groenestraat zit dit café-restaurant. Op doordeweekse dagen kun je er vanaf het middaguur lunchen met verse broodjes, en 's avonds kies je uit een seizoenskaart met vis, vlees en vegetarische gerechten, los of als driegangenmenu. Ook een proeverij kan, of een puzzeldiner als je eens iets anders wilt.\n\nIs het mooi weer, ga dan op het ruime lounge-terras zitten. Wil je na het werk gewoon iets drinken, dan zit je goed in het grand café. Voor een feest of een vergadering is er een aparte zaal met een eigen ingang.\n\nJe parkeert gratis tegenover de deur. Reserveer een tafel online of bel even, en kom langs.",
   "website": "https://www.deheeren-nijmegen.nl",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "de-4-heeren-sint-annastraat",
+  "reden": "redactie: dubbel, zelfde adres en website als de-4-heeren-sint-annastraat (dubbele paginatitels, 30-11-2026)"
  },
  "de-4-heeren-sint-annastraat": {
   "adres_op_site": "Sint Annastraat 259, 6525 GR Nijmegen",
@@ -43973,10 +43989,12 @@
   "naam": "Flowers Insight",
   "openingstijden": "ma-za 08:30-19:30, zon- en feestdagen 09:00-18:00",
   "opmerkingen": "Op de site staat als adres Stationsplein 6-G, niet de Sint Jacobslaan die bij ons staat. Misschien is de zaak verhuisd of is er een tweede vestiging. Graag het adres nakijken.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Moet je nog snel bloemen regelen voor iemand die jarig is, of wil je gewoon een vrolijke bos op tafel? Dan kun je terecht bij deze bloemist aan het Stationsplein, vlak bij het station van Nijmegen. De bloemisten maken hun boeketten met de hand, van uitbundig en kleurrijk tot rustig en stijlvol. Er is ook een seizoensaanbod, zoals warme herfstboeketten.\n\nDuurzaamheid staat hier voorop: je kunt kiezen uit boeketten met volledig gecertificeerde bloemen, en de zaak heeft een gouden keurmerk als duurzame bloemist. De winkel is het hele jaar open, ook op zondag. Bestel je online voor twaalf uur, dan wordt je bos dezelfde dag nog bezorgd, ook op zondag binnen het eigen bezorggebied.\n\nLoop even binnen als je toch langs het station komt, of bestel je boeket via de webshop.",
   "website": "http://www.flowersinsight.nl",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "flowers-insight-stationsplein",
+  "reden": "redactie: dubbel, zelfde adres en website als flowers-insight-stationsplein (dubbele paginatitels, 30-11-2026)"
  },
  "flowers-insight-stationsplein": {
   "adres_op_site": "Stationsplein 6-G, 6512 AB Nijmegen",
@@ -45206,10 +45224,12 @@
   "naam": "Friendly Hairdesign",
   "openingstijden": "ma-wo 09:30-17:00, do 12:00-20:00, vr 09:30-17:00, za 09:30-13:30, zo gesloten",
   "opmerkingen": "Adres op de site (Daalseweg 238) wijkt af van ons adres (Schependomlaan 94). Openingstijdenpagina toont data in oktober; mogelijk niet actueel. Online boeken afgeleid uit knop 'Afspraak maken'.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zoek je een kapper die echt de tijd neemt om te luisteren? Aan de Daalseweg vind je deze gezellige salon, in 2021 opgezet door Karin Meijs, die al sinds eind jaren negentig in het vak zit. Samen met Stephanie en Tess knipt ze dames en heren, van kort en stoer tot lang.\n\nJe kunt er terecht voor knippen, kleuren, föhnen en stylen, en voor een feest of bruiloft vlechten of steken ze je haar op. Tess heeft kleurbehandelingen als specialiteit. Reken op een ontspannen sfeer en vaak een kop koffie erbij.\n\nOp donderdag zijn ze tot 's avonds open, handig als je overdag werkt. Maak online een afspraak of bel even voor advies.",
   "website": "https://friendlyhairdesign.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "friendly-hairdesign-daalseweg",
+  "reden": "redactie: dubbel, zelfde adres en website als friendly-hairdesign-daalseweg (dubbele paginatitels, 30-11-2026)"
  },
  "fris-counseling": {
   "adres_op_site": "Graafseweg 274, kamer 3.07a, 6532 ZV Nijmegen",
@@ -54207,11 +54227,13 @@
   "naam": "Hennes Automobielen",
   "openingstijden": "Werkplaats: ma-vr 08:00-17:00, za gesloten. Showroom: ma-vr 09:00-17:00, za 10:30-16:00. Pauze 12:30-13:00.",
   "opmerkingen": "Adres bij ons was leeg; site noemt Nieuwe Mollenhutseweg 50. Aantal occasions wisselend vermeld (ruim 125 / +/- 100). Site noemt ook lease en garantie, niet nader gelezen. Noodnummer beschikbaar.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Rijd je Volvo, of droom je ervan? Aan de Nieuwe Mollenhutseweg vind je een bedrijf dat sinds 1993 helemaal draait om dit Zweedse merk. In twee showrooms staat een flinke collectie Volvo-occasions, van de klassieke 240 tot recente modellen als de XC40, met daarnaast ook occasions van andere merken.\n\nIn de werkplaats sleutelt een ervaren team aan jonge en oude Volvo's, met de apparatuur om moderne modellen uit te lezen. Handig voor oudere types: er ligt een grote voorraad nieuwe en gebruikte onderdelen klaar, zodat je je auto betaalbaar op de weg houdt. Parkeren is er ruim, op een terrein tussen de bomen.\n\nWil je een auto bekijken? Bel dan even vooraf, dan staat er iemand voor je klaar. De showroom is ook op zaterdag open.",
   "website": "http://www.hennesautomobielen.nl/",
   "website_bereikbaar": true,
-  "zelf_gelezen": true
+  "zelf_gelezen": true,
+  "dubbel_van": "hennes-automobielen-nieuwe-mollenhutseweg",
+  "reden": "redactie: dubbel, zelfde adres en website als hennes-automobielen-nieuwe-mollenhutseweg (dubbele paginatitels, 30-11-2026)"
  },
  "hennes-automobielen-nieuwe-mollenhutseweg": {
   "adres_op_site": "Nieuwe Mollenhutseweg 50, 6533 HJ Nijmegen",
@@ -55303,10 +55325,12 @@
   "niet_in": {},
   "openingstijden": "",
   "opmerkingen": "Adres op site (Tweede Oude Heselaan 179A, praktijkruimte De Vuurvlieg) wijkt af van ons adres (Groenestraat 294). Geen sauna of wellnessfaciliteiten: het is een massagepraktijk, dus categorie massagesalon i.p.v. wellness. Openingstijden alleen via online agenda. 'Cadeaubon' afgeleid uit 'Geef dan een massage cadeau'; niet expliciet een bon genoemd.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zit je hoofd vol en voelt je lijf gespannen? Bij Ruth Pasternak kom je weer even terug in jezelf. In praktijkruimte De Vuurvlieg aan de Tweede Oude Heselaan geeft ze holistische massages waarin aanraking en aandacht voor wat je voelt samengaan, met technieken uit oosterse en westerse tradities.\n\nJe kiest uit een uitgebreide holistische massage, een kortere massage van hoofd, nek en hals, of de yoga flow bekkenmassage, die je met je kleren aan op een zachte mat ontvangt. Een voor- en nagesprek hoort erbij. Zoek je liever een gesprek, dan kun je ook terecht voor integrale coaching, bijvoorbeeld bij rouw of chronische pijn.\n\nBenieuwd? Plan een gratis kennismaking van een halfuur of boek direct via de online agenda. Een appje sturen kan ook. Je fiets zet je gewoon voor de deur.",
   "website": "http://www.hetstroomtinjou.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "het-stroomt-in-jou",
+  "reden": "redactie: dubbel, zelfde adres en website als het-stroomt-in-jou (dubbele paginatitels, 30-11-2026)"
  },
  "het-theezaakje": {
   "adres_op_site": "Lange Hezelstraat 56, 6511 CL Nijmegen",
@@ -68916,10 +68940,12 @@
   "naam": "Kniecare",
   "openingstijden": "ma 08:00-21:00, di-wo 08:00-17:00, do 08:00-21:00, vr 08:00-17:00, za-zo gesloten",
   "opmerkingen": "Adres op de site (Heidebloemstraat 3, 6533 GL) wijkt af van ons adres (Tarweweg 1F, 6534 AM); controleren of de praktijk is verhuisd. Kenmerk 'sportfysiotherapie' gebaseerd op het aanbod 'Sportblessures' en ervaring in de topsport; de site noemt niet expliciet een geregistreerde sportfysiotherapeut. Vergoeding door zorgverzekering en verwijzing niet gelezen (tarievenpagina niet beschikbaar). Telefonisch consult van 15 minuten bij uitgebreide vragen is betaald.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zeurt je knie al een tijdje, of ben je net geopereerd en wil je weer goed leren bewegen? Bij Kniecare aan de Heidebloemstraat in Nijmegen werken fysiotherapeuten die zich uitsluitend met knieën bezighouden: van acute en langdurige klachten tot sportblessures en revalidatie na bijvoorbeeld een kruisband- of meniscusoperatie.\n\nDe praktijk werkt met een eigen methode, waarin naast oefentherapie ook aandacht is voor kennis over je knie, mindset, voeding, stress en slaap. Je kunt er ook terecht voor een second opinion of een eenmalig consult. Voor mensen met knieartrose is er daarnaast een online trainingsprogramma, en op de site vind je een uitgebreide kennisbank met uitleg en video's.\n\nOp maandag en donderdag ben je tot 's avonds welkom. Een intakegesprek plan je eenvoudig online in de agenda.",
   "website": "http://kniecare.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "kniecare-nieuwe-dukenburgseweg",
+  "reden": "redactie: dubbel, zelfde adres en website als kniecare-nieuwe-dukenburgseweg (dubbele paginatitels, 30-11-2026)"
  },
  "knipping": {
   "adres_op_site": "Hogelandseweg 56, 6545 AB Nijmegen",
@@ -69611,10 +69637,12 @@
   "naam": "Koopman Kappers",
   "openingstijden": "ma gesloten, di-vr 08:30-17:30, za 08:30-16:00",
   "opmerkingen": "Adres op de site (Molenweg 179, 6543 VB) wijkt af van ons adres (Oude Molenweg 179, 6533 WK); graag controleren. Site noemt een andere vestiging: Cosmo Hairstyling Nijmegen. Haarwerken/pruiken is een specialisme; geen passende extra categorie beschikbaar.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Even snel langs voor een frisse coupe, zonder eerst te bellen? In Nijmegen-West kijk je gewoon naar het stoplicht voor de deur van deze kapsalon: groen betekent dat je meteen in de stoel zit, oranje dat je even moet wachten. Liever zekerheid? Dan maak je vooraf een afspraak.\n\nHet team werkt al jaren samen en knipt zowel dames als heren. Je kunt er terecht voor kleuren en folietechnieken, advies over krullend haar, taper fades en opscheren in de barberstoelen, en voor bruids- en feestkapsels. Daarnaast zijn ze gespecialiseerd in haarwerken en pruiken bij dun haar of haaruitval, en doen ze haarverlenging. De vernieuwde salon is ingericht met gerecyclede materialen en je krijgt er koffie of thee bij.\n\nKom je met de auto? Parkeren kan gratis voor de deur of op het plein. Loop eens binnen op dinsdag tot en met zaterdag.",
   "website": "https://www.koopmankappers.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "koopman-kappers-molenweg",
+  "reden": "redactie: dubbel, zelfde adres en website als koopman-kappers-molenweg (dubbele paginatitels, 30-11-2026)"
  },
  "koos": {
   "adres_op_site": "Groenestraat 294, 6531 JC Nijmegen",
@@ -69760,10 +69788,12 @@
   },
   "openingstijden": "ma-di op afspraak, wo-vr 10:00-16:30, za (1e en 3e zaterdag van de maand) 11:00-16:00, zo op afspraak",
   "opmerkingen": "Adres op de site (Doctor de Blécourtstraat 9, 6541 DD) wijkt af van ons adres (van Welderenstraat 81, 6511 ME); mogelijk verhuisd, graag controleren. Zondag alleen op afspraak, daarom 'zondag open' niet gekozen. Webshop betreft schuifdeuren en Certo kasten op maat.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Past die kast uit de meubelzaak nét niet onder je schuine wand of naast de schoorsteen? Dan is dit een adres om te onthouden. Koppich ontwerpt sinds 2006 kasten op maat: van boekenkasten en tv-meubels tot garderobe-, schuifdeur- en inloopkasten, en zelfs een slimme oplossing voor je wasmachine.\n\nJe begint met een idee, hoe vaag ook. Samen met een ontwerper maak je daar een schets van, in de showroom aan de Doctor de Blécourtstraat of bij jou thuis. Daarna volgt een gedetailleerd ontwerp, en het eigen team bouwt en monteert de kast. Kies uit allerlei plaatmaterialen, houtfineer of een gespoten kleur naar keuze.\n\nZin om materialen en voorbeelden met eigen ogen te zien? Plan een afspraak of loop op woensdag tot en met vrijdag binnen in de showroom.",
   "website": "https://koppich.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "koppich",
+  "reden": "redactie: dubbel, zelfde adres en website als koppich (dubbele paginatitels, 30-11-2026)"
  },
  "korte-mette-kapper": {
   "adres_op_site": "Groenestraat 170, 6531 HW Nijmegen",
@@ -88249,10 +88279,12 @@
   "naam": "Noah Kappers",
   "openingstijden": "ma gesloten, di-wo 09:30-18:00, do 09:00-18:00, vr-za 09:30-18:00, zo 12:00-18:00",
   "opmerkingen": "Adres op de site (Theo Dobbestraat 189, Lent) wijkt af van ons adres (Willemsweg 42, Nijmegen); mogelijk verhuisd of een tweede vestiging, graag controleren. Site bevat veel sjabloontekst (Latijnse reviews, Engelse 'Our Mission', nep-telefoonnummer +1 234 567 890, '10 years/9 awards'); die claims zijn niet overgenomen.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Woon je in Lent of kom je er geregeld langs? Aan de Theo Dobbestraat vind je een kapsalon waar zowel dames als heren terechtkunnen voor een strakke, moderne coupe. Het draait er om precisie en persoonlijke aandacht, in een ontspannen sfeer.\n\nJe kunt er terecht om te knippen en te stylen, maar ook voor een completere behandeling. Handig: de salon is ook op zondagmiddag open, dus past een knipbeurt doordeweeks slecht in je agenda, dan kun je in het weekend langs.\n\nEen afspraak maak je online via Salonkee, of je belt even met de salon. Op maandag zijn ze dicht, de rest van de week sta je zo weer verzorgd buiten.",
   "website": "https://www.noahkappers.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "noah-kappers",
+  "reden": "redactie: dubbel, zelfde adres en website als noah-kappers (dubbele paginatitels, 30-11-2026)"
  },
  "nolita-nijmegen": {
   "adres_op_site": "",
@@ -88829,10 +88861,12 @@
   "naam": "NSRV Obelix",
   "openingstijden": "Trainingen: di 20:00-22:00, do 20:00-22:00",
   "opmerkingen": "Studentenvereniging; trainingslocatie is het Radboud Sportcentrum. Kenmerk 'recreanten' is twijfelachtig (er wordt in competitie gespeeld, maar beginners zijn welkom); eventueel weglaten. Beginnerscursus volgens homepage op donderdag 19:30-21:00, terwijl de reguliere training om 20:00 begint.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zin in een teamsport waar je na de wedstrijd samen met de tegenstander liederen zingt? Bij deze Nijmeegse studentenrugbyclub, die al sinds 1970 in groen en geel speelt, draait het om samenwerken, vertrouwen op je teamgenoten en een stevige portie gezelligheid.\n\nEr is een herenteam en een damesteam. Beide trainen op dinsdag- en donderdagavond op Veld 3 van het Radboud Sportcentrum aan de Heyendaalseweg en spelen hun wedstrijden op zondag. Ervaring heb je niet nodig: twee keer per jaar is er een beginnerscursus van zeven weken, waarin je de basis van het spel leert en de clubcultuur leert kennen. Naast het rugby zijn er borrels, toernooien en een jaarlijkse tour naar het buitenland.\n\nNieuwsgierig? Je mag gewoon aanschuiven bij een training op dinsdag of donderdag om acht uur en daarna blijven hangen voor een biertje.",
   "website": "https://nsrv-obelix.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "nsrv-obelix-heyendaalseweg",
+  "reden": "redactie: dubbel, zelfde adres en website als nsrv-obelix-heyendaalseweg (dubbele paginatitels, 30-11-2026)"
  },
  "nsrv-obelix-heyendaalseweg": {
   "adres_op_site": "Radboud Sportcentrum, Heyendaalseweg 141, 6525 AJ Nijmegen",
@@ -97963,10 +97997,12 @@
   "naam": "Praktijk Karen Balk | Holistische Geneeswijzen | Nijmegen",
   "openingstijden": "ma, di, do 09:00-17:30, alleen op afspraak",
   "opmerkingen": "Site noemt aansluiting bij RBCZ en CAT Vergoedbaar en prestatiecodes, maar zegt niet expliciet dat behandelingen vergoed worden; kenmerk 'vergoed door de zorgverzekering' daarom niet gekozen. Toegankelijkheid: 'begane grond en daardoor voor iedereen goed toegankelijk' – rolstoeltoegankelijkheid niet letterlijk genoemd, ter controle. Site bevat gezondheidsclaims (zelfgenezend vermogen e.d.), die niet zijn overgenomen.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zit je al een tijd niet lekker in je vel en wil je eens op een andere manier naar je klachten kijken? In de wijk Kerkenbos, in het gebouw van het oncologisch (na)zorgcentrum ION, heeft Karen Balk haar praktijk voor holistische therapie. Ze kijkt naar lichaam, emoties en energie samen en combineert onder meer voetreflextherapie (VoetreflexPlus), NEI-coaching en Reiki.\n\nEen apart onderdeel van haar werk zijn OncoReflex®-massages voor mensen die door kanker geraakt zijn, tijdens of na hun behandeling. Daarbij werkt ze samen met andere zorgverleners binnen ION.\n\nDe praktijkruimte ligt op de begane grond met een eigen ingang, en je kunt gratis parkeren bij het gebouw. Afspraken zijn er op maandag, dinsdag en donderdag. Benieuwd of het bij je past? Plan eerst een gratis kennismakingsgesprek via het formulier, de mail of WhatsApp.",
   "website": "https://karenbalk.nl/?utm_source=google&utm_medium=organic&utm_campaign=gmb",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "praktijk-karen-balk-holistische-geneeswijzen-nijmegen-kerkenbos",
+  "reden": "redactie: dubbel, zelfde adres en website als praktijk-karen-balk-holistische-geneeswijzen-nijmegen-kerkenbos (dubbele paginatitels, 30-11-2026)"
  },
  "praktijk-karen-balk-holistische-geneeswijzen-nijmegen-kerkenbos": {
   "adres_op_site": "Kerkenbos 1097A, 6546 BB Nijmegen",
@@ -102821,10 +102857,12 @@
   "naam": "Re-Cycled",
   "openingstijden": "ma gesloten, di-za 09:30-17:30, zo gesloten",
   "opmerkingen": "Adres op de site (Zwanenveld 9022, Winkelcentrum Dukenburg) wijkt af van ons adres (Waalbandijk 16); mogelijk verhuisd, graag adres bijwerken. Webshop afgeleid uit 'Shop', 'Producten zoeken' en 'Verzending' op de site. Ook rollators in het aanbod.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Op zoek naar een fiets die goed rijdt én een tweede leven verdient? In Winkelcentrum Dukenburg vind je Re-Cycled, een winkel die afgedankte fietsen, vaak zwerffietsen die anders op de schroothoop zouden belanden, volledig opknapt en weer verkoopt.\n\nJe kiest er uit damesfietsen, herenfietsen, kinderfietsen, transport- en moederfietsen, oma- en opafietsen en ook elektrische fietsen, veelal van bekende merken. Op de opgeknapte fietsen krijg je drie maanden garantie. Ook voor reparaties kun je terecht, waarbij ze waar het kan tweedehands onderdelen gebruiken. Een oude fiets inruilen behoort ook tot de mogelijkheden.\n\nWil je eerst voelen hoe een fiets rijdt? Loop van dinsdag tot en met zaterdag binnen aan het Zwanenveld voor een proefrit, of neem je fiets mee voor een reparatie.",
   "website": "http://www.re-cycled.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "re-cycled-zwanenveld",
+  "reden": "redactie: dubbel, zelfde adres en website als re-cycled-zwanenveld (dubbele paginatitels, 30-11-2026)"
  },
  "re-cycled-zwanenveld": {
   "adres_op_site": "Zwanenveld 9022, 6538 SB Nijmegen",
@@ -118314,10 +118352,12 @@
   "niet_in": {},
   "openingstijden": "ma 12:00-22:00, di telefonisch bereikbaar, wo 09:00-17:00, do 09:00-14:00, vr 09:00-14:00",
   "opmerkingen": "Geen sauna of wellness: het is een huidtherapeut (acnespecialist), aangesloten bij NVH en Kwaliteitsregister Paramedici. Mogelijk past een paramedische categorie beter dan schoonheidssalon. Openingstijden wijken af: footer zegt ma-vr 09:00-17:00, contactpagina geeft gedetailleerde tijden (die hier zijn overgenomen). Kenmerk 'avond' gebaseerd op maandag tot 22:00.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Loop je al tijden rond met acne en heb je het gevoel dat je alle adviezen al eens geprobeerd hebt? Bij Studio Huidbalans aan de Groenestraat kijkt huidtherapeut Frederike de Lange niet alleen naar je huid, maar ook naar wat erachter zit, zoals hormonen of je darmgezondheid.\n\nJe krijgt een persoonlijk plan waarin behandelingen als acnereiniging, peelings en microneedling samengaan met advies over voeding en leefstijl, soms ondersteund door laboratoriumonderzoek. Ook voor het verwijderen van gerstekorrels en steelwratjes kun je er terecht. Frederike heeft vijftien jaar ervaring en is aangesloten bij de beroepsvereniging van huidtherapeuten.\n\nBen je benieuwd waar jouw acne vandaan komt? Doe eerst de korte gratis quiz op de site, of plan meteen een intakegesprek om kennis te maken.",
   "website": "https://studiohuidbalans.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "studio-huidbalans-groenestraat",
+  "reden": "redactie: dubbel, zelfde adres en website als studio-huidbalans-groenestraat (dubbele paginatitels, 30-11-2026)"
  },
  "studio-huidbalans-groenestraat": {
   "adres_op_site": "Groenestraat 294, 6531 JC Nijmegen (BCG Nijmegen)",
@@ -118698,10 +118738,12 @@
   "naam": "Studio Zoef",
   "openingstijden": "di, do 09:00-13:30, wo, vr 09:00-17:00, za 10:00-17:00; in schoolvakanties alle openingsdagen vanaf 10:00",
   "opmerkingen": "Tweedehands kinderkleding op consignatiebasis, geen klassieke kringloop of vintage. Kenmerk 'vintage kleding' is twijfelachtig; de site spreekt van tweedehands, niet vintage. Op de homepage staat een afgekapte melding over een toegankelijkheidsupgrade van de entree; rolstoeltoegankelijkheid daarom niet opgenomen. Er was eerder een tijdelijke innamestop.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Groeit je kind ook zo snel uit die mooie broek of jurk? In de Van Welderenstraat vind je een winkel die daar een slimme oplossing voor heeft: tweedehands kinderkleding van goede kwaliteit, voor een vriendelijke prijs. Daarnaast kun je er terecht voor cadeautjes, speelgoed en accessoires.\n\nHeb je zelf kleding over? Loop tijdens openingstijden gewoon binnen, een afspraak is niet nodig. Neem maximaal 25 gewassen, onbeschadigde stuks mee. Je kleding hangt een paar weken in de winkel en bij verkoop krijg je een deel van de opbrengst, als tegoed of op je rekening. Online houd je bij wat er verkocht is.\n\nNeem de kinderen gerust mee: er is een speelhoek, zodat jij op je gemak kunt rondkijken. Kom langs op dinsdag tot en met zaterdag.",
   "website": "http://www.studio-zoef.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "studio-zoef",
+  "reden": "redactie: dubbel, zelfde adres en website als studio-zoef (dubbele paginatitels, 30-11-2026)"
  },
  "studiodebruijn": {
   "adres_op_site": "Holtakkerweg 10, 6537 TN Nijmegen",
@@ -124138,10 +124180,12 @@
   "niet_in": {},
   "openingstijden": "",
   "opmerkingen": "Vermoedelijke categorie 'Sauna en wellness' klopt niet: dit is een nagelstudio zonder sauna- of wellnessfaciliteiten. Openingstijden staan niet op de gelezen pagina's. Telefoonnummer is alleen voor WhatsApp.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zin in nagels die net wat meer zeggen dan een effen laagje lak? Aan de Sint Annastraat zit een nagelstudio die zich helemaal toelegt op nail art. Of je nu iets subtiels en verfijnds wilt of juist een gedurfd, opvallend ontwerp: de nagelstylisten denken met je mee en maken een design dat bij jou past.\n\nJe kunt er terecht voor een spa manicure zonder lak, een gel polish manicure of een BIAB-behandeling. Fijn om te weten: de studio is bewust overgestapt op TPO-vrije producten en legt open uit wat er in de gebruikte middelen zit.\n\nBenieuwd? Boek je afspraak online via de site, of stuur een WhatsApp-bericht als je eerst een vraag hebt.",
   "website": "http://www.nailartclub.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "the-nail-art-club",
+  "reden": "redactie: dubbel, zelfde adres en website als the-nail-art-club (dubbele paginatitels, 30-11-2026)"
  },
  "the-outdoor-club": {
   "adres_op_site": "Joris Ivensplein, Nijmegen",
@@ -124978,10 +125022,12 @@
   },
   "openingstijden": "",
   "opmerkingen": "Adres op de site (Hatertseweg 14, 6533 AL) wijkt af van ons adres (Burghardt van den Berghstraat 114). Praktijk geleid door GZ-psycholoog (BIG-geregistreerd), daarom categorie psycholoog. Site meldt 10 tot 14 weken wachttijd. Verwijsbrief gevraagd bij aanmelding. Menu noemt 'Online', maar inhoud daarvan niet gelezen, dus online coaching niet als kenmerk opgenomen.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zit je vast in herinneringen die je tegenhouden, of zoek je hulp bij het verwerken van een ingrijpende ervaring? Therapiepraktijk Labyrint richt zich op traumaverwerking en werkt met baby's en hun gezin, kinderen, jongeren en (jong)volwassenen.\n\nDe praktijk wordt geleid door GZ-psycholoog Eltje Schneider en zit op de eerste etage van de Sint Annamolen aan de Hatertseweg. Er wordt gewerkt met ACT, EMDR, imaginaire rescripting, Focusing en mindfulness, met de nadruk op stap voor stap in beweging komen in plaats van alleen naar een einddoel toe werken. Er is ook aanbod rond yoga nidra, en professionals kunnen er terecht voor consultatie en supervisie.\n\nAanmelden doe je via het formulier op de website, met een verwijsbrief van huisarts of gemeente. Daarna volgt contact om een intakegesprek in te plannen. Houd rekening met een wachttijd; met vragen vooraf kun je mailen, bellen of appen.",
   "website": "http://tp-labyrint.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "therapiepraktijk-labyrint",
+  "reden": "redactie: dubbel, zelfde adres en website als therapiepraktijk-labyrint (dubbele paginatitels, 30-11-2026)"
  },
  "therese-tijd-voor-verandering": {
   "adres_op_site": "",
@@ -134642,11 +134688,13 @@
   "naam": "Waterdicht",
   "openingstijden": "",
   "opmerkingen": "Adres op de site (Hollandiaweg 1-5, 6541 BL) wijkt af van ons adres (Sint Annastraat 198C); mogelijk verhuisd. De site noemt zich niet expliciet advocatenkantoor maar juridisch dienstverlener voor ondernemers (contracten en advies). Openingstijden niet vermeld.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Ondernemer en zit je met een arbeidscontract, algemene voorwaarden of een samenwerkingsovereenkomst die eindelijk eens goed op papier moet? Bij Waterdicht in Nijmegen helpen ze je aan contracten op maat, geschreven in begrijpelijke taal zonder juridisch jargon.\n\nNaast contracten kun je er terecht voor persoonlijk advies over vragen waar je als ondernemer tegenaan loopt: voldoe je aan de AVG of de wet DBA, hoe richt je een BV op, of hoe breng je arbeidsvoorwaarden helder over aan je personeel. Ze werken met vaste prijzen en een vlotte doorlooptijd, zodat je vooraf weet waar je aan toe bent.\n\nBenieuwd wat het voor jouw bedrijf kost? Via de site vraag je in een paar minuten vrijblijvend een prijsindicatie aan, of je mailt of belt gewoon even.",
   "website": "http://www.waterdicht.nl/",
   "website_bereikbaar": true,
-  "zelf_gelezen": true
+  "zelf_gelezen": true,
+  "dubbel_van": "waterdicht-hollandiaweg",
+  "reden": "redactie: dubbel, zelfde adres en website als waterdicht-hollandiaweg (dubbele paginatitels, 30-11-2026)"
  },
  "waterkoort-ginalski-communic": {
   "adres_op_site": "Pé Hawinkelsstraat 38, 6543 JD Nijmegen",
@@ -135908,10 +135956,12 @@
   "naam": "Wereldkoks",
   "openingstijden": "di-vr 10:30-15:00 (lunch 12:00-15:00); catering, kookworkshops en groepsdiners op afspraak; gesloten op erkende feestdagen en zomervakantie vanaf de vrijdag voor de Vierdaagseweek",
   "opmerkingen": "Alleen de homepage was beschikbaar; subpagina's (mogelijkheden, workshops, catering) niet gelezen. Contact verloopt bij voorkeur per e-mail. Categorie opleiding-en-training voor kookworkshops is twijfelachtig; eventueel 'uitjes' overwegen.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Zin om tussen de middag de wereld te proeven zonder Nijmegen uit te gaan? Op het NYMA-terrein, met de ingang aan het Waalplein, schuif je aan bij Wereldkoks. Hier werken en leren mensen met allerlei achtergronden samen in de keuken, en dat proef je: denk aan Turkse pizza, sabich, pita met falafel of muhammara en een roti rol, vaak aangevuld met een weekspecial.\n\nVan dinsdag tot en met vrijdag ben je vanaf half elf welkom voor koffie of thee met iets zoets, daarna begint de lunch. Het is een sociale onderneming van stichting Wijkwerk, dus je eet hier ook nog eens met een goed gevoel.\n\nOrganiseer je iets? Wereldkoks verzorgt ook catering, kookworkshops en groepsdiners in de keuken, op afspraak. Stuur gerust een mailtje met je wensen, het kleine team denkt graag met je mee.",
   "website": "http://www.wereldkoksnijmegen.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "wereldkoks-nijmegen",
+  "reden": "redactie: dubbel, zelfde adres en website als wereldkoks-nijmegen (dubbele paginatitels, 30-11-2026)"
  },
  "wereldkoks-nijmegen": {
   "adres_op_site": "NYMA, Spoelenbleek 5 (ingang Waalplein), 6541 AE Nijmegen",
@@ -137500,10 +137550,12 @@
   "naam": "Woonboulevard Nijmegen",
   "openingstijden": "ma 13:00-18:00, di-wo 10:00-18:00, do 10:00-21:00, vr 10:00-18:00, za 10:00-17:00, zo 12:00-17:00 (kan per winkel afwijken)",
   "opmerkingen": "Overkoepelende site van een woonboulevard met 19 winkels; individuele openingstijden kunnen per winkel afwijken. Huisnummer op site is 150-190.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Toe aan een nieuwe bank, een ander bed of zelfs een complete keuken? Dan kun je aan de Wijchenseweg, tegenover winkelcentrum Dukenburg, in één middag een hoop winkels langs. Op Woonboulevard Nijmegen zitten zo'n negentien woonwinkels bij elkaar, van meubels en slaapkamers tot vloeren, sanitair en keukens.\n\nRecent zijn onder meer Maxaro met badkamers en tegels en de zitspecialisten Velderhof en Prominent erbij gekomen. Handig als je verschillende stijlen wilt vergelijken of eerst gewoon ideeën wilt opdoen voordat je knopen doorhakt.\n\nDe boulevard is zeven dagen per week open, op donderdag tot negen uur 's avonds. Je komt er makkelijk met de auto via de A73 en parkeert ruim voor de deur, maar ook station Dukenburg ligt vlakbij. Check wel even de site van je favoriete winkel, want de tijden kunnen per zaak verschillen.",
   "website": "http://www.woonboulevardnijmegen.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "woonboulevard-nijmegen-wijchenseweg-2",
+  "reden": "redactie: dubbel, zelfde adres en website als woonboulevard-nijmegen-wijchenseweg-2 (dubbele paginatitels, 30-11-2026)"
  },
  "woonboulevard-nijmegen-wijchenseweg-2": {
   "adres_op_site": "Wijchenseweg 150-190, 6538 SX Nijmegen",
@@ -138988,10 +139040,12 @@
   "naam": "Ysveld Fysio",
   "openingstijden": "ma-do 08:00-21:00, vr 08:00-17:00, za 09:00-13:00, zo gesloten (verschilt per vestiging)",
   "opmerkingen": "Vier vestigingen; bij ons ontbreekt een adres, onduidelijk welke vestiging bedoeld is. Openingstijden verschillen per vestiging. Juridisch adres (Next Gen Fysio BV) ligt in Hoogland. Vergoeding door zorgverzekering niet expliciet gelezen (alleen menu-item), daarom niet als kenmerk opgenomen. Site noemt nog oud coronabeleid.",
-  "status": "voorstel",
+  "status": "verwijderd",
   "tekst": "Last van je knie, rug of schouder, of herstel je van een blessure of operatie? Bij Ysveld Fysio kun je terecht op vier plekken in en rond Nijmegen: aan de Nieuwstraat in het centrum, in het Radboud Sportcentrum op de Heyendaalseweg, aan de Berg en Dalseweg en in Berg en Dal.\n\nHet team bestaat uit fysiotherapeuten met uiteenlopende specialisaties, zoals manuele therapie, sportfysiotherapie, dry needling, oedeemtherapie, oefentherapie Cesar en fysiotherapie op haptonomische basis. Er zijn ook programma's voor revalidatie na een voorste kruisbandletsel, valpreventie en een gecombineerde leefstijlinterventie. Naast behandelen kun je er onder begeleiding trainen.\n\nTwijfel je nog? Je kunt eerst een gratis kennismakingsgesprek aanvragen om je klacht te bespreken. Daarna maak je een afspraak voor een intake, telefonisch of via de website.",
   "website": "https://www.ysveldfysio.nl/",
-  "website_bereikbaar": true
+  "website_bereikbaar": true,
+  "dubbel_van": "ysveld-fysio-nieuwstraat-2",
+  "reden": "redactie: dubbel, zelfde adres en website als ysveld-fysio-nieuwstraat-2 (dubbele paginatitels, 30-11-2026)"
  },
  "ysveld-fysio-nieuwstraat-2": {
   "adres_op_site": "Nieuwstraat 9, 6511 PT Nijmegen",

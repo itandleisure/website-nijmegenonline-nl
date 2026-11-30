@@ -8,7 +8,7 @@
 
    VERSIE wordt door tools/build.py gelijk gehouden met de versie van site.css. Bij een nieuwe versie
    ruimt de browser de oude caches vanzelf op. */
-var VERSIE = "39";
+var VERSIE = "42";
 var VAST = "no-vast-" + VERSIE;
 var PAGINAS = "no-paginas";
 var BESTANDEN = "no-bestanden";

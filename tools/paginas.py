@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from import_wordpress import SITE, VOET, esc, kop, schoon  # noqa: E402
 import evenement_indeling  # noqa: E402
+import bereik  # noqa: E402
 
 # /exec-URL van de Google Apps Script-web-app (tools/google-formulier/Code.gs); leeg = mailknop
 GOOGLE_FORM_URL = "https://script.google.com/macros/s/AKfycbyELOZGBRvXanmgy7LSaQD4G5WnAZbACtAWVvcKoslJHT0-NxunjLngM7fJJOrxQyIM/exec"
@@ -49,7 +50,7 @@ VACATURES = [
 EIGEN_TEKST = {"partner-nijmegenonline"}
 
 # Pakketten uit het advies Verdienmodel NijmegenOnline (okt 2026): naam, prijs per jaar excl. btw, toelichting
-PAKKETTEN = [("Gratis", "0", "voor elk bedrijf"), ("Uitgelicht", "249", ""),
+PAKKETTEN = [("Gratis", "0", "voor elk bedrijf"), ("Uitgelicht", "249", "of &euro; 25 per maand"),
              ("Partner", "449", ""), ("Hoofdpartner", "1.200", "maximaal 10")]
 KENMERKEN = [
     ("Eigen pagina in de bedrijvengids met adres, kaart en openingstijden", ["ja", "ja", "ja", "ja"]),
@@ -314,7 +315,8 @@ AV_PAKKETTEN = [
     "13.1 Dit artikel geldt voor vermeldingen, advertenties, artikelen en pakketten die bedrijven en organisaties "
     "bij Nijmegenonline.nl afnemen, zoals Uitgelicht, Partner en Hoofdpartner. Waar dit artikel afwijkt van de "
     "artikelen hiervoor, geldt dit artikel.",
-    "13.2 Prijzen voor zakelijke klanten zijn exclusief btw. Een pakket wordt per jaar vooraf gefactureerd.",
+    "13.2 Prijzen voor zakelijke klanten zijn exclusief btw. Een pakket wordt per jaar vooraf gefactureerd. "
+    "Uitgelicht kan ook per maand worden betaald; dan wordt elke maand vooraf gefactureerd.",
     "13.3 Een pakket loopt twaalf maanden vanaf de dag waarop de vermelding online staat. Daarna wordt het "
     "steeds met twaalf maanden verlengd, tenzij de klant uiterlijk een maand voor de einddatum per e-mail "
     "opzegt. Nijmegenonline.nl stuurt uiterlijk dertig dagen voor de verlenging een herinnering.",
@@ -364,7 +366,7 @@ def algemene_voorwaarden(tekst, meta):
 # Zie het verdienmodel (Claude Doc "Verdienmodel NijmegenOnline"); prijzen per jaar, excl. btw
 BEDRIJF_PAKKETTEN = [
     ("gratis", "Gratis: eigen pagina met adres, kaart, openingstijden, een korte tekst en één foto"),
-    ("uitgelicht", "Uitgelicht (€249 per jaar): bovenaan je categorie, met logo, foto's en een actieknop"),
+    ("uitgelicht", "Uitgelicht (€25 per maand, of €249 per jaar en 2 maanden gratis): bovenaan je categorie, met logo, foto's en een actieknop"),
     ("partner", "Partner (€449 per jaar): Uitgelicht, plus een banner in je branche, een artikel en de nieuwsbrief"),
 ]
 
@@ -591,9 +593,11 @@ def adverteren(meta, root="../"):
     inhoud = """        <header class="adverteren-hero">
           <p class="gidslabel">Adverteren</p>
           <h1>Gevonden worden in Nijmegen</h1>
-          <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 249 per jaar.</p>
+          <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 25 per maand, of &euro; 249 per jaar en dan krijg je 2 maanden gratis.</p>
           <p><a class="knop" href="#partner-worden">Meld je aan</a></p>
         </header>
+        <!-- bereik -->
+{bereik}        <!-- /bereik -->
         <h2>Zo werkt het</h2>
         <ul>
           <li><strong>Gratis</strong>: je bedrijf staat in de bedrijvengids met adres, kaart, openingstijden en een korte tekst. Klopt er iets niet? Laat het ons weten, dan passen we het aan.</li>
@@ -632,7 +636,7 @@ def adverteren(meta, root="../"):
         <div class="partner-slider" data-plaatsing="blog"></div>
         <h2 id="partner-worden">Meld je aan</h2>
         <p>Laat je gegevens achter, dan nemen we contact met je op. Bellen mag ook: <a href="tel:+31850047701">{tel}</a>.</p>
-{formulier}""".format(kop=kop_, rijen="\n".join(rijen), losse=losse, site=SITE, tel=TELEFOON,
+{formulier}""".format(kop=kop_, rijen="\n".join(rijen), losse=losse, site=SITE, tel=TELEFOON, bereik=bereik.blok(root),
                       formulier=formulier("partner", "Aanmelding partner NijmegenOnline", [
                           ("naam", "Je naam", "text", True, None),
                           ("bedrijf", "Bedrijfsnaam", "text", True, None),

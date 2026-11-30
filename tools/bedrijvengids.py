@@ -34,6 +34,7 @@ import agenda  # noqa: E402
 import vacatures  # noqa: E402
 import koppeling  # noqa: E402
 import genoemd  # noqa: E402
+import bereik  # noqa: E402
 
 NS = {"wp": "http://wordpress.org/export/1.2/", "content": "http://purl.org/rss/1.0/modules/content/"}
 BETAALD = ("uitgelicht", "partner", "hoofdpartner")
@@ -2431,6 +2432,7 @@ def adresregel(b):
 
 
 MAX_BEDRIJFSTITEL = 60  # wat Google ongeveer laat zien
+DUBBELE_NAMEN = set()  # naam + plaats die bij meer dan één bedrijf voorkomt; main() vult dit
 
 
 def plaatsnaam(b):
@@ -2449,6 +2451,10 @@ def bedrijf_titel(b):
     """<title> van een bedrijfspagina: naam + plaats vooraan (zo zoeken mensen: "tante koosje nijmegen"), daarna wat
     ze zoeken en wat op de pagina staat. Alleen "openingstijden" als die er ook echt staan."""
     basis = naam_en_plaats(b)
+    # Meer vestigingen met dezelfde naam (Bruna, Hans Anders): de straat erbij, anders krijgen ze dezelfde titel
+    straat = re.sub(r"\s*\d.*$", "", re.sub(r"\s+", " ", b.get("adres") or "")).strip()
+    if basis.lower() in DUBBELE_NAMEN and straat and not straat.lower().startswith("postbus"):
+        basis = "%s, %s" % (basis, straat)
     tijden = bool(b.get("openingstijden") or b.get("tijden_site"))
     for staart in (["openingstijden, adres en contact", "openingstijden en adres"] if tijden else ["adres en contact"]):
         if len(basis) + 2 + len(staart) <= MAX_BEDRIJFSTITEL:
@@ -2876,7 +2882,7 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     if len(uitgelicht) < MAX_UITGELICHT and not cat.get("zonder_verkoop"):
         out.append('            <a class="vrijeplek" href="%sbedrijf-aanmelden/?pakket=uitgelicht&amp;categorie=%s"><strong>Nog %d %s vrij</strong>'
                    '<span>Zet jouw %s hier bovenaan, boven %d andere %s. Met foto\'s, je actie, een eigen knop en je banner bij onze blogs over %s.</span>'
-                   '<span class="vrijeplek__prijs">&euro; 249 per jaar</span></a>'
+                   '<span class="vrijeplek__prijs">&euro; 25 per maand of &euro; 249 per jaar</span></a>'
                    % (root, esc(cat.get("ouder", cat["slug"])), MAX_UITGELICHT - len(uitgelicht), "plek" if MAX_UITGELICHT - len(uitgelicht) == 1 else "plekken",
                       esc(cat["enkelvoud"].lower()), len(alle), esc(cat["meervoud"]), esc(cat["blogonderwerp"])))
     out.append("          </div>\n        </section>")
@@ -2905,7 +2911,10 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     out.append('        <section class="gids-sectie pakketvergelijk">\n          <h2>Voor ondernemers: val op tussen %d %s</h2>'
                '\n          <p>Elk%s %s staat gratis in onze gids. Wil je beter gezien worden? Kies dan voor Uitgelicht of Partner.</p>'
                % (len(alle), esc(cat["meervoud"]), "e" if cat.get("de_woord", True) else "", enk))
-    out.append('          <div class="tabel-scroll"><table>\n            <thead><tr><th></th><th>Gratis</th><th>Uitgelicht<br><small>&euro; 249 per jaar</small></th>'
+    # Bereik van de hele site (tools/bereik.py, besluit Frans 30-11-2026)
+    if bereik.regel(root):
+        out.append(bereik.regel(root))
+    out.append('          <div class="tabel-scroll"><table>\n            <thead><tr><th></th><th>Gratis</th><th>Uitgelicht<br><small>&euro; 25 per maand<br>of &euro; 249 per jaar</small></th>'
                '<th>Partner<br><small>&euro; 449 per jaar</small></th></tr></thead>\n            <tbody>')
     def cel(w):
         return {"ja": '<td class="ja">&#10003;</td>', "nee": '<td class="nee">&ndash;</td>'}.get(w, "<td>%s</td>" % w)
@@ -3451,6 +3460,16 @@ def main(bron):
                     key=lambda e: (max(agenda.dag(e, "start"), vandaag), e["start"], e["slug"])):
         if e["_bedrijf"] and agenda.dag(e, "eind") >= vandaag:
             evenementen_per.setdefault(e["_bedrijf"], []).append(e)
+    tel = {}
+    for _, g, o in gebouwd:
+        for b in g + o:
+            tel[naam_en_plaats(b).lower()] = tel.get(naam_en_plaats(b).lower(), 0) + 1
+    DUBBELE_NAMEN.update(n for n, k in tel.items() if k > 1)
+    # Voor mail 3 en 4 van de bedrijvenmailing (advies/teruglinks/mailing.gs, besluit Frans 30-11-2026): per categorie
+    # de vrije plekken voor Uitgelicht, en per bedrijf of het een pakket heeft en of het zelf iets deed (geclaimd of
+    # nieuws, evenement of vacature). Alleen die "actieve" bedrijven krijgen het aanbod (Telecommunicatiewet art. 11.7).
+    aanbod = {"_uitleg": "Gemaakt door tools/bedrijvengids.py voor de bedrijvenmailing (mail 3 en 4).",
+              "categorieen": {}, "bedrijven": {}}
     for _, g, o in gebouwd:
         for b in g + o:
             b["_platform"] = bool(per_bedrijf.get(b["slug"]) or evenementen_per.get(b["slug"]) or vacatures_per.get(b["slug"]))
@@ -3460,6 +3479,15 @@ def main(bron):
         extra = [b for c, g, o in gebouwd if c is not cat for b in g + o if cat["slug"] in b.get("ook_in", [])]
         artikelen = [(s_, titel_van(s_)) for s_ in cat["artikelen"] if titel_van(s_)]
         schrijf("bedrijvengids-categorie/%s" % cat["slug"], categorie_pagina(cat, gids, overig + extra, artikelen))
+        alle_cat = gids + overig + extra
+        bezet = len([b for b in alle_cat if b.get("uitgelicht")][:MAX_UITGELICHT])
+        aanbod["categorieen"][cat["slug"]] = {
+            "meervoud": cat["meervoud"], "aantal": len(alle_cat), "blogonderwerp": cat["blogonderwerp"],
+            "aanmeldcategorie": cat.get("ouder", cat["slug"]),
+            "vrij": 0 if cat.get("zonder_verkoop") else max(MAX_UITGELICHT - bezet, 0)}
+        for b in gids + overig:
+            aanbod["bedrijven"][b["slug"]] = {"categorie": cat["slug"], "pakket": bool(b.get("uitgelicht")),
+                                              "actief": bool(b["slug"] in GECLAIMD or b.get("_platform"))}
         for b in gids + overig:
             schrijf("bedrijvengids/%s" % b["slug"], bedrijf_pagina(b, cat, berichten=per_bedrijf.get(b["slug"], ()),
                                                                      evenementen=evenementen_per.get(b["slug"], ()),
@@ -3486,6 +3514,8 @@ def main(bron):
     (ROOT / "data" / "bedrijvengids-vermeldingen.json").write_text(
         json.dumps(alle_vermeldingen, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     koppeling.schrijf_zoeklijst(alle_vermeldingen)
+    (ROOT / "data" / "bedrijvengids-aanbod.json").write_text(
+        json.dumps(aanbod, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     schrijf("bedrijvengids", start_pagina(list(groepen.items())))
     homepage_bijwerken(list(groepen.items()))
     thema_blokken(gebouwd)

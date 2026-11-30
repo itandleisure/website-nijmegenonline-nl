@@ -41,7 +41,7 @@ import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from import_wordpress import DOORVERWIJZING, SITE, VOET, esc, kop, samenvatting  # noqa: E402
+from import_wordpress import DOORVERWIJZING, SITE, VOET, datum_nl, esc, kop, samenvatting  # noqa: E402
 import evenement_indeling  # noqa: E402
 import koppeling  # noqa: E402
 import nieuws  # noqa: E402
@@ -166,12 +166,20 @@ def uitgelichtkaart(e, vandaag, root):
                                                   filterdata(e), img, esc(kort_wanneer(e, vandaag)), esc(e["titel"]), plaats))
 
 
-def uitgelicht_blok(komend, vandaag, root, aantal, kop_="h2"):
+# Vierde tegel in het uitgelicht-blok op de homepage: daar is plek voor vier, en klanten zijn er maximaal drie
+OPROEP = ('<div class="uitgelicht uitgelicht--oproep"><span class="uitgelicht__tekst"><strong>Jouw evenement hier?</strong>'
+          '<span>Zet je evenement gratis in de agenda, of laat het uitlichten zodat het hier bovenaan staat.</span>'
+          '<a class="knop" href="{root}evenement-aanmelden/">Evenement aanmelden</a>'
+          '<a href="{root}adverteren-bij-nijmegenonline/">Uitgelicht staan</a></span></div>')
+
+
+def uitgelicht_blok(komend, vandaag, root, aantal, kop_="h2", oproep=False):
     keuze = [e for e in komend if e["uitgelicht"]][:aantal]
     if not keuze:
         return []
+    extra = ["    " + OPROEP.format(root=root)] if oproep and len(keuze) < 4 else []
     return (['<section class="agenda-uitgelicht">', '  <%s>Uitgelicht</%s>' % (kop_, kop_), '  <div class="uitgelicht-raster">'] +
-            ["    " + uitgelichtkaart(e, vandaag, root) for e in keuze] + ["  </div>", "</section>"])
+            ["    " + uitgelichtkaart(e, vandaag, root) for e in keuze] + extra + ["  </div>", "</section>"])
 
 
 def ld_datum(waarde):
@@ -216,6 +224,9 @@ def delen_html(e, canonical):
             % (esc(e["slug"]), tekst, q(canonical, safe=""), esc(canonical), esc(e["titel"])))
 
 
+DUBBELE_TITELS = set()  # evenementtitels die vaker voorkomen; main vult dit
+
+
 def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
     root = "../../"
     canonical = "%s/events/%s/" % (SITE, e["slug"])
@@ -247,7 +258,9 @@ def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
         {"@type": "ListItem", "position": 3, "name": e["titel"], "item": canonical}]}
     extra = "".join('\n  <script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld, kruim))
     standaard = None if e["afbeelding"] else nieuws.standaardfoto(e["slug"])
-    out = [kop(e["titel"], beschrijving, canonical, root, e["afbeelding"] or (SITE + "/" + standaard if standaard else None), extra)]
+    # Terugkerende evenementen met dezelfde naam: de datum in de <title>, anders hebben ze allemaal dezelfde titel
+    titel = "%s (%s)" % (e["titel"], datum_nl(e["start"])) if e["titel"].strip().lower() in DUBBELE_TITELS else e["titel"]
+    out = [kop(titel, beschrijving, canonical, root, e["afbeelding"] or (SITE + "/" + standaard if standaard else None), extra)]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel evenement">')
     out.append('        <div class="kruimelpad"><a href="%s">Home</a> › <a href="%s/%s/">Agenda</a> › %s</div>'
                % (root, SITE, OVERZICHT, esc(e["titel"])))
@@ -257,6 +270,11 @@ def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
     soort = e.get("soort") if e.get("soort") not in (None, "", "Overig") else "Evenement"
     out.append('        <p class="gidslabel">%s</p>' % ("Uitgelicht evenement" if e["uitgelicht"] else esc(soort)))
     out.append("        <h1>%s</h1>" % esc(e["titel"]))
+    # Schrijver (besluit Frans 30-11-2026): via het formulier ingezonden door de organisator; oudere evenementen
+    # (WordPress) noemen alleen de organisator, want we weten niet zeker wie ze instuurde
+    wie = (aanbieders.get(e.get("aanbieder")) or {}).get("naam") or e.get("locatie")
+    if wie:
+        out.append('        <p class="bijgewerkt">%s %s</p>' % ("Ingezonden door" if e.get("aanmelding") else "Organisator:", esc(wie)))
     regels = ['<li><span class="evenement-info__kop">Wanneer</span>%s</li>' % esc(wanneer(e))]
     if e["locatie"] or e["adres"]:
         adres = " ".join(x for x in (e["locatie"], e["adres"]) if x)
@@ -610,6 +628,11 @@ def main(vandaag):
     if events.exists():
         shutil.rmtree(events)
     agenda_url = "%s/%s/" % (SITE, OVERZICHT)
+    tel = {}
+    for e in pagina:
+        tel[e["titel"].strip().lower()] = tel.get(e["titel"].strip().lower(), 0) + 1
+    DUBBELE_TITELS.clear()
+    DUBBELE_TITELS.update(t for t, n in tel.items() if n > 1)
     for e in pagina:
         d = events / e["slug"]
         d.mkdir(parents=True)
@@ -659,7 +682,7 @@ def main(vandaag):
     eerst = [e for e in komend if dag(e, "start") >= vandaag] + [e for e in komend if dag(e, "start") < vandaag]
     # Homepage: eerst drie uitgelichte evenementen van klanten, daarna de eerstvolgende andere
     boven = [e for e in eerst if e["uitgelicht"]][:3]
-    home = ["        " + r for r in uitgelicht_blok(eerst, vandaag, "./", 3, "h3")]
+    home = ["        " + r for r in uitgelicht_blok(eerst, vandaag, "./", 3, "h3", oproep=True)]
     home += ['        <div class="eventlijst">'] + ["          " + eventkaart(e, vandaag, "./") for e in [x for x in eerst if x not in boven][:6]]
     home += ["        </div>", '        <p class="gids-verder"><a href="%s">Bekijk de hele agenda</a> · <a href="%s/dit-weekend/">Wat te doen dit weekend</a></p>'
              % (agenda_url, SITE)]

@@ -1,7 +1,9 @@
 {
  "5x-een-bijzonder-uitje-in-nijmegen": {
+  "Beeldhouwen Nijmegen": "beeldhouwen-nijmegen",
   "Danscentrum Vermeulen": "danscentrum-vermeulen",
-  "Fietsen op het Spoor": "fietsen-op-het-spoor"
+  "Cultuurhuis De Lindenberg": "lindenberg-cultuurhuis",
+  "Grenzland-Draisine": "fietsen-op-het-spoor"
  },
  "7x-een-zaal-huren-in-nijmegen": {
   "Café Daen": "cafe-daen",
@@ -33,7 +35,7 @@
   "Harmonie": ""
  },
  "barista-training-in-nijmegen-word-koffie-expert-2": {
-  "Blommers Coffee": "blommers-coffee-het-loog"
+  "Blommers": "blommers-coffee-het-loog"
  },
  "betaalbaar-uit-eten-in-nijmegen-zo-doe-je-dat": {
   "Bregje": "bregje",
@@ -50,9 +52,13 @@
   "Nick’s Relaxmassages": "nicks-relaxmassages"
  },
  "bloemist-nijmegen-waar-kun-je-terecht": {
+  "Flowers Insight": "flowers-insight-stationsplein",
   "Krayenhoff": "krayenhoff",
-  "Intens Bloemen Nijmegen": "intens-bloemen-nijmegen-noord",
-  "Flowers Insight": ""
+  "Nijmegen-Noord": "intens-bloemen-nijmegen-noord",
+  "Bellis Bloemwerk": "bellis-bloemwerk-nijmegen",
+  "Kleine Zwaan": "kleine-zwaan",
+  "Bloembinderij Hatert": "bloembinderij-hatert",
+  "Bloei": "bloei"
  },
  "bowlen-in-nijmegen-olround-of-planet-awesome": {
   "Olround": "olround",
@@ -61,7 +67,8 @@
   "Woensdag": ""
  },
  "campings-rond-nijmegen": {
-  "Vierdaagsecamping": "de-vierdaagsecamping"
+  "De Vierdaagsecamping": "de-vierdaagsecamping",
+  "Camping De Grote Altena": "camping-de-grote-altena"
  },
  "culinair-genieten-in-italiaanse-sfeer-probeer-deze-restaurants-in-nijmegen": {
   "Merano": "merano",
@@ -69,10 +76,16 @@
   "Romagna": "romagna"
  },
  "de-10-beste-restaurants-in-nijmegen-centrum": {
-  "Restaurant Flores": "bistro-flores",
-  "Restaurant Vesters": "vesters",
+  "Flores": "bistro-flores",
+  "restaurant De Portier": "de-portier",
+  "Restaurant Witlof": "witlof",
   "De Nieuwe Winkel": "de-nieuwe-winkel",
-  "Wally": "wally"
+  "Arsenaal 1824": "arsenaal-1824",
+  "Brasserie 't Zotte Lemke": "het-lemke",
+  "Don Pablo": "don-pablo",
+  "Restaurant Wally": "wally",
+  "De Bruijn Lunchen op de Markt": "de-bruijn-lunchen-op-de-markt",
+  "Mira": "mira"
  },
  "de-5-beste-airbnbs-in-nijmegen": {
   "Opoe Sientje": "opoe-sientje"
@@ -90,11 +103,11 @@
  "de-7-gezelligste-cafes-buiten-het-centrum-van-nijmegen": {
   "Café Maxim": "cafe-maxim",
   "Café de Kroon": "cafe-de-kroon",
+  "Café ’t Haantje": "cafe-t-haantje",
   "St. Anneke": "cafe-st-anneke",
   "Café Jos": "cafe-jos",
-  "BUUV": "buuv",
   "Beij Ons": "beij-ons",
-  "de Goffert": ""
+  "BUUV.": "buuv"
  },
  "de-8-beste-biercafes-van-nijmegen": {
   "Café de Deut": "cafe-de-deut",
@@ -121,10 +134,10 @@
  },
  "de-dit-zijn-de-6-leukste-eetcafes-van-nijmegen": {
   "Eetbar MikMak": "eetbar-mikmak",
+  "Camelot": "camelot",
   "Café Eten en Drinken": "cafe-eten-en-drinken",
   "Café de Plak": "cafe-de-plak",
-  "Camelot": "camelot",
-  "Freddy’s": "freddy-s"
+  "Freddy’s Beerkitchen": "freddy-s"
  },
  "de-juiste-nagelsalon-in-nijmegen-kiezen-tips-hier": {
   "The Nail Art Club": "the-nail-art-club",
@@ -146,7 +159,8 @@
  "droom-je-van-een-high-wine-in-nijmegen-dit-zijn-de-5-mooiste-locaties": {
   "Nostra": "nostra",
   "Ultimo": "ultimo",
-  "Wijnbar Lebowski": "lebowski"
+  "Buskens": "buskens-nijmegen",
+  "Olivier": "olivier-wijnbar"
  },
  "een-frisse-start-begint-in-je-eigen-badkamer": {
   "Brugman": ""
@@ -160,7 +174,11 @@
   "Lory Pedicure": "lory-pedicure"
  },
  "exclusief-dineren-in-nijmegen-wat-kan-je-verwachten": {
-  "De Nieuwe Winkel": "de-nieuwe-winkel"
+  "De Nieuwe Winkel": "de-nieuwe-winkel",
+  "Flores": "bistro-flores",
+  "Restaurant Witlof": "witlof",
+  "Restaurant De Portier": "de-portier",
+  "Restaurant Vesters": "vesters"
  },
  "fotografie-workshops-nijmegen": {
   "PHOC": "phoc",
@@ -170,12 +188,15 @@
   "Juwelier Eugene van Baal": "juwelier-eugene-van-baal"
  },
  "geniet-van-de-hollandse-pot-in-deze-nederlandse-restaurants-in-nijmegen": {
-  "Restaurant Moeke": "moeke",
-  "New Dutch Streetfood": "new-dutch"
+  "Moeke": "moeke",
+  "De 4 Heeren": "de-4-heeren",
+  "New Dutch": "new-dutch",
+  "Café de Plak": "cafe-de-plak"
  },
  "geniet-van-deze-aziatische-hoogstandjes-in-nijmegen": {
-  "Izzi": "izzi",
+  "MIA": "m-i-a-made-in-asia",
   "Saison": "saison",
+  "iZZi": "izzi",
   "Orient Plaza": "orient-plaza",
   "Woonboulevard": ""
  },
@@ -187,14 +208,15 @@
   "True Hair & Beauty": "true-hair-beauty"
  },
  "hapje-eten-en-drinken-in-nijmegen": {
-  "De Eetbar MikMak": "eetbar-mikmak",
-  "Café T’ Haantje": "cafe-t-haantje",
   "De Bruijn": "de-bruijn-lunchen-op-de-markt",
+  "Eetbar MikMak": "eetbar-mikmak",
+  "Café 't Haantje": "cafe-t-haantje",
   "Strandpaviljoen Dushi": "strandpaviljoen-dushi"
  },
  "happen-stappen-in-nijmegen-een-wereld-aan-mogelijkheden": {
-  "Café Eten en Drinken": "cafe-eten-en-drinken",
-  "escape room": ""
+  "Camelot": "camelot",
+  "Café de Plak": "cafe-de-plak",
+  "BUUV.": "buuv"
  },
  "heel-vervelend-maar-hier-kan-jij-de-lekkerste-bruidstaarten-proeven": {
   "ZOET": "zoet",
@@ -203,8 +225,11 @@
   "Strik patisserie": ""
  },
  "heerlijke-turkse-specialiteiten-in-nijmegen": {
+  "Mira": "mira",
+  "Ziyafet": "ziyafet",
   "Serif Baba": "serif-baba",
-  "Ziyafet": "ziyafet"
+  "Eethuis Sultan": "eethuissultan",
+  "Saray Lounge & Restaurant": "saray"
  },
  "help-mijn-douche-overstroomt-waar-vind-ik-een-loodgieter-in-nijmegen": {
   "Lekdetec": "lekdetec"
@@ -230,7 +255,8 @@
   "EnjoyVR": "enjoyvr"
  },
  "houtbewerking-meesteren-cursussen-in-nijmegen": {
-  "Xyleem Meubelmakerij": "xyleem-meubelmakerij"
+  "Xyleem Meubelmakerij": "xyleem-meubelmakerij",
+  "Meubelmakerij Kopshout": "meubelmakerij-kopshout"
  },
  "hypotheekwereld-laat-een-hypotheekadviseur-je-begeleiden": {
   "Het Financieel Advies": "het-financieel-advies-nl",
@@ -251,21 +277,31 @@
   "IJzer": ""
  },
  "laat-de-zon-jouw-huis-verwarmen-met-zonnepanelen-in-nijmegen": {
-  "Solar2Led": "solar2led",
-  "Spara Energy": "spara-energy"
+  "Spara Energy": "spara-energy",
+  "Solar2Led": "solar2led"
  },
  "laat-je-bruiloft-op-de-gevoelige-plaat-vastleggen-door-een-fotograaf": {
   "Stijl": ""
  },
  "laat-je-culinair-verrassen-in-chinese-sfeer-de-beste-restaurants-in-nijmegen": {
+  "Restaurant Peking": "peking",
   "China Delight": "china-delight",
-  "Orient Plaza": "orient-plaza"
+  "Orient Plaza": "orient-plaza",
+  "De Roos": "chinees-indisch-restaurant-de-roos",
+  "Chinees-Indisch Restaurant Lotus": "chinees-indisch-restaurant-lotus",
+  "Wereldkeuken Triavium": "wereldkeuken-triavium"
  },
  "lang-huren-in-nijmegen-tips-voor-de-perfecte-plek": {
   "wonen": ""
  },
  "lekker-lunchen-in-nijmegen-dit-zijn-de-beste-plekjes": {
-  "Eetbar MikMak": "eetbar-mikmak",
+  "De Bruijn": "de-bruijn-lunchen-op-de-markt",
+  "De Witwasserij": "de-witwasserij",
+  "Nolita": "nolita-nijmegen",
+  "De Fabriek": "de-fabriek",
+  "De Kantine van Bairro Alto": "de-kantine-van-bairro-alto",
+  "Lodewijk": "lodewijk",
+  "BUUV.": "buuv",
   "Strandpaviljoen Dushi": "strandpaviljoen-dushi"
  },
  "massagesalon-nijmegen-zelfzorg-en-pure-ontspanning": {
@@ -278,7 +314,9 @@
  },
  "mexicaans-genieten-in-nijmegen-dit-zijn-de-beste-adresjes": {
   "Don Pablo": "don-pablo",
+  "Clamato": "taqueria-clamato",
   "Chidóz": "chidoz",
+  "Taco Mundo": "taco-mundo",
   "Bodega Zarzuela": "bodega-zarzuela"
  },
  "museums-in-nijmegen-wat-ga-jij-ontdekken": {
@@ -295,15 +333,14 @@
  },
  "ontdek-de-franse-keuken-in-nijmegen": {
   "Bistro de Bok": "de-bok",
-  "NACIONAL": "nacional",
-  "Parkzicht": "parkzicht",
-  "La Belle Excuse": "la-belle-excuse"
+  "La Belle Excuse": "la-belle-excuse",
+  "Restaurant Vesters": "vesters"
  },
  "ontdek-nijmegen-door-de-ogen-van-een-local": {
   "Vrijheidsmuseum": "vrijheidsmuseum"
  },
  "ontdek-spaans-leren-in-nijmegen-de-beste-cursussen": {
-  "Aula Taleninstituut Nijmegen": "aula-taleninstituut-nijmegen"
+  "AULA Taleninstituut Nijmegen": "aula-taleninstituut-nijmegen"
  },
  "op-culinaire-ontdekkingsreis-probeer-deze-griekse-restaurants-in-nijmegen": {
   "Rhodon": "rhodon",
@@ -312,30 +349,30 @@
  "op-zoek-naar-de-beste-high-tea-locaties-in-nijmegen-5-tips-waar-je-meteen-enthousiast-van-wordt": {
   "De Hemel": "restaurant-de-hemel",
   "De Fabriek": "de-fabriek",
-  "Arsenaal 1824": "arsenaal-1824",
-  "Sfeerhuys bij de Looimolen": "t-sfeerhuys-bij-de-looimolen"
+  "'t Sfeerhuys bij de Looimolen": "t-sfeerhuys-bij-de-looimolen"
  },
  "op-zoek-naar-een-nieuwe-culinaire-belevenis-probeer-libanees-eten-in-nijmegen": {
-  "Restaurant Lila": "lila"
+  "Lila": "lila"
  },
  "op-zoek-naar-iets-nieuws-probeer-deze-spaanse-restaurants-in-nijmegen": {
-  "Don Pablo": "don-pablo",
-  "NACIONAL": "nacional"
+  "Lume": "lume",
+  "Bodega Zarzuela": "bodega-zarzuela"
  },
  "over-het-water-nijmegen-verkennen-zo-doe-je-dat": {
-  "De Pannenkoekenboot": "de-pannenkoekenboot",
+  "SUP & Surf Nijmegen": "sup-surf-nijmegen",
   "Strandpaviljoen Dushi": "strandpaviljoen-dushi",
-  "SUP & Surf": "sup-surf-nijmegen"
+  "de Pannenkoekenboot": "de-pannenkoekenboot"
  },
  "pannenkoekenrestaurants-in-nijmegen-onze-top-5": {
-  "De Pannenkoekenboot": "de-pannenkoekenboot",
   "’t Hoogstraatje": "t-hoogstraatje",
-  "Poffertjes": ""
+  "de Pannenkoekenboot": "de-pannenkoekenboot"
  },
  "parels-vinden-in-nijmeegse-kringloopwinkels": {
   "Het Goed": "het-goed",
-  "Kringloopwinkel Marcel": "kringloopwinkel-marcel",
-  "Habbekrats": "habbekrats"
+  "Kringloopwinkel MARCEL": "kringloopwinkel-marcel",
+  "Habbekrats": "habbekrats",
+  "Basta": "basta",
+  "Terre des Hommes": "terre-des-hommes-shop"
  },
  "parkeergarage-keizer-karel-nijmegen": {
   "Concertgebouw de Vereeniging": "concertgebouw-de-vereeniging"
@@ -350,14 +387,17 @@
   "INKontour Permanente make-up": "inkontour-permanente-make-up-vlietstraat"
  },
  "puppy-cursus-in-nijmegen-train-je-hond": {
+  "HSV Rijk van Nijmegen": "hondensportvereniging-rijk-van-nijmegen",
+  "Dogs2School": "dogs2school",
   "KC Nijmegen": "kc-nijmegen"
  },
  "stap-in-de-wereld-van-voetverwennerij": {
   "Care Line": "care-line"
  },
  "taalles-nijmegen-alle-ins-and-outs": {
-  "In’to Languages": "in-to-languages",
-  "Radboud": ""
+  "De Opstap": "de-opstap-het-cursuscentrum-in-nijmegen",
+  "Radboud in'to Languages": "in-to-languages",
+  "LTC": "language-training-centre"
  },
  "tapas-eten-in-nijmegen-hier-kan-je-dat-doen": {
   "’t Zusje": "t-zusje",
@@ -393,8 +433,9 @@
   "Sportfondsenbad Nijmegen-West": "sportfondsenbad-nijmegen-west"
  },
  "uit-eten-met-kinderen-in-nijmegen-deze-locaties-mag-je-niet-missen": {
-  "De Pannenkoekenboot": "de-pannenkoekenboot",
+  "de Pannenkoekenboot": "de-pannenkoekenboot",
   "Osteria Pomodoro": "osteria-pomodoro",
+  "Pannenkoekenrestaurant 't Hoogstraatje": "t-hoogstraatje",
   "Wereldkeuken Triavium": "wereldkeuken-triavium"
  },
  "van-proefopmaak-tot-het-perfecte-plaatje-maak-gebruik-van-een-visagiste": {
@@ -406,10 +447,12 @@
  "vind-de-juiste-aannemer-voor-het-verduurzamen-van-jouw-woning-in-nijmegen": {
   "Aannemingsbedrijf Fokker": "aannemingsbedrijf-fokker",
   "Gommers": "gommers",
-  "Jansen en van Ralen": "jansen-en-van-ralen-bv"
+  "Jansen en Van Ralen": "jansen-en-van-ralen-bv"
  },
  "vind-uw-cursus-engels-in-nijmegen-taal-succes": {
-  "Language Training Centre": "language-training-centre"
+  "De Opstap": "de-opstap-het-cursuscentrum-in-nijmegen",
+  "Radboud in'to Languages": "in-to-languages",
+  "LTC": "language-training-centre"
  },
  "voor-een-goede-stukadoor-kan-de-muur-niet-glad-genoeg-zijn": {
   "Peters": ""
@@ -425,37 +468,40 @@
   "Brainwash": ""
  },
  "waar-in-nijmegen-kunnen-mannen-terecht-voor-een-stijlvolle-look": {
-  "Mr. Beard": "mr-beard",
-  "Noviomagus": "noviomagus",
+  "Barbershop Mr. Beard": "mr-beard",
+  "Barbershop Noviomagus": "noviomagus",
   "Barber Plein": "barber-plein"
  },
  "waar-kun-je-het-best-vegan-uit-eten-in-nijmegen": {
   "FunSpace": "funspace",
-  "Restaurant Hafiza": "hafiza-i"
+  "Veggie India": "veggie-india",
+  "Hafiza": "hafiza-i"
  },
  "waarom-een-cursus-frans-in-nijmegen-kiezen": {
-  "In’to Languages": "in-to-languages"
+  "in’to Languages": "in-to-languages"
  },
  "wat-zijn-de-mooiste-hotels-in-nijmegen-onze-top-5": {
+  "Sanadome Hotel &amp; Spa": "sanadome",
+  "Hotel Blue": "hotel-blue",
   "Hotel Credible": "hotel-credible",
-  "Hotel Oranjestaete": "oranjestaete",
-  "Sanadome": "sanadome",
-  "Hotel Nimma": ""
+  "Hotel Courage": "hotel-courage",
+  "Apparthotel Oranjestaete": "oranjestaete"
  },
  "water-hotspot-buiten-nijmegen-ontdek-dushi": {
-  "Dushi 2.0": "strandpaviljoen-dushi"
+  "Strandpaviljoen Dushi": "strandpaviljoen-dushi"
  },
  "weekendje-nijmegen-hier-kun-je-leuk-overnachten": {
-  "Opoe Sientje": "opoe-sientje",
-  "Hotel Oranjestaete": "oranjestaete",
-  "Sanadome": "sanadome"
+  "Sanadome Hotel &amp; Spa": "sanadome",
+  "Hotel Blue": "hotel-blue",
+  "Apparthotel Oranjestaete": "oranjestaete",
+  "Opoe Sientje": "opoe-sientje"
  },
  "welke-nieuwe-vaardigheden-ga-jij-leren-dit-jaar": {
   "Jungiaans Instituut": "jungiaans-instituut"
  },
  "welke-soorten-rijbewijzen-kun-je-allemaal-halen-in-nijmegen": {
-  "Smits Opleidingen Nijmegen": "smits-opleidingen-nijmegen",
-  "Drive Nijmegen": ""
+  "Paul Lam": "verkeersschool-paul-lam",
+  "Smits Opleidingen": "smits-opleidingen-nijmegen"
  },
  "welke-trouwlocatie-kies-je-voor-jouw-droombruiloft": {
   "De Waagh": "de-waagh",
@@ -475,13 +521,48 @@
   "Adam’s Eethuis Mix": "adam-s-eethuis-mix"
  },
  "zin-om-te-werken-ga-dan-naar-een-uitzendbureau-in-nijmegen": {
-  "Adecco": "adecco-uitzendbureau-nijmegen-en-omgeving"
+  "Adecco": "adecco-uitzendbureau-nijmegen-en-omgeving",
+  "Randstad": "randstad-nijmegen"
  },
  "zoek-je-een-hypotheek-lees-deze-essentiele-info": {
   "De Hypotheker": ""
  },
  "zorg-voor-je-voeten-het-belang-van-pedicure-voor-diabetici-in-nijmegen": {
   "Pedicurepraktijk Ezgi": "pedicurepraktijk-ezgi-medisch-pedicure",
-  "De Voetsalon": "de-voetsalon"
+  "De Voetsalon": "de-voetsalon",
+  "By Millycent": "by-millycent-medisch-pedicure"
+ },
+ "de-leukste-vakantieparken-in-nijmegen-vind-je-hier": {
+  "De Oude Molen": "vakantiepark-de-oude-molen"
+ },
+ "de-5-leukste-camperplaatsen-in-nijmegen": {
+  "De Oude Molen": "vakantiepark-de-oude-molen"
+ },
+ "top-5-cursussen-edelsmeden-in-nijmegen-vind-jouw-creatieve-spark": {
+  "Cultuurhuis De Lindenberg": "lindenberg-cultuurhuis"
+ },
+ "laat-je-verleiden-door-de-geuren-uit-de-parfumerieen-van-nijmegen": {
+  "Douglas": "parfumerie-douglas",
+  "ICI PARIS XL": "ici-paris-xl-broerstraat",
+  "Rituals": "rituals"
+ },
+ "lekker-uitgaan-in-nijmegen-hier-doe-je-dat": {
+  "In de Blaauwe Hand": "in-de-blaauwe-hand",
+  "Roxy's Karaokebar": "roxy-s-karaokebar",
+  "Doornroosje": "doornroosje-stationsplein",
+  "Merleyn": "poppodium-merleyn",
+  "Café 't Haantje": "cafe-t-haantje"
+ },
+ "de-ins-en-outs-van-permanente-make-up-in-nijmegen": {
+  "Brows to Be": "brows-to-be-andalusiestraat-2",
+  "INKontour": "inkontour-permanente-make-up-vlietstraat",
+  "The I-Brow Factory": "the-i-brow-factory-stikke-hezelstraat"
+ },
+ "7-populaire-hobbys-voor-senioren-in-nijmegen": {
+  "Bibliotheek De Mariënburg": "bibliotheek-marienburg"
+ },
+ "de-leukste-bbs-in-nijmegen-oost": {
+  "Let it B&B": "let-it-b-b",
+  "Hunnerzijds": "bed-breakfast-hunnerzijds-een-oase-van-rust-in-nijmegen-oost"
  }
 }

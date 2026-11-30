@@ -30,6 +30,7 @@ import random
 import re
 import socket
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -164,15 +165,23 @@ def live_controleren(locs, steekproef):
     urls = [SITE + p for p in VAST] + random.sample(locs, min(steekproef, len(locs)))
     with concurrent.futures.ThreadPoolExecutor(12) as pool:
         uitkomst = dict(zip(urls, pool.map(ophalen, urls)))
-    return {u: s for u, (s, _) in uitkomst.items() if s != 200}, len(urls)
+    fout = {u: s for u, (s, _) in uitkomst.items() if s != 200}
+    for u in list(fout):  # GitHub Pages geeft af en toe een losse 503: nog één keer proberen
+        time.sleep(3)
+        if ophalen(u)[0] == 200:
+            del fout[u]
+    return fout, len(urls)
 
 
 def extern_controleren(extern):
     def een(url):
-        status, info = ophalen(url)
-        if status in (404, 410) or status is None:
-            return url, status, info
-        return None
+        # Sommige sites (zoals rijksoverheid.nl) geven bots af en toe een 404: pas kapot na drie keer op rij
+        for poging in range(3):
+            status, info = ophalen(url)
+            if not (status in (404, 410) or status is None):
+                return None
+            time.sleep(3)
+        return url, status, info
     with concurrent.futures.ThreadPoolExecutor(16) as pool:
         return [r for r in pool.map(een, list(extern)) if r]
 
