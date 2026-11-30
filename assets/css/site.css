@@ -888,3 +888,10 @@ input, select, textarea { font-size: max(16px, 1em); }
 .toerist-praktisch h2 { margin-top: 0; }
 .toerist-praktisch h3 { font-size: 1.05rem; margin: 20px 0 6px; }
 .toerist-praktisch ul { padding-left: 1.2em; }
+
+/* Homepage: vaste tekst "Nijmegen in het kort" en vragen */
+.over-nijmegen { max-width: 760px; }
+.over-nijmegen h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+.over-nijmegen h3:first-child { margin-top: 0; }
+.over-nijmegen p { margin: 0 0 10px; line-height: 1.6; }
+.faq.over-nijmegen { margin-top: 28px; }
