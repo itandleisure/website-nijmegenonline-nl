@@ -303,11 +303,15 @@ def zoekbaar(page, html):
     return MAIN.sub(r'<main\1 data-pagefind-body data-pagefind-filter="soort:%s">' % soort, html, count=1)
 
 
+# "noindex, nofollow" is de testomgeving (verdwijnt met --live); de rest blijft ook live buiten Google
+NIET_IN_GOOGLE = re.compile(r'<meta name="robots" content="noindex(, follow)?">')
+
+
 def sitemap(live):
     regels = []
     for page in pages():
         html = page.read_text(encoding="utf-8")
-        if '<meta name="robots" content="noindex">' in html:  # doorverwijzing
+        if NIET_IN_GOOGLE.search(html):  # doorverwijzing, bedrijf zonder eigen tekst, oud nieuws
             continue
         if page.parent.name == "zoeken":
             continue
