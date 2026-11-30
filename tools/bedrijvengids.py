@@ -34,6 +34,7 @@ import agenda  # noqa: E402
 import vacatures  # noqa: E402
 import koppeling  # noqa: E402
 import genoemd  # noqa: E402
+import gidsbezoek  # noqa: E402
 
 NS = {"wp": "http://wordpress.org/export/1.2/", "content": "http://purl.org/rss/1.0/modules/content/"}
 BETAALD = ("uitgelicht", "partner", "hoofdpartner")
@@ -2868,6 +2869,12 @@ def categorie_pagina(cat, gids, overig, artikelen, root="../../"):
     out.append('        <section class="gids-sectie pakketvergelijk">\n          <h2>Voor ondernemers: val op tussen %d %s</h2>'
                '\n          <p>Elk%s %s staat gratis in onze gids. Wil je beter gezien worden? Kies dan voor Uitgelicht of Partner.</p>'
                % (len(alle), esc(cat["meervoud"]), "e" if cat.get("de_woord", True) else "", enk))
+    # Bezoekers per maand, alleen vanaf de ondergrens (tools/gidsbezoek.py, besluit Frans 30-11-2026)
+    bezoek = gidsbezoek.tekst(gidsbezoek.bezoekers(cat["slug"]))
+    if bezoek:
+        out.append('          <p class="gidsbezoek-regel"><strong>%s bezoekers per maand</strong> bekijken deze gids, de bedrijfspagina\'s '
+                   'en onze artikelen over %s. <a href="%sadverteren-bij-nijmegenonline/#bezoekers">Zo meten we dat</a>.</p>'
+                   % (bezoek[0].upper() + bezoek[1:], esc(cat["blogonderwerp"]), root))
     out.append('          <div class="tabel-scroll"><table>\n            <thead><tr><th></th><th>Gratis</th><th>Uitgelicht<br><small>&euro; 249 per jaar</small></th>'
                '<th>Partner<br><small>&euro; 449 per jaar</small></th></tr></thead>\n            <tbody>')
     def cel(w):
