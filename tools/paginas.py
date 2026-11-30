@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from import_wordpress import SITE, VOET, esc, kop, schoon  # noqa: E402
 import evenement_indeling  # noqa: E402
-import gidsbezoek  # noqa: E402
+import bereik  # noqa: E402
 
 # /exec-URL van de Google Apps Script-web-app (tools/google-formulier/Code.gs); leeg = mailknop
 GOOGLE_FORM_URL = "https://script.google.com/macros/s/AKfycbyELOZGBRvXanmgy7LSaQD4G5WnAZbACtAWVvcKoslJHT0-NxunjLngM7fJJOrxQyIM/exec"
@@ -595,6 +595,8 @@ def adverteren(meta, root="../"):
           <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 249 per jaar.</p>
           <p><a class="knop" href="#partner-worden">Meld je aan</a></p>
         </header>
+        <!-- bereik -->
+{bereik}        <!-- /bereik -->
         <h2>Zo werkt het</h2>
         <ul>
           <li><strong>Gratis</strong>: je bedrijf staat in de bedrijvengids met adres, kaart, openingstijden en een korte tekst. Klopt er iets niet? Laat het ons weten, dan passen we het aan.</li>
@@ -602,8 +604,6 @@ def adverteren(meta, root="../"):
           <li><strong>Partner</strong>: alles van Uitgelicht, plus een banner in je eigen branche, een artikel over je bedrijf en twee keer een plek in de nieuwsbrief.</li>
           <li><strong>Hoofdpartner</strong>: je banner op de hele site, drie artikelen, je logo in elke nieuwsbrief en je naam bij een categorie- of themapagina.</li>
         </ul>
-        <!-- gidsbezoek -->
-{gidsbezoek}        <!-- /gidsbezoek -->
         <h2>Onze pakketten</h2>
         <div class="pakketten">
           <table>
@@ -635,7 +635,7 @@ def adverteren(meta, root="../"):
         <div class="partner-slider" data-plaatsing="blog"></div>
         <h2 id="partner-worden">Meld je aan</h2>
         <p>Laat je gegevens achter, dan nemen we contact met je op. Bellen mag ook: <a href="tel:+31850047701">{tel}</a>.</p>
-{formulier}""".format(kop=kop_, rijen="\n".join(rijen), losse=losse, site=SITE, tel=TELEFOON, gidsbezoek=gidsbezoek.blok(root),
+{formulier}""".format(kop=kop_, rijen="\n".join(rijen), losse=losse, site=SITE, tel=TELEFOON, bereik=bereik.blok(root),
                       formulier=formulier("partner", "Aanmelding partner NijmegenOnline", [
                           ("naam", "Je naam", "text", True, None),
                           ("bedrijf", "Bedrijfsnaam", "text", True, None),

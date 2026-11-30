@@ -525,6 +525,12 @@ h1, h2, h3 { hyphens: auto; overflow-wrap: break-word; }
 .adverteren-hero h1 { color: var(--wit); margin: 4px 0 8px; }
 .adverteren-hero .gidslabel { color: var(--wit); opacity: .85; }
 .adverteren-hero .knop { background: var(--wit); color: var(--groen); }
+.bereik { list-style: none; padding: 0; margin: 8px 0 8px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .bereik { grid-template-columns: repeat(3, 1fr); } }
+.bereik li { border: 2px solid var(--groen); border-radius: var(--radius); padding: 16px; }
+.bereik strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--groen); }
+.bereik span { display: block; margin-top: 4px; }
+.bereik-regel { margin: 8px 0 14px; }
 .pakketten { overflow-x: auto; margin: 16px 0 24px; }
 .pakketten table { width: 100%; border-collapse: collapse; min-width: 520px; }
 .pakketten th, .pakketten td { padding: 12px; border-bottom: 1px solid var(--rand); text-align: center; }
