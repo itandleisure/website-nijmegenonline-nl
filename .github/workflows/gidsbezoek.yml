@@ -1,0 +1,36 @@
+# Meet op de 1e van elke maand hoeveel bezoekers elke bedrijvengids-categorie trekt (tools/gidsbezoek.py) en zet de
+# gidsen vanaf 100 bezoekers per maand op de adverteerpagina. De gidspagina's zelf krijgen het nieuwe getal bij de
+# nachtelijke herbouw (agenda.yml draait bedrijvengids.py). Geheim: GSC_SERVICE_ACCOUNT_JSON (rol Lezer op GA4).
+name: Gidsbezoek bijwerken
+
+on:
+  schedule:
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bouwen
+  cancel-in-progress: false
+
+jobs:
+  meten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests google-auth anthropic beautifulsoup4 pillow
+      - name: Meten
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: python tools/gidsbezoek.py
+      - name: Opslaan
+        run: |
+          git config user.name "agenda-bot"
+          git config user.email "agenda-bot@users.noreply.github.com"
+          git add data/gidsbezoek.json adverteren-bij-nijmegenonline/index.html
+          git diff --cached --quiet || (git commit -m "Gidsbezoek bijgewerkt" && git pull --rebase && git push)

@@ -41,7 +41,7 @@ import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from import_wordpress import DOORVERWIJZING, SITE, VOET, esc, kop, samenvatting  # noqa: E402
+from import_wordpress import DOORVERWIJZING, SITE, VOET, datum_nl, esc, kop, samenvatting  # noqa: E402
 import evenement_indeling  # noqa: E402
 import koppeling  # noqa: E402
 import nieuws  # noqa: E402
@@ -224,6 +224,9 @@ def delen_html(e, canonical):
             % (esc(e["slug"]), tekst, q(canonical, safe=""), esc(canonical), esc(e["titel"])))
 
 
+DUBBELE_TITELS = set()  # evenementtitels die vaker voorkomen; main vult dit
+
+
 def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
     root = "../../"
     canonical = "%s/events/%s/" % (SITE, e["slug"])
@@ -255,7 +258,9 @@ def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
         {"@type": "ListItem", "position": 3, "name": e["titel"], "item": canonical}]}
     extra = "".join('\n  <script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld, kruim))
     standaard = None if e["afbeelding"] else nieuws.standaardfoto(e["slug"])
-    out = [kop(e["titel"], beschrijving, canonical, root, e["afbeelding"] or (SITE + "/" + standaard if standaard else None), extra)]
+    # Terugkerende evenementen met dezelfde naam: de datum in de <title>, anders hebben ze allemaal dezelfde titel
+    titel = "%s (%s)" % (e["titel"], datum_nl(e["start"])) if e["titel"].strip().lower() in DUBBELE_TITELS else e["titel"]
+    out = [kop(titel, beschrijving, canonical, root, e["afbeelding"] or (SITE + "/" + standaard if standaard else None), extra)]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel evenement">')
     out.append('        <div class="kruimelpad"><a href="%s">Home</a> › <a href="%s/%s/">Agenda</a> › %s</div>'
                % (root, SITE, OVERZICHT, esc(e["titel"])))
@@ -618,6 +623,11 @@ def main(vandaag):
     if events.exists():
         shutil.rmtree(events)
     agenda_url = "%s/%s/" % (SITE, OVERZICHT)
+    tel = {}
+    for e in pagina:
+        tel[e["titel"].strip().lower()] = tel.get(e["titel"].strip().lower(), 0) + 1
+    DUBBELE_TITELS.clear()
+    DUBBELE_TITELS.update(t for t, n in tel.items() if n > 1)
     for e in pagina:
         d = events / e["slug"]
         d.mkdir(parents=True)
