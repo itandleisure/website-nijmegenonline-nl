@@ -50,7 +50,7 @@ VACATURES = [
 EIGEN_TEKST = {"partner-nijmegenonline"}
 
 # Pakketten uit het advies Verdienmodel NijmegenOnline (okt 2026): naam, prijs per jaar excl. btw, toelichting
-PAKKETTEN = [("Gratis", "0", "voor elk bedrijf"), ("Uitgelicht", "249", ""),
+PAKKETTEN = [("Gratis", "0", "voor elk bedrijf"), ("Uitgelicht", "249", "of &euro; 25 per maand"),
              ("Partner", "449", ""), ("Hoofdpartner", "1.200", "maximaal 10")]
 KENMERKEN = [
     ("Eigen pagina in de bedrijvengids met adres, kaart en openingstijden", ["ja", "ja", "ja", "ja"]),
@@ -315,7 +315,8 @@ AV_PAKKETTEN = [
     "13.1 Dit artikel geldt voor vermeldingen, advertenties, artikelen en pakketten die bedrijven en organisaties "
     "bij Nijmegenonline.nl afnemen, zoals Uitgelicht, Partner en Hoofdpartner. Waar dit artikel afwijkt van de "
     "artikelen hiervoor, geldt dit artikel.",
-    "13.2 Prijzen voor zakelijke klanten zijn exclusief btw. Een pakket wordt per jaar vooraf gefactureerd.",
+    "13.2 Prijzen voor zakelijke klanten zijn exclusief btw. Een pakket wordt per jaar vooraf gefactureerd. "
+    "Uitgelicht kan ook per maand worden betaald; dan wordt elke maand vooraf gefactureerd.",
     "13.3 Een pakket loopt twaalf maanden vanaf de dag waarop de vermelding online staat. Daarna wordt het "
     "steeds met twaalf maanden verlengd, tenzij de klant uiterlijk een maand voor de einddatum per e-mail "
     "opzegt. Nijmegenonline.nl stuurt uiterlijk dertig dagen voor de verlenging een herinnering.",
@@ -365,7 +366,7 @@ def algemene_voorwaarden(tekst, meta):
 # Zie het verdienmodel (Claude Doc "Verdienmodel NijmegenOnline"); prijzen per jaar, excl. btw
 BEDRIJF_PAKKETTEN = [
     ("gratis", "Gratis: eigen pagina met adres, kaart, openingstijden, een korte tekst en één foto"),
-    ("uitgelicht", "Uitgelicht (€249 per jaar): bovenaan je categorie, met logo, foto's en een actieknop"),
+    ("uitgelicht", "Uitgelicht (€25 per maand, of €249 per jaar en 2 maanden gratis): bovenaan je categorie, met logo, foto's en een actieknop"),
     ("partner", "Partner (€449 per jaar): Uitgelicht, plus een banner in je branche, een artikel en de nieuwsbrief"),
 ]
 
@@ -592,7 +593,7 @@ def adverteren(meta, root="../"):
     inhoud = """        <header class="adverteren-hero">
           <p class="gidslabel">Adverteren</p>
           <h1>Gevonden worden in Nijmegen</h1>
-          <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 249 per jaar.</p>
+          <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 25 per maand, of &euro; 249 per jaar en dan krijg je 2 maanden gratis.</p>
           <p><a class="knop" href="#partner-worden">Meld je aan</a></p>
         </header>
         <!-- bereik -->
