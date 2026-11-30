@@ -1,28 +1,4 @@
 {
- "2026-11-15": {
-  "datum": "2026-11-15",
-  "soort": "partner",
-  "betaald": true,
-  "sleutels": [
-   "bedrijf:de-opstap-het-cursuscentrum-in-nijmegen"
-  ],
-  "titel": "De Opstap - Het cursuscentrum in Nijmegen",
-  "link": "https://www.nijmegenonline.nl/bedrijvengids/de-opstap-het-cursuscentrum-in-nijmegen/",
-  "beelden": [
-   "assets/social/2026-11-15-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Advertentie\n\nZin om dit jaar eindelijk Japans, Spaans of Grieks te leren? Bij De Opstap kun je terecht voor cursussen in 15 verschillende talen, op verschillende niveaus. Ook voor onderwerpen als kunst, yoga en technologie zijn er cursussen, op locaties in Nijmegen, Lent en Berg en Dal. Dit is een advertentie van De Opstap.\n\n📍 Cipresstraat 154, Nijmegen\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/de-opstap-het-cursuscentrum-in-nijmegen/",
-  "instagram": "Advertentie\n\nZin om dit jaar eindelijk Japans, Spaans of Grieks te leren? Bij De Opstap kun je terecht voor cursussen in 15 verschillende talen, op verschillende niveaus. Ook voor onderwerpen als kunst, yoga en technologie zijn er cursussen, op locaties in Nijmegen, Lent en Berg en Dal. Dit is een advertentie van De Opstap.\n\n📍 Cipresstraat 154, Nijmegen\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #cursus #talenleren #opstap",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-15T02:47+01:00",
-  "issue": 142,
-  "facebook_id": "101515831757744_1794214842713584",
-  "instagram_id": "17884003533630681",
-  "instagram_link": "https://www.instagram.com/p/DfxRBQWDSOF/",
-  "fouten": []
- },
  "2026-11-16": {
   "datum": "2026-11-16",
   "soort": "week",
@@ -382,5 +358,33 @@
   "instagram_link": "https://www.instagram.com/p/DgVZEYijaGU/",
   "story_id": "18093218930252266",
   "fouten": []
+ },
+ "2026-11-30": {
+  "datum": "2026-11-30",
+  "soort": "week",
+  "betaald": false,
+  "sleutels": [
+   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+   "evenement:sinterklaas-komt-over-het-water",
+   "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+   "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht",
+   "evenement:swinging-christmas-kerstconcert-met-twee-jeugdkoren"
+  ],
+  "titel": "Deze week in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "beelden": [
+   "assets/social/2026-11-30-0.jpg",
+   "assets/social/2026-11-30-1.jpg",
+   "assets/social/2026-11-30-2.jpg",
+   "assets/social/2026-11-30-3.jpg",
+   "assets/social/2026-11-30-4.jpg",
+   "assets/social/2026-11-30-5.jpg"
+  ],
+  "story": null,
+  "facebook": "Sinterklaas, kerst en kunst: deze week zit er van alles in de regio! 🎅 Denk aan een kerstmarkt in een historisch klooster, Sinterklaas die in Kleve over het water komt en de opening van een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er allemaal te doen is.\n\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n• Swinging Christmas - Kerstconcert met twee jeugdkoren (za 5 dec, 20.00 uur, Kleve)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "instagram": "Sinterklaas, kerst en kunst: deze week zit er van alles in de regio! 🎅 Denk aan een kerstmarkt in een historisch klooster, Sinterklaas die in Kleve over het water komt en de opening van een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er allemaal te doen is.\n\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n• Swinging Christmas - Kerstconcert met twee jeugdkoren (za 5 dec, 20.00 uur, Kleve)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weekagenda #sinterklaas #kerstmarkt",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-11-30T00:59+01:00"
  }
 }
