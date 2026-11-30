@@ -1,7 +1,9 @@
 {
  "5x-een-bijzonder-uitje-in-nijmegen": {
+  "Beeldhouwen Nijmegen": "beeldhouwen-nijmegen",
   "Danscentrum Vermeulen": "danscentrum-vermeulen",
-  "Fietsen op het Spoor": "fietsen-op-het-spoor"
+  "Cultuurhuis De Lindenberg": "lindenberg-cultuurhuis",
+  "Grenzland-Draisine": "fietsen-op-het-spoor"
  },
  "7x-een-zaal-huren-in-nijmegen": {
   "Café Daen": "cafe-daen",
@@ -65,7 +67,8 @@
   "Woensdag": ""
  },
  "campings-rond-nijmegen": {
-  "Vierdaagsecamping": "de-vierdaagsecamping"
+  "De Vierdaagsecamping": "de-vierdaagsecamping",
+  "Camping De Grote Altena": "camping-de-grote-altena"
  },
  "culinair-genieten-in-italiaanse-sfeer-probeer-deze-restaurants-in-nijmegen": {
   "Merano": "merano",
@@ -205,9 +208,9 @@
   "True Hair & Beauty": "true-hair-beauty"
  },
  "hapje-eten-en-drinken-in-nijmegen": {
-  "De Eetbar MikMak": "eetbar-mikmak",
-  "Café T’ Haantje": "cafe-t-haantje",
   "De Bruijn": "de-bruijn-lunchen-op-de-markt",
+  "Eetbar MikMak": "eetbar-mikmak",
+  "Café 't Haantje": "cafe-t-haantje",
   "Strandpaviljoen Dushi": "strandpaviljoen-dushi"
  },
  "happen-stappen-in-nijmegen-een-wereld-aan-mogelijkheden": {
@@ -274,8 +277,8 @@
   "IJzer": ""
  },
  "laat-de-zon-jouw-huis-verwarmen-met-zonnepanelen-in-nijmegen": {
-  "Solar2Led": "solar2led",
-  "Spara Energy": "spara-energy"
+  "Spara Energy": "spara-energy",
+  "Solar2Led": "solar2led"
  },
  "laat-je-bruiloft-op-de-gevoelige-plaat-vastleggen-door-een-fotograaf": {
   "Stijl": ""
@@ -465,8 +468,8 @@
   "Brainwash": ""
  },
  "waar-in-nijmegen-kunnen-mannen-terecht-voor-een-stijlvolle-look": {
-  "Mr. Beard": "mr-beard",
-  "Noviomagus": "noviomagus",
+  "Barbershop Mr. Beard": "mr-beard",
+  "Barbershop Noviomagus": "noviomagus",
   "Barber Plein": "barber-plein"
  },
  "waar-kun-je-het-best-vegan-uit-eten-in-nijmegen": {
@@ -485,7 +488,7 @@
   "Apparthotel Oranjestaete": "oranjestaete"
  },
  "water-hotspot-buiten-nijmegen-ontdek-dushi": {
-  "Dushi 2.0": "strandpaviljoen-dushi"
+  "Strandpaviljoen Dushi": "strandpaviljoen-dushi"
  },
  "weekendje-nijmegen-hier-kun-je-leuk-overnachten": {
   "Sanadome Hotel &amp; Spa": "sanadome",
@@ -525,7 +528,8 @@
  },
  "zorg-voor-je-voeten-het-belang-van-pedicure-voor-diabetici-in-nijmegen": {
   "Pedicurepraktijk Ezgi": "pedicurepraktijk-ezgi-medisch-pedicure",
-  "De Voetsalon": "de-voetsalon"
+  "De Voetsalon": "de-voetsalon",
+  "By Millycent": "by-millycent-medisch-pedicure"
  },
  "de-leukste-vakantieparken-in-nijmegen-vind-je-hier": {
   "De Oude Molen": "vakantiepark-de-oude-molen"
@@ -540,5 +544,17 @@
   "Douglas": "parfumerie-douglas",
   "ICI PARIS XL": "ici-paris-xl-broerstraat",
   "Rituals": "rituals"
+ },
+ "lekker-uitgaan-in-nijmegen-hier-doe-je-dat": {
+  "In de Blaauwe Hand": "in-de-blaauwe-hand",
+  "Roxy's Karaokebar": "roxy-s-karaokebar",
+  "Doornroosje": "doornroosje-stationsplein",
+  "Merleyn": "poppodium-merleyn",
+  "Café 't Haantje": "cafe-t-haantje"
+ },
+ "de-ins-en-outs-van-permanente-make-up-in-nijmegen": {
+  "Brows to Be": "brows-to-be-andalusiestraat-2",
+  "INKontour": "inkontour-permanente-make-up-vlietstraat",
+  "The I-Brow Factory": "the-i-brow-factory-stikke-hezelstraat"
  }
 }
