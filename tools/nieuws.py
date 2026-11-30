@@ -3,6 +3,8 @@
 - /nieuwsoverzicht/<slug>/   een pagina per bericht (zelfde URL als op WordPress)
 - /nieuwsberichten/          overzicht, nieuwste eerst (/nieuwsoverzicht/ verwijst hierheen)
 - homepage                   de drie nieuwste berichten tussen <!-- nieuws --> en <!-- /nieuws -->
+- oud nieuws (vóór 2025)  noindex, follow en dus niet in sitemap.xml, behalve de berichten in
+                             data/nieuws-archief-indexeren.json (die trekken nog bezoekers uit Google of staan in de top 10)
 - verwijderde berichten      (data/nieuws-verwijderd.json) een doorverwijzing naar het bedrijf in de gids of naar het
                              overzicht, ook als 301 in _redirects (blok "# nieuws")
 
@@ -32,6 +34,11 @@ OVERZICHT = "nieuwsberichten"
 DATA = ROOT / "data" / "nieuws.json"
 ARCHIEF = ROOT / "data" / "nieuws-archief.json"  # nieuwsnijmegen.nl, 2006-2024 (tools/import_nieuwsnijmegen.py)
 VERWIJDERD = ROOT / "data" / "nieuws-verwijderd.json"
+# Het oude nieuwsarchief (2006-2024, vooral nieuwsnijmegen.nl) blijft online maar gaat uit Google (akkoord Frans 30-11-2026):
+# duizenden korte, verouderde berichten trekken bijna geen bezoekers en drukken de beoordeling van de hele site.
+ARCHIEF_TOT = "2025"
+INDEXEREN = ROOT / "data" / "nieuws-archief-indexeren.json"  # uitzonderingen: blijven in Google
+NOINDEX = '\n  <meta name="robots" content="noindex, follow">'
 
 VERMELDINGEN = ROOT / "data" / "bedrijvengids-vermeldingen.json"
 RECENT = 365  # dagen; ouder nieuws staat in het overzicht onder "Archief"
@@ -48,6 +55,15 @@ def laad():
 def laad_archief():
     """De berichten van nieuwsnijmegen.nl. Alleen voor de pagina's: aanmeldingen en nieuwsbrief gebruiken laad()."""
     return json.load(open(ARCHIEF, encoding="utf-8")) if ARCHIEF.exists() else []
+
+
+def laad_indexeren():
+    return json.load(open(INDEXEREN, encoding="utf-8")) if INDEXEREN.exists() else {}
+
+
+def in_google(b, indexeren):
+    """Recent nieuws en de uitzonderingen uit data/nieuws-archief-indexeren.json; de rest van het archief krijgt noindex."""
+    return b["datum"][:4] >= ARCHIEF_TOT or b["slug"] in indexeren
 
 
 def bewaar(berichten):
@@ -175,7 +191,7 @@ def beschrijvingen(berichten):
     return uit
 
 
-def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijving=None):
+def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijving=None, indexeren=True):
     """bedrijven: (sleutel, naam) uit de gids waar het bericht over gaat; die krijgen een kaartje "Over <bedrijf>"."""
     root = "../../"
     canonical = "%s/nieuwsoverzicht/%s/" % (SITE, b["slug"])
@@ -193,7 +209,8 @@ def bericht_pagina(b, nieuwer, ouder, bedrijven=(), vermeldingen=None, beschrijv
     over = [(s, vermeldingen[s]) for s, _ in bedrijven if vermeldingen and s in vermeldingen]
     if over:
         ld[0]["about"] = [koppeling.organisatie_ld(s, v) for s, v in over]
-    extra = "".join('\n  <script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
+    extra = ("" if indexeren else NOINDEX) + "".join(
+        '\n  <script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
     standaard = None if b["foto"] else standaardfoto(b["slug"])
     out = [kop(b["seo_titel"], beschrijving, canonical, root, b["foto"] or (SITE + "/" + standaard if standaard else None), extra)]
     out.append('  <main class="artikel-wrap">\n    <div class="container">\n      <div class="artikel-layout">\n      <article class="artikel nieuwsbericht">')
@@ -270,7 +287,8 @@ def jaarpagina(jaar, berichten, jaren):
     root = "../../"
     canonical = "%s/%s/%s/" % (SITE, OVERZICHT, jaar)
     out = [kop("Nieuws uit Nijmegen in %s" % jaar, "Alle %d nieuwsberichten uit Nijmegen en omgeving uit %s, van nieuw naar oud."
-               % (len(berichten), jaar), canonical, root, next((b["foto"] for b in berichten if b["foto"]), None))]
+               % (len(berichten), jaar), canonical, root, next((b["foto"] for b in berichten if b["foto"]), None),
+               NOINDEX if jaar < ARCHIEF_TOT else "")]
     out.append('  <main class="artikel-wrap">\n    <div class="container">')
     out.append('      <div class="kruimelpad"><a href="%s">Home</a> › <a href="../">Nieuws</a> › %s</div>' % (root, jaar))
     out.append('      <header class="rubriek-kop">\n        <h1>Nieuws uit Nijmegen in %s</h1>\n'
@@ -318,6 +336,7 @@ def main():
     berichten = sorted((b for b in laad() + laad_archief() if b["slug"] not in verwijderd),
                        key=lambda b: (b["datum"], b["slug"]), reverse=True)
     meta = beschrijvingen(berichten)
+    indexeren = laad_indexeren()
     vermeldingen = json.load(open(VERMELDINGEN, encoding="utf-8")) if VERMELDINGEN.exists() else {}
     per_bedrijf = koppelingen(berichten, [(s, v.get("site")) for s, v in vermeldingen.items()])
     bij = {}
@@ -335,7 +354,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         nieuwer = berichten[n - 1] if n > 0 else None
         ouder = berichten[n + 1] if n + 1 < len(berichten) else None
-        (d / "index.html").write_text(bericht_pagina(b, nieuwer, ouder, bij.get(b["slug"], ()), vermeldingen, meta[b["slug"]]),
+        (d / "index.html").write_text(bericht_pagina(b, nieuwer, ouder, bij.get(b["slug"], ()), vermeldingen, meta[b["slug"]],
+                                                     in_google(b, indexeren)),
                                       encoding="utf-8")
     doorverwijzingen(verwijderd, vermeldingen)
     (ROOT / OVERZICHT).mkdir(exist_ok=True)
@@ -358,8 +378,11 @@ def main():
     if not n:
         raise SystemExit("Markering <!-- nieuws --> ontbreekt in index.html")
     home.write_text(t, encoding="utf-8")
-    print("%d nieuwsberichten (%d uit het archief van nieuwsnijmegen.nl), %s t/m %s, %d doorverwijzingen, %d bij een bedrijf"
-          % (len(berichten), sum(1 for b in berichten if b.get("bron")), berichten[-1]["datum"][:10], berichten[0]["datum"][:10], len(verwijderd), len(bij)))
+    print("%d nieuwsberichten (%d uit het archief van nieuwsnijmegen.nl), %s t/m %s, %d doorverwijzingen, %d bij een bedrijf, "
+          "%d in Google (%d oude als uitzondering)"
+          % (len(berichten), sum(1 for b in berichten if b.get("bron")), berichten[-1]["datum"][:10], berichten[0]["datum"][:10],
+             len(verwijderd), len(bij), sum(1 for b in berichten if in_google(b, indexeren)),
+             sum(1 for b in berichten if b["datum"][:4] < ARCHIEF_TOT and b["slug"] in indexeren)))
 
 
 if __name__ == "__main__":

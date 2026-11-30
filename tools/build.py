@@ -55,7 +55,7 @@ SITE = "https://www.nijmegenonline.nl"
 UPLOAD = re.compile(r'(src="|srcset=")?https?://(?:www\.)?nijmegenonline\.nl/wp-content/uploads/([^"\'\s)]+?)\.(?:png|jpe?g|gif|webp)', re.I)
 # Versie van site.css: verhoog dit getal na een wijziging in de opmaak. build.py zet het in elke pagina en in sw.js,
 # zodat telefoons de nieuwe opmaak meteen ophalen (en de service worker zijn cache vernieuwt).
-CSS_VERSIE = "site.css?v=39"
+CSS_VERSIE = "site.css?v=41"
 CSS = re.compile(r"site\.css\?v=\d+")
 MAIN = re.compile(r"<main\b(?![^>]*data-pagefind-body)([^>]*)>")
 # soort per eerste deel van het pad, voor het filter op de zoekpagina; de rest is "Artikelen"
@@ -303,11 +303,15 @@ def zoekbaar(page, html):
     return MAIN.sub(r'<main\1 data-pagefind-body data-pagefind-filter="soort:%s">' % soort, html, count=1)
 
 
+# "noindex, nofollow" is de testomgeving (verdwijnt met --live); de rest blijft ook live buiten Google
+NIET_IN_GOOGLE = re.compile(r'<meta name="robots" content="noindex(, follow)?">')
+
+
 def sitemap(live):
     regels = []
     for page in pages():
         html = page.read_text(encoding="utf-8")
-        if '<meta name="robots" content="noindex">' in html:  # doorverwijzing
+        if NIET_IN_GOOGLE.search(html):  # doorverwijzing, bedrijf zonder eigen tekst, oud nieuws
             continue
         if page.parent.name == "zoeken":
             continue

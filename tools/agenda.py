@@ -166,12 +166,20 @@ def uitgelichtkaart(e, vandaag, root):
                                                   filterdata(e), img, esc(kort_wanneer(e, vandaag)), esc(e["titel"]), plaats))
 
 
-def uitgelicht_blok(komend, vandaag, root, aantal, kop_="h2"):
+# Vierde tegel in het uitgelicht-blok op de homepage: daar is plek voor vier, en klanten zijn er maximaal drie
+OPROEP = ('<div class="uitgelicht uitgelicht--oproep"><span class="uitgelicht__tekst"><strong>Jouw evenement hier?</strong>'
+          '<span>Zet je evenement gratis in de agenda, of laat het uitlichten zodat het hier bovenaan staat.</span>'
+          '<a class="knop" href="{root}evenement-aanmelden/">Evenement aanmelden</a>'
+          '<a href="{root}adverteren-bij-nijmegenonline/">Uitgelicht staan</a></span></div>')
+
+
+def uitgelicht_blok(komend, vandaag, root, aantal, kop_="h2", oproep=False):
     keuze = [e for e in komend if e["uitgelicht"]][:aantal]
     if not keuze:
         return []
+    extra = ["    " + OPROEP.format(root=root)] if oproep and len(keuze) < 4 else []
     return (['<section class="agenda-uitgelicht">', '  <%s>Uitgelicht</%s>' % (kop_, kop_), '  <div class="uitgelicht-raster">'] +
-            ["    " + uitgelichtkaart(e, vandaag, root) for e in keuze] + ["  </div>", "</section>"])
+            ["    " + uitgelichtkaart(e, vandaag, root) for e in keuze] + extra + ["  </div>", "</section>"])
 
 
 def ld_datum(waarde):
@@ -669,7 +677,7 @@ def main(vandaag):
     eerst = [e for e in komend if dag(e, "start") >= vandaag] + [e for e in komend if dag(e, "start") < vandaag]
     # Homepage: eerst drie uitgelichte evenementen van klanten, daarna de eerstvolgende andere
     boven = [e for e in eerst if e["uitgelicht"]][:3]
-    home = ["        " + r for r in uitgelicht_blok(eerst, vandaag, "./", 3, "h3")]
+    home = ["        " + r for r in uitgelicht_blok(eerst, vandaag, "./", 3, "h3", oproep=True)]
     home += ['        <div class="eventlijst">'] + ["          " + eventkaart(e, vandaag, "./") for e in [x for x in eerst if x not in boven][:6]]
     home += ["        </div>", '        <p class="gids-verder"><a href="%s">Bekijk de hele agenda</a> · <a href="%s/dit-weekend/">Wat te doen dit weekend</a></p>'
              % (agenda_url, SITE)]

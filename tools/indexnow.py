@@ -3,6 +3,7 @@
 Bing Webmaster Tools gaf de fout "Some important pages weren't submitted via IndexNow". Dit script:
 - vergelijkt de huidige commit met de tag `indexnow-gemeld` (de laatst gemelde stand);
 - meldt elke pagina uit sitemap.xml waarvan de index.html sindsdien is toegevoegd of gewijzigd, plus verwijderde pagina's;
+  pagina's die uit sitemap.xml zijn gehaald (noindex) worden ook gemeld, zodat Bing de noindex snel ziet;
 - zonder tag (eerste keer) meldt het alle pagina's uit sitemap.xml;
 - verplaatst daarna de tag naar de gemelde commit (dat doet de workflow, zie .github/workflows/indexnow.yml).
 
@@ -60,12 +61,14 @@ def te_melden(commit):
         print("Commit %s is al gemeld." % commit[:10])
         return []
     gemeld = set()
+    # uit de sitemap gehaald (bijv. noindex gekregen): ook melden, dan ziet Bing de noindex sneller
+    weg = sitemap_urls(vorige) - urls
     for regel in git("diff", "--name-status", "--no-renames", vorige, commit, "--", "*index.html").splitlines():
         status, pad = regel.split("\t", 1)
         if not pad.endswith("index.html") or pad.startswith(("pagefind/", "statistiek/", "partials/", ".")):
             continue
         url = url_van(pad)
-        if status == "D" or url in urls:
+        if status == "D" or url in urls or url in weg:
             gemeld.add(url)
     print("Sinds %s: %d gewijzigde pagina's." % (vorige[:10], len(gemeld)))
     return sorted(gemeld)
