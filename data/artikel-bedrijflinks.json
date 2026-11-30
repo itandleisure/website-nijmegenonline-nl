@@ -35,7 +35,7 @@
   "Harmonie": ""
  },
  "barista-training-in-nijmegen-word-koffie-expert-2": {
-  "Blommers Coffee": "blommers-coffee-het-loog"
+  "Blommers": "blommers-coffee-het-loog"
  },
  "betaalbaar-uit-eten-in-nijmegen-zo-doe-je-dat": {
   "Bregje": "bregje",
@@ -447,7 +447,7 @@
  "vind-de-juiste-aannemer-voor-het-verduurzamen-van-jouw-woning-in-nijmegen": {
   "Aannemingsbedrijf Fokker": "aannemingsbedrijf-fokker",
   "Gommers": "gommers",
-  "Jansen en van Ralen": "jansen-en-van-ralen-bv"
+  "Jansen en Van Ralen": "jansen-en-van-ralen-bv"
  },
  "vind-uw-cursus-engels-in-nijmegen-taal-succes": {
   "De Opstap": "de-opstap-het-cursuscentrum-in-nijmegen",
@@ -500,8 +500,8 @@
   "Jungiaans Instituut": "jungiaans-instituut"
  },
  "welke-soorten-rijbewijzen-kun-je-allemaal-halen-in-nijmegen": {
-  "Smits Opleidingen Nijmegen": "smits-opleidingen-nijmegen",
-  "Drive Nijmegen": ""
+  "Paul Lam": "verkeersschool-paul-lam",
+  "Smits Opleidingen": "smits-opleidingen-nijmegen"
  },
  "welke-trouwlocatie-kies-je-voor-jouw-droombruiloft": {
   "De Waagh": "de-waagh",
@@ -521,7 +521,8 @@
   "Adam’s Eethuis Mix": "adam-s-eethuis-mix"
  },
  "zin-om-te-werken-ga-dan-naar-een-uitzendbureau-in-nijmegen": {
-  "Adecco": "adecco-uitzendbureau-nijmegen-en-omgeving"
+  "Adecco": "adecco-uitzendbureau-nijmegen-en-omgeving",
+  "Randstad": "randstad-nijmegen"
  },
  "zoek-je-een-hypotheek-lees-deze-essentiele-info": {
   "De Hypotheker": ""
@@ -556,5 +557,12 @@
   "Brows to Be": "brows-to-be-andalusiestraat-2",
   "INKontour": "inkontour-permanente-make-up-vlietstraat",
   "The I-Brow Factory": "the-i-brow-factory-stikke-hezelstraat"
+ },
+ "7-populaire-hobbys-voor-senioren-in-nijmegen": {
+  "Bibliotheek De Mariënburg": "bibliotheek-marienburg"
+ },
+ "de-leukste-bbs-in-nijmegen-oost": {
+  "Let it B&B": "let-it-b-b",
+  "Hunnerzijds": "bed-breakfast-hunnerzijds-een-oase-van-rust-in-nijmegen-oost"
  }
 }
