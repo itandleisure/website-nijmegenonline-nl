@@ -165,7 +165,12 @@ def live_controleren(locs, steekproef):
     urls = [SITE + p for p in VAST] + random.sample(locs, min(steekproef, len(locs)))
     with concurrent.futures.ThreadPoolExecutor(12) as pool:
         uitkomst = dict(zip(urls, pool.map(ophalen, urls)))
-    return {u: s for u, (s, _) in uitkomst.items() if s != 200}, len(urls)
+    fout = {u: s for u, (s, _) in uitkomst.items() if s != 200}
+    for u in list(fout):  # GitHub Pages geeft af en toe een losse 503: nog één keer proberen
+        time.sleep(3)
+        if ophalen(u)[0] == 200:
+            del fout[u]
+    return fout, len(urls)
 
 
 def extern_controleren(extern):
