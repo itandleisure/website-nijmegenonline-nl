@@ -69,10 +69,16 @@
   "Romagna": "romagna"
  },
  "de-10-beste-restaurants-in-nijmegen-centrum": {
-  "Restaurant Flores": "bistro-flores",
-  "Restaurant Vesters": "vesters",
+  "Flores": "bistro-flores",
+  "restaurant De Portier": "de-portier",
+  "Restaurant Witlof": "witlof",
   "De Nieuwe Winkel": "de-nieuwe-winkel",
-  "Wally": "wally"
+  "Arsenaal 1824": "arsenaal-1824",
+  "Brasserie 't Zotte Lemke": "het-lemke",
+  "Don Pablo": "don-pablo",
+  "Restaurant Wally": "wally",
+  "De Bruijn Lunchen op de Markt": "de-bruijn-lunchen-op-de-markt",
+  "Mira": "mira"
  },
  "de-5-beste-airbnbs-in-nijmegen": {
   "Opoe Sientje": "opoe-sientje"
@@ -160,7 +166,11 @@
   "Lory Pedicure": "lory-pedicure"
  },
  "exclusief-dineren-in-nijmegen-wat-kan-je-verwachten": {
-  "De Nieuwe Winkel": "de-nieuwe-winkel"
+  "De Nieuwe Winkel": "de-nieuwe-winkel",
+  "Flores": "bistro-flores",
+  "Restaurant Witlof": "witlof",
+  "Restaurant De Portier": "de-portier",
+  "Restaurant Vesters": "vesters"
  },
  "fotografie-workshops-nijmegen": {
   "PHOC": "phoc",
