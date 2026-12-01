@@ -499,5 +499,25 @@
   "story_sleutel": "story:stadfeest-koopzondag-klever-winterzauber",
   "story_id": "18093218930252266",
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-01",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:terug-alles-gratis"
+  ],
+  "titel": "We zijn terug! Zet jouw nieuws gratis op NijmegenOnline",
+  "link": "https://www.nijmegenonline.nl/aanmelden/",
+  "beelden": [
+   "assets/social/2026-12-01-1.jpg"
+  ],
+  "tekst_door": "vast",
+  "facebook_id": "101515831757744_1814320484036353",
+  "instagram_id": "17917825719286526",
+  "instagram_link": "https://www.instagram.com/p/DgZzPSDHRN8/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
