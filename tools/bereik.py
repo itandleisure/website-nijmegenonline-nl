@@ -133,7 +133,7 @@ def blok(root="../", data=None):
     li = "\n".join('          <li><strong>%s</strong><span>%s</span></li>' % t for t in tegels)
     return ('        <h2 id="bereik">Ons bereik</h2>\n        <ul class="bereik">\n%s\n        </ul>\n'
             '        <p class="bron">Gemeten met Google Analytics%s, bijgewerkt in %s %d. Afgerond naar beneden. '
-            'Dit zijn cijfers van de hele site, geen belofte voor jouw pagina.</p>\n'
+            'Dit zijn cijfers van de hele website.</p>\n'
             % (li, " en Google Search Console" if data.get("vertoningen_google_maand") else "", MAANDEN[d.month - 1], d.year))
 
 
