@@ -596,6 +596,13 @@ def adverteren(meta, root="../"):
           <p>Elk bedrijf in Nijmegen en omgeving staat gratis in onze bedrijvengids. Wil je meer opvallen? Dat kan al vanaf &euro; 25 per maand, of &euro; 249 per jaar en dan krijg je 2 maanden gratis.</p>
           <p><a class="knop" href="#partner-worden">Meld je aan</a></p>
         </header>
+        <h2>Wat levert het je op?</h2>
+        <ul>
+          <li><strong>Gevonden worden door mensen die nu zoeken.</strong> Wie bij ons een restaurant, kapper of uitje zoekt, heeft een concrete vraag. Met Uitgelicht sta je bovenaan je categorie, waar ze als eerste kijken. Lees <a href="{site}/lokaal-gevonden-worden-in-nijmegen/">waarom lokaal gevonden worden nu lastiger is</a>.</li>
+          <li><strong>Opvallen tussen honderden anderen.</strong> In de bedrijvengids staan bijna 3.000 bedrijven. Met foto's, je logo en een eigen knop (reserveren, afspraak maken) val je op. Per categorie zijn er maar drie plekken.</li>
+          <li><strong>Zelf zien wat het doet.</strong> Je krijgt een overzicht van hoe vaak je bekeken bent en hoe vaak mensen doorklikten naar je website, telefoon of route. Lees <a href="{site}/uitgelicht-of-partner-op-nijmegenonline-wat-levert-het-op/">wat Uitgelicht en Partner je opleveren</a>.</li>
+        </ul>
+        <p>Liever eerst gratis beginnen? <a href="{site}/gratis-meer-uit-je-vermelding-op-nijmegenonline/">Zo haal je gratis meer uit je vermelding</a>.</p>
         <!-- bereik -->
 {bereik}        <!-- /bereik -->
         <h2>Zo werkt het</h2>
