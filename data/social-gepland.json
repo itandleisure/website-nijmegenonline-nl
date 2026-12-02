@@ -1,28 +1,4 @@
 {
- "2026-11-17": {
-  "datum": "2026-11-17",
-  "soort": "nieuws",
-  "betaald": false,
-  "sleutels": [
-   "nieuws:nijmegen-krijgt-openluchtmuseum-rond-romeinse-godin-van-de-levende-flora"
-  ],
-  "titel": "Nijmegen krijgt openluchtmuseum rond Romeinse 'Godin van de levende Flora'",
-  "link": "https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegen-krijgt-openluchtmuseum-rond-romeinse-godin-van-de-levende-flora/",
-  "beelden": [
-   "assets/social/2026-11-17-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Stel je voor: een museum zonder muren, waar je de Romeinen kunt ruiken en proeven. 🌿 In Nijmeegse parken en groenstroken keren via de Romeinse Bloemenspiegelroute planten terug op plekken waar de Romeinen ongeveer tweeduizend jaar geleden leefden. Het project 'Godin van de levende Flora' is een gratis openluchtmuseum, met zelfs een eigen parfum: Flora Romana.\n\n👉 https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegen-krijgt-openluchtmuseum-rond-romeinse-godin-van-de-levende-flora/",
-  "instagram": "Stel je voor: een museum zonder muren, waar je de Romeinen kunt ruiken en proeven. 🌿 In Nijmeegse parken en groenstroken keren via de Romeinse Bloemenspiegelroute planten terug op plekken waar de Romeinen ongeveer tweeduizend jaar geleden leefden. Het project 'Godin van de levende Flora' is een gratis openluchtmuseum, met zelfs een eigen parfum: Flora Romana.\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #romeinen #openluchtmuseum #kunstinhetgroen",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-17T04:42+01:00",
-  "issue": 145,
-  "facebook_id": "101515831757744_1796887892446279",
-  "instagram_id": "18037920056665024",
-  "instagram_link": "https://www.instagram.com/p/Df2AQBNjazA/",
-  "fouten": []
- },
  "2026-11-18": {
   "datum": "2026-11-18",
   "soort": "gids",
@@ -380,5 +356,24 @@
   "instagram_id": "17917825719286526",
   "instagram_link": "https://www.instagram.com/p/DgZzPSDHRN8/",
   "fouten": []
+ },
+ "2026-12-02": {
+  "datum": "2026-12-02",
+  "soort": "gids",
+  "betaald": false,
+  "sleutels": [
+   "pagina:/kerstmarkten-in-nijmegen/"
+  ],
+  "titel": "Kerstmarkten in Nijmegen 2026: data, locaties en tips",
+  "link": "https://www.nijmegenonline.nl/kerstmarkten-in-nijmegen/",
+  "beelden": [
+   "assets/social/2026-12-02-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Zin in glühwein, lichtjes en dat ene cadeautje dat je nergens anders vindt? 🎄 In ons overzicht zie je alle kerstmarkten in en rond Nijmegen: van Winterburg in het Kronenburgerpark tot gezellige wijkmarkten en Kleef en Goch over de grens. Ook de schaatsbaan staat erin. Een paar wijkmarkten moeten hun datum nog bekendmaken, die vullen we aan.\n\n👉 https://www.nijmegenonline.nl/kerstmarkten-in-nijmegen/",
+  "instagram": "Zin in glühwein, lichtjes en dat ene cadeautje dat je nergens anders vindt? 🎄 In ons overzicht zie je alle kerstmarkten in en rond Nijmegen: van Winterburg in het Kronenburgerpark tot gezellige wijkmarkten en Kleef en Goch over de grens. Ook de schaatsbaan staat erin. Een paar wijkmarkten moeten hun datum nog bekendmaken, die vullen we aan.\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #kerstmarkt #winterburg #kerst",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-02T09:50+01:00"
  }
 }
