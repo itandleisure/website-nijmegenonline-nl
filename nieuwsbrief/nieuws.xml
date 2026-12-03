@@ -8,6 +8,15 @@
     <lastBuildDate>Thu, 03 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Maarts viooltje eerste ambassadeur van Romeinse flora in Nijmegen</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/maarts-viooltje-eerste-ambassadeur-van-romeinse-flora-in-nijmegen/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/maarts-viooltje-eerste-ambassadeur-van-romeinse-flora-in-nijmegen/</guid>
+      <pubDate>Thu, 03 Dec 2026 12:28:13 +0100</pubDate>
+      <description>Werkgroep Hortus Civitatis benoemt het maarts viooltje tot eerste ambassadeur van de Groene levenslijnen in het Nationaal Romeins Wandelpark in Nijmegen.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-maarts-viooltje-eerste-ambassadeur-van-romeinse-flora-in-nijmegen.jpg" length="84472" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-maarts-viooltje-eerste-ambassadeur-van-romeinse-flora-in-nijmegen.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Stevenstent op Grote Markt wordt centrale plek voor carnaval</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/stevenstent-op-grote-markt-wordt-centrale-plek-voor-carnaval/</link>
       <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/stevenstent-op-grote-markt-wordt-centrale-plek-voor-carnaval/</guid>
@@ -177,15 +186,6 @@
       <description>De glazen Arkel-erker van Museum De Bastei in Nijmegen is na herstel weer open. Bezoekers hebben weer uitzicht over de Waal en de bruggen.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-glazen-uitzichtpunt-museum-de-bastei-weer-open-voor-publiek.jpg" length="40082" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-glazen-uitzichtpunt-museum-de-bastei-weer-open-voor-publiek.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Magda Novels speelt indiefolk bij De Brauerij in Niel</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/magda-novels-speelt-indiefolk-bij-de-brauerij-in-niel/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/magda-novels-speelt-indiefolk-bij-de-brauerij-in-niel/</guid>
-      <pubDate>Mon, 02 Nov 2026 21:44:00 +0100</pubDate>
-      <description>De Zweedse zangeres Magda Novels geeft op 8 november een concert bij De Brauerij in Niel, vlak over de grens bij Leuth. Entree is 15 euro.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-magda-novels-speelt-indiefolk-bij-de-brauerij-in-niel.jpg" length="15696" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-magda-novels-speelt-indiefolk-bij-de-brauerij-in-niel.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
