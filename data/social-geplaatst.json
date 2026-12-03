@@ -519,5 +519,34 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-03",
+  "soort": "weekend",
+  "betaald": false,
+  "sleutels": [
+   "evenement:lotte-walda",
+   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+   "evenement:sinterklaas-komt-over-het-water",
+   "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+   "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht"
+  ],
+  "titel": "Dit weekend in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/dit-weekend/",
+  "beelden": [
+   "assets/social/2026-12-03-0.jpg",
+   "assets/social/2026-12-03-1.jpg",
+   "assets/social/2026-12-03-2.jpg",
+   "assets/social/2026-12-03-3.jpg",
+   "assets/social/2026-12-03-4.jpg",
+   "assets/social/2026-12-03-5.jpg"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "101515831757744_1816893860445682",
+  "instagram_id": "18138867094785046",
+  "instagram_link": "https://www.instagram.com/p/DgfBWYZD49q/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
