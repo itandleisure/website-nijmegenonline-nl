@@ -2,7 +2,7 @@
  "week": "2026-49",
  "weeknummer": 49,
  "verzenddag": "2026-12-03",
- "gemaakt": "2026-11-29T11:58+01:00",
+ "gemaakt": "2026-12-03T06:33+01:00",
  "weekend": [
   "2026-12-04",
   "2026-12-06"
@@ -183,6 +183,21 @@
    "foto": "assets/nieuwsbrief/2026-49/v3.jpg"
   },
   {
+   "titel": "Dansavond met Jan Kersten",
+   "url": "https://www.nijmegenonline.nl/events/dansavond-met-jan-kersten-4/",
+   "datumregel": "Di 8 dec · 19.30 uur · OBG Nijmegen",
+   "start": "2026-12-08T19:30",
+   "eind": "2026-12-08T22:00",
+   "locatie": "OBG Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Muziek",
+   "aanbieder": "obg-nijmegen",
+   "tekst": "Dinsdag 8 december is Seniorencafé Burgerlust in OBG Nijmegen weer de ontmoetingsplek voor liefhebbers van dansen en muziek. De avond wordt verzorgd door Jan Kersten. Met zijn brede repertoire variërend van muziek uit de jaren ’60 tot hedendaagse hits, maakt Jan van elke avond een feestje. Dat wil je niet missen! De toegang is gratis, maar vergeet niet om contant geld mee te nemen voor de…",
+   "foto": "assets/nieuwsbrief/2026-49/v4.jpg"
+  },
+  {
    "titel": "KerstMert!",
    "url": "https://www.nijmegenonline.nl/events/kerstmert/",
    "datumregel": "Za 12 en zo 13 dec · Plan_A Nijmegen",
@@ -195,7 +210,7 @@
    "soort": "Feest en festival",
    "aanbieder": "plan-a",
    "tekst": "Op 12 en 13 december tovert Plan_A zich weer om tot kerstdorp! ✨ Wat kun je verwachten? Een mix van handgemaakte concepten van creatieve ondernemers, tweedehands curiosa en kleding, glühwein, lekker eten, kindervertier én live muziek. Struin over de Mert met een glühwein of warme choco ☕, scoor de leukste cadeautjes voor de feestdagen of ontdek een uniek pareltje voor jezelf. En neem vooral je…",
-   "foto": "assets/nieuwsbrief/2026-49/v4.jpg"
+   "foto": "assets/nieuwsbrief/2026-49/v5.jpg"
   },
   {
    "titel": "Dromen als Messiaen, unieke audiovisuele orgelbeleving in de Eusebiuskerk",
@@ -210,25 +225,10 @@
    "soort": "Muziek",
    "aanbieder": "eusebiuskerk",
    "tekst": "zaterdag 12 december vormt de Eusebiuskerk het decor voor een bijzondere samensmelting van muziek, beeldende kunst en architectuur. Tijdens Dromen als Messiaen wordt de monumentale orgelcyclus La Nativité du Seigneur van de Franse componist Olivier Messiaen uitgevoerd door organist Johan Luijmes, terwijl audiovisueel kunstenaar Marcel Wierckx live gegenereerde kleurprojecties op het orgel en in…",
-   "foto": "assets/nieuwsbrief/2026-49/v5.jpg"
-  },
-  {
-   "titel": "Workshop Visual Thinking (zakelijk tekenen)",
-   "url": "https://www.nijmegenonline.nl/events/workshop-visual-thinking-zakelijk-tekenen/",
-   "datumregel": "Zo 13 dec · 10.00 uur · TINT Teken- en schilderschool Nijmegen",
-   "start": "2026-12-13T10:00",
-   "eind": "2026-12-13T16:00",
-   "locatie": "TINT Teken- en schilderschool Nijmegen",
-   "plaats": "Nijmegen",
-   "toegang": "betaald",
-   "prijs": "85",
-   "soort": "Workshop en cursus",
-   "aanbieder": "tint-teken-en-schilderschool-nijmegen",
-   "tekst": "Veel mensen zijn beelddenkers. Tijdens deze dagworkshop wordt tekenen ingezet als visueel communicatiemiddel. Het gaat niet om een ‘mooi’ plaatje, maar om een duidelijke boodschap. De tools die je krijgt aangereikt kun je toepassen in je werk, bij het maken van (visuele) notities en meer. Ideaal om op een creatieve manier informatie te structureren. Alle niveau's zijn welkom. Het uitgangspunt van…",
    "foto": "assets/nieuwsbrief/2026-49/v6.jpg"
   }
  ],
- "meer_in_agenda": 3,
+ "meer_in_agenda": 4,
  "nieuws": [
   {
    "titel": "Stevenstent op Grote Markt wordt centrale plek voor carnaval",
@@ -240,25 +240,25 @@
  ],
  "nieuwe_artikelen": [
   {
-   "titel": "Bloed prikken in Nijmegen: prikposten, afspraak en wat je meeneemt",
-   "url": "https://www.nijmegenonline.nl/bloed-prikken-in-nijmegen/",
-   "datum": "2026-11-29",
-   "tekst": "Moet je bloed laten prikken in Nijmegen? Dan ga je bijna altijd naar een prikpost van Dicoon. Die doet de bloedafname voor de huisartsen in de regio en voor het CWZ. Hier lees je hoe je een afspraak maakt, welke prikposten er in de stad zijn en wat je meeneemt. Je kunt in Nijmegen niet zomaar…",
-   "foto": "assets/nieuwsbrief/2026-49/a1.jpg"
+   "titel": "Zo haal je gratis meer uit je vermelding op NijmegenOnline",
+   "url": "https://www.nijmegenonline.nl/gratis-meer-uit-je-vermelding-op-nijmegenonline/",
+   "datum": "2026-11-30",
+   "tekst": "Staat je bedrijf in de bedrijvengids van NijmegenOnline? Dan kun je er gratis veel meer uit halen. Met zeven stappen maak je van je vermelding een topprofiel. Hoe meer stappen je zet, hoe hoger je in de lijst van je categorie komt. In onze bedrijvengids staan bijna 3.000 bedrijven. Bij restaurants…",
+   "foto": null
   },
   {
-   "titel": "Het bombardement op Nijmegen van 22 februari 1944",
-   "url": "https://www.nijmegenonline.nl/bombardement-nijmegen-22-februari-1944/",
-   "datum": "2026-11-29",
-   "tekst": "Op dinsdag 22 februari 1944, rond half twee 's middags, vielen Amerikaanse bommen op het centrum van Nijmegen. Officieel kwamen 773 mensen om het leven, vrijwel allemaal burgers. Het is een van de zwaarste dagen uit de geschiedenis van de stad. Lang heette het een vergissing; volgens historici was…",
-   "foto": "assets/nieuwsbrief/2026-49/a2.jpg"
+   "titel": "Lokaal gevonden worden in Nijmegen: zo pak je dat aan",
+   "url": "https://www.nijmegenonline.nl/lokaal-gevonden-worden-in-nijmegen/",
+   "datum": "2026-11-30",
+   "tekst": "Je hebt een zaak in Nijmegen, maar hoe vinden nieuwe klanten je? Google laat steeds vaker zelf het antwoord zien, en AI-assistenten zoals ChatGPT noemen maar een paar namen. Hier lees je wat er verandert en wat je er als ondernemer zelf aan doet. Wie vroeger \"restaurant Nijmegen\" googelde, kreeg…",
+   "foto": null
   },
   {
-   "titel": "Busje, auto of aanhanger huren in Nijmegen",
-   "url": "https://www.nijmegenonline.nl/busje-auto-of-aanhanger-huren-in-nijmegen/",
-   "datum": "2026-11-29",
-   "tekst": "Ga je verhuizen, een bank ophalen of een dagje weg zonder eigen auto? In Nijmegen kun je een auto of busje huren bij een verhuurbedrijf, bij een deelautoclub of bij een particulier. Hier lees je waar je terecht kunt en met welk rijbewijs je wat mag rijden. Avis heeft een vestiging aan de Energieweg…",
-   "foto": "assets/nieuwsbrief/2026-49/a3.jpg"
+   "titel": "Uitgelicht of Partner op NijmegenOnline: wat levert het je op?",
+   "url": "https://www.nijmegenonline.nl/uitgelicht-of-partner-op-nijmegenonline-wat-levert-het-op/",
+   "datum": "2026-11-30",
+   "tekst": "Elk bedrijf in Nijmegen staat gratis in onze bedrijvengids. Waarom zou je dan betalen? Hier lees je eerlijk wat Uitgelicht en Partner je opleveren, wat het kost en wat je er niet van moet verwachten. In onze bedrijvengids staan bijna 3.000 bedrijven uit Nijmegen en omgeving. Bij restaurants…",
+   "foto": null
   }
  ],
  "vacatures": [
