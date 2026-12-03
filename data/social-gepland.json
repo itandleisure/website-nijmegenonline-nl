@@ -1,28 +1,4 @@
 {
- "2026-11-18": {
-  "datum": "2026-11-18",
-  "soort": "gids",
-  "betaald": false,
-  "sleutels": [
-   "pagina:/zevenheuvelenloop/"
-  ],
-  "titel": "Zevenheuvelenloop 2026: datum, parcours, records en tips",
-  "link": "https://www.nijmegenonline.nl/zevenheuvelenloop/",
-  "beelden": [
-   "assets/social/2026-11-18-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Vijftien kilometer, een flink aantal heuvels en tienduizenden lopers: dat is de Zevenheuvelenloop. In onze gids lees je alles over het parcours van Nijmegen naar Berg en Dal, de Zevenheuvelennacht en de Mini, de records en hoe je er komt. Ook handig: de inschrijving voor 2026 is uitverkocht, maar er is een doorverkoop via Atleta. 🏃\n\n👉 https://www.nijmegenonline.nl/zevenheuvelenloop/",
-  "instagram": "Vijftien kilometer, een flink aantal heuvels en tienduizenden lopers: dat is de Zevenheuvelenloop. In onze gids lees je alles over het parcours van Nijmegen naar Berg en Dal, de Zevenheuvelennacht en de Mini, de records en hoe je er komt. Ook handig: de inschrijving voor 2026 is uitverkocht, maar er is een doorverkoop via Atleta. 🏃\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #zevenheuvelenloop #hardlopen #bergendal",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-18T05:10+01:00",
-  "issue": 146,
-  "facebook_id": "101515831757744_1798154885652913",
-  "instagram_id": "18134393716741708",
-  "instagram_link": "https://www.instagram.com/p/Df4pyqol8eS/",
-  "fouten": []
- },
  "2026-11-19": {
   "datum": "2026-11-19",
   "soort": "weekend",
@@ -375,5 +351,33 @@
   "tekst_door": "claude",
   "status": "gepland",
   "gemaakt": "2026-12-02T09:50+01:00"
+ },
+ "2026-12-03": {
+  "datum": "2026-12-03",
+  "soort": "weekend",
+  "betaald": false,
+  "sleutels": [
+   "evenement:lotte-walda",
+   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+   "evenement:sinterklaas-komt-over-het-water",
+   "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+   "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht"
+  ],
+  "titel": "Dit weekend in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/dit-weekend/",
+  "beelden": [
+   "assets/social/2026-12-03-0.jpg",
+   "assets/social/2026-12-03-1.jpg",
+   "assets/social/2026-12-03-2.jpg",
+   "assets/social/2026-12-03-3.jpg",
+   "assets/social/2026-12-03-4.jpg",
+   "assets/social/2026-12-03-5.jpg"
+  ],
+  "story": null,
+  "facebook": "Zin in een weekend met een beetje van alles? Van een kerstmarkt in een historisch klooster en Sinterklaas die over het water komt, tot een concertmiddag en een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er van 4 t/m 6 december te doen is in en rond Nijmegen. 🎄\n\n• Lotte Walda bij de Brauerij (zo 6 dec, 15.00 uur, De Brauerij Kranenburg)\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n\n👉 https://www.nijmegenonline.nl/dit-weekend/",
+  "instagram": "Zin in een weekend met een beetje van alles? Van een kerstmarkt in een historisch klooster en Sinterklaas die over het water komt, tot een concertmiddag en een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er van 4 t/m 6 december te doen is in en rond Nijmegen. 🎄\n\n• Lotte Walda bij de Brauerij (zo 6 dec, 15.00 uur, De Brauerij Kranenburg)\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weekend #uitagenda #decemberagenda",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-03T12:21+01:00"
  }
 }
