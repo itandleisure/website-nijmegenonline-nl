@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "week": "2026-W49",
+  "datum": "2026-12-04",
+  "titel": "5 dingen om te doen dit weekend",
+  "sleutels": [
+   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+   "evenement:sinterklaas-komt-over-het-water",
+   "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+   "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht",
+   "evenement:lotte-walda"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "1424754596246869",
+  "fouten": [
+   "upload https://rupload.facebook.com/ig-api-upload/v27.0/18122431580466885: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  ]
+ }
+]
