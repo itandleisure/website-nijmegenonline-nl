@@ -548,5 +548,25 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-04",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:evenement-aanmelden"
+  ],
+  "titel": "Organiseer je iets? Zet het gratis in onze agenda",
+  "link": "https://www.nijmegenonline.nl/evenement-aanmelden/",
+  "beelden": [
+   "assets/social/2026-12-04-1.jpg"
+  ],
+  "tekst_door": "vast",
+  "facebook_id": "101515831757744_1818615446940190",
+  "instagram_id": "18102460682408071",
+  "instagram_link": "https://www.instagram.com/p/DgiLhWQGpWc/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
