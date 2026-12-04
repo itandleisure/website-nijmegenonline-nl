@@ -1,27 +1,4 @@
 {
- "2026-11-20": {
-  "datum": "2026-11-20",
-  "soort": "evenement",
-  "betaald": true,
-  "sleutels": [
-   "evenement:johnny-and-the-rockets"
-  ],
-  "titel": "Johnny and the Rockets",
-  "link": "https://www.nijmegenonline.nl/events/johnny-and-the-rockets/",
-  "beelden": [
-   "assets/social/2026-11-20-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Advertentie\n\nZin om terug te gaan naar jaren waar je graag bij had willen zijn? Johnny and The Rockets speelt bewerkingen van onder meer de Stones, The Kinks en Neil Young. De bandleden spelen of speelden ook bij o.a. de Schikband, Counts en De Mods. Live in Café 't Haantje 🎸\n\n📅 Zaterdag 28 november 2026, 20.30 tot 22.30 uur\n📍 Cafe 't Haantje Nijmegen, Daalseweg 19\n\n👉 https://www.nijmegenonline.nl/events/johnny-and-the-rockets/",
-  "instagram": "Advertentie\n\nZin om terug te gaan naar jaren waar je graag bij had willen zijn? Johnny and The Rockets speelt bewerkingen van onder meer de Stones, The Kinks en Neil Young. De bandleden spelen of speelden ook bij o.a. de Schikband, Counts en De Mods. Live in Café 't Haantje 🎸\n\n📅 Zaterdag 28 november 2026, 20.30 tot 22.30 uur\n📍 Cafe 't Haantje Nijmegen, Daalseweg 19\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #livemuziek #rock #cafe",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-20T04:01+01:00",
-  "facebook_id": "101515831757744_1800421225426279",
-  "instagram_id": "17881096890562091",
-  "instagram_link": "https://www.instagram.com/p/Df9is31DUMk/",
-  "fouten": []
- },
  "2026-11-21": {
   "datum": "2026-11-21",
   "soort": "evenement",
@@ -373,5 +350,24 @@
   "instagram_id": "18102460682408071",
   "instagram_link": "https://www.instagram.com/p/DgiLhWQGpWc/",
   "fouten": []
+ },
+ "2026-12-05": {
+  "datum": "2026-12-05",
+  "soort": "evenement",
+  "betaald": true,
+  "sleutels": [
+   "evenement:guy-verlinde"
+  ],
+  "titel": "Guy Verlinde bij de Brauerij",
+  "link": "https://www.nijmegenonline.nl/events/guy-verlinde/",
+  "beelden": [
+   "assets/social/2026-12-05-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Advertentie\n\nWat als elke gitaar een eigen verhaal vertelt? In het concert Me & My Guitars neemt bluesmuzikant Guy Verlinde (BE) je mee langs de gitaren die hem al jaren vergezellen, met persoonlijke anekdotes tussen de liedjes door. Sommige gitaren worden alleen met een externe microfoon versterkt, zodat de natuurlijke klank zuiver blijft.\n\n📅 Zondag 13 december 2026, 15.00 tot 17.00 uur\n📍 De Brauerij Kranenburg, Mehrer Straße 1 Kranenburg\n\n👉 https://www.nijmegenonline.nl/events/guy-verlinde/",
+  "instagram": "Advertentie\n\nWat als elke gitaar een eigen verhaal vertelt? In het concert Me & My Guitars neemt bluesmuzikant Guy Verlinde (BE) je mee langs de gitaren die hem al jaren vergezellen, met persoonlijke anekdotes tussen de liedjes door. Sommige gitaren worden alleen met een externe microfoon versterkt, zodat de natuurlijke klank zuiver blijft.\n\n📅 Zondag 13 december 2026, 15.00 tot 17.00 uur\n📍 De Brauerij Kranenburg, Mehrer Straße 1 Kranenburg\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #blues #livemuziek #concert",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-05T00:50+01:00"
  }
 }
