@@ -1547,6 +1547,9 @@ function dagoverzicht() {
     });
   });
   if (geplaatst.length || spam.length) {
+    // De link naar de pagina op de site (verzoek Frans, 4-12-2026), gezocht op het ID van de aanmelding in de data
+    var links = siteLinks();
+    geplaatst.forEach(function (r) { r.url = links[r.type + ':' + r.g.id] || ''; });
     var stijl = 'font-family:Arial,sans-serif;font-size:14px;line-height:1.5';
     var knop = 'display:inline-block;padding:6px 12px;border-radius:5px;color:#fff;text-decoration:none;font-weight:bold;background:';
     var blok = function (r, knoptekst, actie, kleur) {
@@ -1556,6 +1559,7 @@ function dagoverzicht() {
         '<b>' + html_(g.titel || g.onderwerp || '(zonder titel)') + '</b><br>' +
         (r.type === 'evenement' ? 'Evenement' + (g.datum ? ' op ' + html_(g.datum) : '') : 'Nieuwsbericht') +
         (g.naam || g.email ? ' · van ' + html_(g.naam || g.email) : '') + ' · ' + html_(status) + '<br>' +
+        (r.url ? '<a href="' + html_(r.url) + '">' + html_(r.url) + '</a><br>' : '') +
         '<span style="color:#666">' + html_(g.controle.split('\n')[0]) + '</span><br>' +
         '<a href="' + r.basis + actie + '" style="' + knop + kleur + '">' + knoptekst + '</a></td></tr>';
     };
@@ -1573,6 +1577,23 @@ function dagoverzicht() {
       subject: 'Vandaag automatisch geplaatst: ' + geplaatst.length + (spam.length ? ', spam: ' + spam.length : '') });
   }
   props.setProperty('DAGOVERZICHT_VANAF', String(tot));
+}
+
+// { 'nieuws:<id>' of 'evenement:<id>': URL op de site } uit data/nieuws.json en data/evenementen.json op GitHub
+// (veld "aanmelding", gezet door tools/aanmeldingen.py). Lukt ophalen niet, dan zonder links.
+var SITEDATA_URL = 'https://raw.githubusercontent.com/itandleisure/website-nijmegenonline-nl/main/data/';
+function siteLinks() {
+  var uit = {};
+  [['nieuws', 'nieuws.json', '/nieuwsoverzicht/'], ['evenement', 'evenementen.json', '/events/']].forEach(function (d) {
+    try {
+      JSON.parse(UrlFetchApp.fetch(SITEDATA_URL + d[1], { muteHttpExceptions: true }).getContentText()).forEach(function (x) {
+        if (x.aanmelding && x.slug) uit[d[0] + ':' + x.aanmelding] = SITE + d[2] + x.slug + '/';
+      });
+    } catch (fout) {
+      console.error('Links ophalen mislukt (' + d[1] + '): ' + fout);
+    }
+  });
+  return uit;
 }
 
 function huidigeStatus(cfg, id) {
