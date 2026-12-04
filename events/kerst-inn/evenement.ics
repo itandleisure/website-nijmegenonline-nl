@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kerst-inn@nijmegenonline.nl
+DTSTAMP:20261204T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261219T110000
+DTEND;TZID=Europe/Amsterdam:20261220T110000
+SUMMARY:Kerst-Inn
+URL:https://www.nijmegenonline.nl/events/kerst-inn/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/kerst-inn/
+LOCATION:Antonius van Paduakerk Nijmegen\, Groesbeekseweg 94\, 6524 DJ Nijmegen
+END:VEVENT
+END:VCALENDAR
