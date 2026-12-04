@@ -431,20 +431,46 @@ def bijschrift(info, inst, platform):
 class Meta(social.Meta):
     RUPLOAD = "https://rupload.facebook.com"
 
-    def upload(self, url, video, extra=None):
+    def upload(self, url, video, token=None):
         import requests
         data = pathlib.Path(video).read_bytes()
-        kop = {"Authorization": "OAuth " + self.token, "offset": "0", "file_size": str(len(data))}
-        kop.update(extra or {})
+        kop = {"Authorization": "OAuth " + (token or self.token), "offset": "0", "file_size": str(len(data))}
         r = requests.post(url, headers=kop, data=data, timeout=600)
         if r.status_code >= 400:
             raise RuntimeError("upload %s: %s" % (url, r.text[:500]))
         return r.json()
 
-    def reel_instagram(self, video, tekst):
-        c = self.vraag("POST", "/%s/media" % self.ig, media_type="REELS", upload_type="resumable", caption=tekst,
-                       share_to_feed="true", access_token=self.token)
-        self.upload(c.get("uri") or "%s/ig-api-upload/%s/%s" % (self.RUPLOAD, social.GRAPH.rsplit("/", 1)[1], c["id"]), video)
+    def bron_facebook(self, video_id):
+        """Openbare link naar een Facebook-video (die gebruikt Instagram als de directe upload niet lukt)."""
+        for _ in range(30):
+            bron = self.vraag("GET", "/" + video_id, fields="source", access_token=self.token).get("source")
+            if bron:
+                return bron
+            time.sleep(10)
+        raise RuntimeError("Facebook gaf geen link naar de video")
+
+    def reel_instagram(self, video, tekst, facebook_id=None):
+        """Directe upload; lukt die niet (4 december: ProcessingFailedError), dan via de link van de Facebook-reel."""
+        pogingen = [("resumable", os.environ.get("META_TOKEN")), ("resumable", self.token)]
+        if facebook_id:
+            pogingen.append(("facebook", None))
+        fouten = []
+        for soort, token in pogingen:
+            try:
+                if soort == "resumable":
+                    c = self.vraag("POST", "/%s/media" % self.ig, media_type="REELS", upload_type="resumable",
+                                   caption=tekst, share_to_feed="true", access_token=self.token)
+                    self.upload(c.get("uri") or "%s/ig-api-upload/%s/%s" % (self.RUPLOAD, social.GRAPH.rsplit("/", 1)[1],
+                                                                            c["id"]), video, token)
+                else:
+                    c = self.vraag("POST", "/%s/media" % self.ig, media_type="REELS", video_url=self.bron_facebook(facebook_id),
+                                   caption=tekst, share_to_feed="true", access_token=self.token)
+                break
+            except RuntimeError as fout:
+                print("video: Instagram via %s lukt niet (%s)" % (soort, str(fout)[:200]))
+                fouten.append(str(fout))
+        else:
+            raise RuntimeError("Instagram: " + " | ".join(fouten))
         for _ in range(60):   # video's verwerken duurt langer dan foto's
             status = self.vraag("GET", "/" + c["id"], fields="status_code,status", access_token=self.token)
             if status.get("status_code") == "FINISHED":
@@ -475,7 +501,7 @@ class YouTube:
             "client_id": os.environ["YOUTUBE_CLIENT_ID"], "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
             "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=30)
         if r.status_code >= 400:
-            raise RuntimeError("YouTube-token werkt niet (%s); maak een nieuwe met tools/youtube_token.py" % r.text[:300])
+            raise RuntimeError("YouTube-token werkt niet (%s); zie stap 3 in docs/youtube-koppelen.md" % r.text[:300])
         self.s.headers["Authorization"] = "Bearer " + r.json()["access_token"]
 
     def kanaal(self):
@@ -531,14 +557,16 @@ def plaatsen(vandaag):
     fouten = []
     if ("instagram" in platforms or "facebook" in platforms) and os.environ.get("META_TOKEN"):
         meta = Meta()
-        if "instagram" in platforms and meta.ig and not regel.get("instagram_id"):
-            try:
-                regel["instagram_id"], regel["instagram_link"] = meta.reel_instagram(pad, bijschrift(info, inst, "instagram"))
-            except RuntimeError as fout:
-                fouten.append(str(fout))
+        # eerst Facebook: de link naar die video is de reserveroute voor Instagram
         if "facebook" in platforms and not regel.get("facebook_id"):
             try:
                 regel["facebook_id"] = meta.reel_facebook(pad, bijschrift(info, inst, "facebook"))
+            except RuntimeError as fout:
+                fouten.append(str(fout))
+        if "instagram" in platforms and meta.ig and not regel.get("instagram_id"):
+            try:
+                regel["instagram_id"], regel["instagram_link"] = meta.reel_instagram(
+                    pad, bijschrift(info, inst, "instagram"), regel.get("facebook_id"))
             except RuntimeError as fout:
                 fouten.append(str(fout))
     if "youtube" in platforms and not regel.get("youtube_id"):
