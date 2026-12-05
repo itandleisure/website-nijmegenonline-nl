@@ -30,3 +30,4 @@ for naam in ["v.mp4", "v48.mp4"]:
         print("TEST", naam, "video_url raw", status(c["id"]))
     except RuntimeError as f:
         print("TEST", naam, "video_url raw fout", f)
+# trigger
