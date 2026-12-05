@@ -13,7 +13,7 @@
   "tekst_door": "claude",
   "facebook_id": "1424754596246869",
   "fouten": [
-   "upload https://rupload.facebook.com/ig-api-upload/v27.0/18122431580466885: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+   "Instagram kon de video niet verwerken: Error: Media upload has failed with error code 2207076"
   ]
  }
 ]
