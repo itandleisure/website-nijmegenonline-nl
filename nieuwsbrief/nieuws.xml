@@ -8,6 +8,15 @@
     <lastBuildDate>Sat, 05 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Chiva (19) doet mee aan Miss Gelderland met initiatief 'Jij mag er zijn'</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn/</guid>
+      <pubDate>Sat, 05 Dec 2026 18:06:47 +0100</pubDate>
+      <description>Chiva (19) doet mee aan de Miss Gelderland-verkiezing. Met haar initiatief 'Jij mag er zijn' wil ze onzekerheid en zelfbeeld bespreekbaar maken.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn.jpg" length="40259" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Orkest Phion speelt Kerst met Mahler 6 en nieuwjaarsconcerten</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/orkest-phion-speelt-kerst-met-mahler-6-en-nieuwjaarsconcerten/</link>
       <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/orkest-phion-speelt-kerst-met-mahler-6-en-nieuwjaarsconcerten/</guid>
@@ -175,15 +184,6 @@
       <description>De concertreeks De Maestra's sluit dit weekend af in Arnhem en Nijmegen, met celliste Hayoung Choi en dirigent Glass Marcano.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen.jpg" length="44669" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Het Schort Kort Festival toont korte voorstellingen in de Lindenberg</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/het-schort-kort-festival-toont-korte-voorstellingen-in-de-lindenberg/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/het-schort-kort-festival-toont-korte-voorstellingen-in-de-lindenberg/</guid>
-      <pubDate>Wed, 04 Nov 2026 00:57:24 +0100</pubDate>
-      <description>Op 14 en 15 november wordt in de Lindenberg in Nijmegen de zevende editie van Het Schort Kort Festival gehouden, met korte voorstellingen van lokale makers.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-het-schort-kort-festival-toont-korte-voorstellingen-in-de-lindenberg.jpg" length="31219" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-het-schort-kort-festival-toont-korte-voorstellingen-in-de-lindenberg.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

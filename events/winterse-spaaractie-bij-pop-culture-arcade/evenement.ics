@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:winterse-spaaractie-bij-pop-culture-arcade@nijmegenonline.nl
+DTSTAMP:20261205T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261212T120000
+DTEND;TZID=Europe/Amsterdam:20270103T220000
+SUMMARY:winterse spaaractie bij Pop Culture Arcade
+URL:https://www.nijmegenonline.nl/events/winterse-spaaractie-bij-pop-culture-arcade/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/winterse-spaaractie-bij-pop-culture-arcade/
+LOCATION:Pop Culture Arcade Nijmegen\, Van Welderenstraat 80\, 6511 MR Nijmegen
+END:VEVENT
+END:VCALENDAR
