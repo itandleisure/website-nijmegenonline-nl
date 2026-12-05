@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:x-mas-dance-off-in-de-arcade@nijmegenonline.nl
+DTSTAMP:20261205T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261225T120000
+DTEND;TZID=Europe/Amsterdam:20261225T230000
+SUMMARY:X-mas dance off in de arcade
+URL:https://www.nijmegenonline.nl/events/x-mas-dance-off-in-de-arcade/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/x-mas-dance-off-in-de-arcade/
+LOCATION:Pop Culture Arcade Nijmegen\, Van Welderenstraat 80\, 6511 MR Nijmegen
+END:VEVENT
+END:VCALENDAR

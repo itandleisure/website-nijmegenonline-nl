@@ -146,5 +146,31 @@
   "foto": "assets/uploads/aangemeld/bedrijf-cafe-hop-en-heivuur.webp",
   "lat": "51.81523046",
   "lon": "5.85142921"
+ },
+ {
+  "id": "e89838e6",
+  "ontvangen": "2026-12-05T20:52:03.074Z",
+  "vermelding": "",
+  "bedrijf": "Giddy Games",
+  "categorie": "Onderwijs en Educatie",
+  "adres": "Van Oldenbarneveltstraat 63-A",
+  "postcode": "6512 AT",
+  "plaats": "Nijmegen",
+  "land": "Nederland",
+  "site": "https://giddygames.nl",
+  "telefoon": "0620981849",
+  "bedrijfsmail": "info@gideonhoogeveen.nl",
+  "openingstijden": "",
+  "omschrijving": "Bij Giddy Games maak ik spellen waar je ook nog iets van opsteekt. Vanuit de Paraplufabriek in Nijmegen ontwikkel ik mijn eigen kaartspellen, ontwerp ik spellen in opdracht en geef ik workshops. Van muzieknoten leren lezen tot het oefenen van klantgesprekken: er valt verrassend veel in een spelletje te stoppen.",
+  "fotogebruik": "Jullie mogen mijn foto's ook gebruiken in artikelen op NijmegenOnline, met mijn bedrijfsnaam als fotocredit. Ik heb de rechten op deze foto's., Jullie mogen ook foto's van mijn website of social media gebruiken, met mijn bedrijfsnaam als fotocredit.",
+  "foto": "assets/uploads/aangemeld/bedrijf-giddy-games.webp",
+  "fotos": [
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-giddy-games-2.webp",
+    "bijschrift": "Foto: Giddy Games"
+   }
+  ],
+  "lat": "51.84136925",
+  "lon": "5.85445242"
  }
 ]

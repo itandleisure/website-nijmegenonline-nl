@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:workshop-verkopen-zonder-gladde-praatjes@nijmegenonline.nl
+DTSTAMP:20261205T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270114T150000
+DTEND;TZID=Europe/Amsterdam:20270114T170000
+SUMMARY:Workshop: Verkopen zonder gladde praatjes
+URL:https://www.nijmegenonline.nl/events/workshop-verkopen-zonder-gladde-praatjes/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/workshop-verkopen-zonder-gladde-praatjes/
+LOCATION:Paraplufabrieken Nijmegen\, Van Oldenbarneveltstraat 63-A\, 6512 AT Nijmegen
+END:VEVENT
+END:VCALENDAR

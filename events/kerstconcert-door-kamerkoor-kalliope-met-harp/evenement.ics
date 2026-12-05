@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kerstconcert-door-kamerkoor-kalliope-met-harp@nijmegenonline.nl
+DTSTAMP:20261205T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261216T200000
+DTEND;TZID=Europe/Amsterdam:20261216T213000
+SUMMARY:Kerstconcert door Kamerkoor Kallíope met harp
+URL:https://www.nijmegenonline.nl/events/kerstconcert-door-kamerkoor-kalliope-met-harp/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/kerstconcert-door-kamerkoor-kalliope-met-harp/
+LOCATION:Historische kerk aan de Groesbeek\, Kerkstraat 18\, 6561 CC Groesbeek
+END:VEVENT
+END:VCALENDAR
