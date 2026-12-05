@@ -383,7 +383,7 @@ def maak(vandaag, uit):
         filters.append("[stem]anull[ruw]")
     filters.append("[ruw]loudnorm=I=-14:TP=-1.5:LRA=11[uit]")   # even hard als andere Reels en Shorts
     subprocess.run(["ffmpeg", "-y", "-v", "error", *invoer, "-filter_complex", ";".join(filters), "-map", "[uit]",
-                    "-ar", "44100", "-ac", "2", str(tmp / "geluid.wav")], check=True)
+                    "-ar", "48000", "-ac", "2", str(tmp / "geluid.wav")], check=True)
 
     uit.parent.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (B, H),
@@ -449,9 +449,10 @@ class Meta(social.Meta):
             time.sleep(10)
         raise RuntimeError("Facebook gaf geen link naar de video")
 
-    def reel_instagram(self, video, tekst, facebook_id=None):
-        """Directe upload; lukt die niet (4 december: ProcessingFailedError), dan via de link van de Facebook-reel."""
-        pogingen = [("resumable", os.environ.get("META_TOKEN")), ("resumable", self.token)]
+    def reel_instagram(self, video, tekst, facebook_id=None, link=None):
+        """Instagram haalt de video het liefst zelf op van een gewone link (test 5 december: altijd goed). De directe
+        upload gaf op 4 en 5 december meestal ProcessingFailedError; die en de Facebook-link blijven als reserve."""
+        pogingen = ([("link", None)] if link else []) + [("resumable", self.token), ("resumable", os.environ.get("META_TOKEN"))]
         if facebook_id:
             pogingen.append(("facebook", None))
         fouten = []
@@ -463,7 +464,8 @@ class Meta(social.Meta):
                     self.upload(c.get("uri") or "%s/ig-api-upload/%s/%s" % (self.RUPLOAD, social.GRAPH.rsplit("/", 1)[1],
                                                                             c["id"]), video, token)
                 else:
-                    c = self.vraag("POST", "/%s/media" % self.ig, media_type="REELS", video_url=self.bron_facebook(facebook_id),
+                    url = link if soort == "link" else self.bron_facebook(facebook_id)
+                    c = self.vraag("POST", "/%s/media" % self.ig, media_type="REELS", video_url=url,
                                    caption=tekst, share_to_feed="true", access_token=self.token)
                 break
             except RuntimeError as fout:
@@ -491,6 +493,46 @@ class Meta(social.Meta):
         self.vraag("POST", "/%s/video_reels" % self.pagina, upload_phase="finish", video_id=start["video_id"],
                    video_state="PUBLISHED", description=tekst, access_token=self.token)
         return start["video_id"]
+
+
+def openbare_link(pad):
+    """Zet de video als enige bestand op de branch video-bestanden (die wordt elke keer vervangen, zodat de
+    repository niet groeit) en geeft de raw-link. Vraagt GITHUB_TOKEN; zonder token None."""
+    import base64
+    import requests
+    if not os.environ.get("GITHUB_TOKEN") or not os.environ.get("GITHUB_REPOSITORY"):
+        return None
+    repo = os.environ["GITHUB_REPOSITORY"]
+
+    def api(methode, pad_, **data):
+        r = requests.request(methode, "https://api.github.com/repos/%s/git/%s" % (repo, pad_), json=data or None, timeout=120,
+                             headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+                                      "Accept": "application/vnd.github+json"})
+        return r
+    try:
+        blob = api("POST", "blobs", content=base64.b64encode(pathlib.Path(pad).read_bytes()).decode(), encoding="base64")
+        blob.raise_for_status()
+        boom = api("POST", "trees", tree=[{"path": "video.mp4", "mode": "100644", "type": "blob", "sha": blob.json()["sha"]}])
+        boom.raise_for_status()
+        commit = api("POST", "commits", message="Video %s" % pathlib.Path(pad).stem, tree=boom.json()["sha"], parents=[])
+        commit.raise_for_status()
+        sha = commit.json()["sha"]
+        r = api("PATCH", "refs/heads/video-bestanden", sha=sha, force=True)
+        if r.status_code == 422 or r.status_code == 404:
+            r = api("POST", "refs", ref="refs/heads/video-bestanden", sha=sha)
+        r.raise_for_status()
+    except requests.RequestException as fout:
+        print("video: geen openbare link (%s)" % fout)
+        return None
+    link = "https://raw.githubusercontent.com/%s/%s/video.mp4" % (repo, sha)
+    for _ in range(12):   # even wachten tot GitHub hem serveert
+        try:
+            if requests.head(link, timeout=20).status_code == 200:
+                break
+        except requests.RequestException:
+            pass
+        time.sleep(10)
+    return link
 
 
 class YouTube:
@@ -566,7 +608,7 @@ def plaatsen(vandaag):
         if "instagram" in platforms and meta.ig and not regel.get("instagram_id"):
             try:
                 regel["instagram_id"], regel["instagram_link"] = meta.reel_instagram(
-                    pad, bijschrift(info, inst, "instagram"), regel.get("facebook_id"))
+                    pad, bijschrift(info, inst, "instagram"), regel.get("facebook_id"), openbare_link(pad))
             except RuntimeError as fout:
                 fouten.append(str(fout))
     if "youtube" in platforms and not regel.get("youtube_id"):
