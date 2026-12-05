@@ -1,27 +1,4 @@
 {
- "2026-11-21": {
-  "datum": "2026-11-21",
-  "soort": "evenement",
-  "betaald": true,
-  "sleutels": [
-   "evenement:highlight-tours-in-het-vrijheidsmuseum-3"
-  ],
-  "titel": "Highlight Tours in het Vrijheidsmuseum",
-  "link": "https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-3/",
-  "beelden": [
-   "assets/social/2026-11-21-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Advertentie\n\nWat betekent vrijheid eigenlijk voor jou, nu, in deze tijd? Het Vrijheidsmuseum in Groesbeek organiseert Highlight Tours: een rondleiding van 1,5 uur langs de hoogtepunten van het museum, onder leiding van een deskundige gids in het Nederlands. Een rondleiding kost €5 (excl. museumentree) en reserveren kan via de website. De ruimte is beperkt.\n\n📅 Zondag 29 november 2026, 14.00 tot 15.30 uur\n📍 Vrijheidsmuseum Groesbeek, Wylerbaan 4, 6561 KR Groesbeek\n\n👉 https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-3/",
-  "instagram": "Advertentie\n\nWat betekent vrijheid eigenlijk voor jou, nu, in deze tijd? Het Vrijheidsmuseum in Groesbeek organiseert Highlight Tours: een rondleiding van 1,5 uur langs de hoogtepunten van het museum, onder leiding van een deskundige gids in het Nederlands. Een rondleiding kost €5 (excl. museumentree) en reserveren kan via de website. De ruimte is beperkt.\n\n📅 Zondag 29 november 2026, 14.00 tot 15.30 uur\n📍 Vrijheidsmuseum Groesbeek, Wylerbaan 4, 6561 KR Groesbeek\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #vrijheidsmuseum #rondleiding #groesbeek",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-21T02:24+01:00",
-  "facebook_id": "101515831757744_1802051591929909",
-  "instagram_id": "18290255371290484",
-  "instagram_link": "https://www.instagram.com/p/DgAwgiejMIB/",
-  "fouten": []
- },
  "2026-11-22": {
   "datum": "2026-11-22",
   "soort": "evenement",
@@ -373,5 +350,25 @@
   "instagram_id": "18118204109113342",
   "instagram_link": "https://www.instagram.com/p/DgkxgoXjDlN/",
   "fouten": []
+ },
+ "2026-12-06": {
+  "datum": "2026-12-06",
+  "soort": "partner",
+  "betaald": true,
+  "sleutels": [
+   "bedrijf:tcn-taxicentrale-nijmegen"
+  ],
+  "titel": "TCN Taxicentrale Nijmegen",
+  "link": "https://www.nijmegenonline.nl/bedrijvengids/tcn-taxicentrale-nijmegen/",
+  "beelden": [
+   "assets/social/2026-12-06-1.jpg"
+  ],
+  "story": "assets/social/2026-12-06-story.jpg",
+  "facebook": "Advertentie\n\nEen taxi nodig, midden in de nacht of juist overdag? TCN Taxicentrale Nijmegen zegt 24/7 beschikbaar te zijn voor vervoer in en rond de stad. Denk aan ritten naar de luchthaven, zakelijke ritten of privévervoer, met professionele chauffeurs. 🚕\n\n📍 Weurtseweg 462, Nijmegen\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/tcn-taxicentrale-nijmegen/",
+  "instagram": "Advertentie\n\nEen taxi nodig, midden in de nacht of juist overdag? TCN Taxicentrale Nijmegen zegt 24/7 beschikbaar te zijn voor vervoer in en rond de stad. Denk aan ritten naar de luchthaven, zakelijke ritten of privévervoer, met professionele chauffeurs. 🚕\n\n📍 Weurtseweg 462, Nijmegen\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #taxi #luchthavenvervoer #zakelijkvervoer",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-06T00:11+01:00",
+  "story_sleutel": "story:lotte-walda"
  }
 }
