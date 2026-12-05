@@ -1,0 +1,29 @@
+# Tijdelijk: test hoe Instagram een reel wil ontvangen (plaatst niets).
+name: Video test
+on:
+  push:
+    branches: [claude/project-thread-hodu5l]
+    paths: [tools/video_test.py]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install anthropic beautifulsoup4 pillow requests edge-tts
+      - run: |
+          python tools/video.py maken --datum 2026-12-05 --uit proef/v.mp4
+          ffmpeg -v error -i proef/v.mp4 -c:v copy -c:a aac -ar 48000 -b:a 128k -movflags +faststart proef/v48.mp4
+          ffprobe -v error -show_streams proef/v.mp4 | grep -E "codec_name|profile|level|pix_fmt|sample_rate|r_frame_rate|bit_rate"
+          git config user.name "agenda-bot"; git config user.email "agenda-bot@users.noreply.github.com"
+          git add -f proef && git commit -qm "proef" && git push -q
+          sleep 20
+      - env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+        run: python tools/video_test.py
