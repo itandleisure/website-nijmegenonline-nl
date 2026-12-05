@@ -1,0 +1,57 @@
+{
+ "week": "2026-W49",
+ "titel": "5 dingen om te doen dit weekend",
+ "periode": "5 t/m 6 december",
+ "sleutels": [
+  "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
+  "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
+  "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht",
+  "evenement:swinging-christmas-kerstconcert-met-twee-jeugdkoren",
+  "evenement:lotte-walda"
+ ],
+ "script": {
+  "intro": "Nog geen plannen voor het weekend? Dit zijn onze tips.",
+  "evenementen": [
+   "Kerstmarkt Klooster Graefenthal. Nog tot en met zondag 6 december, Kloster Graefenthal Goch.",
+   "Expositie fusion 5 en 6 december kerkje van Persingen. Van zaterdag 5 tot en met zondag 6 december, Het Kerkje van Persingen.",
+   "Opening fototentoonstelling ‘In de omarming van kracht’. Zaterdag 5 december om twee uur 's middags, Stevenskerk Nijmegen.",
+   "Swinging Christmas - Kerstconcert met twee jeugdkoren. Zaterdag 5 december om acht uur 's avonds, Kleve.",
+   "Lotte Walda bij de Brauerij. Zondag 6 december om drie uur 's middags, De Brauerij Kranenburg."
+  ],
+  "afsluiter": "Alle tijden en meer tips vind je in de agenda op nijmegen online punt nl.",
+  "hashtags": [
+   "weekend",
+   "uitgaan",
+   "agenda"
+  ],
+  "door": "sjabloon"
+ },
+ "duur": 63.2,
+ "evenementen": [
+  {
+   "titel": "Kerstmarkt Klooster Graefenthal",
+   "wanneer": "nu, t/m zo 6 dec",
+   "locatie": "Kloster Graefenthal Goch"
+  },
+  {
+   "titel": "Expositie fusion 5 en 6 december kerkje van Persingen",
+   "wanneer": "nu, t/m zo 6 dec",
+   "locatie": "Het Kerkje van Persingen"
+  },
+  {
+   "titel": "Opening fototentoonstelling ‘In de omarming van kracht’",
+   "wanneer": "za 5 dec, 14.00 uur",
+   "locatie": "Stevenskerk Nijmegen"
+  },
+  {
+   "titel": "Swinging Christmas - Kerstconcert met twee jeugdkoren",
+   "wanneer": "za 5 dec, 20.00 uur",
+   "locatie": "Kleve"
+  },
+  {
+   "titel": "Lotte Walda bij de Brauerij",
+   "wanneer": "zo 6 dec, 15.00 uur",
+   "locatie": "De Brauerij Kranenburg"
+  }
+ ]
+}
