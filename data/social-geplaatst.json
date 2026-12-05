@@ -568,5 +568,25 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-05",
+  "soort": "evenement",
+  "betaald": true,
+  "sleutels": [
+   "evenement:guy-verlinde"
+  ],
+  "titel": "Guy Verlinde bij de Brauerij",
+  "link": "https://www.nijmegenonline.nl/events/guy-verlinde/",
+  "beelden": [
+   "assets/social/2026-12-05-1.jpg"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "101515831757744_1820072833461118",
+  "instagram_id": "18118204109113342",
+  "instagram_link": "https://www.instagram.com/p/DgkxgoXjDlN/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
