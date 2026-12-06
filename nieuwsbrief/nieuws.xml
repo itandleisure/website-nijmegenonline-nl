@@ -8,6 +8,15 @@
     <lastBuildDate>Sun, 06 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Nijmegenaar Sara Fahmy (30) doet mee aan Miss Gelderland</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland/</guid>
+      <pubDate>Sun, 06 Dec 2026 18:02:26 +0100</pubDate>
+      <description>De Nijmeegse Sara Fahmy (30) neemt deel aan Miss Gelderland en vraagt aandacht voor de kracht en zelfstandigheid van vrouwen.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland.jpg" length="93836" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Chiva (19) doet mee aan Miss Gelderland met initiatief 'Jij mag er zijn'</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn/</link>
       <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn/</guid>
@@ -175,15 +184,6 @@
       <description>Orkest Phion brengt van 11 tot en met 26 december Kerst met Mahler, dit jaar met de Zesde symfonie onder leiding van Alexei Ogrintchouk.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-orkest-phion-speelt-mahlers-zesde-in-de-kersttijd.jpg" length="24691" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-orkest-phion-speelt-mahlers-zesde-in-de-kersttijd.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Laatste concerten De Maestra's in Arnhem en Nijmegen</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen/</guid>
-      <pubDate>Wed, 04 Nov 2026 22:15:21 +0100</pubDate>
-      <description>De concertreeks De Maestra's sluit dit weekend af in Arnhem en Nijmegen, met celliste Hayoung Choi en dirigent Glass Marcano.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen.jpg" length="44669" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-laatste-concerten-de-maestra-s-in-arnhem-en-nijmegen.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
