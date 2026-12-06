@@ -1,29 +1,4 @@
 {
- "2026-11-22": {
-  "datum": "2026-11-22",
-  "soort": "evenement",
-  "betaald": true,
-  "sleutels": [
-   "evenement:stadfeest-koopzondag-klever-winterzauber"
-  ],
-  "titel": "Stadfeest & Koopzondag: Klever Winterzauber",
-  "link": "https://www.nijmegenonline.nl/events/stadfeest-koopzondag-klever-winterzauber/",
-  "beelden": [
-   "assets/social/2026-11-22-1.jpg"
-  ],
-  "story": "assets/social/2026-11-22-story.jpg",
-  "facebook": "Advertentie\n\nZin om de adventstijd een beetje anders te beginnen? In Kleve verandert het feestelijk versierde stadscentrum tijdens de Klever Winterzauber in een plek om te winkelen, te genieten en te ontdekken. Er is kerstmuziek, en de winkeliers hebben acties bedacht voor de koopzondag. Het exacte programma volgt nog. 🎄\n\n📅 Zondag 29 november 2026, 13.00 tot 18.00 uur\n📍 Kleve\n\n👉 https://www.nijmegenonline.nl/events/stadfeest-koopzondag-klever-winterzauber/",
-  "instagram": "Advertentie\n\nZin om de adventstijd een beetje anders te beginnen? In Kleve verandert het feestelijk versierde stadscentrum tijdens de Klever Winterzauber in een plek om te winkelen, te genieten en te ontdekken. Er is kerstmuziek, en de winkeliers hebben acties bedacht voor de koopzondag. Het exacte programma volgt nog. 🎄\n\n📅 Zondag 29 november 2026, 13.00 tot 18.00 uur\n📍 Kleve\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #kleve #winterzauber #advent",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-22T00:04+01:00",
-  "story_sleutel": "story:hilde-vos-trio",
-  "facebook_id": "101515831757744_1802871065181295",
-  "instagram_id": "17953800666055507",
-  "instagram_link": "https://www.instagram.com/p/DgCqxeaDXbb/",
-  "story_id": "18101363612209465",
-  "fouten": []
- },
  "2026-11-23": {
   "datum": "2026-11-23",
   "soort": "week",
@@ -375,5 +350,33 @@
   "instagram_link": "https://www.instagram.com/p/DgnVwEUDDOr/",
   "story_id": "18134971849763894",
   "fouten": []
+ },
+ "2026-12-07": {
+  "datum": "2026-12-07",
+  "soort": "week",
+  "betaald": false,
+  "sleutels": [
+   "evenement:pokemon-trade-night-bij-pop-culture-arcade-nijmege",
+   "evenement:free-future-college",
+   "evenement:thema-avond-amerika-internationale-wereldorde",
+   "evenement:dansavond-met-jan-kersten-4",
+   "evenement:kerstmert"
+  ],
+  "titel": "Deze week in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "beelden": [
+   "assets/social/2026-12-07-0.jpg",
+   "assets/social/2026-12-07-1.jpg",
+   "assets/social/2026-12-07-2.jpg",
+   "assets/social/2026-12-07-3.jpg",
+   "assets/social/2026-12-07-4.jpg",
+   "assets/social/2026-12-07-5.jpg"
+  ],
+  "story": null,
+  "facebook": "Van Pokémon-kaarten ruilen tot nadenken over vrijheid: deze week heeft weer van alles te bieden. Er is een lezing, een dansavond en aan het eind van de week verandert Plan_A in een kerstdorp. Scroll maar door de agenda en kies wat bij jou past! 🎄\n\n• Pokémon Trade-Night bij Pop Culture Arcade Nijmege (ma 7 dec, 16.00 uur, Pop Culture Arcade Nijmegen)\n• Free Future College (nu, t/m do 10 dec, Lindenberg Cultuurhuis Nijmegen)\n• Thema-avond Amerika: Internationale Wereldorde (di 8 dec, 17.30 uur, Infocentrum WO2 Nijmegen)\n• Dansavond met Jan Kersten (di 8 dec, 19.30 uur, OBG Nijmegen)\n• KerstMert! (za 12 dec t/m zo 13 dec, Plan_A Nijmegen)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "instagram": "Van Pokémon-kaarten ruilen tot nadenken over vrijheid: deze week heeft weer van alles te bieden. Er is een lezing, een dansavond en aan het eind van de week verandert Plan_A in een kerstdorp. Scroll maar door de agenda en kies wat bij jou past! 🎄\n\n• Pokémon Trade-Night bij Pop Culture Arcade Nijmege (ma 7 dec, 16.00 uur, Pop Culture Arcade Nijmegen)\n• Free Future College (nu, t/m do 10 dec, Lindenberg Cultuurhuis Nijmegen)\n• Thema-avond Amerika: Internationale Wereldorde (di 8 dec, 17.30 uur, Infocentrum WO2 Nijmegen)\n• Dansavond met Jan Kersten (di 8 dec, 19.30 uur, OBG Nijmegen)\n• KerstMert! (za 12 dec t/m zo 13 dec, Plan_A Nijmegen)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #agenda #weekendtips #kerstmarkt",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-07T00:15+01:00"
  }
 }
