@@ -588,5 +588,25 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-06",
+  "soort": "partner",
+  "betaald": true,
+  "sleutels": [
+   "bedrijf:tcn-taxicentrale-nijmegen"
+  ],
+  "titel": "TCN Taxicentrale Nijmegen",
+  "link": "https://www.nijmegenonline.nl/bedrijvengids/tcn-taxicentrale-nijmegen/",
+  "beelden": [
+   "assets/social/2026-12-06-1.jpg"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "101515831757744_1821387946662940",
+  "instagram_id": "17959748979324944",
+  "instagram_link": "https://www.instagram.com/p/DgnVwEUDDOr/",
+  "story_sleutel": "story:lotte-walda",
+  "story_id": "18134971849763894",
+  "status": "geplaatst"
  }
 ]
