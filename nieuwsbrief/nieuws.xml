@@ -8,6 +8,15 @@
     <lastBuildDate>Tue, 08 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Kinderavond zonder ouders in Bibliotheek Marienburg op 21 december</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december/</guid>
+      <pubDate>Tue, 08 Dec 2026 21:17:55 +0100</pubDate>
+      <description>Op maandag 21 december is Bibliotheek Marienburg in Nijmegen een avond voor kinderen van 8 tot 12 jaar, zonder ouders. Met schrijver, illustrator en robots.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december.jpg" length="30587" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Nijmegenaar Sara Fahmy (30) doet mee aan Miss Gelderland</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland/</link>
       <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland/</guid>
@@ -175,15 +184,6 @@
       <description>Van 21 tot en met 27 november toont Studio MONK aan het Korenpad portretten van ongedocumenteerde Nijmegenaren. De entree is gratis.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-fototentoonstelling-gastvrij-nijmegen-in-studio-monk.jpg" length="69334" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-fototentoonstelling-gastvrij-nijmegen-in-studio-monk.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Orkest Phion speelt Mahlers Zesde in de kersttijd</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/orkest-phion-speelt-mahlers-zesde-in-de-kersttijd/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/orkest-phion-speelt-mahlers-zesde-in-de-kersttijd/</guid>
-      <pubDate>Wed, 04 Nov 2026 22:15:21 +0100</pubDate>
-      <description>Orkest Phion brengt van 11 tot en met 26 december Kerst met Mahler, dit jaar met de Zesde symfonie onder leiding van Alexei Ogrintchouk.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-orkest-phion-speelt-mahlers-zesde-in-de-kersttijd.jpg" length="24691" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-orkest-phion-speelt-mahlers-zesde-in-de-kersttijd.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

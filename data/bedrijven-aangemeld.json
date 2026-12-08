@@ -172,5 +172,31 @@
   ],
   "lat": "51.84136925",
   "lon": "5.85445242"
+ },
+ {
+  "id": "02be9d34",
+  "ontvangen": "2026-12-08T10:03:08.843Z",
+  "vermelding": "",
+  "bedrijf": "fatbikewijchen",
+  "categorie": "Staat er niet tussen (noem het in de omschrijving)",
+  "adres": "kraaijenberg 7607",
+  "postcode": "6601 RW",
+  "plaats": "Wijchen",
+  "land": "Nederland",
+  "site": "fatbikewijchen.nl",
+  "telefoon": "0648507980",
+  "bedrijfsmail": "info@fatbikewijchen.nl",
+  "openingstijden": "ma 12:00-20:00\ndi 12:00-20:00\nwo 12:00-20:00\ndo 12:00-20:00\nvr 12:00-20:00\nza 12:00-20:00\nzo 12:00-20:00",
+  "omschrijving": "Fatbikewijchen is gespecialiseerd in fatbike onderhoud en reparaties aan huis in Wijchen, Nijmegen, Beuningen, Druten en omgeving.\n\nWij komen bij klanten thuis voor het onderhouden en repareren van fatbikes. Hierdoor hoeft de fiets niet naar een werkplaats gebracht te worden.\n\nOnze werkzaamheden bestaan onder andere uit het vervangen van binnenbanden en buitenbanden, het controleren en afstellen van remmen, het vervangen van remblokken, kettingonderhoud, algemene onderhoudsbeurten en het onderzoeken van technische storingen.\n\nWij richten ons op persoonlijke service, duidelijke communicatie en zorgvuldig onderhoud van fatbikes",
+  "fotogebruik": "Jullie mogen mijn foto's ook gebruiken in artikelen op NijmegenOnline, met mijn bedrijfsnaam als fotocredit. Ik heb de rechten op deze foto's., Jullie mogen ook foto's van mijn website of social media gebruiken, met mijn bedrijfsnaam als fotocredit.",
+  "foto": "assets/uploads/aangemeld/bedrijf-fatbikewijchen.webp",
+  "fotos": [
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-fatbikewijchen-2.webp",
+    "bijschrift": "Foto: fatbikewijchen"
+   }
+  ],
+  "lat": "51.81306375",
+  "lon": "5.70562788"
  }
 ]

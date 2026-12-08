@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nijmeegse-tributebands-brengen-fleetwood-mac-en-blondie-naar-de-vereeniging@nijmegenonline.nl
+DTSTAMP:20261208T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270108T200000
+DTEND;TZID=Europe/Amsterdam:20270108T233000
+SUMMARY:Nijmeegse tributebands brengen Fleetwood Mac en Blondie naar De Vereeniging
+URL:https://www.nijmegenonline.nl/events/nijmeegse-tributebands-brengen-fleetwood-mac-en-blondie-naar-de-vereeniging/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/nijmeegse-tributebands-brengen-fleetwood-mac-en-blondie-naar-de-vereeniging/
+LOCATION:Concertgebouw De Vereeniging Nijmegen\, Keizer Karelplein 2D\, 6511 NC Nijmegen
+END:VEVENT
+END:VCALENDAR
