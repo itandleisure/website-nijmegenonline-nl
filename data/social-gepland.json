@@ -1,32 +1,4 @@
 {
- "2026-11-23": {
-  "datum": "2026-11-23",
-  "soort": "week",
-  "betaald": false,
-  "sleutels": [
-   "evenement:maak-kennis-met-intuitieve-ontwikkeling-open-les-7",
-   "evenement:nijmegen-veilig-de-nacht-in-actie-aletta",
-   "evenement:thema-avond-amerika-post-truth-politics-en-politiek-geweld",
-   "evenement:swingende-senioren-in-obg-2",
-   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden"
-  ],
-  "titel": "Deze week in Nijmegen",
-  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "beelden": [
-   "assets/social/2026-11-23-0.jpg",
-   "assets/social/2026-11-23-1.jpg",
-   "assets/social/2026-11-23-2.jpg",
-   "assets/social/2026-11-23-3.jpg",
-   "assets/social/2026-11-23-4.jpg",
-   "assets/social/2026-11-23-5.jpg"
-  ],
-  "story": null,
-  "facebook": "Van intuïtie tot dansen, van muziek tot politiek: deze week in Nijmegen is er genoeg om je agenda mee te vullen. Er is een avond over een veiliger uitgaansleven, een lezing over Amerikaanse politiek en een dansavond voor zestig-plussers. Wil je alvast aan kerst denken? In Goch start eind van de week een kerstmarkt. 🎄\n\n• Maak kennis met intuïtieve ontwikkeling (open les) (ma 23 nov, 16.30 uur, Bosatelier Nijmegen)\n• Nijmegen veilig de nacht in - Actie Aletta (di 24 nov, 17.30 uur, Doornroosje Nijmegen)\n• Thema-avond Amerika: post-truth politics en politiek geweld (di 24 nov, 17.30 uur, Infocentrum WO2 Nijmegen)\n• Swingende senioren in OBG (di 24 nov, 19.30 uur, OBG Nijmegen)\n• Kerstmarkt Klooster Graefenthal (vr 27 nov t/m zo 6 dec, Kloster Graefenthal Goch)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "instagram": "Van intuïtie tot dansen, van muziek tot politiek: deze week in Nijmegen is er genoeg om je agenda mee te vullen. Er is een avond over een veiliger uitgaansleven, een lezing over Amerikaanse politiek en een dansavond voor zestig-plussers. Wil je alvast aan kerst denken? In Goch start eind van de week een kerstmarkt. 🎄\n\n• Maak kennis met intuïtieve ontwikkeling (open les) (ma 23 nov, 16.30 uur, Bosatelier Nijmegen)\n• Nijmegen veilig de nacht in - Actie Aletta (di 24 nov, 17.30 uur, Doornroosje Nijmegen)\n• Thema-avond Amerika: post-truth politics en politiek geweld (di 24 nov, 17.30 uur, Infocentrum WO2 Nijmegen)\n• Swingende senioren in OBG (di 24 nov, 19.30 uur, OBG Nijmegen)\n• Kerstmarkt Klooster Graefenthal (vr 27 nov t/m zo 6 dec, Kloster Graefenthal Goch)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #agenda #weekendtips #uitjes",
-  "tekst_door": "claude",
-  "status": "gepland",
-  "gemaakt": "2026-11-23T01:46+01:00"
- },
  "2026-11-24": {
   "datum": "2026-11-24",
   "soort": "gids",
@@ -378,5 +350,24 @@
   "tekst_door": "claude",
   "status": "gepland",
   "gemaakt": "2026-12-07T00:15+01:00"
+ },
+ "2026-12-08": {
+  "datum": "2026-12-08",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:bedrijf-aanmelden"
+  ],
+  "titel": "Heb je een bedrijf in Nijmegen? Zet het gratis in de gids",
+  "link": "https://www.nijmegenonline.nl/bedrijf-aanmelden/",
+  "beelden": [
+   "assets/social/2026-12-08-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Winkel, praktijk, horecazaak, zzp'er of vereniging? Zet je bedrijf gratis in de bedrijvengids van NijmegenOnline, zodat mensen uit Nijmegen en omgeving je makkelijk vinden. Vul het formulier in, dan maken wij je vermelding aan.\n\n✅ Gratis vermelding in de bedrijvengids\n🕒 Met openingstijden, foto's en je website\n📍 Gevonden door mensen uit de buurt\n\n👉 https://www.nijmegenonline.nl/bedrijf-aanmelden/",
+  "instagram": "Winkel, praktijk, horecazaak, zzp'er of vereniging? Zet je bedrijf gratis in de bedrijvengids van NijmegenOnline, zodat mensen uit Nijmegen en omgeving je makkelijk vinden. Vul het formulier in, dan maken wij je vermelding aan.\n\n✅ Gratis vermelding in de bedrijvengids\n🕒 Met openingstijden, foto's en je website\n📍 Gevonden door mensen uit de buurt\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #ondernemen #lokaalondernemen #bedrijvengids",
+  "tekst_door": "vast",
+  "status": "gepland",
+  "gemaakt": "2026-12-08T08:35+01:00"
  }
 }
