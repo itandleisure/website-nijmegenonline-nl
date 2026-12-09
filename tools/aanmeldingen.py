@@ -38,6 +38,7 @@ import nieuws  # noqa: E402
 import koppeling  # noqa: E402
 import evenement_indeling  # noqa: E402
 import vacatures as vacaturebank  # noqa: E402
+import categorie_kiezen  # noqa: E402
 
 VERWERKT = ROOT / "data" / "aanmeldingen-verwerkt.txt"
 FOTOMAP = "assets/uploads/aangemeld"
@@ -538,6 +539,8 @@ def main(test=None):
                 nieuw.append("wijziging bedrijf %s" % a["vermelding"])
             else:
                 b["lat"], b["lon"] = ligging(b)
+                # Past de soort uit het formulier nergens bij, dan zelf een categorie kiezen en de redactie een seintje geven
+                categorie_kiezen.kies(b)
                 bedrijven.append(b)
                 nieuw.append("bedrijf %s" % a.get("bedrijf"))
             verwerkt.add(a["id"])
