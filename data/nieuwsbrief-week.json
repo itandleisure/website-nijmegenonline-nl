@@ -1,33 +1,18 @@
 {
- "week": "2026-49",
- "weeknummer": 49,
- "verzenddag": "2026-12-03",
- "gemaakt": "2026-12-03T06:33+01:00",
+ "week": "2026-50",
+ "weeknummer": 50,
+ "verzenddag": "2026-12-10",
+ "gemaakt": "2026-12-09T20:23+01:00",
  "weekend": [
-  "2026-12-04",
-  "2026-12-06"
+  "2026-12-11",
+  "2026-12-13"
  ],
  "volgende_week": [
-  "2026-12-07",
-  "2026-12-13"
+  "2026-12-14",
+  "2026-12-20"
  ],
  "foto_basis": "https://www.nijmegenonline.nl/",
  "uitgelicht": [
-  {
-   "titel": "Lotte Walda bij de Brauerij",
-   "url": "https://www.nijmegenonline.nl/events/lotte-walda/",
-   "datumregel": "Zo 6 dec · 15.00 uur · De Brauerij Kranenburg",
-   "start": "2026-12-06T15:00",
-   "eind": "2026-12-06T17:00",
-   "locatie": "De Brauerij Kranenburg",
-   "plaats": "",
-   "toegang": "",
-   "prijs": "",
-   "soort": "Muziek",
-   "aanbieder": "de-brauerij",
-   "tekst": "Een concertmiddag vol pure en liefdevolle energie, maar ook met een diepere laag. De Limburgse singer/songwriter Lotte Walda is op tour met liedjes van haar nieuwe album Dandelion. De tracklist is een eerbetoon aan Angelo Bombrini — Lotte’s zielsvader, producer en beste vriend. Met een warm hart voor artiesten als Joni Mitchell en Melanie Safka wil Walda haar medemens raken, troosten en…",
-   "foto": "assets/nieuwsbrief/2026-49/u1.jpg"
-  },
   {
    "titel": "Highlight Tours in het Vrijheidsmuseum",
    "url": "https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-2/",
@@ -41,162 +26,10 @@
    "soort": "Lezing en rondleiding",
    "aanbieder": "vrijheidsmuseum",
    "tekst": "Iedere laatste zondag van de maand zijn er Highlight Tours door het museum. Deze 1,5 uur durende rondleiding brengt u langs de hoogtepunten van het Vrijheidsmuseum onder leiding van een deskundige gids. Een rondleiding kost €5 (excl. Museumentree) en wordt gehouden in het Nederlands. In het Vrijheidsmuseum beleven jong en oud het verhaal van de Tweede Wereldoorlog en de bevrijding, in samenhang…",
-   "foto": "assets/nieuwsbrief/2026-49/u2.jpg"
+   "foto": "assets/nieuwsbrief/2026-50/u1.jpg"
   }
  ],
  "dit_weekend": [
-  {
-   "titel": "Kerstmarkt Klooster Graefenthal",
-   "url": "https://www.nijmegenonline.nl/events/kerstmarkt-klooster-graefenthal-twee-weekenden/",
-   "datumregel": "Vr 27 nov t/m zo 6 dec · Kloster Graefenthal Goch",
-   "start": "2026-11-27T16:00",
-   "eind": "2026-12-06T19:00",
-   "locatie": "Kloster Graefenthal Goch",
-   "plaats": "",
-   "toegang": "",
-   "prijs": "",
-   "soort": "Markt",
-   "aanbieder": "kloster-graefenthal",
-   "tekst": "Na het grote succes van vorig jaar vindt de sfeervolle kerstmarkt in Kloster Graefenthal in 2026 zelfs twee weekenden plaats! Bezoekers kunnen zich verheugen op nog meer feestelijke momenten in de unieke ambiance van dit historische klooster. Ook dit jaar verandert het prachtige terrein van Kloster Graefenthal weer in een betoverende kerstwereld voor jong en oud. Zodra u door het indrukwekkende…",
-   "foto": "assets/nieuwsbrief/2026-49/z1.jpg"
-  },
-  {
-   "titel": "Sinterklaas komt over het water",
-   "url": "https://www.nijmegenonline.nl/events/sinterklaas-komt-over-het-water/",
-   "datumregel": "Vr 4 dec · 15.15 uur · Kleve",
-   "start": "2026-12-04T15:15",
-   "eind": "2026-12-04T17:15",
-   "locatie": "Kleve",
-   "plaats": "",
-   "toegang": "gratis",
-   "prijs": "",
-   "soort": "Feest en festival",
-   "aanbieder": "kleve",
-   "tekst": "Op de eerste vrijdag van december is het in Kleve weer zover: „Sinterklaas komt over het water”. Alle grote en kleine bezoekers zijn van harte uitgenodigd voor dit sfeervolle, traditionele evenement, dat sinds 1992 tot de mooiste momenten in de aanloop naar Kerstmis in de Zwanenstad behoort. Onder begeleiding van de feestelijk versierde boten van de kano- en roeivereniging verschijnt Sinterklaas…",
-   "foto": "assets/nieuwsbrief/2026-49/z2.jpg"
-  },
-  {
-   "titel": "Expositie fusion 5 en 6 december kerkje van Persingen",
-   "url": "https://www.nijmegenonline.nl/events/expositie-fusion-5-en-6-december-kerkje-van-persingen/",
-   "datumregel": "Za 5 en zo 6 dec · Het Kerkje van Persingen",
-   "start": "2026-12-05T11:00",
-   "eind": "2026-12-06T17:00",
-   "locatie": "Het Kerkje van Persingen",
-   "plaats": "Berg en Dal",
-   "toegang": "gratis",
-   "prijs": "",
-   "soort": "Expositie",
-   "aanbieder": "het-kerkje-van-persingen",
-   "tekst": "**Expositie Fusion in het kerkje van Persingen** Op zaterdag 5 en zondag 6 december exposeren Marion Groenenberg, Elin Bennaars en Sientje Menheere hun recente werk in het kerkje van Persingen. Marion maakt beelden van onder meer wit en champagnekleurig albast. Het transparante materiaal vangt het licht en geeft haar werk een speels karakter. Ook creëert zij objecten en kandelaars van vintage…",
-   "foto": "assets/nieuwsbrief/2026-49/z3.jpg"
-  },
-  {
-   "titel": "Opening fototentoonstelling ‘In de omarming van kracht’",
-   "url": "https://www.nijmegenonline.nl/events/opening-fototentoonstelling-in-de-omarming-van-kracht/",
-   "datumregel": "Za 5 dec · 14.00 uur · Stevenskerk Nijmegen",
-   "start": "2026-12-05T14:00",
-   "eind": "2026-12-05T15:00",
-   "locatie": "Stevenskerk Nijmegen",
-   "plaats": "Nijmegen",
-   "toegang": "gratis",
-   "prijs": "",
-   "soort": "Expositie",
-   "aanbieder": "stevenskerk",
-   "tekst": "Op zaterdag 5 december om 14.00 uur wordt in de Stevenskerk de fototentoonstelling ‘In de omarming van kracht’ feestelijk geopend. Tijdens de opening is er een dansoptreden van Oekraïense kinderen van Volya UA. Ook spreken Olena Schmidt, vicevoorzitter van stichting Citizen, en Karel Burger Dirven, 1e ereconsul van Oekraïne in Nederland. De toegang is gratis. Centraal in de tentoonstelling staan…",
-   "foto": "assets/nieuwsbrief/2026-49/z4.jpg"
-  },
-  {
-   "titel": "Swinging Christmas - Kerstconcert met twee jeugdkoren",
-   "url": "https://www.nijmegenonline.nl/events/swinging-christmas-kerstconcert-met-twee-jeugdkoren/",
-   "datumregel": "Za 5 dec · 20.00 uur · Kleve",
-   "start": "2026-12-05T20:00",
-   "eind": "2026-12-05T22:00",
-   "locatie": "Kleve",
-   "plaats": "Kleve (Duitsland)",
-   "toegang": "betaald",
-   "prijs": "18",
-   "soort": "Muziek",
-   "aanbieder": "kleve",
-   "tekst": "Landesjugendchor NRW Konzertchor Westfalica der Chorakademie Dortmund JugendJazzOrchester NRW Dirigent: Nicolas Fink Programma: Benjamin Britten (1913⎼1976) A Hymn to the Virgin Georg Friedrich Händel (1685⎼1759) Joy to the world Charles Villiers Stanford (1852⎼1924) Magnificat The Rescues All that I want for Christmas Irving Berlin (1888⎼1989) White Christmas Mel Tormé (1925⎼1999) The Christmas…",
-   "foto": "assets/nieuwsbrief/2026-49/z5.jpg"
-  },
-  {
-   "titel": "Erwin’s Gospel",
-   "url": "https://www.nijmegenonline.nl/events/erwins-gospel/",
-   "datumregel": "Zo 6 dec · 15.00 uur · Lindenberg Cultuurhuis Nijmegen",
-   "start": "2026-12-06T15:00",
-   "eind": "2026-12-06T17:00",
-   "locatie": "Lindenberg Cultuurhuis Nijmegen",
-   "plaats": "Nijmegen",
-   "toegang": "betaald",
-   "prijs": "15,50",
-   "soort": "Muziek",
-   "aanbieder": "lindenberg-cultuurhuis",
-   "tekst": "Op zondagmiddag 6 december staat Lindenberg Cultuurhuis in het teken van pop, soul en gospel. Het kleurrijke koor Erwin’s Gospel – diepgeworteld in Heilig Landstichting – verzorgt er een liveconcert vol prachtige harmonieën, aanstekelijke ritmes en muziek die recht uit het hart komt. Het koor werd in mei 2024 opgericht en bestaat inmiddels uit ruim dertig enthousiaste zangers en zangeressen van…",
-   "foto": "assets/nieuwsbrief/2026-49/z6.jpg"
-  }
- ],
- "volgende_week_lijst": [
-  {
-   "titel": "Pokémon Trade-Night bij Pop Culture Arcade Nijmege",
-   "url": "https://www.nijmegenonline.nl/events/pokemon-trade-night-bij-pop-culture-arcade-nijmege/",
-   "datumregel": "Ma 7 dec · 16.00 uur · Pop Culture Arcade Nijmegen",
-   "start": "2026-12-07T16:00",
-   "eind": "2026-12-07T20:00",
-   "locatie": "Pop Culture Arcade Nijmegen",
-   "plaats": "Nijmegen",
-   "toegang": "gratis",
-   "prijs": "",
-   "soort": "Overig",
-   "aanbieder": "pop-culture-arcade",
-   "tekst": "Pokémon-fans opgelet! Tijd om je kaarten uit de kast te halen en naar Pop Culture Arcade te komen! Tijdens onze Pokémon Trade & Play Night draait alles om ruilen, spelen en gezelligheid! 🃏 Ruil je Pokémon-kaarten met andere verzamelaars 🎮 Speel potjes tegen andere trainers 🔥 Ontmoet andere Pokémon-fans en breid je collectie uit! Of je nu een ervaren trainer bent of net begint met verzamelen…",
-   "foto": "assets/nieuwsbrief/2026-49/v1.jpg"
-  },
-  {
-   "titel": "Free Future College",
-   "url": "https://www.nijmegenonline.nl/events/free-future-college/",
-   "datumregel": "Ma 7 dec t/m do 10 dec · Lindenberg Cultuurhuis Nijmegen",
-   "start": "2026-12-07T19:30",
-   "eind": "2026-12-10T21:00",
-   "locatie": "Lindenberg Cultuurhuis Nijmegen",
-   "plaats": "Rosmalen",
-   "toegang": "betaald",
-   "prijs": "5",
-   "soort": "Theater en dans",
-   "aanbieder": "lindenberg-cultuurhuis",
-   "tekst": "Hoe vrij zijn we eigenlijk? En wat als onze vrijheid onder druk komt te staan? Van 7 tot en met 10 december duiken journalisten, onderzoekers en theatermakers tijdens Free Future College in actuele vraagstukken over vrijheid en onvrijheid. Oorlog in Oekraïne, digitale spionage, de invloed van taal op ons beeld van oorlog en de doorwerking van het koloniale verleden. Vrijheid is niet…",
-   "foto": "assets/nieuwsbrief/2026-49/v2.jpg"
-  },
-  {
-   "titel": "Thema-avond Amerika: Internationale Wereldorde",
-   "url": "https://www.nijmegenonline.nl/events/thema-avond-amerika-internationale-wereldorde/",
-   "datumregel": "Di 8 dec · 17.30 uur · Infocentrum WO2 Nijmegen",
-   "start": "2026-12-08T17:30",
-   "eind": "2026-12-08T19:30",
-   "locatie": "Infocentrum WO2 Nijmegen",
-   "plaats": "",
-   "toegang": "betaald",
-   "prijs": "9",
-   "soort": "Lezing en rondleiding",
-   "aanbieder": "infocentrum-wo2-nijmegen",
-   "tekst": "Op 8 december organiseert het Infocentrum WO2 Nijmegen een lezing met het thema de 'Internationale Wereldorde'. Hoe moet Europa zich verhouden tot de Verenigde Staten nu onze 'bondgenoot' de internationale rechtsorde aan zijn laars lapt, de NAVO in twijfel trekt en hele regio’s destabiliseert? Moeten we pragmatisch zijn of handelen vanuit principes en mensenrechten? Historicus Christ Klep…",
-   "foto": "assets/nieuwsbrief/2026-49/v3.jpg"
-  },
-  {
-   "titel": "Dansavond met Jan Kersten",
-   "url": "https://www.nijmegenonline.nl/events/dansavond-met-jan-kersten-4/",
-   "datumregel": "Di 8 dec · 19.30 uur · OBG Nijmegen",
-   "start": "2026-12-08T19:30",
-   "eind": "2026-12-08T22:00",
-   "locatie": "OBG Nijmegen",
-   "plaats": "Nijmegen",
-   "toegang": "gratis",
-   "prijs": "",
-   "soort": "Muziek",
-   "aanbieder": "obg-nijmegen",
-   "tekst": "Dinsdag 8 december is Seniorencafé Burgerlust in OBG Nijmegen weer de ontmoetingsplek voor liefhebbers van dansen en muziek. De avond wordt verzorgd door Jan Kersten. Met zijn brede repertoire variërend van muziek uit de jaren ’60 tot hedendaagse hits, maakt Jan van elke avond een feestje. Dat wil je niet missen! De toegang is gratis, maar vergeet niet om contant geld mee te nemen voor de…",
-   "foto": "assets/nieuwsbrief/2026-49/v4.jpg"
-  },
   {
    "titel": "KerstMert!",
    "url": "https://www.nijmegenonline.nl/events/kerstmert/",
@@ -210,7 +43,37 @@
    "soort": "Feest en festival",
    "aanbieder": "plan-a",
    "tekst": "Op 12 en 13 december tovert Plan_A zich weer om tot kerstdorp! ✨ Wat kun je verwachten? Een mix van handgemaakte concepten van creatieve ondernemers, tweedehands curiosa en kleding, glühwein, lekker eten, kindervertier én live muziek. Struin over de Mert met een glühwein of warme choco ☕, scoor de leukste cadeautjes voor de feestdagen of ontdek een uniek pareltje voor jezelf. En neem vooral je…",
-   "foto": "assets/nieuwsbrief/2026-49/v5.jpg"
+   "foto": "assets/nieuwsbrief/2026-50/z1.jpg"
+  },
+  {
+   "titel": "winterse spaaractie bij Pop Culture Arcade",
+   "url": "https://www.nijmegenonline.nl/events/winterse-spaaractie-bij-pop-culture-arcade/",
+   "datumregel": "Za 12 dec t/m zo 3 jan · Pop Culture Arcade Nijmegen",
+   "start": "2026-12-12T12:00",
+   "eind": "2027-01-03T22:00",
+   "locatie": "Pop Culture Arcade Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Overig",
+   "aanbieder": "pop-culture-arcade",
+   "tekst": "Tijdens de kerstvakantie organiseert Pop Culture Arcade in Nijmegen de Winterweken. In die periode krijgen bezoekers een eigen winterpaspoortje waarmee ze op ontdekkingstocht kunnen door de arcadehal. Het idee is eenvoudig: wie vier stempels verzamelt en het paspoort daarmee compleet maakt, krijgt er een cadeautje voor. Hoe je aan de stempels komt en wat het cadeautje precies is, staat niet in de…",
+   "foto": "assets/nieuwsbrief/2026-50/z2.jpg"
+  },
+  {
+   "titel": "winterweken bij Pop Culture Arcade",
+   "url": "https://www.nijmegenonline.nl/events/winterweken-bij-pop-culture-arcade/",
+   "datumregel": "Za 12 dec t/m zo 3 jan · Pop Culture Arcade Nijmegen",
+   "start": "2026-12-12T12:00",
+   "eind": "2027-01-03T22:00",
+   "locatie": "Pop Culture Arcade Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Overig",
+   "aanbieder": "pop-culture-arcade",
+   "tekst": "Tijdens de Winterweken zet Pop Culture Arcade in Nijmegen de speelhal in winterse sferen, met lichtjes en een gezellige sfeer. Het is een plek om even uit te rusten tussen het kerstshoppen door, om een spelletje te spelen of gewoon wat tijd door te brengen. Voor de jongste bezoekers is er een winterpaspoort. Kinderen kunnen daar tijdens de Winterweken stempels in verzamelen. Wie er vier heeft…",
+   "foto": null
   },
   {
    "titel": "Dromen als Messiaen, unieke audiovisuele orgelbeleving in de Eusebiuskerk",
@@ -225,40 +88,220 @@
    "soort": "Muziek",
    "aanbieder": "eusebiuskerk",
    "tekst": "zaterdag 12 december vormt de Eusebiuskerk het decor voor een bijzondere samensmelting van muziek, beeldende kunst en architectuur. Tijdens Dromen als Messiaen wordt de monumentale orgelcyclus La Nativité du Seigneur van de Franse componist Olivier Messiaen uitgevoerd door organist Johan Luijmes, terwijl audiovisueel kunstenaar Marcel Wierckx live gegenereerde kleurprojecties op het orgel en in…",
-   "foto": "assets/nieuwsbrief/2026-49/v6.jpg"
+   "foto": "assets/nieuwsbrief/2026-50/z4.jpg"
+  },
+  {
+   "titel": "Workshop Visual Thinking (zakelijk tekenen)",
+   "url": "https://www.nijmegenonline.nl/events/workshop-visual-thinking-zakelijk-tekenen/",
+   "datumregel": "Zo 13 dec · 10.00 uur · TINT Teken- en schilderschool Nijmegen",
+   "start": "2026-12-13T10:00",
+   "eind": "2026-12-13T16:00",
+   "locatie": "TINT Teken- en schilderschool Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "85",
+   "soort": "Workshop en cursus",
+   "aanbieder": "tint-teken-en-schilderschool-nijmegen",
+   "tekst": "Veel mensen zijn beelddenkers. Tijdens deze dagworkshop wordt tekenen ingezet als visueel communicatiemiddel. Het gaat niet om een ‘mooi’ plaatje, maar om een duidelijke boodschap. De tools die je krijgt aangereikt kun je toepassen in je werk, bij het maken van (visuele) notities en meer. Ideaal om op een creatieve manier informatie te structureren. Alle niveau's zijn welkom. Het uitgangspunt van…",
+   "foto": "assets/nieuwsbrief/2026-50/z5.jpg"
+  },
+  {
+   "titel": "Spirituele kerstbeurs",
+   "url": "https://www.nijmegenonline.nl/events/spirituele-kerstbeurs/",
+   "datumregel": "Zo 13 dec · 11.00 uur · Fletcher Erica Berg en Dal",
+   "start": "2026-12-13T11:00",
+   "eind": "2026-12-13T17:00",
+   "locatie": "Fletcher Erica Berg en Dal",
+   "plaats": "Berg en Dal",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Feest en festival",
+   "aanbieder": "fletcher-erica",
+   "tekst": "Het pareltje onder onze beurzen, op een locatie waar de kerstsfeer je tegemoet schijnt. De Zielsgelukkig spirituele kerstbeurs staat garant voor een sfeervolle beurs, waar de lichtjes fonkelen en de chocomel warm is. Laat je meevoeren tijdens deze beurs waar meer dan 80 standhouders je een warm hart toedragen, waar je kunt weg mijmeren tijdens de live muziek, waar je je laatste kerstinkopen kunt…",
+   "foto": "assets/nieuwsbrief/2026-50/z6.jpg"
+  },
+  {
+   "titel": "Guy Verlinde bij de Brauerij",
+   "url": "https://www.nijmegenonline.nl/events/guy-verlinde/",
+   "datumregel": "Zo 13 dec · 15.00 uur · De Brauerij Kranenburg",
+   "start": "2026-12-13T15:00",
+   "eind": "2026-12-13T17:00",
+   "locatie": "De Brauerij Kranenburg",
+   "plaats": "",
+   "toegang": "",
+   "prijs": "",
+   "soort": "Muziek",
+   "aanbieder": "de-brauerij",
+   "tekst": "Tijdens dit concert vertelt de prijswinnende bluesmuzikant Guy Verlinde (BE) zijn verhaal aan de hand van de gitaren die hem al jaren vergezellen. Elke gitaar heeft zijn eigen klank en geschiedenis. Van de eerste akkoorden tot de blues die het hart van Verlinde heeft veroverd. Neem plaats, sluit je ogen en laat je meevoeren. De muziek krijgt alle ruimte en nuance. Sommige gitaren hebben geen…",
+   "foto": "assets/nieuwsbrief/2026-50/z7.jpg"
+  },
+  {
+   "titel": "No rhythm, no music - Familieconcert met percussieduo",
+   "url": "https://www.nijmegenonline.nl/events/no-rhythm-no-music-familieconcert-met-percussieduo/",
+   "datumregel": "Zo 13 dec · 17.00 uur · Kleve",
+   "start": "2026-12-13T17:00",
+   "eind": "2026-12-13T18:15",
+   "locatie": "Kleve",
+   "plaats": "Kleve (Duitsland)",
+   "toegang": "betaald",
+   "prijs": "5",
+   "soort": "Muziek",
+   "aanbieder": "kleve",
+   "tekst": "Drum Twins Aron Leijendeckers, Dan Townsend - Percussie Populaire stukken uit de klassieke muziek, pop en filmmuziek, met humor en precisie uitgevoerd op drumstel, marimba, cajón, koebellen, surdo, castagnetten en nog veel meer. Het publiek leert eenvoudige ritmes met behulp van lichaamspercussie en ontdekt spelenderwijs hoe maatsoorten te herkennen, welke rol ritme speelt in muziek en hoe je…",
+   "foto": "assets/nieuwsbrief/2026-50/z8.jpg"
   }
  ],
- "meer_in_agenda": 4,
+ "volgende_week_lijst": [
+  {
+   "titel": "De Oudejaarsquiz 2026",
+   "url": "https://www.nijmegenonline.nl/events/de-oudejaarsquiz-2026/",
+   "datumregel": "Di 15 dec · 20.00 uur · Le Café Nijmegen",
+   "start": "2026-12-15T20:00",
+   "eind": "2026-12-15T23:00",
+   "locatie": "Le Café Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "6",
+   "soort": "Spel en quiz",
+   "aanbieder": "le-cafe",
+   "tekst": "Afgelopen jaar bestond uit wachten. We moesten wachten op een nieuwe Sinterklaas, een nieuwe Topper, GTA 6 en een nieuwe James Bond. Bij Le Café houden we niet van lang wachten en dus keren we 'gewoon' dit jaar weer terug met de Oudejaarsquiz van 2026. Zolang je geen vogels hoort fluiten, moet je op 15 december toch naar buiten. Deze avond worden de quizpotloden opnieuw geslepen voor een…",
+   "foto": "assets/nieuwsbrief/2026-50/v1.jpg"
+  },
+  {
+   "titel": "The Best in the World: Nijmeegse pioniers tijdens de beginjaren van de bioscoop",
+   "url": "https://www.nijmegenonline.nl/events/the-best-in-the-world-nijmeegse-pioniers-tijdens-de-beginjaren-van-de-bioscoop/",
+   "datumregel": "Di 15 dec · 20.00 uur · Huis van de Nijmeegse Geschiedenis",
+   "start": "2026-12-15T20:00",
+   "eind": "2026-12-15T21:00",
+   "locatie": "Huis van de Nijmeegse Geschiedenis",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "7,50",
+   "soort": "Lezing en rondleiding",
+   "aanbieder": "huis-van-de-nijmeegse-geschiedenis",
+   "tekst": "Dit jaar is het 130 jaar geleden dat Nijmegenaren voor het eerst kennismaakten met de magie van de bioscoop. Dat gebeurde op – jawel – de kermis. Historicus Anthony Livius neemt je in deze lezing mee naar de duizelingwekkende beginjaren van de bioscoop in Nijmegen: van de bioscooptenten op de kermis tot de eerste vaste filmtheaters. Duik in de wereld van avontuurlijke pioniers, zoals de Nijmeegse…",
+   "foto": "assets/nieuwsbrief/2026-50/v2.jpg"
+  },
+  {
+   "titel": "De Oudejaarsquiz 2026",
+   "url": "https://www.nijmegenonline.nl/events/de-oudejaarsquiz-2026-2/",
+   "datumregel": "Wo 16 dec · 20.00 uur · Le Café Nijmegen",
+   "start": "2026-12-16T20:00",
+   "eind": "2026-12-16T23:00",
+   "locatie": "Le Café Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "betaald",
+   "prijs": "6",
+   "soort": "Spel en quiz",
+   "aanbieder": "le-cafe",
+   "tekst": "Afgelopen jaar bestond uit wachten. We moesten wachten op een nieuwe Sinterklaas, een nieuwe Topper, GTA 6 en een nieuwe James Bond. Bij Le Café houden we niet van lang wachten en dus keren we 'gewoon' dit jaar weer terug met de Oudejaarsquiz van 2026. Zolang je geen vogels hoort fluiten, moet je op 15 december toch naar buiten. Deze avond worden de quizpotloden opnieuw geslepen voor een…",
+   "foto": "assets/nieuwsbrief/2026-50/v3.jpg"
+  },
+  {
+   "titel": "Kerstconcert door Kamerkoor Kallíope met harp",
+   "url": "https://www.nijmegenonline.nl/events/kerstconcert-door-kamerkoor-kalliope-met-harp/",
+   "datumregel": "Wo 16 dec · 20.00 uur · Historische kerk aan de Groesbeek",
+   "start": "2026-12-16T20:00",
+   "eind": "2026-12-16T21:30",
+   "locatie": "Historische kerk aan de Groesbeek",
+   "plaats": "Groesbeek",
+   "toegang": "betaald",
+   "prijs": "17,50",
+   "soort": "Muziek",
+   "aanbieder": "historische-kerk-aan-de-groesbeek",
+   "tekst": "Kamerkoor Kallíope geeft in de aanloop naar de kerstdagen een concert waarin koor en harp samenkomen. De harp wordt bespeeld door Josefien de Waele. Centraal staan twee werken die speciaal voor deze combinatie zijn geschreven: A Ceremony of Carols van Britten en Cantique de Jean Racine van Fauré. Daarnaast staan er composities op het programma van Berlioz, Rutter, Leontovich en Lauridsen. Tussen…",
+   "foto": "assets/nieuwsbrief/2026-50/v4.jpg"
+  },
+  {
+   "titel": "Kerst-Inn",
+   "url": "https://www.nijmegenonline.nl/events/kerst-inn/",
+   "datumregel": "Za 19 en zo 20 dec · Antonius van Paduakerk Nijmegen",
+   "start": "2026-12-19T11:00",
+   "eind": "2026-12-20T11:00",
+   "locatie": "Antonius van Paduakerk Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Markt",
+   "aanbieder": "antonius-van-paduakerk",
+   "tekst": "In de Antonius van Paduakerk wordt op 19 en 20 december weer de Kerst-Inn gehouden. De parochie laat dan een expositie van kerststallen zien en organiseert daarnaast een Kerst-Fair, waar mooi ingepakte tweedehands kerstspullen te koop zijn. De toegang is gratis en het is ook een uitje voor kinderen. Op zondag is er een meezingkerstconcert dat ongeveer drie kwartier duurt. Daarna kunnen bezoekers…",
+   "foto": "assets/nieuwsbrief/2026-50/v5.jpg"
+  },
+  {
+   "titel": "beat the parents bij Pop Culture Arcade",
+   "url": "https://www.nijmegenonline.nl/events/beat-the-parents-bij-pop-culture-arcade/",
+   "datumregel": "Zo 20 dec · 14.00 uur · Pop Culture Arcade Nijmegen",
+   "start": "2026-12-20T14:00",
+   "eind": "2026-12-20T22:00",
+   "locatie": "Pop Culture Arcade Nijmegen",
+   "plaats": "Nijmegen",
+   "toegang": "gratis",
+   "prijs": "",
+   "soort": "Overig",
+   "aanbieder": "pop-culture-arcade",
+   "tekst": "Bij Pop Culture Arcade in Nijmegen draait het op zondag 20 december om een speelse krachtmeting tussen kinderen en hun ouders. Tijdens Beat the Parents kunnen kinderen laten zien dat zij het beter doen dan papa en mama achter de arcadekasten. Er zijn verschillende games om uit te kiezen, waaronder airhockey, basketbal en racespellen. Ook andere arcadegames in de hal doen mee. Het is de bedoeling…",
+   "foto": "assets/nieuwsbrief/2026-50/v6.jpg"
+  }
+ ],
+ "meer_in_agenda": 0,
  "nieuws": [
   {
-   "titel": "Stevenstent op Grote Markt wordt centrale plek voor carnaval",
-   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/stevenstent-op-grote-markt-wordt-centrale-plek-voor-carnaval/",
-   "datum": "2026-11-27",
-   "tekst": "Van 5 tot en met 9 februari 2027 staat De Stevenstent op de Grote Markt in Nijmegen. De tent wordt de nieuwe centrale plek van het openbare carnaval.",
-   "foto": "assets/nieuwsbrief/2026-49/n1.jpg"
+   "titel": "Evening at the library Junior: kinderavond zonder ouders in Bibliotheek Marienburg",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december/",
+   "datum": "2026-12-08",
+   "tekst": "Op maandag 21 december is Bibliotheek Marienburg in Nijmegen een avond voor kinderen van 8 tot 12 jaar, zonder ouders. Met schrijver, illustrator en robots.",
+   "foto": "assets/nieuwsbrief/2026-50/n1.jpg"
+  },
+  {
+   "titel": "Nijmegenaar Sara Fahmy (30) doet mee aan Miss Gelderland",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/nijmegenaar-sara-fahmy-30-doet-mee-aan-miss-gelderland/",
+   "datum": "2026-12-06",
+   "tekst": "De Nijmeegse Sara Fahmy (30) neemt deel aan Miss Gelderland en vraagt aandacht voor de kracht en zelfstandigheid van vrouwen.",
+   "foto": "assets/nieuwsbrief/2026-50/n2.jpg"
+  },
+  {
+   "titel": "Chiva (19) doet mee aan Miss Gelderland met initiatief 'Jij mag er zijn'",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/chiva-19-doet-mee-aan-miss-gelderland-met-initiatief-jij-mag-er-zijn/",
+   "datum": "2026-12-05",
+   "tekst": "Chiva (19) doet mee aan de Miss Gelderland-verkiezing. Met haar initiatief 'Jij mag er zijn' wil ze onzekerheid en zelfbeeld bespreekbaar maken.",
+   "foto": "assets/nieuwsbrief/2026-50/n3.jpg"
+  },
+  {
+   "titel": "Orkest Phion speelt Kerst met Mahler 6 en nieuwjaarsconcerten",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/orkest-phion-speelt-kerst-met-mahler-6-en-nieuwjaarsconcerten/",
+   "datum": "2026-12-04",
+   "tekst": "Orkest Phion speelt van 11 tot 26 december Kerst met Mahler 6 en begint het nieuwe jaar met onder meer Noorderlicht, Einaudi en Beethoven.",
+   "foto": "assets/nieuwsbrief/2026-50/n4.jpg"
+  },
+  {
+   "titel": "Angela Groothuizen presenteert Iconic Festival in Goffertpark",
+   "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/angela-groothuizen-presenteert-iconic-festival-in-goffertpark/",
+   "datum": "2026-12-04",
+   "tekst": "Angela Groothuizen presenteert op 8 mei 2027 Iconic Festival in het Goffertpark in Nijmegen. De eerste bands zijn bekend en de kaartverkoop is gestart.",
+   "foto": null
   }
  ],
  "nieuwe_artikelen": [
   {
-   "titel": "Zo haal je gratis meer uit je vermelding op NijmegenOnline",
-   "url": "https://www.nijmegenonline.nl/gratis-meer-uit-je-vermelding-op-nijmegenonline/",
-   "datum": "2026-11-30",
-   "tekst": "Staat je bedrijf in de bedrijvengids van NijmegenOnline? Dan kun je er gratis veel meer uit halen. Met zeven stappen maak je van je vermelding een topprofiel. Hoe meer stappen je zet, hoe hoger je in de lijst van je categorie komt. In onze bedrijvengids staan bijna 3.000 bedrijven. Bij restaurants…",
-   "foto": null
+   "titel": "Bierbrouwerijen en bierproeverijen in Nijmegen",
+   "url": "https://www.nijmegenonline.nl/bierbrouwerijen-en-bierproeverijen-in-nijmegen/",
+   "datum": "2026-12-08",
+   "tekst": "Nijmegen is een echte bierstad. Er zijn een paar brouwerijen waar je het bier drinkt op een paar meter van de ketels, en bijna allemaal hebben ze een bierproeverij. Hier lees je welke brouwerijen je kunt bezoeken, wat een proeverij kost en wanneer de bierfestivals zijn. De oudste brouwerij van de…",
+   "foto": "assets/nieuwsbrief/2026-50/a1.jpg"
   },
   {
-   "titel": "Lokaal gevonden worden in Nijmegen: zo pak je dat aan",
-   "url": "https://www.nijmegenonline.nl/lokaal-gevonden-worden-in-nijmegen/",
-   "datum": "2026-11-30",
-   "tekst": "Je hebt een zaak in Nijmegen, maar hoe vinden nieuwe klanten je? Google laat steeds vaker zelf het antwoord zien, en AI-assistenten zoals ChatGPT noemen maar een paar namen. Hier lees je wat er verandert en wat je er als ondernemer zelf aan doet. Wie vroeger \"restaurant Nijmegen\" googelde, kreeg…",
-   "foto": null
+   "titel": "Feestwinkels en carnavalswinkels in en rond Nijmegen",
+   "url": "https://www.nijmegenonline.nl/feestwinkels-en-carnavalswinkels-in-nijmegen/",
+   "datum": "2026-12-08",
+   "tekst": "Een carnavalspak voor Knotsenburg, ballonnen en slingers voor een verjaardag of een outfit voor een themafeest? In Nijmegen zelf koop je feestartikelen bij een paar ketens, en voor een echte carnavalswinkel met veel keus rijd je naar Wijchen of Wamel. Hier lees je waar je moet zijn. Carnaval valt…",
+   "foto": "assets/nieuwsbrief/2026-50/a2.jpg"
   },
   {
-   "titel": "Uitgelicht of Partner op NijmegenOnline: wat levert het je op?",
-   "url": "https://www.nijmegenonline.nl/uitgelicht-of-partner-op-nijmegenonline-wat-levert-het-op/",
-   "datum": "2026-11-30",
-   "tekst": "Elk bedrijf in Nijmegen staat gratis in onze bedrijvengids. Waarom zou je dan betalen? Hier lees je eerlijk wat Uitgelicht en Partner je opleveren, wat het kost en wat je er niet van moet verwachten. In onze bedrijvengids staan bijna 3.000 bedrijven uit Nijmegen en omgeving. Bij restaurants…",
-   "foto": null
+   "titel": "Kerstbuffet in Nijmegen 2026: waar, wat het kost en wat nog vrij is",
+   "url": "https://www.nijmegenonline.nl/kerstbuffet-in-nijmegen/",
+   "datum": "2026-12-08",
+   "tekst": "Met kerst lekker opscheppen zo vaak als je wilt? In en rond Nijmegen zijn er met kerst 2026 een paar plekken met een echt kerstbuffet, overdag of 's avonds. Hier lees je waar, wat het kost en welke buffetten al vol zitten. Eerste kerstdag is vrijdag 25 december, tweede kerstdag zaterdag 26…",
+   "foto": "assets/nieuwsbrief/2026-50/a3.jpg"
   }
  ],
  "vacatures": [
@@ -304,16 +347,57 @@
   }
  ],
  "partner": {
-  "id": "haantje",
-  "naam": "Cafe 't Haantje",
-  "website": "http://www.haantje-nijmegen.nl/",
-  "profiel": "https://www.nijmegenonline.nl/bedrijvengids/cafe-t-haantje/",
-  "komende_evenementen": [],
-  "recent_nieuws": [],
+  "id": "de-brauerij",
+  "naam": "De Brauerij",
+  "website": "https://debrauerij.nl/",
+  "profiel": "https://www.nijmegenonline.nl/bedrijvengids/de-brauerij/",
+  "komende_evenementen": [
+   {
+    "titel": "Guy Verlinde bij de Brauerij",
+    "url": "https://www.nijmegenonline.nl/events/guy-verlinde/",
+    "datumregel": "Zo 13 dec · 15.00 uur · De Brauerij Kranenburg",
+    "start": "2026-12-13T15:00",
+    "eind": "2026-12-13T17:00",
+    "locatie": "De Brauerij Kranenburg",
+    "plaats": "",
+    "toegang": "",
+    "prijs": "",
+    "soort": "Muziek",
+    "aanbieder": "de-brauerij",
+    "tekst": "Tijdens dit concert vertelt de prijswinnende bluesmuzikant Guy Verlinde (BE) zijn verhaal aan de hand van de gitaren die hem al jaren vergezellen. Elke gitaar heeft zijn eigen klank en geschiedenis. Van de eerste akkoorden tot de blues die het hart van Verlinde heeft veroverd. Neem plaats, sluit je ogen en laat je meevoeren. De muziek krijgt alle ruimte en nuance. Sommige gitaren hebben geen…"
+   },
+   {
+    "titel": "Jeroen Kramer bij de Brauerij",
+    "url": "https://www.nijmegenonline.nl/events/jeroen-kramer/",
+    "datumregel": "Zo 10 jan · 15.00 uur · De Brauerij Kranenburg",
+    "start": "2027-01-10T15:00",
+    "eind": "2027-01-10T17:00",
+    "locatie": "De Brauerij Kranenburg",
+    "plaats": "",
+    "toegang": "",
+    "prijs": "",
+    "soort": "Muziek",
+    "aanbieder": "de-brauerij",
+    "tekst": "Jeroen Kramer brengt met ‘Dat wordt weer huilen’ een liedjesprogramma waarin humor en melancholie voortdurend naast elkaar staan. Gewapend met drie gitaren zingt hij over grote én kleine thema’s: van kinderangsten, ouder worden en de dood tot waarheid, Tesla-schaamte, een verdwenen kat en de herinnering aan zijn overleden vrouw. De teksten zijn compact, talig en soms absurd, maar altijd…"
+   }
+  ],
+  "recent_nieuws": [
+   {
+    "titel": "Hilde Vos Trio speelt op 22 november in De Brauerij in Kranenburg-Niel",
+    "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/hilde-vos-trio-speelt-op-22-november-in-de-brauerij-in-kranenburg-niel/",
+    "datum": "2026-11-16"
+   },
+   {
+    "titel": "Magda Novels speelt indiefolk bij De Brauerij in Niel",
+    "url": "https://www.nijmegenonline.nl/nieuwsoverzicht/magda-novels-speelt-indiefolk-bij-de-brauerij-in-niel/",
+    "datum": "2026-11-02"
+   }
+  ],
   "vorige_spotlights": [
    "de-bruijn",
-   "phion"
+   "phion",
+   "haantje"
   ],
-  "foto": "assets/nieuwsbrief/2026-49/p1.jpg"
+  "foto": "assets/nieuwsbrief/2026-50/p1.jpg"
  }
 }
