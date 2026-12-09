@@ -14,9 +14,10 @@ Wat erin komt (afspraken met Frans, 13 en 26 november 2026):
 - partner          de partner voor "Partner in de spotlight": elke week een andere, niet een van de vorige
                    (data/nieuwsbrief-geschiedenis.json), met zijn komende evenementen en nieuws als aanknopingspunt
 - bedrijvengids    nieuw aangemelde bedrijven (data/bedrijven-aangemeld.json) en bedrijven die hun vermelding
-                   bijwerkten (data/bedrijvengids-wijzigingen.json) van de afgelopen 30 dagen, nieuwste eerst, alleen
-                   als hun pagina al bestaat en ze nog niet in een eerdere nieuwsbrief stonden (afspraak 9 december).
-                   Dit blok komt helemaal onderaan, net boven de voettekst.
+                   bijwerkten (data/bedrijvengids-wijzigingen.json) van de afgelopen 30 dagen, nieuwste eerst, hooguit 3,
+                   alleen met een foto, als hun pagina al bestaat en ze nog niet in een eerdere nieuwsbrief stonden
+                   (afspraak met Frans, 9 december). De foto's staan naast elkaar in b1.jpg, met de namen als links
+                   eronder. Dit blok komt helemaal onderaan, net boven de voettekst.
 
 Foto's: jpg in assets/nieuwsbrief/<jaar>-<week>/ (u1, z1, v1, n1, a1, p1 ...): 1080x720 voor evenementen en
 nieuws, 1120x560 voor brede foto's. Deze map wordt niet opgeruimd, zodat oude nieuwsbrieven hun foto's houden.
@@ -45,7 +46,7 @@ GESCHIEDENIS = ROOT / "data" / "nieuwsbrief-geschiedenis.json"
 INSTELLINGEN = ROOT / "data" / "nieuwsbrief-instellingen.json"   # evenementen die Frans niet (uitgelicht) wil
 DAGEN = ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"]
 MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
-MAX = {"uitgelicht": 6, "dit_weekend": 8, "volgende_week": 6, "nieuws": 5, "nieuwe_artikelen": 3, "vacatures": 5, "bedrijvengids": 4}
+MAX = {"uitgelicht": 6, "dit_weekend": 8, "volgende_week": 6, "nieuws": 5, "nieuwe_artikelen": 3, "vacatures": 5, "bedrijvengids": 3}
 
 # Profiel op de site van elke partner (partners/partners.json heeft alleen de eigen website)
 PARTNERPROFIEL = {
@@ -148,13 +149,53 @@ def bedrijvengids(van, tot, al_geweest):
             continue
         if any(x["slug"] == s for x in uit):
             continue
+        bron = a.get("foto")
+        if not bron or not (ROOT / bron).is_file():
+            m = re.search(r'(assets/uploads/[^"\']+\.(?:webp|jpg|png))',
+                          (ROOT / "bedrijvengids" / s / "index.html").read_text(encoding="utf-8"))
+            bron = m.group(1) if m and (ROOT / m.group(1)).is_file() else None
+        if not bron:
+            continue   # zonder foto past hij niet in de rij
         soort_bedrijf = a.get("categorie", "")
         if soort_bedrijf.startswith("Staat er niet tussen"):
             soort_bedrijf = ""
         uit.append({"slug": s, "naam": (a.get("bedrijf") or s).strip(), "url": "%s/bedrijvengids/%s/" % (SITE, s),
                     "soort": soort, "categorie": soort_bedrijf, "plaats": a.get("plaats", ""), "datum": datum,
-                    "tekst": samenvatting(a.get("omschrijving") or "", 200)})
+                    "tekst": samenvatting(a.get("omschrijving") or "", 200), "_bron": bron})
     return uit
+
+
+def logo(img):
+    """Waar: een plaatje met een (bijna) witte rand, zoals een logo, dat je beter niet bijsnijdt."""
+    klein = img.convert("L").resize((60, 40))
+    rand = [klein.getpixel((x, y)) for x in range(60) for y in (0, 39)] + \
+           [klein.getpixel((x, y)) for y in range(40) for x in (0, 59)]
+    return sum(p > 235 for p in rand) > 0.8 * len(rand)
+
+
+def fotorij(bronnen, doel, droog):
+    """Zet de foto's van de bedrijvengids naast elkaar (elk 384x256, 24 pixels ertussen) in één jpg."""
+    if not bronnen:
+        return None
+    w, h, tussen = 384, 256, 24
+    if not droog:
+        rij = Image.new("RGB", (len(bronnen) * w + (len(bronnen) - 1) * tussen, h), "white")
+        for i, bron in enumerate(bronnen):
+            img = Image.open(ROOT / bron).convert("RGBA")
+            vlak = Image.new("RGBA", img.size, "white")
+            vlak.alpha_composite(img)
+            img = vlak.convert("RGB")
+            if logo(img):   # een logo heel laten, op wit met wat ruimte eromheen
+                schaal = min((w - 40) / img.width, (h - 40) / img.height)
+                img = img.resize((round(img.width * schaal), round(img.height * schaal)), Image.LANCZOS)
+                rij.paste(img, (i * (w + tussen) + (w - img.width) // 2, (h - img.height) // 2))
+                continue
+            schaal = max(w / img.width, h / img.height)
+            img = img.resize((max(w, round(img.width * schaal)), max(h, round(img.height * schaal))), Image.LANCZOS)
+            links, boven = (img.width - w) // 2, (img.height - h) // 3
+            rij.paste(img.crop((links, boven, links + w, boven + h)), (i * (w + tussen), 0))
+        rij.save(doel, "JPEG", quality=82, optimize=True)
+    return str(doel.relative_to(ROOT))
 
 
 def kies_partner(geschiedenis, evenementen, berichten, vandaag):
@@ -242,6 +283,9 @@ def main(verzenddag, droog):
                                   ("nieuwe_artikelen", "a", (1120, 560))):
         for i, x in enumerate(uit[sleutel], 1):
             x["foto"] = foto(x.pop("_bron"), map_, "%s%d" % (letter, i), maat, droog)
+
+    # Bedrijvengids: de foto's naast elkaar in één rij
+    uit["bedrijvengids_foto"] = fotorij([b.pop("_bron") for b in uit["bedrijvengids"]], map_ / "b1.jpg", droog)
 
     # Spotlight: de hoofdfoto van het profiel van de partner op de site, breed
     pagina = ROOT / PARTNERPROFIEL[uit["partner"]["id"]].strip("/") / "index.html"
