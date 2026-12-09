@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: site-bouwen
@@ -23,10 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install beautifulsoup4 pillow "pagefind[bin]"
+      - run: pip install beautifulsoup4 pillow anthropic "pagefind[bin]"
       - run: python tools/aanmeldingen.py
         env:
           NIEUWS_SLEUTEL: ${{ secrets.NIEUWS_SLEUTEL }}
+          # Voor een bedrijf zonder passende soort kiest Claude de categorie (tools/categorie_kiezen.py)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL_BEDRIJVENGIDS: ${{ vars.MODEL_BEDRIJVENGIDS }}
       # Webshop: producten uit het tabblad Webshop van de Google Sheet (tools/webshop.py)
       - run: python tools/webshop.py --ophalen
       - name: Site bouwen en opslaan
@@ -39,6 +43,11 @@ jobs:
             git commit -m "Aanmeldingen gepubliceerd"
             git pull --rebase && git push
           fi
+      # Seintje (issue, toegewezen aan Frans) als een bedrijf automatisch een categorie kreeg
+      - name: Automatisch gekozen categorieën melden
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/categorie_kiezen.py melden
       - name: Terugmelden aan de Google Sheet
         run: |
           [ -s .terugmelden ] || exit 0
