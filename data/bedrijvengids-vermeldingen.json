@@ -5860,7 +5860,7 @@
   "plaats": "Nijmegen",
   "postcode": "6546 BC",
   "site": "https://www.ribwclientenplein.nl/lumen",
-  "stappen": "0111000",
+  "stappen": "0111010",
   "telefoon": "+31243820500",
   "url": "https://www.nijmegenonline.nl/bedrijvengids/bureau-herstel-ribw-nijmegen-en-rivierenland/"
  },
@@ -17492,15 +17492,15 @@
  "hill-s": {
   "adres": "Moenenstraat 11",
   "bedrijf": "Hill's",
-  "bedrijfsmail": "",
+  "bedrijfsmail": "info@hillsmode.nl",
   "categorie": "Kledingwinkel",
   "foto": "",
   "omschrijving": "Zoek je goede casual kleding, maar heb je geen zin om eindeloos door rekken te struinen? In de Moenenstraat, vlak bij de Ziekerstraat in het centrum, vind je Hill's: een kleinschalige herenmodezaak die al ruim dertig jaar in Nijmegen zit.\n\nEigenaar Joost Jansen kent veel van zijn vaste klanten al jaren en weet wat bij ze past. Weet jij zelf nog niet precies wat je zoekt, dan denkt hij graag met je mee. Het assortiment is overzichtelijk, met merken als Barbour, Brax, State of Art, North84, Pierre Cardin, William Lockie en Burlington.\n\nKom je met de auto, dan parkeer je handig op het dak van de Molenpoort; van daaruit is het een paar minuten lopen. Loop gerust eens binnen voor een eerlijk advies.",
-  "openingstijden": "ma 13:00-17:30, di-vr 10:00-17:30, za 10:00-17:00 (elders op de site 17:30), eerste en laatste zondag van de maand 13:00-17:00",
+  "openingstijden": "ma 13:00-17:30\ndi 10:00-17:30\nwo 10:00-17:30\ndo 10:00-17:30\nvr 10:00-17:30\nza 10:00-17:00\nzo 13:00-17:00\neerste en laatste zondag van de maand 13:00-17:00",
   "plaats": "Nijmegen",
-  "postcode": "6511",
+  "postcode": "6511 LZ",
   "site": "http://hillsmode.nl/",
-  "stappen": "0111000",
+  "stappen": "1111000",
   "telefoon": "+31243600497",
   "url": "https://www.nijmegenonline.nl/bedrijvengids/hill-s/"
  },

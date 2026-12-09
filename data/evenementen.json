@@ -8108,6 +8108,36 @@
   "kenmerken": []
  },
  {
+  "slug": "evening-at-the-library-junior-2026",
+  "titel": "Evening at the library Junior (8+)",
+  "start": "2026-12-21T19:00",
+  "eind": "2026-12-21T21:15",
+  "locatie": "Bibliotheek Mariënburg Nijmegen",
+  "adres": "Mariënburg 29, 6511 PS Nijmegen",
+  "afbeelding": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/nieuws-kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december.webp",
+  "alt": "Evening at the library Junior in Bibliotheek Mariënburg",
+  "bijschrift": "Foto: Marcel Krijgsman",
+  "fotos": [],
+  "uitgelicht": false,
+  "aanbieder": "bibliotheek-marienburg",
+  "bedrijf": "bibliotheek-marienburg",
+  "plaats": "Nijmegen",
+  "link": "",
+  "terugkerend": false,
+  "gepubliceerd": "2026-12-09",
+  "tekst": "<p><strong>Op maandagavond 21 december is Bibliotheek Marienburg in Nijmegen van de kinderen. Tijdens Evening at the library Junior zijn kinderen van 8 tot 12 jaar welkom, ouders en verzorgers hebben deze avond geen toegang.</strong></p>\n<p>Kinderen kunnen die avond schrijver Marlies Slegers ontmoeten, bekend van Briefjes voor Pelle. Ook is er een tekenworkshop met illustrator Jop Kraaijkamp. Samen met Dr. Mike Ligthart gaan de kinderen bovendien in gesprek met robots.</p>\n<p>Wie na al het luisteren zin heeft in iets anders, kan tussen de boekenkasten gaan &#x27;lezergamen&#x27;.</p>\n<p>Ouders hoeven zich niet te vervelen: de organisatie raadt aan om naar de film in LUX te gaan of de laatste kerstinkopen te doen.</p>\n<h2>Kaartje en Leergeld</h2>\n<p>Kinderen hebben een kaartje nodig. Daarin zijn drinken en snacks inbegrepen. Gezinnen met een gezinsnummer van Stichting Leergeld kunnen gratis meedoen met de actiecode van Leergeld.</p>\n<h2>Praktisch</h2>\n<p>De avond is op maandag 21 december van 19.00 tot 21.15 uur in Bibliotheek Marienburg. De inloop begint om 18.50 uur. Meer informatie staat op www.obgz.nl/agenda.</p>",
+  "website": "https://www.obgz.nl/agenda",
+  "contactmail": "",
+  "telefoon": "",
+  "soort": "Workshop en cursus",
+  "toegang": "betaald",
+  "prijs": "",
+  "kenmerken": [
+   "kinderen",
+   "reserveren"
+  ]
+ },
+ {
   "slug": "x-mas-dance-off-in-de-arcade",
   "titel": "X-mas dance off in de arcade",
   "start": "2026-12-25T12:00",
@@ -8378,35 +8408,5 @@
   "toegang": "gratis",
   "prijs": "",
   "kenmerken": []
- },
- {
-  "slug": "evening-at-the-library-junior-2026",
-  "titel": "Evening at the library Junior (8+)",
-  "start": "2026-12-21T19:00",
-  "eind": "2026-12-21T21:15",
-  "locatie": "Bibliotheek Mariënburg Nijmegen",
-  "adres": "Mariënburg 29, 6511 PS Nijmegen",
-  "afbeelding": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/nieuws-kinderavond-zonder-ouders-in-bibliotheek-marienburg-op-21-december.webp",
-  "alt": "Evening at the library Junior in Bibliotheek Mariënburg",
-  "bijschrift": "Foto: Marcel Krijgsman",
-  "fotos": [],
-  "uitgelicht": false,
-  "aanbieder": "bibliotheek-marienburg",
-  "bedrijf": "bibliotheek-marienburg",
-  "plaats": "Nijmegen",
-  "link": "",
-  "terugkerend": false,
-  "gepubliceerd": "2026-12-09",
-  "tekst": "<p><strong>Op maandagavond 21 december is Bibliotheek Marienburg in Nijmegen van de kinderen. Tijdens Evening at the library Junior zijn kinderen van 8 tot 12 jaar welkom, ouders en verzorgers hebben deze avond geen toegang.</strong></p>\n<p>Kinderen kunnen die avond schrijver Marlies Slegers ontmoeten, bekend van Briefjes voor Pelle. Ook is er een tekenworkshop met illustrator Jop Kraaijkamp. Samen met Dr. Mike Ligthart gaan de kinderen bovendien in gesprek met robots.</p>\n<p>Wie na al het luisteren zin heeft in iets anders, kan tussen de boekenkasten gaan &#x27;lezergamen&#x27;.</p>\n<p>Ouders hoeven zich niet te vervelen: de organisatie raadt aan om naar de film in LUX te gaan of de laatste kerstinkopen te doen.</p>\n<h2>Kaartje en Leergeld</h2>\n<p>Kinderen hebben een kaartje nodig. Daarin zijn drinken en snacks inbegrepen. Gezinnen met een gezinsnummer van Stichting Leergeld kunnen gratis meedoen met de actiecode van Leergeld.</p>\n<h2>Praktisch</h2>\n<p>De avond is op maandag 21 december van 19.00 tot 21.15 uur in Bibliotheek Marienburg. De inloop begint om 18.50 uur. Meer informatie staat op www.obgz.nl/agenda.</p>",
-  "website": "https://www.obgz.nl/agenda",
-  "contactmail": "",
-  "telefoon": "",
-  "soort": "Workshop en cursus",
-  "toegang": "betaald",
-  "prijs": "",
-  "kenmerken": [
-   "kinderen",
-   "reserveren"
-  ]
  }
 ]
