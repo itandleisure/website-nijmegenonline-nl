@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evening-at-the-library-junior-2026@nijmegenonline.nl
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261221T190000
+DTEND;TZID=Europe/Amsterdam:20261221T211500
+SUMMARY:Evening at the library Junior (8+)
+URL:https://www.nijmegenonline.nl/events/evening-at-the-library-junior-2026/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/evening-at-the-library-junior-2026/
+LOCATION:Bibliotheek Mariënburg Nijmegen\, Mariënburg 29\, 6511 PS Nijmegen
+END:VEVENT
+END:VCALENDAR
