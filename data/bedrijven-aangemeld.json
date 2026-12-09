@@ -177,7 +177,7 @@
   "id": "02be9d34",
   "ontvangen": "2026-12-08T10:03:08.843Z",
   "vermelding": "",
-  "bedrijf": "fatbikewijchen",
+  "bedrijf": "Fatbike Wijchen",
   "categorie": "Staat er niet tussen (noem het in de omschrijving)",
   "adres": "kraaijenberg 7607",
   "postcode": "6601 RW",
@@ -193,10 +193,11 @@
   "fotos": [
    {
     "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-fatbikewijchen-2.webp",
-    "bijschrift": "Foto: fatbikewijchen"
+    "bijschrift": "Foto: Fatbike Wijchen"
    }
   ],
   "lat": "51.81306375",
-  "lon": "5.70562788"
+  "lon": "5.70562788",
+  "gidscategorie": "fietsenwinkel"
  }
 ]
