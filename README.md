@@ -177,8 +177,9 @@ omdat Outlook geen webp toont. Tot de livegang wijzen de feeds naar de testsite.
 **Wekelijks concept (sinds week 49).** De nieuwsbrief gaat op donderdag om 07.00 uur naar de groep Wekelijkse
 Nieuwsbrief. Elke woensdagochtend zet `tools/nieuwsbrief_concept.py` (workflow *Nieuwsbrief klaarzetten*) de inhoud
 klaar in `data/nieuwsbrief-week.json`: uitgelichte evenementen van partners, dit weekend, volgende week, nieuws en
-nieuwe artikelen van de afgelopen week, vacatures en elke week een andere partner in de spotlight
-(`data/nieuwsbrief-geschiedenis.json`). Foto's komen als jpg in `assets/nieuwsbrief/<jaar>-<week>/` en worden niet
+nieuwe artikelen van de afgelopen week, vacatures, elke week een andere partner in de spotlight
+(`data/nieuwsbrief-geschiedenis.json`) en helemaal onderaan hooguit drie nieuwe of bijgewerkte bedrijven uit de bedrijvengids die nog
+niet eerder in de nieuwsbrief stonden, met hun foto's naast elkaar in `b1.jpg`. Foto's komen als jpg in `assets/nieuwsbrief/<jaar>-<week>/` en worden niet
 opgeruimd. Woensdagmiddag bouwt Claude daar in MailerLite een concept van in de opmaak van week 48 (eenvoudige
 editor, eigen HTML kan niet op het abonnement) en meldt het aan Frans. Evenementen die niet bij Uitgelicht of niet in
 de nieuwsbrief horen staan in `data/nieuwsbrief-instellingen.json`.
