@@ -13,6 +13,10 @@ Wat erin komt (afspraken met Frans, 13 en 26 november 2026):
 - vacatures        open vacatures, Uitgelicht eerst
 - partner          de partner voor "Partner in de spotlight": elke week een andere, niet een van de vorige
                    (data/nieuwsbrief-geschiedenis.json), met zijn komende evenementen en nieuws als aanknopingspunt
+- bedrijvengids    nieuw aangemelde bedrijven (data/bedrijven-aangemeld.json) en bedrijven die hun vermelding
+                   bijwerkten (data/bedrijvengids-wijzigingen.json) van de afgelopen 30 dagen, nieuwste eerst, alleen
+                   als hun pagina al bestaat en ze nog niet in een eerdere nieuwsbrief stonden (afspraak 9 december).
+                   Dit blok komt helemaal onderaan, net boven de voettekst.
 
 Foto's: jpg in assets/nieuwsbrief/<jaar>-<week>/ (u1, z1, v1, n1, a1, p1 ...): 1080x720 voor evenementen en
 nieuws, 1120x560 voor brede foto's. Deze map wordt niet opgeruimd, zodat oude nieuwsbrieven hun foto's houden.
@@ -41,7 +45,7 @@ GESCHIEDENIS = ROOT / "data" / "nieuwsbrief-geschiedenis.json"
 INSTELLINGEN = ROOT / "data" / "nieuwsbrief-instellingen.json"   # evenementen die Frans niet (uitgelicht) wil
 DAGEN = ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"]
 MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
-MAX = {"uitgelicht": 6, "dit_weekend": 8, "volgende_week": 6, "nieuws": 5, "nieuwe_artikelen": 3, "vacatures": 5}
+MAX = {"uitgelicht": 6, "dit_weekend": 8, "volgende_week": 6, "nieuws": 5, "nieuwe_artikelen": 3, "vacatures": 5, "bedrijvengids": 4}
 
 # Profiel op de site van elke partner (partners/partners.json heeft alleen de eigen website)
 PARTNERPROFIEL = {
@@ -114,6 +118,43 @@ def nieuwe_artikelen(van, tot):
         lijst.append({"titel": a["title"]["rendered"], "url": "%s/%s/" % (SITE, a["slug"]), "datum": a["date"][:10],
                       "tekst": samenvatting(html_, 300), "_bron": lokaal(src)})
     return sorted(lijst, key=lambda a: a["datum"], reverse=True)
+
+
+def gidsslug(tekst):
+    import unicodedata
+    tekst = unicodedata.normalize("NFKD", tekst).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", tekst).strip("-")
+
+
+def bedrijvengids(van, tot, al_geweest):
+    """Nieuwe en bijgewerkte vermeldingen in de bedrijvengids (zie de uitleg bovenaan)."""
+    def lees(naam, leeg):
+        pad = ROOT / "data" / naam
+        return json.load(open(pad, encoding="utf-8")) if pad.exists() else leeg
+    kandidaten = []
+    for a in lees("bedrijven-aangemeld.json", []):
+        if not a.get("bedrijf") or not a.get("ontvangen"):
+            continue
+        s = a.get("slug") or gidsslug(a["bedrijf"])
+        opties = [s, "%s-%s" % (s, gidsslug(a.get("adres") or a.get("id", "")))]
+        s = next((o for o in opties if (ROOT / "bedrijvengids" / o / "index.html").is_file()), None)
+        kandidaten.append((a["ontvangen"][:10], "nieuw", s, a))
+    for s, a in lees("bedrijvengids-wijzigingen.json", {}).items():
+        if a.get("goedgekeurd") and (ROOT / "bedrijvengids" / s / "index.html").is_file():
+            kandidaten.append((a["goedgekeurd"], "bijgewerkt", s, a))
+    uit = []
+    for datum, soort, s, a in sorted(kandidaten, key=lambda k: k[0], reverse=True):
+        if not s or s in al_geweest or not (van <= datetime.date.fromisoformat(datum) <= tot):
+            continue
+        if any(x["slug"] == s for x in uit):
+            continue
+        soort_bedrijf = a.get("categorie", "")
+        if soort_bedrijf.startswith("Staat er niet tussen"):
+            soort_bedrijf = ""
+        uit.append({"slug": s, "naam": (a.get("bedrijf") or s).strip(), "url": "%s/bedrijvengids/%s/" % (SITE, s),
+                    "soort": soort, "categorie": soort_bedrijf, "plaats": a.get("plaats", ""), "datum": datum,
+                    "tekst": samenvatting(a.get("omschrijving") or "", 200)})
+    return uit
 
 
 def kies_partner(geschiedenis, evenementen, berichten, vandaag):
@@ -191,6 +232,8 @@ def main(verzenddag, droog):
                        "tekst": v.get("kort") or samenvatting(v.get("tekst", ""), 250)}
                       for v in vacatures.open_vacatures(verzenddag)[:MAX["vacatures"]]],
         "partner": kies_partner(geschiedenis, evenementen, berichten, verzenddag),
+        "bedrijvengids": bedrijvengids(verzenddag - datetime.timedelta(days=30), verzenddag,
+                                       {s for g in geschiedenis for s in g.get("bedrijven", [])})[:MAX["bedrijvengids"]],
     }
 
     # Foto's: evenementen en nieuws 3:2, brede foto's 2:1
@@ -210,13 +253,14 @@ def main(verzenddag, droog):
 
     if not droog:
         UIT.write_text(json.dumps(uit, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        geschiedenis.append({"week": week, "verzenddag": verzenddag.isoformat(), "partner": uit["partner"]["id"]})
+        geschiedenis.append({"week": week, "verzenddag": verzenddag.isoformat(), "partner": uit["partner"]["id"],
+                             "bedrijven": [b["slug"] for b in uit["bedrijvengids"]]})
         GESCHIEDENIS.write_text(json.dumps(sorted(geschiedenis, key=lambda g: g["week"]), ensure_ascii=False, indent=1) + "\n",
                                 encoding="utf-8")
     print("nieuwsbrief %s (verzenden %s): %d uitgelicht, %d dit weekend, %d volgende week, %d nieuws, %d artikelen, "
-          "%d vacatures, partner %s" % (week, verzenddag, len(uit["uitgelicht"]), len(uit["dit_weekend"]),
+          "%d vacatures, %d in de bedrijvengids, partner %s" % (week, verzenddag, len(uit["uitgelicht"]), len(uit["dit_weekend"]),
                                         len(uit["volgende_week_lijst"]), len(uit["nieuws"]), len(uit["nieuwe_artikelen"]),
-                                        len(uit["vacatures"]), uit["partner"]["naam"]))
+                                        len(uit["vacatures"]), len(uit["bedrijvengids"]), uit["partner"]["naam"]))
 
 
 if __name__ == "__main__":
