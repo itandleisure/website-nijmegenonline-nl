@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:twee-winterconcerten-met-gedichten-en-kunst-thema-heden-vrede@nijmegenonline.nl
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261227T151500
+DTEND;TZID=Europe/Amsterdam:20261227T173000
+SUMMARY:Twee Winterconcerten met Gedichten en Kunst - Thema: "Heden & Vrede"
+URL:https://www.nijmegenonline.nl/events/twee-winterconcerten-met-gedichten-en-kunst-thema-heden-vrede/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/twee-winterconcerten-met-gedichten-en-kunst-thema-heden-vrede/
+LOCATION:Historische kerk aan de Groesbeek\, Kerkstraat 18\, 6561 CC Groesbeek
+END:VEVENT
+END:VCALENDAR

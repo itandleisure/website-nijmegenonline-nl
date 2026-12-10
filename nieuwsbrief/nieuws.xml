@@ -5,8 +5,17 @@
     <link>https://www.nijmegenonline.nl/nieuwsberichten/</link>
     <description>Het laatste nieuws uit Nijmegen</description>
     <language>nl-nl</language>
-    <lastBuildDate>Wed, 09 Dec 2026 06:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Nijmeegse Winterweken van 12 december tot 3 januari in binnenstad</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-winterweken-van-12-december-tot-3-januari-in-binnenstad/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-winterweken-van-12-december-tot-3-januari-in-binnenstad/</guid>
+      <pubDate>Thu, 10 Dec 2026 10:30:24 +0100</pubDate>
+      <description>De Nijmeegse Winterweken lopen van 12 december tot en met 3 januari door de binnenstad. Zeven tips: parade, lichtroute, wensboom en lichtjesoptocht.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmeegse-winterweken-van-12-december-tot-3-januari-in-binnenstad.jpg" length="53710" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmeegse-winterweken-van-12-december-tot-3-januari-in-binnenstad.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Wede-pigment zet Romeins Wandelpark Nijmegen op de kaart</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/wede-pigment-zet-romeins-wandelpark-nijmegen-op-de-kaart/</link>
@@ -175,15 +184,6 @@
       <description>Pro Persona Preventie vertoont op 7 december in Lindenberg in Nijmegen de documentaire Samen, met een gesprek over verbinding. Deelname is gratis.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-gratis-filmavond-over-verbondenheid-documentaire-samen-in-lindenberg.jpg" length="34794" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-gratis-filmavond-over-verbondenheid-documentaire-samen-in-lindenberg.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Aqua-Novio'94 verstevigt achtste plaats in de Eredivisie</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/aqua-novio-94-verstevigt-achtste-plaats-in-de-eredivisie/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/aqua-novio-94-verstevigt-achtste-plaats-in-de-eredivisie/</guid>
-      <pubDate>Wed, 11 Nov 2026 22:21:40 +0100</pubDate>
-      <description>Zwemploeg Aqua-Novio'94 staat na de tweede ronde achtste in de Eredivisie. Bij de O14 is de club volgens de KNZB-krachtenmatrix zelfs tweede.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-aqua-novio-94-verstevigt-achtste-plaats-in-de-eredivisie.jpg" length="79502" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-aqua-novio-94-verstevigt-achtste-plaats-in-de-eredivisie.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
