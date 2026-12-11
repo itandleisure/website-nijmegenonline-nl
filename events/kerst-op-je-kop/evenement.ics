@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kerst-op-je-kop@nijmegenonline.nl
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261216T140000
+DTEND;TZID=Europe/Amsterdam:20261216T170000
+SUMMARY:Kerst op je kop
+URL:https://www.nijmegenonline.nl/events/kerst-op-je-kop/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/kerst-op-je-kop/
+LOCATION:Hobbycentrum Nijmegen-Oost\, Daalsehof 2\, 6521 GT NIJMEGEN
+END:VEVENT
+END:VCALENDAR

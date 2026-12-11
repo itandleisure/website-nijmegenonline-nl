@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kerstconcert-harmonie-hatert-3@nijmegenonline.nl
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261220T113000
+DTEND;TZID=Europe/Amsterdam:20261220T133000
+SUMMARY:Kerstconcert Harmonie Hatert
+URL:https://www.nijmegenonline.nl/events/kerstconcert-harmonie-hatert-3/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/kerstconcert-harmonie-hatert-3/
+LOCATION:Wijkcentrum Hatert\, Couwenbergstraat 22\, 6535 RZ Nijmegen
+END:VEVENT
+END:VCALENDAR
