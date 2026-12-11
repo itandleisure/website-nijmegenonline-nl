@@ -1,36 +1,4 @@
 {
- "2026-11-26": {
-  "datum": "2026-11-26",
-  "soort": "weekend",
-  "betaald": false,
-  "sleutels": [
-   "evenement:johnny-and-the-rockets",
-   "evenement:stadfeest-koopzondag-klever-winterzauber",
-   "evenement:highlight-tours-in-het-vrijheidsmuseum-3",
-   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
-   "evenement:massada-unplugged-bij-sapa-punja"
-  ],
-  "titel": "Dit weekend in Nijmegen",
-  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "beelden": [
-   "assets/social/2026-11-26-0.jpg",
-   "assets/social/2026-11-26-1.jpg",
-   "assets/social/2026-11-26-2.jpg",
-   "assets/social/2026-11-26-3.jpg",
-   "assets/social/2026-11-26-4.jpg",
-   "assets/social/2026-11-26-5.jpg"
-  ],
-  "story": null,
-  "facebook": "Zin in een weekend vol live muziek, kerstsfeer en een stukje geschiedenis? Van een unplugged optreden in de Stevenskerk tot kerstmarkten net over de grens: er is genoeg te kiezen. Hieronder zie je wat er van vrijdag tot en met zondag te doen is. 🎄\n\n• Johnny and the Rockets (za 28 nov, 20.30 uur, Cafe 't Haantje Nijmegen)\n• Stadfeest & Koopzondag: Klever Winterzauber (zo 29 nov, 13.00 uur, Kleve)\n• Highlight Tours in het Vrijheidsmuseum (zo 29 nov, 14.00 uur, Vrijheidsmuseum Groesbeek)\n• Kerstmarkt Klooster Graefenthal (vr 27 nov t/m zo 6 dec, Kloster Graefenthal Goch)\n• Massada unplugged bij 'Sapa punja?' (vr 27 nov, 20.15 uur, Stevenskerk Nijmegen)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "instagram": "Zin in een weekend vol live muziek, kerstsfeer en een stukje geschiedenis? Van een unplugged optreden in de Stevenskerk tot kerstmarkten net over de grens: er is genoeg te kiezen. Hieronder zie je wat er van vrijdag tot en met zondag te doen is. 🎄\n\n• Johnny and the Rockets (za 28 nov, 20.30 uur, Cafe 't Haantje Nijmegen)\n• Stadfeest & Koopzondag: Klever Winterzauber (zo 29 nov, 13.00 uur, Kleve)\n• Highlight Tours in het Vrijheidsmuseum (zo 29 nov, 14.00 uur, Vrijheidsmuseum Groesbeek)\n• Kerstmarkt Klooster Graefenthal (vr 27 nov t/m zo 6 dec, Kloster Graefenthal Goch)\n• Massada unplugged bij 'Sapa punja?' (vr 27 nov, 20.15 uur, Stevenskerk Nijmegen)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weekend #uitagenda #kerstmarkt",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-26T05:56+01:00",
-  "facebook_id": "101515831757744_1808233294645072",
-  "instagram_id": "18188760424421926",
-  "instagram_link": "https://www.instagram.com/p/DgNYLKQjRFh/",
-  "fouten": []
- },
  "2026-11-27": {
   "datum": "2026-11-27",
   "soort": "evenement",
@@ -370,5 +338,24 @@
   "tekst_door": "claude",
   "status": "gepland",
   "gemaakt": "2026-12-10T10:25+01:00"
+ },
+ "2026-12-11": {
+  "datum": "2026-12-11",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:bedrijf-aanmelden"
+  ],
+  "titel": "Heb je een bedrijf in Nijmegen? Zet het gratis in de gids",
+  "link": "https://www.nijmegenonline.nl/bedrijf-aanmelden/",
+  "beelden": [
+   "assets/social/2026-12-11-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Winkel, praktijk, horecazaak, zzp'er of vereniging? Zet je bedrijf gratis in de bedrijvengids van NijmegenOnline, zodat mensen uit Nijmegen en omgeving je makkelijk vinden. Vul het formulier in, dan maken wij je vermelding aan.\n\n✅ Gratis vermelding in de bedrijvengids\n🕒 Met openingstijden, foto's en je website\n📍 Gevonden door mensen uit de buurt\n\n👉 https://www.nijmegenonline.nl/bedrijf-aanmelden/",
+  "instagram": "Winkel, praktijk, horecazaak, zzp'er of vereniging? Zet je bedrijf gratis in de bedrijvengids van NijmegenOnline, zodat mensen uit Nijmegen en omgeving je makkelijk vinden. Vul het formulier in, dan maken wij je vermelding aan.\n\n✅ Gratis vermelding in de bedrijvengids\n🕒 Met openingstijden, foto's en je website\n📍 Gevonden door mensen uit de buurt\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #ondernemen #lokaalondernemen #bedrijvengids",
+  "tekst_door": "vast",
+  "status": "gepland",
+  "gemaakt": "2026-12-11T04:18+01:00"
  }
 }
