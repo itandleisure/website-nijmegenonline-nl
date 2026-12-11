@@ -15,5 +15,22 @@
   "fouten": [
    "Instagram kon de video niet verwerken: Error: Media upload has failed with error code 2207076"
   ]
+ },
+ {
+  "week": "2026-W50",
+  "datum": "2026-12-11",
+  "titel": "5 dingen om te doen dit weekend",
+  "sleutels": [
+   "evenement:kerstmert",
+   "evenement:winterse-spaaractie-bij-pop-culture-arcade",
+   "evenement:dromen-als-messiaen-unieke-audiovisuele-orgelbeleving-in-de-eusebiuskerk",
+   "evenement:workshop-visual-thinking-zakelijk-tekenen",
+   "evenement:guy-verlinde"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "2066568840708284",
+  "instagram_id": "18117972053142961",
+  "instagram_link": "https://www.instagram.com/reel/Dg0ExGpoDbb/",
+  "fouten": []
  }
 ]
