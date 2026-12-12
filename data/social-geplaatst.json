@@ -608,5 +608,25 @@
   "story_sleutel": "story:lotte-walda",
   "story_id": "18134971849763894",
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-12",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:nieuws-insturen"
+  ],
+  "titel": "Nieuws uit Nijmegen? Stuur je persbericht gratis in",
+  "link": "https://www.nijmegenonline.nl/nieuws-insturen/",
+  "beelden": [
+   "assets/social/2026-12-12-1.jpg"
+  ],
+  "tekst_door": "vast",
+  "facebook_id": "101515831757744_1828974265904308",
+  "instagram_id": "17898648240435727",
+  "instagram_link": "https://www.instagram.com/p/Dg2JzhqjJR7/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
