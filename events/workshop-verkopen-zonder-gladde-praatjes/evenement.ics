@@ -5,8 +5,8 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:workshop-verkopen-zonder-gladde-praatjes@nijmegenonline.nl
 DTSTAMP:20261205T000000Z
-DTSTART;TZID=Europe/Amsterdam:20270114T150000
-DTEND;TZID=Europe/Amsterdam:20270114T170000
+DTSTART;TZID=Europe/Amsterdam:20270111T150000
+DTEND;TZID=Europe/Amsterdam:20270111T170000
 SUMMARY:Workshop: Verkopen zonder gladde praatjes
 URL:https://www.nijmegenonline.nl/events/workshop-verkopen-zonder-gladde-praatjes/
 DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/workshop-verkopen-zonder-gladde-praatjes/
