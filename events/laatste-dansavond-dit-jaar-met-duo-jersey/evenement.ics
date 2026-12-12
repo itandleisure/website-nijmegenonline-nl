@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:laatste-dansavond-dit-jaar-met-duo-jersey@nijmegenonline.nl
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261222T193000
+DTEND;TZID=Europe/Amsterdam:20261222T220000
+SUMMARY:Laatste dansavond dit jaar met duo Jersey
+URL:https://www.nijmegenonline.nl/events/laatste-dansavond-dit-jaar-met-duo-jersey/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/laatste-dansavond-dit-jaar-met-duo-jersey/
+LOCATION:OBG Nijmegen\, Prof. Cornelissenstraat 2\, 6524 PJ Nijmegen
+END:VEVENT
+END:VCALENDAR

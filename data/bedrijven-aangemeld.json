@@ -199,5 +199,43 @@
   "lat": "51.81306375",
   "lon": "5.70562788",
   "gidscategorie": "fietsenwinkel"
+ },
+ {
+  "id": "3c9e63bb",
+  "ontvangen": "2026-12-11T08:01:31.183Z",
+  "vermelding": "",
+  "bedrijf": "Bens & vd Hurk Zonwering B.V.",
+  "categorie": "Woonwinkel",
+  "adres": "Griftdijk 137",
+  "postcode": "6515 AE",
+  "plaats": "Nijmegen",
+  "land": "Nederland",
+  "site": "https://www.bens-vdhurk-zonwering.nl/",
+  "telefoon": "06-15046304",
+  "bedrijfsmail": "info@bens-vdhurk-zonwering.nl",
+  "openingstijden": "ma 08:00-18:00\ndi 08:00-18:00\nwo 08:00-18:00\ndo 08:00-18:00\nvr 08:00-18:00\nza 08:00-13:00\nzo gesloten",
+  "omschrijving": "Bens & vd Hurk Zonwering is al meer dan 25 jaar de specialist in zonwering en raamdecoratie in de regio Nijmegen en Arnhem. Wij leveren, monteren en onderhouden buitenzonwering zoals zonneschermen, knikarmschermen, uitvalschermen, screens, markiezen, rolluiken, pergola zonwering, terrasoverkappingen en lamellendaken. Voor binnen verzorgen wij raamdecoratie op maat: plissé- en duettegordijnen, jaloezieën, rolgordijnen en vouwgordijnen.\n\nWij werken uitsluitend met A-kwaliteit producten van Nederlandse en Duitse fabrikanten en zijn Somfy Expert. Onze eigen montageteams zorgen voor een vakkundige plaatsing. U kunt bij ons terecht voor vrijblijvend advies, gratis inmeten, maatwerk, reparatie en onderhoud.",
+  "fotogebruik": "Jullie mogen mijn foto's ook gebruiken in artikelen op NijmegenOnline, met mijn bedrijfsnaam als fotocredit. Ik heb de rechten op deze foto's.",
+  "foto": "assets/uploads/aangemeld/bedrijf-bens-vd-hurk-zonwering-b-v.webp",
+  "fotos": [
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-bens-vd-hurk-zonwering-b-v-2.webp",
+    "bijschrift": "Foto: Bens & vd Hurk Zonwering B.V."
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-bens-vd-hurk-zonwering-b-v-3.webp",
+    "bijschrift": "Foto: Bens & vd Hurk Zonwering B.V."
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-bens-vd-hurk-zonwering-b-v-4.webp",
+    "bijschrift": "Foto: Bens & vd Hurk Zonwering B.V."
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-bens-vd-hurk-zonwering-b-v-5.webp",
+    "bijschrift": "Foto: Bens & vd Hurk Zonwering B.V."
+   }
+  ],
+  "lat": "51.88515188",
+  "lon": "5.84159643"
  }
 ]
