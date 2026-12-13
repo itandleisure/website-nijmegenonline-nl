@@ -628,5 +628,25 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-13",
+  "soort": "nieuws",
+  "betaald": false,
+  "sleutels": [
+   "nieuws:miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen"
+  ],
+  "titel": "Miss Gelderland en Perry Ubeda geven weerbaarheidstraining voor vrouwen",
+  "link": "https://www.nijmegenonline.nl/nieuwsoverzicht/miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen/",
+  "beelden": [
+   "assets/social/2026-12-13-1.jpg"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "101515831757744_1830611665740568",
+  "instagram_id": "17933158083185553",
+  "instagram_link": "https://www.instagram.com/p/Dg5aZJlDTeq/",
+  "story_sleutel": "story:guy-verlinde",
+  "story_id": "18132885148889331",
+  "status": "geplaatst"
  }
 ]
