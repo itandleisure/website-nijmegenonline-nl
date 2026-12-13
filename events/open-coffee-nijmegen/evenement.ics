@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:open-coffee-nijmegen@nijmegenonline.nl
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270108T090000
+DTEND;TZID=Europe/Amsterdam:20270108T103000
+SUMMARY:Open Coffee Nijmegen
+URL:https://www.nijmegenonline.nl/events/open-coffee-nijmegen/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/open-coffee-nijmegen/
+LOCATION:Bakkerscafe Brood op de plank Nijmegen\, Castellastraat 29\, Nijmegen\, 6512 EV Nijmegen
+END:VEVENT
+END:VCALENDAR
