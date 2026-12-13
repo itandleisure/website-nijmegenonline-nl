@@ -1,29 +1,4 @@
 {
- "2026-11-28": {
-  "datum": "2026-11-28",
-  "soort": "partner",
-  "betaald": true,
-  "sleutels": [
-   "bedrijf:fietsen-op-het-spoor"
-  ],
-  "titel": "Fietsen op het Spoor",
-  "link": "https://www.nijmegenonline.nl/bedrijvengids/fietsen-op-het-spoor/",
-  "beelden": [
-   "assets/social/2026-11-28-1.jpg"
-  ],
-  "story": "assets/social/2026-11-28-story.jpg",
-  "facebook": "Advertentie\n\nFietsen over oude treinrails: dat doe je niet elke dag. Met de fietstrein rijd je tussen Groesbeek, Kranenburg en Kleve door de grensstreek, een route die je alleen zo maakt. Het is een uitje voor familie, vrienden of collega's, en je kunt het combineren met een bezoek aan een van de stadjes. 🚲\n\n📍 Bahnhofstraße 15, Kranenburg\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/fietsen-op-het-spoor/",
-  "instagram": "Advertentie\n\nFietsen over oude treinrails: dat doe je niet elke dag. Met de fietstrein rijd je tussen Groesbeek, Kranenburg en Kleve door de grensstreek, een route die je alleen zo maakt. Het is een uitje voor familie, vrienden of collega's, en je kunt het combineren met een bezoek aan een van de stadjes. 🚲\n\n📍 Bahnhofstraße 15, Kranenburg\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #fietstrein #uitje #grensstreek",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-28T02:53+01:00",
-  "story_sleutel": "story:johnny-and-the-rockets",
-  "facebook_id": "101515831757744_1810522917749443",
-  "instagram_id": "18121621925005773",
-  "instagram_link": "https://www.instagram.com/p/DgSA8OlABQf/",
-  "story_id": "17881563954567385",
-  "fouten": []
- },
  "2026-11-29": {
   "datum": "2026-11-29",
   "soort": "partner",
@@ -357,5 +332,25 @@
   "instagram_id": "17898648240435727",
   "instagram_link": "https://www.instagram.com/p/Dg2JzhqjJR7/",
   "fouten": []
+ },
+ "2026-12-13": {
+  "datum": "2026-12-13",
+  "soort": "nieuws",
+  "betaald": false,
+  "sleutels": [
+   "nieuws:miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen"
+  ],
+  "titel": "Miss Gelderland en Perry Ubeda geven weerbaarheidstraining voor vrouwen",
+  "link": "https://www.nijmegenonline.nl/nieuwsoverzicht/miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen/",
+  "beelden": [
+   "assets/social/2026-12-13-1.jpg"
+  ],
+  "story": "assets/social/2026-12-13-story.jpg",
+  "facebook": "Wat als een training je helpt om weer in je eigen kracht te geloven? Miss Gelderland Sara Fahmy en oud-wereldkampioen Perry Ubeda organiseren in januari een weerbaarheidstraining voor vrouwen die zich onveilig voelen of uit een onveilige situatie willen komen. Het doel: samen sterker worden, fysiek én mentaal, in een veilige omgeving. 💪\n\n👉 https://www.nijmegenonline.nl/nieuwsoverzicht/miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen/",
+  "instagram": "Wat als een training je helpt om weer in je eigen kracht te geloven? Miss Gelderland Sara Fahmy en oud-wereldkampioen Perry Ubeda organiseren in januari een weerbaarheidstraining voor vrouwen die zich onveilig voelen of uit een onveilige situatie willen komen. Het doel: samen sterker worden, fysiek én mentaal, in een veilige omgeving. 💪\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weerbaarheid #vrouwen #training",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-13T03:45+01:00",
+  "story_sleutel": "story:guy-verlinde"
  }
 }
