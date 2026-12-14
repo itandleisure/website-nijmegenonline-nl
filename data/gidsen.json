@@ -179,48 +179,68 @@
   "url": "/thema/cafes-in-nijmegen/",
   "naam": "Cafés in Nijmegen",
   "zoekwoord": "cafés nijmegen",
-  "seo_titel": "Cafés in Nijmegen: historisch, speciaalbier en gezellig",
-  "beschrijving": "De leukste cafés van Nijmegen op een rij: historische bruine kroegen, biercafés met lokale brouwers, eetcafés en gezellige cafés in de wijken.",
-  "intro": "<p>Nijmegen heeft een rijke caféhistorie. Al eeuwen wordt er in de stad gebrouwen en getapt, en dat proef je nog steeds in de bruine kroegen, de biercafés met lokale brouwers en de gezellige cafés in de wijken.</p><p>Hier vind je al onze cafétips bij elkaar, voor een borrel, een speciaalbier of een avond uit.</p>",
+  "seo_titel": "Cafés in Nijmegen: de leukste kroegen in het centrum en de wijken",
+  "beschrijving": "Alle cafés en kroegen van Nijmegen op een rij: rond de Grote Markt, in de Molenstraat en Van Welderenstraat, bruine kroegen, biercafés, eetcafés en buurtcafés in Oost, Bottendaal en Lent.",
+  "intro": "<p>Nijmegen is een echte kroegenstad. Met een grote universiteit, een HAN en een binnenstad vol oude panden zit je nooit ver van een tap. De meeste cafés zitten in het centrum, rond de Grote Markt en in een paar uitgaansstraten, maar ook in Nijmegen-Oost, Bottendaal en Lent vind je buurtcafés met een eigen sfeer.</p><p>Op deze pagina staan de cafés per buurt, met daaronder onze artikelen over historische kroegen, biercafés en eetcafés. Alle adressen en openingstijden vind je in de bedrijvengids.</p>",
   "secties": [
    {
-    "kop": "Historische cafés en biercafés",
-    "tekst": "<p>Proef de geschiedenis van de stad in de oudste cafés, of ga op ontdekking langs de lokale brouwerijen.</p>",
+    "kop": "Cafés rond de Grote Markt",
+    "tekst": "<p>Op de Grote Markt zit je met je biertje tegenover de Waag en de Stevenskerk. Hier zitten onder meer <a href=\"../../bedrijvengids/cafe-daen/\">Café Daen</a>, <a href=\"../../bedrijvengids/camelot/\">Camelot</a>, <a href=\"../../bedrijvengids/goossens/\">Goossens</a> en <a href=\"../../bedrijvengids/jan-nijmegen/\">JAN</a>, allemaal met een groot terras. Om de hoek, achter de Stevenskerk, vind je <a href=\"../../bedrijvengids/in-de-blaauwe-hand/\">In de Blaauwe Hand</a>, het oudste café van de stad, en in de Grotestraat liggen <a href=\"../../bedrijvengids/cafe-de-burgemeester/\">Café de Burgemeester</a>, <a href=\"../../bedrijvengids/le-cafe/\">Le Café</a>, <a href=\"../../bedrijvengids/de-paljas/\">De Paljas</a> en bordspellencafé <a href=\"../../bedrijvengids/de-witte-raaf-bordspellencafe/\">De Witte Raaf</a> naast elkaar.</p>",
     "artikelen": [
      "de-7-cafes-met-de-meeste-historie-van-nijmegen",
      "de-8-beste-biercafes-van-nijmegen"
     ]
    },
    {
-    "kop": "Eetcafés en cafés in de wijken",
-    "tekst": "<p>Even weg van de drukte van het centrum, of lekker eten met een drankje erbij.</p>",
-    "artikelen": [
-     "de-dit-zijn-de-6-leukste-eetcafes-van-nijmegen",
-     "de-7-gezelligste-cafes-buiten-het-centrum-van-nijmegen"
-    ]
-   },
-   {
-    "kop": "Uitgaan",
-    "tekst": "<p>Na het café nog niet naar huis? Dit zijn de plekken om uit te gaan en te dansen.</p>",
+    "kop": "Molenstraat, Van Welderenstraat en Bloemerstraat",
+    "tekst": "<p>Wie uitgaat, komt vroeg of laat in deze straten terecht. In de Molenstraat zitten <a href=\"../../bedrijvengids/van-buren/\">Van Buren</a>, <a href=\"../../bedrijvengids/cafe-van-rijn/\">Café Van Rijn</a>, Ierse pub <a href=\"../../bedrijvengids/tierney-s/\">Tierney's</a> en studentenkroeg <a href=\"../../bedrijvengids/de-bieb/\">De Bieb</a>. In de Van Welderenstraat vind je <a href=\"../../bedrijvengids/cafe-de-opstand/\">Café de Opstand</a>, <a href=\"../../bedrijvengids/cafe-pool/\">Café Pool</a> en <a href=\"../../bedrijvengids/tappers/\">Tappers</a>, en in de Bloemerstraat eetcafé <a href=\"../../bedrijvengids/de-plak/\">De Plak</a>, <a href=\"../../bedrijvengids/feestcafe-de-gezelligheid/\">Feestcafé de Gezelligheid</a> en <a href=\"../../bedrijvengids/karaoke-cafe-van-deelen/\">Karaoke Café van Deelen</a>. Op de Eerste Walstraat zit <a href=\"../../bedrijvengids/cafe-de-fuik/\">Café de Fuik</a>.</p>",
     "artikelen": [
      "lekker-uitgaan-in-nijmegen-hier-doe-je-dat",
      "borrelen-in-nijmegen-de-leukste-bars-en-kroegen"
+    ]
+   },
+   {
+    "kop": "Bruine kroegen en speciaalbier in de binnenstad",
+    "tekst": "<p>Voor een bruin café met een lange bierkaart ga je naar <a href=\"../../bedrijvengids/cafe-van-ouds/\">Café van Ouds</a> in de Augustijnenstraat, <a href=\"../../bedrijvengids/cafe-faber/\">Café Faber</a> in de Van Broeckhuysenstraat, <a href=\"../../bedrijvengids/de-stoof/\">De Stoof</a> in de Lange Hezelstraat of <a href=\"../../bedrijvengids/cafe-de-deut/\">Café De Deut</a>, het kitscherigste cafeetje van Nijmegen. Liever wijn? Probeer <a href=\"../../bedrijvengids/olivier-wijnbar/\">Olivier</a> in de Hertogstraat of <a href=\"../../bedrijvengids/buskens-nijmegen/\">Buskens</a> aan de Berg en Dalseweg.</p>",
+    "artikelen": [
+     "de-8-beste-biercafes-van-nijmegen"
+    ]
+   },
+   {
+    "kop": "Eetcafés en buurtcafés in de wijken",
+    "tekst": "<p>Buiten het centrum zitten de cafés vooral in Nijmegen-Oost en Bottendaal. Aan de Daalseweg liggen <a href=\"../../bedrijvengids/cafe-t-haantje/\">Café 't Haantje</a>, <a href=\"../../bedrijvengids/cafe-jos/\">Café Jos</a> en <a href=\"../../bedrijvengids/cafe-de-kroon/\">Café de Kroon</a>, in Bottendaal <a href=\"../../bedrijvengids/cafe-maxim/\">Café Maxim</a> en <a href=\"../../bedrijvengids/de-kluizenaar/\">De Kluizenaar</a>, en in Altrade <a href=\"../../bedrijvengids/cafe-st-anneke/\">Café St. Anneke</a>. Aan de overkant van de Waal kijk je bij <a href=\"../../bedrijvengids/waalzicht/\">Café Waalzicht</a> in Lent recht op de Stevenskerk.</p>",
+    "artikelen": [
+     "de-7-gezelligste-cafes-buiten-het-centrum-van-nijmegen",
+     "de-dit-zijn-de-6-leukste-eetcafes-van-nijmegen"
     ]
    }
   ],
   "faq": [
    {
     "v": "Wat is het oudste café van Nijmegen?",
-    "a": "In ons artikel over de cafés met de meeste historie lees je welke cafés het langst bestaan en welk verhaal erachter zit, zoals Café In De Blaauwe Hand."
+    "a": "In de Blaauwe Hand, achter de Stevenskerk bij de Grote Markt, geldt als het oudste café van Nijmegen. In ons artikel over de cafés met de meeste historie lees je welke kroegen nog meer een lang verhaal hebben."
+   },
+   {
+    "v": "Waar zitten de meeste kroegen in Nijmegen?",
+    "a": "Rond de Grote Markt en in de uitgaansstraten van de binnenstad: de Molenstraat, de Van Welderenstraat, de Bloemerstraat en de Grotestraat."
+   },
+   {
+    "v": "Welke bruine kroegen zijn er in Nijmegen?",
+    "a": "Bekende bruine kroegen zijn In de Blaauwe Hand, Café van Ouds, Café Faber en De Stoof in de binnenstad, en Café 't Haantje en Café de Kroon aan de Daalseweg in Nijmegen-Oost."
+   },
+   {
+    "v": "Wat is een gezellig eetcafé in Nijmegen?",
+    "a": "Populaire eetcafés zijn De Plak in de Bloemerstraat, Camelot op de Grote Markt, Café St. Anneke in Altrade en Café Maxim in Bottendaal. Meer tips staan in ons artikel over de leukste eetcafés."
    },
    {
     "v": "Waar drink je speciaalbier in Nijmegen?",
-    "a": "Nijmegen heeft meerdere biercafés met een grote kaart en bieren van lokale brouwers. Onze lijst met de 8 beste biercafés helpt je op weg."
+    "a": "Café Jos aan de Daalseweg was de eerste Meesterschenkerij van Nederland. Ook Café Faber, Café van Ouds, Café Daen en Camelot hebben een grote bierkaart. Onze lijst met de 8 beste biercafés helpt je op weg."
    }
   ],
   "bedrijvengids": "/bedrijvengids-categorie/eten-drinken/",
-  "kort": "Historische kroegen, biercafés, eetcafés en uitgaan.",
-  "samenvatting": "Nijmegen heeft een lange caféhistorie, met bruine kroegen in de binnenstad, biercafés met lokale brouwers en eetcafés in de wijken. Deze gids bundelt onze tips voor historische cafés en biercafés, cafés buiten het centrum en uitgaan."
+  "kort": "Cafés per buurt: Grote Markt, uitgaansstraten, bruine kroegen en buurtcafés.",
+  "samenvatting": "Nijmegen is een kroegenstad. De meeste cafés zitten rond de Grote Markt en in de Molenstraat, Van Welderenstraat en Bloemerstraat; daarnaast zijn er bruine kroegen met speciaalbier en buurtcafés in Nijmegen-Oost, Bottendaal en Lent. Deze gids zet ze per buurt op een rij.",
+  "hand": true
  },
  {
   "url": "/thema/massage-nijmegen/",
