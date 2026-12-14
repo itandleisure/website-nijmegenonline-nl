@@ -5874,7 +5874,7 @@
   "openingstijden": "ma 09:00-16:00\ndi gesloten\nwo gesloten\ndo 09:00-16:00\nvr 09:00-16:00\nza gesloten\nzo gesloten\nma, do en vr 09:00-16:00",
   "plaats": "Nijmegen",
   "postcode": "6546 BC",
-  "site": "www.lumenvrijplaatsvoorherstel.nl",
+  "site": "https://www.lumenvrijplaatsvoorherstel.nl",
   "stappen": "1111110",
   "telefoon": "06 15 48 21 93",
   "url": "https://www.nijmegenonline.nl/bedrijvengids/bureau-herstel-ribw-nijmegen-en-rivierenland/"
@@ -30340,7 +30340,7 @@
   "plaats": "Nijmegen",
   "postcode": "6542 SM",
   "site": "https://plan-a-nijmegen.nl",
-  "stappen": "0111010",
+  "stappen": "0111000",
   "telefoon": "+31 6 4212 0988",
   "url": "https://www.nijmegenonline.nl/bedrijvengids/plan-a/"
  },

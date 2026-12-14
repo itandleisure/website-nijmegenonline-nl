@@ -5,8 +5,17 @@
     <link>https://www.nijmegenonline.nl/nieuwsberichten/</link>
     <description>Het laatste nieuws uit Nijmegen</description>
     <language>nl-nl</language>
-    <lastBuildDate>Sun, 13 Dec 2026 06:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Nijmeegse schilder en zoon brengen alcoholvrije sparkling tea op de markt</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt/</guid>
+      <pubDate>Mon, 14 Dec 2026 08:47:50 +0100</pubDate>
+      <description>Miel Pen lanceerde Atelier Pen, een alcoholvrije sparkling tea met etiket naar werk van zijn vader, de Nijmeegse kunstenaar Luutzen Pen.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt.jpg" length="48015" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Miss Gelderland en Perry Ubeda geven weerbaarheidstraining voor vrouwen</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/miss-gelderland-en-perry-ubeda-geven-weerbaarheidstraining-voor-vrouwen/</link>
@@ -175,15 +184,6 @@
       <description>Provinciale Staten reserveert een eenmalige bijdrage voor de herontwikkeling van de Heilig Hart Basiliek bij Museumpark Orientalis in Heilig Landstichting.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis.jpg" length="40968" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Lifeport Welcome Centre in Nijmegen helpt internationaal talent</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/lifeport-welcome-centre-in-nijmegen-helpt-internationaal-talent/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/lifeport-welcome-centre-in-nijmegen-helpt-internationaal-talent/</guid>
-      <pubDate>Fri, 13 Nov 2026 17:11:47 +0100</pubDate>
-      <description>Het Lifeport Welcome Centre biedt internationale medewerkers uit regio Arnhem-Nijmegen hulp via het IND-servicepunt. Tot april 2027 volgt onderzoek naar extra ondersteuning.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-lifeport-welcome-centre-in-nijmegen-helpt-internationaal-talent.jpg" length="53759" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-lifeport-welcome-centre-in-nijmegen-helpt-internationaal-talent.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
