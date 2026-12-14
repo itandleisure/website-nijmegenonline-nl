@@ -1,0 +1,32 @@
+# Jaarwissel: zet op 27 december het jaartal in de titels van de gidsen op het nieuwe jaar,
+# bijvoorbeeld "De 10 beste bakkers in Nijmegen (2026)" -> "(2027)". Zie tools/jaarwissel.py.
+name: Jaarwissel in titels
+
+on:
+  schedule:
+    - cron: "0 6 27 12 *"   # 27 december, 07.00 uur Nederlandse tijd
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bouwen
+  cancel-in-progress: false
+
+jobs:
+  jaarwissel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4 pillow "pagefind[bin]"
+      - run: python tools/jaarwissel.py && python tools/build.py && python tools/zoekindex.py
+      - name: Wijzigingen opslaan
+        run: |
+          git config user.name "agenda-bot"
+          git config user.email "agenda-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Jaarwissel: jaartal in de titels van de gidsen bijgewerkt" && git pull --rebase && git push)

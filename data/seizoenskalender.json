@@ -537,6 +537,48 @@
      "soort": "na afloop"
     }
    ]
+  },
+  {
+   "id": "zevenheuvelenloop",
+   "naam": "Zevenheuvelenloop",
+   "wanneer": "derde zondag van november (Zevenheuvelennacht en Mini op de zaterdag ervoor)",
+   "paginas": [
+    "/zevenheuvelenloop/"
+   ],
+   "bronnen": [
+    "https://www.zevenheuvelenloop.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "04-01",
+     "soort": "voorbereiden"
+    },
+    {
+     "datum": "10-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "12-01",
+     "soort": "na afloop"
+    }
+   ]
+  },
+  {
+   "id": "bombardement",
+   "naam": "Herdenking bombardement 22 februari",
+   "wanneer": "22 februari",
+   "paginas": [
+    "/bombardement-nijmegen-22-februari-1944/"
+   ],
+   "bronnen": [
+    "https://www.nijmegen.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "02-01",
+     "soort": "controle"
+    }
+   ]
   }
  ]
 }
