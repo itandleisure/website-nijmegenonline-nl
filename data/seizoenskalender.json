@@ -537,6 +537,38 @@
      "soort": "na afloop"
     }
    ]
+  },
+  {
+   "id": "nieuwe-restaurants",
+   "naam": "Nieuwe restaurants in Nijmegen",
+   "wanneer": "elk kwartaal",
+   "paginas": [
+    "/nieuwe-restaurants-in-nijmegen/"
+   ],
+   "bronnen": [
+    "https://verseuitjes.nl/uit-in/nijmegen/nieuwe-horeca",
+    "https://www.entreemagazine.nl/openingen-design/nieuwe-restaurants-nijmegen",
+    "https://www.dtvnieuws.nl/"
+   ],
+   "rondes": [
+    {
+     "datum": "03-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "06-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "09-15",
+     "soort": "controle"
+    },
+    {
+     "datum": "12-15",
+     "soort": "controle"
+    }
+   ],
+   "opmerking": "Nieuwe openingen erbij zetten, gesloten zaken eruit, zaken ouder dan een jaar naar een kort lijstje onderaan, jaartal in titel bijwerken en 'Bijgewerkt in <maand jaar>' aanpassen. Nieuwe zaken ook in de bedrijvengids zetten."
   }
  ]
 }

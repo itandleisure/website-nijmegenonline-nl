@@ -713,6 +713,34 @@ def bestemming_inhoud(b, content):
     return ondertitel, eerste, "\n".join("        " + r.strip() for r in tekst.split("\n") if r.strip())
 
 
+def bestemming_plekken(b, root):
+    """Locaties uit de agenda (data/aanbieders.json) en bedrijven uit de bedrijvengids die in deze plaats liggen,
+    zodat bijv. de pagina over Goch linkt naar Kloster Graefenthal. De locatiepagina linkt terug (tools/agenda.py)."""
+    if b["groep"].startswith("Wijk"):
+        return []
+    plaats = b["naam"].lower()
+    aanbieders = json.load(open(ROOT / "data" / "aanbieders.json", encoding="utf-8"))
+    items = []
+    for slug, info in aanbieders.items():
+        pagina = ROOT / "event-location" / slug / "index.html"
+        if (info.get("plaats") or "").lower() == plaats and pagina.exists() and "http-equiv" not in pagina.read_text(encoding="utf-8")[:3000]:
+            items.append((info["naam"], "%sevent-location/%s/" % (root, slug), "evenementen"))
+    gids = json.load(open(ROOT / "data" / "bedrijvengids.json", encoding="utf-8"))
+    gezien = set()
+    for cat in gids.values():
+        for x in cat["gids"] + cat["overig"]:
+            if (x.get("plaats") or "").lower() == plaats and x["slug"] not in gezien and (ROOT / "bedrijvengids" / x["slug"]).exists():
+                gezien.add(x["slug"])
+                items.append((x["naam"], "%sbedrijvengids/%s/" % (root, x["slug"]), "bedrijvengids"))
+    if not items:
+        return []
+    out = ['        <section class="gids-sectie"><h2>Locaties en bedrijven in %s</h2><ul class="gids-lijst">' % esc(b["naam"])]
+    for naam, href, soort in sorted({i[0]: i for i in items}.values(), key=lambda i: i[0].lower()):
+        out.append('          <li><a href="%s">%s</a> (%s)</li>' % (href, esc(naam), soort))
+    out.append("        </ul></section>")
+    return out
+
+
 def bestemming_pagina(b, content, per_slug):
     root = "../../"
     canonical = "%s/bestemmingen/%s/" % (SITE, b["slug"])
@@ -747,6 +775,7 @@ def bestemming_pagina(b, content, per_slug):
     for a in lees[:3]:
         out.append("            " + kaart(a, root))
     out.append("          </div>\n        </section>")
+    out.extend(bestemming_plekken(b, root))
     out.append('        <section class="gids-sectie"><h2>Andere bestemmingen</h2><ul class="gids-lijst">')
     for x in BESTEMMINGEN:
         if x is not b:
