@@ -419,6 +419,12 @@ python3 tools/seizoenskalender.py --controleer # bestaan alle pagina's nog?
 python3 tools/seizoenskalender.py --klaar kerst 11-15 "data Winterburg en kerstmarkten 2027 nagekeken (PR #123)"
 ```
 
+**Jaarwissel in de titels.** Veel gidsen hebben het jaar tussen haakjes in de titel, zoals "De 10 beste bakkers in
+Nijmegen (2026)". Op 27 december zet `.github/workflows/jaarwissel.yml` dat met `tools/jaarwissel.py` op het nieuwe jaar
+(titel, og:title en de bronnen in `data/seo-artikelen.csv`, `data/gidsen.json`, `tools/paginas.py` en `llms.txt`).
+Alleen het jaar tussen haakjes verandert; een jaar dat over de inhoud gaat schrijf je dus zonder haakjes ("Kermis
+Nijmegen 2027") of zet je in `UITZONDERINGEN` in het script. Proberen kan met `python3 tools/jaarwissel.py --proef`.
+
 Werkwijze per ronde:
 
 1. **Feiten alleen uit officiële bronnen**: de site van de organisator, de gemeente (nijmegen.nl, lokaleregelgeving.overheid.nl)
