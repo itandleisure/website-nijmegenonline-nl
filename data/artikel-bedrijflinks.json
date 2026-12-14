@@ -551,7 +551,8 @@
   "Roxy's Karaokebar": "roxy-s-karaokebar",
   "Doornroosje": "doornroosje-stationsplein",
   "Merleyn": "poppodium-merleyn",
-  "Café 't Haantje": "cafe-t-haantje"
+  "Café 't Haantje": "cafe-t-haantje",
+  "Club Nox": "club-nox"
  },
  "de-ins-en-outs-van-permanente-make-up-in-nijmegen": {
   "Brows to Be": "brows-to-be-andalusiestraat-2",
@@ -639,5 +640,12 @@
  "feestwinkels-en-carnavalswinkels-in-nijmegen": {
   "Bubbelworx": "bubbelworx-ballonart",
   "Axitraxi": ""
+ },
+ "advocaat-nijmegen-kies-voor-de-beste-juridische-hulp": {
+  "Verder Arbeidsrecht": "verder-arbeidsrecht",
+  "Evius Arbeidsrecht Advocaten": "evius-arbeidsrecht-advocaten"
+ },
+ "pasen-in-nijmegen": {
+  "Plan_A": "plan-a"
  }
 }

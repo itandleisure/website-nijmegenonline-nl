@@ -521,7 +521,9 @@
   "naam": "Stevenskerk Nijmegen",
   "adres": "Sint Stevenskerkhof 62, 6511 VZ Nijmegen",
   "bedrijf": "",
-  "plaats": "Nijmegen"
+  "plaats": "Nijmegen",
+  "gids": "stevenskerk-nijmegen",
+  "gids_tekst": "Alles over de Stevenskerk: openingstijden, toren beklimmen en geschiedenis"
  },
  "theater-de-kik": {
   "naam": "Theater De Kik Elst",

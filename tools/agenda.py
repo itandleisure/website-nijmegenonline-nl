@@ -354,7 +354,7 @@ BESTEMMING_PER_PLAATS = {b["naam"].lower(): b for b in json.load(open(ROOT / "da
                          if not b["groep"].startswith("Wijk")}
 
 
-def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None, plaats=""):
+def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None, plaats="", gids=None):
     """Overzicht per aanbieder op het oude EventOn-adres /event-location/<slug>/."""
     root = "../../"
     canonical = "%s/%s/%s/" % (SITE, AANBIEDERS, slug)
@@ -381,6 +381,9 @@ def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None, pl
         out.append('        <p>%s</p>' % esc(adres))
     if bedrijf:
         out.append('        <p><a href="%sbedrijvengids/%s/">Meer over %s in de bedrijvengids</a></p>' % (root, bedrijf[0], esc(bedrijf[1]["bedrijf"])))
+    if gids:
+        # Eigen gids over deze plek (data/aanbieders.json: "gids" en "gids_tekst"), bijv. Stevenskerk -> /stevenskerk-nijmegen/
+        out.append('        <p><a href="%s%s/">%s</a></p>' % (root, gids[0], esc(gids[1])))
     best = BESTEMMING_PER_PLAATS.get((plaats or "").lower())
     if best:
         # Locatie buiten Nijmegen: link naar de stadspagina (bijv. Kloster Graefenthal -> Goch)
@@ -671,7 +674,8 @@ def main(vandaag):
         (locaties / slug / "index.html").write_text(aanbieder_pagina(
             slug, info["naam"], k, eerder, alle, vandaag,
             (info["bedrijf"], vermeldingen[info["bedrijf"]]) if info.get("bedrijf") in vermeldingen else None,
-            info.get("plaats", "")), encoding="utf-8")
+            info.get("plaats", ""),
+            (info["gids"], info.get("gids_tekst") or "Meer over %s" % info["naam"]) if info.get("gids") else None), encoding="utf-8")
         if k:
             rij.append((slug, info["naam"], len(k), any(e["uitgelicht"] for e in alle), k[0].get("_plaats") or info.get("plaats", "")))
     # Samengevoegde aanbieders (data/aanbieders-samengevoegd.json, tools/koppelen.py) verwijzen naar de nieuwe
