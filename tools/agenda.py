@@ -350,7 +350,11 @@ def event_pagina(e, vandaag, komend, aanbieders, vermeldingen):
     return "\n".join(out)
 
 
-def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None):
+BESTEMMING_PER_PLAATS = {b["naam"].lower(): b for b in json.load(open(ROOT / "data" / "bestemmingen.json", encoding="utf-8"))
+                         if not b["groep"].startswith("Wijk")}
+
+
+def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None, plaats=""):
     """Overzicht per aanbieder op het oude EventOn-adres /event-location/<slug>/."""
     root = "../../"
     canonical = "%s/%s/%s/" % (SITE, AANBIEDERS, slug)
@@ -377,6 +381,10 @@ def aanbieder_pagina(slug, naam, komend, eerder, alle, vandaag, bedrijf=None):
         out.append('        <p>%s</p>' % esc(adres))
     if bedrijf:
         out.append('        <p><a href="%sbedrijvengids/%s/">Meer over %s in de bedrijvengids</a></p>' % (root, bedrijf[0], esc(bedrijf[1]["bedrijf"])))
+    best = BESTEMMING_PER_PLAATS.get((plaats or "").lower())
+    if best:
+        # Locatie buiten Nijmegen: link naar de stadspagina (bijv. Kloster Graefenthal -> Goch)
+        out.append('        <p><a href="%sbestemmingen/%s/">Meer over %s: tips voor een dagje uit</a></p>' % (root, best["slug"], esc(best["naam"])))
     if klant:
         out.append('        <p class="gids-cta"><a class="knop" href="%s" target="_blank" rel="sponsored noopener">Naar de website van %s</a></p>'
                    % (esc(klant["link"]), esc(naam)))
@@ -662,7 +670,8 @@ def main(vandaag):
         (locaties / slug).mkdir(parents=True)
         (locaties / slug / "index.html").write_text(aanbieder_pagina(
             slug, info["naam"], k, eerder, alle, vandaag,
-            (info["bedrijf"], vermeldingen[info["bedrijf"]]) if info.get("bedrijf") in vermeldingen else None), encoding="utf-8")
+            (info["bedrijf"], vermeldingen[info["bedrijf"]]) if info.get("bedrijf") in vermeldingen else None,
+            info.get("plaats", "")), encoding="utf-8")
         if k:
             rij.append((slug, info["naam"], len(k), any(e["uitgelicht"] for e in alle), k[0].get("_plaats") or info.get("plaats", "")))
     # Samengevoegde aanbieders (data/aanbieders-samengevoegd.json, tools/koppelen.py) verwijzen naar de nieuwe
