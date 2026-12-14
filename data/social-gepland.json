@@ -1,29 +1,4 @@
 {
- "2026-11-29": {
-  "datum": "2026-11-29",
-  "soort": "partner",
-  "betaald": true,
-  "sleutels": [
-   "bedrijf:phion-orkest-van-gelderland-overijssel"
-  ],
-  "titel": "Phion - Orkest van Gelderland & Overijssel",
-  "link": "https://www.nijmegenonline.nl/bedrijvengids/phion-orkest-van-gelderland-overijssel/",
-  "beelden": [
-   "assets/social/2026-11-29-1.jpg"
-  ],
-  "story": "assets/social/2026-11-29-story.jpg",
-  "facebook": "Advertentie\n\nWanneer hoorde je voor het laatst een compleet symfonieorkest live? Phion, het Orkest van Gelderland & Overijssel uit Arnhem, wil klassieke muziek voor zoveel mogelijk mensen van betekenis maken, in de concertzaal én daarbuiten, zoals op festivals, in parken of op kastelen. Vertrouwde en nieuwe geluiden komen langs. 🎻\n\n📍 Velperplein 19, Arnhem\n\n👉 https://www.nijmegenonline.nl/bedrijvengids/phion-orkest-van-gelderland-overijssel/",
-  "instagram": "Advertentie\n\nWanneer hoorde je voor het laatst een compleet symfonieorkest live? Phion, het Orkest van Gelderland & Overijssel uit Arnhem, wil klassieke muziek voor zoveel mogelijk mensen van betekenis maken, in de concertzaal én daarbuiten, zoals op festivals, in parken of op kastelen. Vertrouwde en nieuwe geluiden komen langs. 🎻\n\n📍 Velperplein 19, Arnhem\n\n📸 @phionorkest\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #klassiekemuziek #symfonieorkest #livemuziek",
-  "tekst_door": "claude",
-  "status": "geplaatst",
-  "gemaakt": "2026-11-29T01:29+01:00",
-  "story_sleutel": "story:stadfeest-koopzondag-klever-winterzauber",
-  "facebook_id": "101515831757744_1812261050908963",
-  "instagram_id": "18110546315193136",
-  "instagram_link": "https://www.instagram.com/p/DgVZEYijaGU/",
-  "story_id": "18093218930252266",
-  "fouten": []
- },
  "2026-11-30": {
   "datum": "2026-11-30",
   "soort": "week",
@@ -357,5 +332,31 @@
   "instagram_link": "https://www.instagram.com/p/Dg5aZJlDTeq/",
   "story_id": "18132885148889331",
   "fouten": []
+ },
+ "2026-12-14": {
+  "datum": "2026-12-14",
+  "soort": "week",
+  "betaald": false,
+  "sleutels": [
+   "evenement:the-best-in-the-world-nijmeegse-pioniers-tijdens-de-beginjaren-van-de-bioscoop",
+   "evenement:kerstconcert-door-kamerkoor-kalliope-met-harp",
+   "evenement:kerst-inn",
+   "evenement:beat-the-parents-bij-pop-culture-arcade"
+  ],
+  "titel": "Deze week in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "beelden": [
+   "assets/social/2026-12-14-0.jpg",
+   "assets/social/2026-12-14-1.jpg",
+   "assets/social/2026-12-14-2.jpg",
+   "assets/social/2026-12-14-3.jpg",
+   "assets/social/2026-12-14-4.jpg"
+  ],
+  "story": null,
+  "facebook": "Van de eerste bioscoop op de kermis tot kerststallen en een koor met harp: deze week is er van alles te beleven. Er is een lezing over Nijmeegse pioniers, een kerstconcert en een Kerst-Inn. En op zondag mogen kinderen hun ouders verslaan achter de arcadekasten 🎄\n\n• The Best in the World: Nijmeegse pioniers tijdens de beginjaren van de bioscoop (di 15 dec, 20.00 uur, Huis van de Nijmeegse Geschiedenis)\n• Kerstconcert door Kamerkoor Kallíope met harp (wo 16 dec, 20.00 uur, Historische kerk aan de Groesbeek)\n• Kerst-Inn (za 19 dec t/m zo 20 dec, Antonius van Paduakerk Nijmegen)\n• beat the parents bij Pop Culture Arcade (zo 20 dec, 14.00 uur, Pop Culture Arcade Nijmegen)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
+  "instagram": "Van de eerste bioscoop op de kermis tot kerststallen en een koor met harp: deze week is er van alles te beleven. Er is een lezing over Nijmeegse pioniers, een kerstconcert en een Kerst-Inn. En op zondag mogen kinderen hun ouders verslaan achter de arcadekasten 🎄\n\n• The Best in the World: Nijmeegse pioniers tijdens de beginjaren van de bioscoop (di 15 dec, 20.00 uur, Huis van de Nijmeegse Geschiedenis)\n• Kerstconcert door Kamerkoor Kallíope met harp (wo 16 dec, 20.00 uur, Historische kerk aan de Groesbeek)\n• Kerst-Inn (za 19 dec t/m zo 20 dec, Antonius van Paduakerk Nijmegen)\n• beat the parents bij Pop Culture Arcade (zo 20 dec, 14.00 uur, Pop Culture Arcade Nijmegen)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #kerst #weekend #uitineen",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-14T08:42+01:00"
  }
 }
