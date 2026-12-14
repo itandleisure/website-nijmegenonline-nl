@@ -3128,6 +3128,9 @@ def wijzigingen_toepassen(bedrijven, pad):
                            ("site", "website"), ("telefoon", "telefoon"), ("bedrijfsmail", "email"), ("foto", "foto")):
             if w.get(veld):
                 b[doel] = w[veld]
+        # Een site zonder http(s):// wordt anders een relatieve (kapotte) link (gevonden door tools/seo_bewaking.py)
+        if b.get("website") and not re.match(r"https?://", b["website"], re.I):
+            b["website"] = "https://" + b["website"].strip().lstrip("/")
         if w.get("omschrijving"):
             b["tekst"] = "\n".join("<p>%s</p>" % esc(a.strip()).replace("\n", "<br>") for a in re.split(r"\n\s*\n", w["omschrijving"]) if a.strip())
             b["concept"] = False

@@ -180,7 +180,7 @@ def extern_controleren(extern):
             status, info = ophalen(url)
             if not (status in (404, 410) or status is None):
                 return None
-            time.sleep(3)
+            time.sleep(10)
         return url, status, info
     with concurrent.futures.ThreadPoolExecutor(16) as pool:
         return [r for r in pool.map(een, list(extern)) if r]
