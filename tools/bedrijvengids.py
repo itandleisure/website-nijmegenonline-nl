@@ -2472,6 +2472,10 @@ def bedrijf_beschrijving(b, soort):
     return "%s %s" % (feit, tekst or "Openingstijden, contactgegevens en route op NijmegenOnline.")
 
 
+BESTEMMING_PER_PLAATS = {x["naam"].lower(): x for x in json.load(open(ROOT / "data" / "bestemmingen.json", encoding="utf-8"))
+                         if not x["groep"].startswith("Wijk")}
+
+
 def bedrijf_pagina(b, cat, root="../../", berichten=(), evenementen=(), vacatures_=()):
     canonical = "%s/bedrijvengids/%s/" % (SITE, b["slug"])
     soort = (b.get("soort") or cat["enkelvoud"]).lower()
@@ -2516,6 +2520,11 @@ def bedrijf_pagina(b, cat, root="../../", berichten=(), evenementen=(), vacature
     route = "https://www.openstreetmap.org/?mlat=%s&mlon=%s#map=17/%s/%s" % (b["lat"], b["lon"], b["lat"], b["lon"]) if b["lat"] else ""
     regels.append('<li><span class="evenement-info__kop">Adres</span>%s%s</li>'
                   % (esc(adresregel(b)), ' <a href="%s" target="_blank" rel="noopener" data-klik="route">Kaart</a>' % esc(route) if route else ""))
+    best = BESTEMMING_PER_PLAATS.get((b.get("plaats") or "").lower())
+    if best:
+        # Bedrijf buiten Nijmegen: link naar de stadspagina (bijv. Kranenburg, Wijchen, Goch)
+        regels.append('<li><span class="evenement-info__kop">In de buurt</span><a href="%sbestemmingen/%s/">Meer over %s</a></li>'
+                      % (root, best["slug"], esc(best["naam"])))
     if b.get("extra_vestiging"):
         regels.append('<li><span class="evenement-info__kop">Tweede vestiging</span>%s</li>' % esc(b["extra_vestiging"]))
     if not b["openingstijden"] and b.get("tijden_site"):
