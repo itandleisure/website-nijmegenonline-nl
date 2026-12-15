@@ -237,5 +237,45 @@
   ],
   "lat": "51.88515188",
   "lon": "5.84159643"
+ },
+ {
+  "id": "e5adb73e",
+  "ontvangen": "2026-12-14T12:45:30.271Z",
+  "vermelding": "",
+  "bedrijf": "Klooster Graefenthal",
+  "categorie": "Staat er niet tussen (noem het in de omschrijving)",
+  "adres": "Maasstrasse 50",
+  "postcode": "47574",
+  "plaats": "Goch",
+  "land": "Duitsland",
+  "site": "https://kloster-graefenthal.de/nl/",
+  "telefoon": "+4928239288780",
+  "bedrijfsmail": "marketing@kloster-graefenthal.de",
+  "openingstijden": "",
+  "omschrijving": "Nabij Goch, tussen Asperden en Kessel, ligt het voormalige Klooster Graefenthal. Het in 1248 door graaf Otto II van Gelre gestichte klooster heeft een boeiende eeuwenlange geschiedenis en heeft zijn charme niet verloren.\n\nVandaag de dag is Klooster Graefenthal een veelzijdige en populaire eventlocatie voor evenementen van allerlei aard. Van een stijlvolle bruiloft of exclusief bedrijfsfeest tot een groot gala of privéfeest. \n\nVier uw privé-evenement, bezoek een van onze mooie markten of dans tot in de vroege uurtjes op onze feesten!",
+  "fotogebruik": "Jullie mogen mijn foto's ook gebruiken in artikelen op NijmegenOnline, met mijn bedrijfsnaam als fotocredit. Ik heb de rechten op deze foto's., Jullie mogen ook foto's van mijn website of social media gebruiken, met mijn bedrijfsnaam als fotocredit.",
+  "foto": "assets/uploads/aangemeld/bedrijf-klooster-graefenthal.webp",
+  "fotos": [
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-klooster-graefenthal-2.webp",
+    "bijschrift": "Foto: Klooster Graefenthal"
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-klooster-graefenthal-3.webp",
+    "bijschrift": "Foto: Klooster Graefenthal"
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-klooster-graefenthal-4.webp",
+    "bijschrift": "Foto: Klooster Graefenthal"
+   },
+   {
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-klooster-graefenthal-5.webp",
+    "bijschrift": "Foto: Klooster Graefenthal"
+   }
+  ],
+  "lat": "52.52270549",
+  "lon": "5.45712555",
+  "gidscategorie": "zaalverhuur",
+  "gidscategorie_bron": "automatisch"
  }
 ]

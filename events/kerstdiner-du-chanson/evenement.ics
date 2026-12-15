@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kerstdiner-du-chanson@nijmegenonline.nl
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261220T173000
+DTEND;TZID=Europe/Amsterdam:20261220T234500
+SUMMARY:Kerstdiner du Chanson
+URL:https://www.nijmegenonline.nl/events/kerstdiner-du-chanson/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/kerstdiner-du-chanson/
+LOCATION:Klooster Graefenthal Goch - Duitsland\, Maasstrasse 50\, 47574 Goch - Duitsland
+END:VEVENT
+END:VCALENDAR

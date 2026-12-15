@@ -8084,6 +8084,34 @@
   ]
  },
  {
+  "slug": "kerstdiner-du-chanson",
+  "titel": "Kerstdiner du Chanson",
+  "start": "2026-12-20T17:30",
+  "eind": "2026-12-20T23:45",
+  "locatie": "Klooster Graefenthal Goch - Duitsland",
+  "adres": "Maasstrasse 50, 47574 Goch - Duitsland",
+  "afbeelding": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/kerstdiner-du-chanson.webp",
+  "alt": "Kerstdiner du Chanson",
+  "bijschrift": "Rechtenvrije afbeelding",
+  "fotos": [],
+  "uitgelicht": false,
+  "aanbieder": "klooster-graefenthal",
+  "bedrijf": "",
+  "plaats": "Goch - Duitsland",
+  "link": "",
+  "terugkerend": false,
+  "gepubliceerd": "2026-12-14",
+  "tekst": "<p>Klooster Graefenthal in Goch organiseert op 20 december een kerstdiner met livemuziek. Het diner bestaat uit vier gangen en wordt opgeluisterd met Duitse en internationale kerstliederen, zodat de adventstijd op een feestelijke manier wordt gevierd.</p>\n<p>Voor de muziek zorgen de zangers Sydney Victoria en The Dutch Velvets. Zij worden begeleid door pianomuziek. Het repertoire loopt uiteen van romantische kerstklassiekers tot vrolijkere melodieën.</p>\n<p>De toegang is betaald en kaarten kosten vanaf 62,50 euro. Goch ligt net over de grens bij Kleve, op korte afstand van Nijmegen. Meer informatie is te vinden op de website van het klooster, waar ook contact met de organisatie mogelijk is.</p>",
+  "aanmelding": "75eb50f4",
+  "website": "https://kloster-graefenthal.de/nl/evenementen/kerst-diner-chanson-2026/",
+  "contactmail": "info@kloster-graefenthal.de",
+  "telefoon": "+4928239288780",
+  "soort": "Eten en drinken",
+  "toegang": "betaald",
+  "prijs": "62,50",
+  "kenmerken": []
+ },
+ {
   "slug": "het-festival-ontdek-oekraine-in-nijmegen-is-terug-voor-het-vierde-jaar",
   "titel": "Het festival \"Ontdek Oekraïne\" in Nijmegen is terug voor het vierde jaar!",
   "start": "2026-12-21T10:00",
@@ -8525,6 +8553,36 @@
   "prijs": "",
   "kenmerken": [
    "reserveren"
+  ]
+ },
+ {
+  "slug": "freedom-to-move-sober-clubbing",
+  "titel": "Freedom to move - Sober clubbing",
+  "start": "2027-01-16T20:00",
+  "eind": "2027-01-17T01:00",
+  "locatie": "BLIK Nijmegen",
+  "adres": "Waalbandijk 14 E/F, 6541 AJ Nijmegen",
+  "afbeelding": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/freedom-to-move-sober-clubbing.webp",
+  "alt": "Freedom to move - Sober clubbing",
+  "bijschrift": "Eigen foto",
+  "fotos": [],
+  "uitgelicht": false,
+  "aanbieder": "blik",
+  "bedrijf": "plan-a",
+  "plaats": "Nijmegen",
+  "link": "",
+  "terugkerend": false,
+  "gepubliceerd": "2026-12-14",
+  "tekst": "<p>Freedom to move is een dansavond zonder alcohol, waar sober clubbing en conscious dance samenkomen. Na twee uitverkochte edities komt het evenement terug naar Nijmegen. Het draait om vrij bewegen en opgaan in de muziek, zonder drank en zonder afleiding.</p>\n<p>De avond valt in de wintermaanden, een mooi moment voor wie in januari geen alcohol drinkt of gewoon graag danst zonder kater de volgende dag. Voor deze editie werken de dj&#x27;s Indi Raeva en Vilosov samen.</p>\n<p>Freedom to move is geen gewone clubnacht en ook geen workshop. Het is een avond waarin clubcultuur en conscious dance elkaar ontmoeten. Het is bedoeld voor clubbers, funky dancers, nieuwsgierigen en iedereen die van bewegen houdt. Je hoeft niets te kunnen: je danst op je eigen manier.</p>\n<p>De toegang is betaald en in de prijs zit eten of drinken inbegrepen.</p>",
+  "aanmelding": "51254e4d",
+  "website": "https://www.bliknijmegen.nl/programma/freedom-to-move/111701697",
+  "contactmail": "freedomtomove1@outlook.com",
+  "telefoon": "",
+  "soort": "Feest en festival",
+  "toegang": "betaald",
+  "prijs": "28,50",
+  "kenmerken": [
+   "inclusief"
   ]
  },
  {

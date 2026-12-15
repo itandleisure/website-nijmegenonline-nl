@@ -71,6 +71,11 @@
   "bedrijf": "",
   "plaats": "Nijmegen"
  },
+ "blik": {
+  "naam": "BLIK Nijmegen",
+  "plaats": "Nijmegen",
+  "adres": "Waalbandijk 14 E/F, 6541 AJ Nijmegen"
+ },
  "boekhandel-roelants": {
   "naam": "Boekhandel Roelants Nijmegen",
   "plaats": "Nijmegen",
@@ -360,6 +365,11 @@
   "plaats": "Kleef",
   "bedrijf": "",
   "adres": "Lohstätte 7, 47533 Kleve (Duitsland)"
+ },
+ "klooster-graefenthal": {
+  "naam": "Klooster Graefenthal Goch - Duitsland",
+  "plaats": "Goch - Duitsland",
+  "adres": "Maasstrasse 50, 47574 Goch - Duitsland"
  },
  "kloster-graefenthal": {
   "naam": "Kloster Graefenthal Goch",

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:freedom-to-move-sober-clubbing@nijmegenonline.nl
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270116T200000
+DTEND;TZID=Europe/Amsterdam:20270117T010000
+SUMMARY:Freedom to move - Sober clubbing
+URL:https://www.nijmegenonline.nl/events/freedom-to-move-sober-clubbing/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/freedom-to-move-sober-clubbing/
+LOCATION:BLIK Nijmegen\, Waalbandijk 14 E/F\, 6541 AJ Nijmegen
+END:VEVENT
+END:VCALENDAR

@@ -1570,6 +1570,7 @@
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/kleren-goed/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klik-klaar/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klinkklaar/</loc></url>
+  <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klooster-graefenthal/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klopper-kramer/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klubvijf/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/bedrijvengids/klusnijmegen/</loc></url>
@@ -3240,6 +3241,7 @@
   <url><loc>https://www.nijmegenonline.nl/event-location/antonius-van-paduakerk/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/bakkerscafe-brood-op-de-plank/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/bibliotheek-marienburg/</loc></url>
+  <url><loc>https://www.nijmegenonline.nl/event-location/blik/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/boskapel/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/concertgebouw-de-vereeniging/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/de-brauerij/</loc></url>
@@ -3248,6 +3250,7 @@
   <url><loc>https://www.nijmegenonline.nl/event-location/hobbycentrum-nijmegen-oost/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/huis-van-de-nijmeegse-geschiedenis/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/huis-van-de-nijmeegse-geschiendenis/</loc></url>
+  <url><loc>https://www.nijmegenonline.nl/event-location/klooster-graefenthal/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/le-cafe/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/lux-nijmegen/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/event-location/obg-nijmegen/</loc></url>
@@ -3286,6 +3289,7 @@
   <url><loc>https://www.nijmegenonline.nl/events/filosofisch-cafe-bij-cafe-t-haantje-2-november/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/filosofisch-cafe-bij-cafe-t-haantje/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/free-future-college/</loc></url>
+  <url><loc>https://www.nijmegenonline.nl/events/freedom-to-move-sober-clubbing/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/gebroeders-van-lymborch-experience-keert-terug-naar-de-stevenskerk/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/gratis-livemuziek-marshall-green-the-grey-men-waterbeest/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/guy-verlinde/</loc></url>
@@ -3307,6 +3311,7 @@
   <url><loc>https://www.nijmegenonline.nl/events/kerst-op-je-kop/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/kerstconcert-door-kamerkoor-kalliope-met-harp/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/kerstconcert-harmonie-hatert-3/</loc></url>
+  <url><loc>https://www.nijmegenonline.nl/events/kerstdiner-du-chanson/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/kerstmarkt-klooster-graefenthal-twee-weekenden/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/kerstmert/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/events/krachtige-collectieven/</loc></url>
@@ -3754,7 +3759,7 @@
   <url><loc>https://www.nijmegenonline.nl/theaters-nijmegen/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://www.nijmegenonline.nl/thema/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/thema/bb-nijmegen/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.nijmegenonline.nl/thema/cafes-in-nijmegen/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.nijmegenonline.nl/thema/cafes-in-nijmegen/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.nijmegenonline.nl/thema/campings-in-nijmegen/</loc></url>
   <url><loc>https://www.nijmegenonline.nl/thema/centrum-nijmegen/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://www.nijmegenonline.nl/thema/cursus-nijmegen/</loc><lastmod>2026-11-29</lastmod></url>
