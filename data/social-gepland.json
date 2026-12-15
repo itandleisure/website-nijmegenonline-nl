@@ -1,32 +1,4 @@
 {
- "2026-11-30": {
-  "datum": "2026-11-30",
-  "soort": "week",
-  "betaald": false,
-  "sleutels": [
-   "evenement:kerstmarkt-klooster-graefenthal-twee-weekenden",
-   "evenement:sinterklaas-komt-over-het-water",
-   "evenement:expositie-fusion-5-en-6-december-kerkje-van-persingen",
-   "evenement:opening-fototentoonstelling-in-de-omarming-van-kracht",
-   "evenement:swinging-christmas-kerstconcert-met-twee-jeugdkoren"
-  ],
-  "titel": "Deze week in Nijmegen",
-  "link": "https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "beelden": [
-   "assets/social/2026-11-30-0.jpg",
-   "assets/social/2026-11-30-1.jpg",
-   "assets/social/2026-11-30-2.jpg",
-   "assets/social/2026-11-30-3.jpg",
-   "assets/social/2026-11-30-4.jpg",
-   "assets/social/2026-11-30-5.jpg"
-  ],
-  "story": null,
-  "facebook": "Sinterklaas, kerst en kunst: deze week zit er van alles in de regio! 🎅 Denk aan een kerstmarkt in een historisch klooster, Sinterklaas die in Kleve over het water komt en de opening van een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er allemaal te doen is.\n\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n• Swinging Christmas - Kerstconcert met twee jeugdkoren (za 5 dec, 20.00 uur, Kleve)\n\n👉 https://www.nijmegenonline.nl/nijmegen-evenementen-overzicht/",
-  "instagram": "Sinterklaas, kerst en kunst: deze week zit er van alles in de regio! 🎅 Denk aan een kerstmarkt in een historisch klooster, Sinterklaas die in Kleve over het water komt en de opening van een fototentoonstelling in de Stevenskerk. Hieronder zie je wat er allemaal te doen is.\n\n• Kerstmarkt Klooster Graefenthal (nu, t/m zo 6 dec, Kloster Graefenthal Goch)\n• Sinterklaas komt over het water (vr 4 dec, 15.15 uur, Kleve)\n• Expositie fusion 5 en 6 december kerkje van Persingen (za 5 dec t/m zo 6 dec, Het Kerkje van Persingen)\n• Opening fototentoonstelling ‘In de omarming van kracht’ (za 5 dec, 14.00 uur, Stevenskerk Nijmegen)\n• Swinging Christmas - Kerstconcert met twee jeugdkoren (za 5 dec, 20.00 uur, Kleve)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weekagenda #sinterklaas #kerstmarkt",
-  "tekst_door": "claude",
-  "status": "gepland",
-  "gemaakt": "2026-11-30T00:59+01:00"
- },
  "2026-12-01": {
   "datum": "2026-12-01",
   "soort": "oproep",
@@ -358,5 +330,24 @@
   "tekst_door": "claude",
   "status": "gepland",
   "gemaakt": "2026-12-14T08:42+01:00"
+ },
+ "2026-12-15": {
+  "datum": "2026-12-15",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:vacature-plaatsen"
+  ],
+  "titel": "Zoek je personeel in Nijmegen? Plaats je vacature gratis",
+  "link": "https://www.nijmegenonline.nl/vacature-plaatsen/",
+  "beelden": [
+   "assets/social/2026-12-15-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Op zoek naar een nieuwe collega uit de buurt? Werkgevers uit Nijmegen en omgeving plaatsen hun vacature gratis op NijmegenOnline. Staat je bedrijf in onze gids, dan komt de vacature ook op je bedrijfspagina.\n\n✅ Gratis voor lokale werkgevers\n🔎 Ook zichtbaar in Google for Jobs\n📅 45 dagen online\n\n👉 https://www.nijmegenonline.nl/vacature-plaatsen/",
+  "instagram": "Op zoek naar een nieuwe collega uit de buurt? Werkgevers uit Nijmegen en omgeving plaatsen hun vacature gratis op NijmegenOnline. Staat je bedrijf in onze gids, dan komt de vacature ook op je bedrijfspagina.\n\n✅ Gratis voor lokale werkgevers\n🔎 Ook zichtbaar in Google for Jobs\n📅 45 dagen online\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #vacature #werken #personeel",
+  "tekst_door": "vast",
+  "status": "gepland",
+  "gemaakt": "2026-12-15T05:57+01:00"
  }
 }
