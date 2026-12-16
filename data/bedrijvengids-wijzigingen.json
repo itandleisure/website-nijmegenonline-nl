@@ -54,6 +54,24 @@
   "telefoon": "06 15 48 21 93",
   "vermelding": "bureau-herstel-ribw-nijmegen-en-rivierenland"
  },
+ "fatbike-wijchen": {
+  "adres": "kraaijenberg 7607",
+  "bedrijf": "Fatbike Wijchen",
+  "bedrijfsmail": "info@fatbikewijchen.nl",
+  "categorie": "Reparatie",
+  "fotogebruik": "",
+  "goedgekeurd": "2026-12-16",
+  "id": "ef8d5889",
+  "land": "Nederland",
+  "omschrijving": "Fatbikewijchen is gespecialiseerd in fatbike onderhoud en reparaties aan huis in Wijchen, Nijmegen, Beuningen, Druten en omgeving.\n\nWij komen bij klanten thuis voor het onderhouden en repareren van fatbikes. Hierdoor hoeft de fiets niet naar een werkplaats gebracht te worden.\n\nOnze werkzaamheden bestaan onder andere uit het vervangen van binnenbanden en buitenbanden, het controleren en afstellen van remmen, het vervangen van remblokken, kettingonderhoud, algemene onderhoudsbeurten en het onderzoeken van technische storingen.\n\nWij richten ons op persoonlijke service, duidelijke communicatie en zorgvuldig onderhoud van fatbikes",
+  "ontvangen": "2026-12-14T19:49:47.744Z",
+  "openingstijden": "ma 12:00-20:00\ndi 12:00-20:00\nwo 12:00-20:00\ndo 12:00-20:00\nvr 12:00-20:00\nza 12:00-20:00\nzo 12:00-20:00",
+  "plaats": "Wijchen",
+  "postcode": "6601 RW",
+  "site": "https://fatbikewijchen.nl",
+  "telefoon": "0648507980",
+  "vermelding": "fatbike-wijchen"
+ },
  "fitsmart-personal-training": {
   "adres": "Nieuwe Dukenburgseweg 7",
   "bedrijf": "Fitsmart Personal Training",
@@ -125,6 +143,24 @@
   "site": "http://cafevandeelen.nl/",
   "telefoon": "+31613834257",
   "vermelding": "karaoke-cafe-van-deelen"
+ },
+ "mondzorg-oost": {
+  "adres": "Berg en Dalseweg 63",
+  "bedrijf": "Mondzorg Oost",
+  "bedrijfsmail": "",
+  "categorie": "Staat er niet tussen (noem het in de omschrijving)",
+  "fotogebruik": "Jullie mogen ook foto's van mijn website of social media gebruiken, met mijn bedrijfsnaam als fotocredit.",
+  "goedgekeurd": "2026-12-16",
+  "id": "e4bb1d5a",
+  "land": "Nederland",
+  "omschrijving": "Op zoek naar een echt goede tandartspraktijk in Nijmegen en liever een praktijk die samen met jou beslist wat nodig is? Aan de Berg en Dalseweg 63, aan de rand van het centrum, vind je Mondzorg Oost: een zelfstandige praktijk waar tandartsen, mondhygiënisten en specialistische zorg onder één dak zitten.\n\nDe nadruk ligt op voorkomen: regelmatige controles en tijdig bijsturen van je eigen poetsroutine. Daarnaast kun je er terecht voor herstelwerk, beugels, chirurgie en kunstgebitten. Ben je gespannen voor de tandarts of ben je lang niet geweest, dan besteedt de praktijk daar op de site uitgebreid aandacht aan.\n\nNieuwe patiënten kunnen zich online inschrijven, al is er volgens de praktijk beperkt plek. Bij het eerste bezoek worden je wensen en voorgeschiedenis besproken en wordt je gebit onderzocht. Afspraak maken of vragen? Bel of gebruik het contactformulier.",
+  "ontvangen": "2026-12-15T07:04:03.324Z",
+  "openingstijden": "ma 08:00-17:00\ndi 08:00-17:00\nwo 08:00-17:00\ndo 08:00-17:00\nvr 08:00-17:00",
+  "plaats": "Nijmegen",
+  "postcode": "6522 BB",
+  "site": "https://www.mondzorgoost.nl/",
+  "telefoon": "+31 24 329 4238",
+  "vermelding": "mondzorg-oost"
  },
  "mooi-bekeken-webdesign-en-fotografie": {
   "adres": "Sint Annastraat 198-C",

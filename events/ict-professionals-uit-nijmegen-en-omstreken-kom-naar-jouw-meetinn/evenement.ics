@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ict-professionals-uit-nijmegen-en-omstreken-kom-naar-jouw-meetinn@nijmegenonline.nl
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270119T160000
+DTEND;TZID=Europe/Amsterdam:20270119T190000
+SUMMARY:ICT Professionals uit Nijmegen en omstreken: kom naar jouw MeetINN
+URL:https://www.nijmegenonline.nl/events/ict-professionals-uit-nijmegen-en-omstreken-kom-naar-jouw-meetinn/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/ict-professionals-uit-nijmegen-en-omstreken-kom-naar-jouw-meetinn/
+LOCATION:Mosadex Nijmegen\, Keizer Karelplein 32\, 6651 NH Nijmegen
+END:VEVENT
+END:VCALENDAR
