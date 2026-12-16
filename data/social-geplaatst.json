@@ -648,5 +648,25 @@
   "story_sleutel": "story:guy-verlinde",
   "story_id": "18132885148889331",
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-16",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:vacature-plaatsen"
+  ],
+  "titel": "Zoek je personeel in Nijmegen? Plaats je vacature gratis",
+  "link": "https://www.nijmegenonline.nl/vacature-plaatsen/",
+  "beelden": [
+   "assets/social/2026-12-16-1.jpg"
+  ],
+  "tekst_door": "vast",
+  "facebook_id": "101515831757744_1833945225407212",
+  "instagram_id": "17913511740670879",
+  "instagram_link": "https://www.instagram.com/p/DhAmIP-HTs9/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
