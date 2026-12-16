@@ -54,6 +54,43 @@
   "telefoon": "06 15 48 21 93",
   "vermelding": "bureau-herstel-ribw-nijmegen-en-rivierenland"
  },
+ "dg-vastgoedstyling": {
+  "adres": "Van Peltlaan 216",
+  "bedrijf": "DG vastgoedstyling",
+  "bedrijfsmail": "Info@dgvastgoedstyling.nl",
+  "categorie": "Interieuradvies Ontwerp Styling",
+  "foto": "assets/uploads/aangemeld/bedrijf-dg-vastgoedstyling.webp",
+  "fotogebruik": "Jullie mogen mijn foto's ook gebruiken in artikelen op NijmegenOnline, met mijn bedrijfsnaam als fotocredit. Ik heb de rechten op deze foto's.",
+  "fotos": [
+   {
+    "bijschrift": "Foto: DG vastgoedstyling",
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-dg-vastgoedstyling-2.webp"
+   },
+   {
+    "bijschrift": "Foto: DG vastgoedstyling",
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-dg-vastgoedstyling-3.webp"
+   },
+   {
+    "bijschrift": "Foto: DG vastgoedstyling",
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-dg-vastgoedstyling-4.webp"
+   },
+   {
+    "bijschrift": "Foto: DG vastgoedstyling",
+    "foto": "https://www.nijmegenonline.nl/assets/uploads/aangemeld/bedrijf-dg-vastgoedstyling-5.webp"
+   }
+  ],
+  "goedgekeurd": "2026-12-16",
+  "id": "56e2bfaf",
+  "land": "Nederland",
+  "omschrijving": "Staat je huis binnenkort te koop en wil je dat het op de foto's en tijdens bezichtigingen meteen goed overkomt? Désiree en Gérelle van DG Vastgoedstyling uit Nijmegen richten je woning verkoopklaar in. Ze werken grotendeels met je eigen meubels, vullen aan met hun accessoires en verhuren desgewenst een compleet pakket voor de bezichtigingen.\n\nOok als je gewoon blijft wonen kun je bij hen terecht, voor kleur- en interieuradvies, van woonkamer tot studentenkamer. Bedrijven helpen ze met een interieur dat bij de huisstijl past. Daarnaast bieden ze opruimcoaching en denken ze na over hergebruik van wat je al hebt.\n\nBenieuwd wat ze voor jouw huis of pand kunnen doen? Plan een vrijblijvend kennismakingsgesprek, telefonisch of op locatie.",
+  "ontvangen": "2026-12-16T11:53:18.111Z",
+  "openingstijden": "ma 09:00-17:00\ndi 09:00-17:00\nwo 09:00-17:00\ndo 09:00-17:00\nvr 09:00-17:00",
+  "plaats": "Nijmegen",
+  "postcode": "6533 ZV",
+  "site": "http://www.dgvastgoedstyling.nl/",
+  "telefoon": "+31616152382",
+  "vermelding": "dg-vastgoedstyling"
+ },
  "fatbike-wijchen": {
   "adres": "kraaijenberg 7607",
   "bedrijf": "Fatbike Wijchen",

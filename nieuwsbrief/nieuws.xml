@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 16 Dec 2026 06:00:00 +0100</lastBuildDate>
     <atom:link href="https://www.nijmegenonline.nl/nieuwsbrief/nieuws.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Prieel in Goffertpark tijdelijk Romeinse Bloemengeurtempel</title>
+      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/prieel-in-goffertpark-tijdelijk-romeinse-bloemengeurtempel/</link>
+      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/prieel-in-goffertpark-tijdelijk-romeinse-bloemengeurtempel/</guid>
+      <pubDate>Wed, 16 Dec 2026 22:40:01 +0100</pubDate>
+      <description>Kunstenaar Boudewijn Corstiaensen maakt van het bijna honderd jaar oude prieel in het Goffertpark tijdelijk een Romeinse Bloemengeurtempel.</description>
+      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-prieel-in-goffertpark-tijdelijk-romeinse-bloemengeurtempel.jpg" length="65588" type="image/jpeg"/>
+      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-prieel-in-goffertpark-tijdelijk-romeinse-bloemengeurtempel.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
       <title>Nijmeegse schilder en zoon brengen alcoholvrije sparkling tea op de markt</title>
       <link>https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt/</link>
       <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/nijmeegse-schilder-en-zoon-brengen-alcoholvrije-sparkling-tea-op-de-markt/</guid>
@@ -175,15 +184,6 @@
       <description>Op 25 november geeft activist Mansoureh Shojaee in het Vrijheidsmuseum in Groesbeek een lezing en rondleiding over het Iraanse vrouwenverzet.</description>
       <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-lezing-mansoureh-shojaee-over-iraans-vrouwenverzet-in-vrijheidsmuseum.jpg" length="34725" type="image/jpeg"/>
       <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-lezing-mansoureh-shojaee-over-iraans-vrouwenverzet-in-vrijheidsmuseum.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Provincie reserveert bijdrage voor herontwikkeling Basiliek Orientalis</title>
-      <link>https://www.nijmegenonline.nl/nieuwsoverzicht/provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis/</link>
-      <guid isPermaLink="false">https://www.nijmegenonline.nl/nieuwsoverzicht/provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis/</guid>
-      <pubDate>Fri, 13 Nov 2026 17:11:48 +0100</pubDate>
-      <description>Provinciale Staten reserveert een eenmalige bijdrage voor de herontwikkeling van de Heilig Hart Basiliek bij Museumpark Orientalis in Heilig Landstichting.</description>
-      <enclosure url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis.jpg" length="40968" type="image/jpeg"/>
-      <media:content url="https://www.nijmegenonline.nl/assets/nieuwsbrief/nieuws-provincie-reserveert-bijdrage-voor-herontwikkeling-basiliek-orientalis.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
