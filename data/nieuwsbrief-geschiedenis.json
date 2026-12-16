@@ -18,5 +18,15 @@
   "week": "2026-50",
   "verzenddag": "2026-12-10",
   "partner": "de-brauerij"
+ },
+ {
+  "week": "2026-51",
+  "verzenddag": "2026-12-17",
+  "partner": "de-opstap",
+  "bedrijven": [
+   "fatbike-wijchen",
+   "klooster-graefenthal",
+   "bens-vd-hurk-zonwering-b-v"
+  ]
  }
 ]
