@@ -1,23 +1,4 @@
 {
- "2026-12-02": {
-  "datum": "2026-12-02",
-  "soort": "gids",
-  "betaald": false,
-  "sleutels": [
-   "pagina:/kerstmarkten-in-nijmegen/"
-  ],
-  "titel": "Kerstmarkten in Nijmegen 2026: data, locaties en tips",
-  "link": "https://www.nijmegenonline.nl/kerstmarkten-in-nijmegen/",
-  "beelden": [
-   "assets/social/2026-12-02-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Zin in glühwein, lichtjes en dat ene cadeautje dat je nergens anders vindt? 🎄 In ons overzicht zie je alle kerstmarkten in en rond Nijmegen: van Winterburg in het Kronenburgerpark tot gezellige wijkmarkten en Kleef en Goch over de grens. Ook de schaatsbaan staat erin. Een paar wijkmarkten moeten hun datum nog bekendmaken, die vullen we aan.\n\n👉 https://www.nijmegenonline.nl/kerstmarkten-in-nijmegen/",
-  "instagram": "Zin in glühwein, lichtjes en dat ene cadeautje dat je nergens anders vindt? 🎄 In ons overzicht zie je alle kerstmarkten in en rond Nijmegen: van Winterburg in het Kronenburgerpark tot gezellige wijkmarkten en Kleef en Goch over de grens. Ook de schaatsbaan staat erin. Een paar wijkmarkten moeten hun datum nog bekendmaken, die vullen we aan.\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #kerstmarkt #winterburg #kerst",
-  "tekst_door": "claude",
-  "status": "gepland",
-  "gemaakt": "2026-12-02T09:50+01:00"
- },
  "2026-12-03": {
   "datum": "2026-12-03",
   "soort": "weekend",
@@ -349,5 +330,29 @@
   "instagram_id": "17913511740670879",
   "instagram_link": "https://www.instagram.com/p/DhAmIP-HTs9/",
   "fouten": []
+ },
+ "2026-12-17": {
+  "datum": "2026-12-17",
+  "soort": "weekend",
+  "betaald": false,
+  "sleutels": [
+   "evenement:kerst-inn",
+   "evenement:beat-the-parents-bij-pop-culture-arcade",
+   "evenement:kerstdiner-du-chanson"
+  ],
+  "titel": "Dit weekend in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/dit-weekend/",
+  "beelden": [
+   "assets/social/2026-12-17-0.jpg",
+   "assets/social/2026-12-17-1.jpg",
+   "assets/social/2026-12-17-2.jpg",
+   "assets/social/2026-12-17-3.jpg"
+  ],
+  "story": null,
+  "facebook": "Kerststallen bekijken, tweedehands kerstspullen scoren of kinderen die hun ouders verslaan achter de arcadekast: dit weekend zit vol gezellige december-plannen. Er is ook een kerstdiner met livemuziek net over de grens in Goch. Welke kies jij? 🎄\n\n• Kerst-Inn (za 19 dec t/m zo 20 dec, Antonius van Paduakerk Nijmegen)\n• beat the parents bij Pop Culture Arcade (zo 20 dec, 14.00 uur, Pop Culture Arcade Nijmegen)\n• Kerstdiner du Chanson (zo 20 dec, 17.30 uur, Klooster Graefenthal Goch - Duitsland)\n\n👉 https://www.nijmegenonline.nl/dit-weekend/",
+  "instagram": "Kerststallen bekijken, tweedehands kerstspullen scoren of kinderen die hun ouders verslaan achter de arcadekast: dit weekend zit vol gezellige december-plannen. Er is ook een kerstdiner met livemuziek net over de grens in Goch. Welke kies jij? 🎄\n\n• Kerst-Inn (za 19 dec t/m zo 20 dec, Antonius van Paduakerk Nijmegen)\n• beat the parents bij Pop Culture Arcade (zo 20 dec, 14.00 uur, Pop Culture Arcade Nijmegen)\n• Kerstdiner du Chanson (zo 20 dec, 17.30 uur, Klooster Graefenthal Goch - Duitsland)\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #weekend #kerst #uitin",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-17T03:15+01:00"
  }
 }
