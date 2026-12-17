@@ -668,5 +668,30 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-17",
+  "soort": "weekend",
+  "betaald": false,
+  "sleutels": [
+   "evenement:kerst-inn",
+   "evenement:beat-the-parents-bij-pop-culture-arcade",
+   "evenement:kerstdiner-du-chanson"
+  ],
+  "titel": "Dit weekend in Nijmegen",
+  "link": "https://www.nijmegenonline.nl/dit-weekend/",
+  "beelden": [
+   "assets/social/2026-12-17-0.jpg",
+   "assets/social/2026-12-17-1.jpg",
+   "assets/social/2026-12-17-2.jpg",
+   "assets/social/2026-12-17-3.jpg"
+  ],
+  "tekst_door": "claude",
+  "facebook_id": "101515831757744_1835439558591112",
+  "instagram_id": "17917262910575613",
+  "instagram_link": "https://www.instagram.com/p/DhDm6ZTHnVd/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
