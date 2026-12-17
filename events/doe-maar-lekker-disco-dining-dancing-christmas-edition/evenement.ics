@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:doe-maar-lekker-disco-dining-dancing-christmas-edition@nijmegenonline.nl
+DTSTAMP:20261217T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261226T180000
+DTEND;TZID=Europe/Amsterdam:20261227T013000
+SUMMARY:Doe Maar Lekker Disco Dining & Dancing Christmas Edition
+URL:https://www.nijmegenonline.nl/events/doe-maar-lekker-disco-dining-dancing-christmas-edition/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/doe-maar-lekker-disco-dining-dancing-christmas-edition/
+LOCATION:Achtertuin Nijmegen\, De Kolk 14\, 6541 AV Nijmegen
+END:VEVENT
+END:VCALENDAR
