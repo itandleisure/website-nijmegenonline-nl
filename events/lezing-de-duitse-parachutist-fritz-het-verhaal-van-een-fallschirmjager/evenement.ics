@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lezing-de-duitse-parachutist-fritz-het-verhaal-van-een-fallschirmjager@nijmegenonline.nl
+DTSTAMP:20261218T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270117T133000
+DTEND;TZID=Europe/Amsterdam:20270117T153000
+SUMMARY:Lezing: De Duitse parachutist Fritz - Het verhaal van een Fallschirmjäger
+URL:https://www.nijmegenonline.nl/events/lezing-de-duitse-parachutist-fritz-het-verhaal-van-een-fallschirmjager/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/lezing-de-duitse-parachutist-fritz-het-verhaal-van-een-fallschirmjager/
+LOCATION:Vrijheidsmuseum Groesbeek\, Wylerbaan 4\, 6561 KR Groesbeek
+END:VEVENT
+END:VCALENDAR

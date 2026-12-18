@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:een-nieuwe-ster-kerstviering-voor-kinderen-van-3-6-jaar@nijmegenonline.nl
+DTSTAMP:20261218T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261224T153000
+DTEND;TZID=Europe/Amsterdam:20261224T161500
+SUMMARY:Een nieuwe ster\, Kerstviering voor kinderen van 3-6 jaar
+URL:https://www.nijmegenonline.nl/events/een-nieuwe-ster-kerstviering-voor-kinderen-van-3-6-jaar/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/een-nieuwe-ster-kerstviering-voor-kinderen-van-3-6-jaar/
+LOCATION:Antonius van Paduakerk Nijmegen\, Groesbeekseweg 94\, 6524 DJ Nijmegen
+END:VEVENT
+END:VCALENDAR

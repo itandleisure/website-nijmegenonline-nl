@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:anne-frank-middag-4@nijmegenonline.nl
+DTSTAMP:20261218T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261228T140000
+DTEND;TZID=Europe/Amsterdam:20261228T153000
+SUMMARY:Anne Frank middag
+URL:https://www.nijmegenonline.nl/events/anne-frank-middag-4/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/anne-frank-middag-4/
+LOCATION:Vrijheidsmuseum Groesbeek\, Wylerbaan 4\, 6561 KR Groesbeek
+END:VEVENT
+END:VCALENDAR

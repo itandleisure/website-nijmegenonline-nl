@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NijmegenOnline//Agenda//NL
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bevrijding-van-auschwitz-het-verhaal-van-een-nabestaande@nijmegenonline.nl
+DTSTAMP:20261218T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270124T140000
+DTEND;TZID=Europe/Amsterdam:20270124T153000
+SUMMARY:Bevrijding van Auschwitz - Het verhaal van een nabestaande
+URL:https://www.nijmegenonline.nl/events/bevrijding-van-auschwitz-het-verhaal-van-een-nabestaande/
+DESCRIPTION:Meer informatie: https://www.nijmegenonline.nl/events/bevrijding-van-auschwitz-het-verhaal-van-een-nabestaande/
+LOCATION:Vrijheidsmuseum Groesbeek\, Wylerbaan 4\, 6561 KR Groesbeek
+END:VEVENT
+END:VCALENDAR
