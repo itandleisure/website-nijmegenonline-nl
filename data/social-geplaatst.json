@@ -693,5 +693,25 @@
   "story_sleutel": null,
   "story_id": null,
   "status": "geplaatst"
+ },
+ {
+  "datum": "2026-12-18",
+  "soort": "oproep",
+  "betaald": false,
+  "sleutels": [
+   "oproep:evenement-aanmelden-2027"
+  ],
+  "titel": "Plannen voor 2027? Zet ze nu al in de agenda",
+  "link": "https://www.nijmegenonline.nl/evenement-aanmelden/",
+  "beelden": [
+   "assets/social/2026-12-18-1.jpg"
+  ],
+  "tekst_door": "vast",
+  "facebook_id": "101515831757744_1836537741814627",
+  "instagram_id": "17877107049640986",
+  "instagram_link": "https://www.instagram.com/p/DhGBNH3HtEe/",
+  "story_sleutel": null,
+  "story_id": null,
+  "status": "geplaatst"
  }
 ]
