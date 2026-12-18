@@ -1,27 +1,4 @@
 {
- "2026-12-04": {
-  "datum": "2026-12-04",
-  "soort": "oproep",
-  "betaald": false,
-  "sleutels": [
-   "oproep:evenement-aanmelden"
-  ],
-  "titel": "Organiseer je iets? Zet het gratis in onze agenda",
-  "link": "https://www.nijmegenonline.nl/evenement-aanmelden/",
-  "beelden": [
-   "assets/social/2026-12-04-1.jpg"
-  ],
-  "story": null,
-  "facebook": "Een concert, markt, workshop, voorstelling of buurtfeest in Nijmegen of de regio? Zet het gratis in de agenda van NijmegenOnline, dan vinden mensen die iets leuks zoeken jouw evenement. Vul het formulier in en voeg een foto toe, de redactie doet de rest.\n\n✅ Gratis in de agenda\n📸 Met foto, website en contactgegevens\n✉️ Je krijgt een mail zodra het online staat\n\n👉 https://www.nijmegenonline.nl/evenement-aanmelden/",
-  "instagram": "Een concert, markt, workshop, voorstelling of buurtfeest in Nijmegen of de regio? Zet het gratis in de agenda van NijmegenOnline, dan vinden mensen die iets leuks zoeken jouw evenement. Vul het formulier in en voeg een foto toe, de redactie doet de rest.\n\n✅ Gratis in de agenda\n📸 Met foto, website en contactgegevens\n✉️ Je krijgt een mail zodra het online staat\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #agenda #evenementen #uitgaan",
-  "tekst_door": "vast",
-  "status": "geplaatst",
-  "gemaakt": "2026-12-04T08:48+01:00",
-  "facebook_id": "101515831757744_1818615446940190",
-  "instagram_id": "18102460682408071",
-  "instagram_link": "https://www.instagram.com/p/DgiLhWQGpWc/",
-  "fouten": []
- },
  "2026-12-05": {
   "datum": "2026-12-05",
   "soort": "evenement",
@@ -349,5 +326,24 @@
   "instagram_id": "17877107049640986",
   "instagram_link": "https://www.instagram.com/p/DhGBNH3HtEe/",
   "fouten": []
+ },
+ "2026-12-19": {
+  "datum": "2026-12-19",
+  "soort": "evenement",
+  "betaald": true,
+  "sleutels": [
+   "evenement:highlight-tours-in-het-vrijheidsmuseum-2"
+  ],
+  "titel": "Highlight Tours in het Vrijheidsmuseum",
+  "link": "https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-2/",
+  "beelden": [
+   "assets/social/2026-12-19-1.jpg"
+  ],
+  "story": null,
+  "facebook": "Advertentie\n\nWat betekent vrijheid eigenlijk voor jou, nu? Tijdens de Highlight Tours in het Vrijheidsmuseum in Groesbeek loop je 1,5 uur mee met een deskundige gids langs de hoogtepunten van het museum. De rondleiding is in het Nederlands en kost €5 (excl. museumentree). Reserveren kan via de website, want de ruimte is beperkt.\n\n📅 Zondag 27 december 2026, 14.00 tot 15.30 uur\n📍 Vrijheidsmuseum Groesbeek, Wylerbaan 4, 6561 KR Groesbeek\n\n👉 https://www.nijmegenonline.nl/events/highlight-tours-in-het-vrijheidsmuseum-2/",
+  "instagram": "Advertentie\n\nWat betekent vrijheid eigenlijk voor jou, nu? Tijdens de Highlight Tours in het Vrijheidsmuseum in Groesbeek loop je 1,5 uur mee met een deskundige gids langs de hoogtepunten van het museum. De rondleiding is in het Nederlands en kost €5 (excl. museumentree). Reserveren kan via de website, want de ruimte is beperkt.\n\n📅 Zondag 27 december 2026, 14.00 tot 15.30 uur\n📍 Vrijheidsmuseum Groesbeek, Wylerbaan 4, 6561 KR Groesbeek\n\nMeer info via de link in onze bio.\n\n#nijmegen #nijmegenonline #vrijheidsmuseum #rondleiding #groesbeek",
+  "tekst_door": "claude",
+  "status": "gepland",
+  "gemaakt": "2026-12-19T00:35+01:00"
  }
 }
